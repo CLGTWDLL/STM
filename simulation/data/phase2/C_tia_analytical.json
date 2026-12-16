@@ -1,0 +1,970 @@
+{
+  "method_type": "analytical",
+  "cases": [
+    {
+      "case_id": "rf_10M",
+      "Rf_ohm": 10000000.0,
+      "Cf_pF": 5,
+      "external_Cin_pF": 15,
+      "macro_internal_nominal_input_pF": 15,
+      "cable_pF": null,
+      "observation_node": "pa_link",
+      "loop": {
+        "unity_crossings": [
+          {
+            "Hz": 2364470.4603169616,
+            "PM_deg": 87.46624953160283
+          }
+        ],
+        "negative_real_crossings": [],
+        "fc_Hz": 2364470.4603169616,
+        "PM_deg": 87.46624953160283,
+        "GM_dB": null
+      },
+      "transfer": {
+        "low_frequency_gain": 9999984.145924028,
+        "low_frequency_dB": 139.99998622931366,
+        "bandwidth_Hz": 3186.580312278122,
+        "peaking_dB": 0.0
+      }
+    },
+    {
+      "case_id": "rf_50M",
+      "Rf_ohm": 50000000.0,
+      "Cf_pF": 5,
+      "external_Cin_pF": 15,
+      "macro_internal_nominal_input_pF": 15,
+      "cable_pF": null,
+      "observation_node": "pa_link",
+      "loop": {
+        "unity_crossings": [
+          {
+            "Hz": 2364476.0796515006,
+            "PM_deg": 87.51913517083015
+          }
+        ],
+        "negative_real_crossings": [],
+        "fc_Hz": 2364476.0796515006,
+        "PM_deg": 87.51913517083015,
+        "GM_dB": null
+      },
+      "transfer": {
+        "low_frequency_gain": 49999920.13484005,
+        "low_frequency_dB": 153.97938621270998,
+        "bandwidth_Hz": 636.7262785370932,
+        "peaking_dB": 0.0
+      }
+    },
+    {
+      "case_id": "rf_100M",
+      "Rf_ohm": 100000000.0,
+      "Cf_pF": 5,
+      "external_Cin_pF": 15,
+      "macro_internal_nominal_input_pF": 15,
+      "cable_pF": null,
+      "observation_node": "pa_link",
+      "loop": {
+        "unity_crossings": [
+          {
+            "Hz": 2364476.970681248,
+            "PM_deg": 87.5257456617954
+          }
+        ],
+        "negative_real_crossings": [],
+        "fc_Hz": 2364476.970681248,
+        "PM_deg": 87.5257456617954,
+        "GM_dB": null
+      },
+      "transfer": {
+        "low_frequency_gain": 99999836.56124596,
+        "low_frequency_dB": 159.9999858038786,
+        "bandwidth_Hz": 318.3285110204566,
+        "peaking_dB": 0.0
+      }
+    },
+    {
+      "case_id": "rf_500M",
+      "Rf_ohm": 500000000.0,
+      "Cf_pF": 5,
+      "external_Cin_pF": 15,
+      "macro_internal_nominal_input_pF": 15,
+      "cable_pF": null,
+      "observation_node": "pa_link",
+      "loop": {
+        "unity_crossings": [
+          {
+            "Hz": 2364477.7136830813,
+            "PM_deg": 87.53103401886159
+          }
+        ],
+        "negative_real_crossings": [],
+        "fc_Hz": 2364477.7136830813,
+        "PM_deg": 87.53103401886159,
+        "GM_dB": null
+      },
+      "transfer": {
+        "low_frequency_gain": 499998590.3269107,
+        "low_frequency_dB": 173.97937559815608,
+        "bandwidth_Hz": 63.65958843700716,
+        "peaking_dB": 0.0
+      }
+    },
+    {
+      "case_id": "rf_1000M",
+      "Rf_ohm": 1000000000.0,
+      "Cf_pF": 5,
+      "external_Cin_pF": 15,
+      "macro_internal_nominal_input_pF": 15,
+      "cable_pF": null,
+      "observation_node": "pa_link",
+      "loop": {
+        "unity_crossings": [
+          {
+            "Hz": 2364477.808444436,
+            "PM_deg": 87.53169506124537
+          }
+        ],
+        "negative_real_crossings": [],
+        "fc_Hz": 2364477.808444436,
+        "PM_deg": 87.53169506124537,
+        "GM_dB": null
+      },
+      "transfer": {
+        "low_frequency_gain": 999993478.7864381,
+        "low_frequency_dB": 179.999943357274,
+        "bandwidth_Hz": 31.829870585171534,
+        "peaking_dB": 0.0
+      }
+    },
+    {
+      "case_id": "cf_0.2p_cin_10p",
+      "Rf_ohm": 100000000.0,
+      "Cf_pF": 0.2,
+      "external_Cin_pF": 10,
+      "macro_internal_nominal_input_pF": 15,
+      "cable_pF": null,
+      "observation_node": "pa_link",
+      "loop": {
+        "unity_crossings": [
+          {
+            "Hz": 131703.01526559787,
+            "PM_deg": 86.4541929962346
+          }
+        ],
+        "negative_real_crossings": [],
+        "fc_Hz": 131703.01526559787,
+        "PM_deg": 86.4541929962346,
+        "GM_dB": null
+      },
+      "transfer": {
+        "low_frequency_gain": 99999841.48804538,
+        "low_frequency_dB": 159.99998623181565,
+        "bandwidth_Hz": 8461.73318119635,
+        "peaking_dB": 0.0
+      }
+    },
+    {
+      "case_id": "cf_0.5p_cin_10p",
+      "Rf_ohm": 100000000.0,
+      "Cf_pF": 0.5,
+      "external_Cin_pF": 10,
+      "macro_internal_nominal_input_pF": 15,
+      "cable_pF": null,
+      "observation_node": "pa_link",
+      "loop": {
+        "unity_crossings": [
+          {
+            "Hz": 324803.1412537642,
+            "PM_deg": 89.13931326191114
+          }
+        ],
+        "negative_real_crossings": [],
+        "fc_Hz": 324803.1412537642,
+        "PM_deg": 89.13931326191114,
+        "GM_dB": null
+      },
+      "transfer": {
+        "low_frequency_gain": 99999841.44658838,
+        "low_frequency_dB": 159.99998622821474,
+        "bandwidth_Hz": 3213.5872401396573,
+        "peaking_dB": 0.0
+      }
+    },
+    {
+      "case_id": "cf_1p_cin_10p",
+      "Rf_ohm": 100000000.0,
+      "Cf_pF": 1,
+      "external_Cin_pF": 10,
+      "macro_internal_nominal_input_pF": 15,
+      "cable_pF": null,
+      "observation_node": "pa_link",
+      "loop": {
+        "unity_crossings": [
+          {
+            "Hz": 637058.4187060538,
+            "PM_deg": 89.24130806422615
+          }
+        ],
+        "negative_real_crossings": [],
+        "fc_Hz": 637058.4187060538,
+        "PM_deg": 89.24130806422615,
+        "GM_dB": null
+      },
+      "transfer": {
+        "low_frequency_gain": 99999841.29853675,
+        "low_frequency_dB": 159.9999862153551,
+        "bandwidth_Hz": 1595.2429208664269,
+        "peaking_dB": 0.0
+      }
+    },
+    {
+      "case_id": "cf_2p_cin_10p",
+      "Rf_ohm": 100000000.0,
+      "Cf_pF": 2,
+      "external_Cin_pF": 10,
+      "macro_internal_nominal_input_pF": 15,
+      "cable_pF": null,
+      "observation_node": "pa_link",
+      "loop": {
+        "unity_crossings": [
+          {
+            "Hz": 1226734.4050276144,
+            "PM_deg": 88.7448688417175
+          }
+        ],
+        "negative_real_crossings": [],
+        "fc_Hz": 1226734.4050276144,
+        "PM_deg": 88.7448688417175,
+        "GM_dB": null
+      },
+      "transfer": {
+        "low_frequency_gain": 99999840.70634578,
+        "low_frequency_dB": 159.99998616391798,
+        "bandwidth_Hz": 796.2195083617084,
+        "peaking_dB": 0.0
+      }
+    },
+    {
+      "case_id": "cf_5p_cin_10p",
+      "Rf_ohm": 100000000.0,
+      "Cf_pF": 5,
+      "external_Cin_pF": 10,
+      "macro_internal_nominal_input_pF": 15,
+      "cable_pF": null,
+      "observation_node": "pa_link",
+      "loop": {
+        "unity_crossings": [
+          {
+            "Hz": 2757773.49526568,
+            "PM_deg": 87.1230972037895
+          }
+        ],
+        "negative_real_crossings": [],
+        "fc_Hz": 2757773.49526568,
+        "PM_deg": 87.1230972037895,
+        "GM_dB": null
+      },
+      "transfer": {
+        "low_frequency_gain": 99999836.56107195,
+        "low_frequency_dB": 159.9999858038635,
+        "bandwidth_Hz": 318.3229196399849,
+        "peaking_dB": 0.0
+      }
+    },
+    {
+      "case_id": "cf_10p_cin_10p",
+      "Rf_ohm": 100000000.0,
+      "Cf_pF": 10,
+      "external_Cin_pF": 10,
+      "macro_internal_nominal_input_pF": 15,
+      "cable_pF": null,
+      "observation_node": "pa_link",
+      "loop": {
+        "unity_crossings": [
+          {
+            "Hz": 4717666.842536727,
+            "PM_deg": 84.8143220043244
+          }
+        ],
+        "negative_real_crossings": [],
+        "fc_Hz": 4717666.842536727,
+        "PM_deg": 84.8143220043244,
+        "GM_dB": null
+      },
+      "transfer": {
+        "low_frequency_gain": 99999821.75661603,
+        "low_frequency_dB": 159.9999845179626,
+        "bandwidth_Hz": 159.1526293482829,
+        "peaking_dB": 0.0
+      }
+    },
+    {
+      "case_id": "cf_20p_cin_10p",
+      "Rf_ohm": 100000000.0,
+      "Cf_pF": 20,
+      "external_Cin_pF": 10,
+      "macro_internal_nominal_input_pF": 15,
+      "cable_pF": null,
+      "observation_node": "pa_link",
+      "loop": {
+        "unity_crossings": [
+          {
+            "Hz": 7304616.753807389,
+            "PM_deg": 81.41896510096504
+          }
+        ],
+        "negative_real_crossings": [],
+        "fc_Hz": 7304616.753807389,
+        "PM_deg": 81.41896510096504,
+        "GM_dB": null
+      },
+      "transfer": {
+        "low_frequency_gain": 99999762.53901471,
+        "low_frequency_dB": 159.99997937437638,
+        "bandwidth_Hz": 79.5765419142411,
+        "peaking_dB": 0.0
+      }
+    },
+    {
+      "case_id": "cf_0.2p_cin_50p",
+      "Rf_ohm": 100000000.0,
+      "Cf_pF": 0.2,
+      "external_Cin_pF": 50,
+      "macro_internal_nominal_input_pF": 15,
+      "cable_pF": null,
+      "observation_node": "pa_link",
+      "loop": {
+        "unity_crossings": [
+          {
+            "Hz": 51416.09785370725,
+            "PM_deg": 81.20866329381153
+          }
+        ],
+        "negative_real_crossings": [],
+        "fc_Hz": 51416.09785370725,
+        "PM_deg": 81.20866329381153,
+        "GM_dB": null
+      },
+      "transfer": {
+        "low_frequency_gain": 99999841.48955762,
+        "low_frequency_dB": 159.999986231947,
+        "bandwidth_Hz": 9360.796546326037,
+        "peaking_dB": 0.0
+      }
+    },
+    {
+      "case_id": "cf_0.5p_cin_50p",
+      "Rf_ohm": 100000000.0,
+      "Cf_pF": 0.5,
+      "external_Cin_pF": 50,
+      "macro_internal_nominal_input_pF": 15,
+      "cable_pF": null,
+      "observation_node": "pa_link",
+      "loop": {
+        "unity_crossings": [
+          {
+            "Hz": 126485.62789566965,
+            "PM_deg": 88.458649282683
+          }
+        ],
+        "negative_real_crossings": [],
+        "fc_Hz": 126485.62789566965,
+        "PM_deg": 88.458649282683,
+        "GM_dB": null
+      },
+      "transfer": {
+        "low_frequency_gain": 99999841.44809315,
+        "low_frequency_dB": 159.99998622834542,
+        "bandwidth_Hz": 3263.7003081458734,
+        "peaking_dB": 0.0
+      }
+    },
+    {
+      "case_id": "cf_1p_cin_50p",
+      "Rf_ohm": 100000000.0,
+      "Cf_pF": 1,
+      "external_Cin_pF": 50,
+      "macro_internal_nominal_input_pF": 15,
+      "cable_pF": null,
+      "observation_node": "pa_link",
+      "loop": {
+        "unity_crossings": [
+          {
+            "Hz": 250978.735808339,
+            "PM_deg": 89.40245248919592
+          }
+        ],
+        "negative_real_crossings": [],
+        "fc_Hz": 250978.735808339,
+        "PM_deg": 89.40245248919592,
+        "GM_dB": null
+      },
+      "transfer": {
+        "low_frequency_gain": 99999841.30002896,
+        "low_frequency_dB": 159.99998621548474,
+        "bandwidth_Hz": 1601.2958100586006,
+        "peaking_dB": 0.0
+      }
+    },
+    {
+      "case_id": "cf_2p_cin_50p",
+      "Rf_ohm": 100000000.0,
+      "Cf_pF": 2,
+      "external_Cin_pF": 50,
+      "macro_internal_nominal_input_pF": 15,
+      "cable_pF": null,
+      "observation_node": "pa_link",
+      "loop": {
+        "unity_crossings": [
+          {
+            "Hz": 494443.6676575669,
+            "PM_deg": 89.42013791513217
+          }
+        ],
+        "negative_real_crossings": [],
+        "fc_Hz": 494443.6676575669,
+        "PM_deg": 89.42013791513217,
+        "GM_dB": null
+      },
+      "transfer": {
+        "low_frequency_gain": 99999840.70781301,
+        "low_frequency_dB": 159.99998616404542,
+        "bandwidth_Hz": 796.9547198738541,
+        "peaking_dB": 0.0
+      }
+    },
+    {
+      "case_id": "cf_5p_cin_50p",
+      "Rf_ohm": 100000000.0,
+      "Cf_pF": 5,
+      "external_Cin_pF": 50,
+      "macro_internal_nominal_input_pF": 15,
+      "cable_pF": null,
+      "observation_node": "pa_link",
+      "loop": {
+        "unity_crossings": [
+          {
+            "Hz": 1182938.0208486395,
+            "PM_deg": 88.7432959039491
+          }
+        ],
+        "negative_real_crossings": [],
+        "fc_Hz": 1182938.0208486395,
+        "PM_deg": 88.7432959039491,
+        "GM_dB": null
+      },
+      "transfer": {
+        "low_frequency_gain": 99999836.56246406,
+        "low_frequency_dB": 159.9999858039844,
+        "bandwidth_Hz": 318.3676583902045,
+        "peaking_dB": 0.0
+      }
+    },
+    {
+      "case_id": "cf_10p_cin_50p",
+      "Rf_ohm": 100000000.0,
+      "Cf_pF": 10,
+      "external_Cin_pF": 50,
+      "macro_internal_nominal_input_pF": 15,
+      "cable_pF": null,
+      "observation_node": "pa_link",
+      "loop": {
+        "unity_crossings": [
+          {
+            "Hz": 2207032.83085989,
+            "PM_deg": 87.50156521364164
+          }
+        ],
+        "negative_real_crossings": [],
+        "fc_Hz": 2207032.83085989,
+        "PM_deg": 87.50156521364164,
+        "GM_dB": null
+      },
+      "transfer": {
+        "low_frequency_gain": 99999821.75788303,
+        "low_frequency_dB": 159.99998451807264,
+        "bandwidth_Hz": 159.15770537267414,
+        "peaking_dB": 0.0
+      }
+    },
+    {
+      "case_id": "cf_20p_cin_50p",
+      "Rf_ohm": 100000000.0,
+      "Cf_pF": 20,
+      "external_Cin_pF": 50,
+      "macro_internal_nominal_input_pF": 15,
+      "cable_pF": null,
+      "observation_node": "pa_link",
+      "loop": {
+        "unity_crossings": [
+          {
+            "Hz": 3888449.618780242,
+            "PM_deg": 85.09623282701244
+          }
+        ],
+        "negative_real_crossings": [],
+        "fc_Hz": 3888449.618780242,
+        "PM_deg": 85.09623282701244,
+        "GM_dB": null
+      },
+      "transfer": {
+        "low_frequency_gain": 99999762.54003143,
+        "low_frequency_dB": 159.99997937446471,
+        "bandwidth_Hz": 79.57704986262172,
+        "peaking_dB": 0.0
+      }
+    },
+    {
+      "case_id": "cin_5p",
+      "Rf_ohm": 100000000.0,
+      "Cf_pF": 5,
+      "external_Cin_pF": 5,
+      "macro_internal_nominal_input_pF": 15,
+      "cable_pF": null,
+      "observation_node": "pa_link",
+      "loop": {
+        "unity_crossings": [
+          {
+            "Hz": 3307776.2281058496,
+            "PM_deg": 86.56333000556388
+          }
+        ],
+        "negative_real_crossings": [],
+        "fc_Hz": 3307776.2281058496,
+        "PM_deg": 86.56333000556388,
+        "GM_dB": null
+      },
+      "transfer": {
+        "low_frequency_gain": 99999836.5608979,
+        "low_frequency_dB": 159.99998580384838,
+        "bandwidth_Hz": 318.317328534717,
+        "peaking_dB": 0.0
+      }
+    },
+    {
+      "case_id": "cin_15p",
+      "Rf_ohm": 100000000.0,
+      "Cf_pF": 5,
+      "external_Cin_pF": 15,
+      "macro_internal_nominal_input_pF": 15,
+      "cable_pF": null,
+      "observation_node": "pa_link",
+      "loop": {
+        "unity_crossings": [
+          {
+            "Hz": 2364476.970681248,
+            "PM_deg": 87.5257456617954
+          }
+        ],
+        "negative_real_crossings": [],
+        "fc_Hz": 2364476.970681248,
+        "PM_deg": 87.5257456617954,
+        "GM_dB": null
+      },
+      "transfer": {
+        "low_frequency_gain": 99999836.56124596,
+        "low_frequency_dB": 159.9999858038786,
+        "bandwidth_Hz": 318.3285110204566,
+        "peaking_dB": 0.0
+      }
+    },
+    {
+      "case_id": "cin_30p",
+      "Rf_ohm": 100000000.0,
+      "Cf_pF": 5,
+      "external_Cin_pF": 30,
+      "macro_internal_nominal_input_pF": 15,
+      "cable_pF": null,
+      "observation_node": "pa_link",
+      "loop": {
+        "unity_crossings": [
+          {
+            "Hz": 1655799.177711549,
+            "PM_deg": 88.25506315609097
+          }
+        ],
+        "negative_real_crossings": [],
+        "fc_Hz": 1655799.177711549,
+        "PM_deg": 88.25506315609097,
+        "GM_dB": null
+      },
+      "transfer": {
+        "low_frequency_gain": 99999836.56176801,
+        "low_frequency_dB": 159.99998580392395,
+        "bandwidth_Hz": 318.3452868131773,
+        "peaking_dB": 0.0
+      }
+    },
+    {
+      "case_id": "cin_50p",
+      "Rf_ohm": 100000000.0,
+      "Cf_pF": 5,
+      "external_Cin_pF": 50,
+      "macro_internal_nominal_input_pF": 15,
+      "cable_pF": null,
+      "observation_node": "pa_link",
+      "loop": {
+        "unity_crossings": [
+          {
+            "Hz": 1182938.0208486395,
+            "PM_deg": 88.7432959039491
+          }
+        ],
+        "negative_real_crossings": [],
+        "fc_Hz": 1182938.0208486395,
+        "PM_deg": 88.7432959039491,
+        "GM_dB": null
+      },
+      "transfer": {
+        "low_frequency_gain": 99999836.56246406,
+        "low_frequency_dB": 159.9999858039844,
+        "bandwidth_Hz": 318.3676583902045,
+        "peaking_dB": 0.0
+      }
+    },
+    {
+      "case_id": "cin_100p",
+      "Rf_ohm": 100000000.0,
+      "Cf_pF": 5,
+      "external_Cin_pF": 100,
+      "macro_internal_nominal_input_pF": 15,
+      "cable_pF": null,
+      "observation_node": "pa_link",
+      "loop": {
+        "unity_crossings": [
+          {
+            "Hz": 690137.2932994327,
+            "PM_deg": 89.24917153299633
+          }
+        ],
+        "negative_real_crossings": [],
+        "fc_Hz": 690137.2932994327,
+        "PM_deg": 89.24917153299633,
+        "GM_dB": null
+      },
+      "transfer": {
+        "low_frequency_gain": 99999836.56420422,
+        "low_frequency_dB": 159.99998580413555,
+        "bandwidth_Hz": 318.4236066034388,
+        "peaking_dB": 0.0
+      }
+    },
+    {
+      "case_id": "cin_200p",
+      "Rf_ohm": 100000000.0,
+      "Cf_pF": 5,
+      "external_Cin_pF": 200,
+      "macro_internal_nominal_input_pF": 15,
+      "cable_pF": null,
+      "observation_node": "pa_link",
+      "loop": {
+        "unity_crossings": [
+          {
+            "Hz": 376456.4426752484,
+            "PM_deg": 89.55899369196656
+          }
+        ],
+        "negative_real_crossings": [],
+        "fc_Hz": 376456.4426752484,
+        "PM_deg": 89.55899369196656,
+        "GM_dB": null
+      },
+      "transfer": {
+        "low_frequency_gain": 99999836.56768453,
+        "low_frequency_dB": 159.99998580443784,
+        "bandwidth_Hz": 318.53558564999554,
+        "peaking_dB": 0.0
+      }
+    },
+    {
+      "case_id": "cin_500p",
+      "Rf_ohm": 100000000.0,
+      "Cf_pF": 5,
+      "external_Cin_pF": 500,
+      "macro_internal_nominal_input_pF": 15,
+      "cable_pF": null,
+      "observation_node": "pa_link",
+      "loop": {
+        "unity_crossings": [
+          {
+            "Hz": 159272.91594627814,
+            "PM_deg": 89.72758591165595
+          }
+        ],
+        "negative_real_crossings": [],
+        "fc_Hz": 159272.91594627814,
+        "PM_deg": 89.72758591165595,
+        "GM_dB": null
+      },
+      "transfer": {
+        "low_frequency_gain": 99999836.57812539,
+        "low_frequency_dB": 159.99998580534475,
+        "bandwidth_Hz": 318.8721844152921,
+        "peaking_dB": 0.0
+      }
+    },
+    {
+      "case_id": "output_total_330p",
+      "Rf_ohm": 100000000.0,
+      "Cf_pF": 5,
+      "external_Cin_pF": 10,
+      "macro_internal_nominal_input_pF": 15,
+      "cable_pF": 0,
+      "observation_node": "adc",
+      "loop": {
+        "unity_crossings": [
+          {
+            "Hz": 2411311.5630750614,
+            "PM_deg": 81.27819608865586
+          }
+        ],
+        "negative_real_crossings": [],
+        "fc_Hz": 2411311.5630750614,
+        "PM_deg": 81.27819608865586,
+        "GM_dB": null
+      },
+      "transfer": {
+        "low_frequency_gain": 99977794.44801408,
+        "low_frequency_dB": 159.9980710360845,
+        "bandwidth_Hz": 318.3229161039004,
+        "peaking_dB": 0.0
+      },
+      "R2_short_counterfactual": {
+        "loop": {
+          "unity_crossings": [
+            {
+              "Hz": 2636457.4425208913,
+              "PM_deg": 70.5460386249314
+            }
+          ],
+          "negative_real_crossings": [
+            {
+              "Hz": 23428798.233991906,
+              "GM_dB": 28.459052772783874
+            }
+          ],
+          "fc_Hz": 2636457.4425208913,
+          "PM_deg": 70.5460386249314,
+          "GM_dB": 28.459052772783874
+        },
+        "transfer": {
+          "low_frequency_gain": 99999789.55245316,
+          "low_frequency_dB": 159.9999817207391,
+          "bandwidth_Hz": 318.3229228179559,
+          "peaking_dB": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "output_total_480p",
+      "Rf_ohm": 100000000.0,
+      "Cf_pF": 5,
+      "external_Cin_pF": 10,
+      "macro_internal_nominal_input_pF": 15,
+      "cable_pF": 150,
+      "observation_node": "adc",
+      "loop": {
+        "unity_crossings": [
+          {
+            "Hz": 2333581.2848516842,
+            "PM_deg": 82.07031943999755
+          }
+        ],
+        "negative_real_crossings": [],
+        "fc_Hz": 2333581.2848516842,
+        "PM_deg": 82.07031943999755,
+        "GM_dB": null
+      },
+      "transfer": {
+        "low_frequency_gain": 99977794.44801395,
+        "low_frequency_dB": 159.9980710360845,
+        "bandwidth_Hz": 318.32290939140745,
+        "peaking_dB": 0.0
+      },
+      "R2_short_counterfactual": {
+        "loop": {
+          "unity_crossings": [
+            {
+              "Hz": 2537245.524596928,
+              "PM_deg": 64.57430894922716
+            }
+          ],
+          "negative_real_crossings": [
+            {
+              "Hz": 19280006.56143183,
+              "GM_dB": 27.913974473723325
+            }
+          ],
+          "fc_Hz": 2537245.524596928,
+          "PM_deg": 64.57430894922716,
+          "GM_dB": 27.913974473723325
+        },
+        "transfer": {
+          "low_frequency_gain": 99999789.55245315,
+          "low_frequency_dB": 159.9999817207391,
+          "bandwidth_Hz": 318.322923563632,
+          "peaking_dB": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "output_total_1000p",
+      "Rf_ohm": 100000000.0,
+      "Cf_pF": 5,
+      "external_Cin_pF": 10,
+      "macro_internal_nominal_input_pF": 15,
+      "cable_pF": 670,
+      "observation_node": "adc",
+      "loop": {
+        "unity_crossings": [
+          {
+            "Hz": 2245110.344499183,
+            "PM_deg": 84.28623053109335
+          }
+        ],
+        "negative_real_crossings": [],
+        "fc_Hz": 2245110.344499183,
+        "PM_deg": 84.28623053109335,
+        "GM_dB": null
+      },
+      "transfer": {
+        "low_frequency_gain": 99977794.44801325,
+        "low_frequency_dB": 159.99807103608444,
+        "bandwidth_Hz": 318.32286473615227,
+        "peaking_dB": 0.0
+      },
+      "R2_short_counterfactual": {
+        "loop": {
+          "unity_crossings": [
+            {
+              "Hz": 2194151.849846003,
+              "PM_deg": 50.61942168580728
+            }
+          ],
+          "negative_real_crossings": [
+            {
+              "Hz": 13245156.559753265,
+              "GM_dB": 27.28556880328122
+            }
+          ],
+          "fc_Hz": 2194151.849846003,
+          "PM_deg": 50.61942168580728,
+          "GM_dB": 27.28556880328122
+        },
+        "transfer": {
+          "low_frequency_gain": 99999789.55245316,
+          "low_frequency_dB": 159.9999817207391,
+          "bandwidth_Hz": 318.32292614864764,
+          "peaking_dB": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "output_total_2000p",
+      "Rf_ohm": 100000000.0,
+      "Cf_pF": 5,
+      "external_Cin_pF": 10,
+      "macro_internal_nominal_input_pF": 15,
+      "cable_pF": 1670,
+      "observation_node": "adc",
+      "loop": {
+        "unity_crossings": [
+          {
+            "Hz": 2217276.643083129,
+            "PM_deg": 85.89070718581648
+          }
+        ],
+        "negative_real_crossings": [],
+        "fc_Hz": 2217276.643083129,
+        "PM_deg": 85.89070718581648,
+        "GM_dB": null
+      },
+      "transfer": {
+        "low_frequency_gain": 99977794.4480104,
+        "low_frequency_dB": 159.99807103608418,
+        "bandwidth_Hz": 318.32268556126917,
+        "peaking_dB": 0.0
+      },
+      "R2_short_counterfactual": {
+        "loop": {
+          "unity_crossings": [
+            {
+              "Hz": 1753694.1905039512,
+              "PM_deg": 37.78663731073769
+            }
+          ],
+          "negative_real_crossings": [
+            {
+              "Hz": 9329628.078504927,
+              "GM_dB": 26.993043481062138
+            }
+          ],
+          "fc_Hz": 1753694.1905039512,
+          "PM_deg": 37.78663731073769,
+          "GM_dB": 26.993043481062138
+        },
+        "transfer": {
+          "low_frequency_gain": 99999789.55245319,
+          "low_frequency_dB": 159.9999817207391,
+          "bandwidth_Hz": 318.3229311198287,
+          "peaking_dB": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "output_total_5000p",
+      "Rf_ohm": 100000000.0,
+      "Cf_pF": 5,
+      "external_Cin_pF": 10,
+      "macro_internal_nominal_input_pF": 15,
+      "cable_pF": 4670,
+      "observation_node": "adc",
+      "loop": {
+        "unity_crossings": [
+          {
+            "Hz": 2208702.6114546494,
+            "PM_deg": 86.98148123297527
+          }
+        ],
+        "negative_real_crossings": [],
+        "fc_Hz": 2208702.6114546494,
+        "PM_deg": 86.98148123297527,
+        "GM_dB": null
+      },
+      "transfer": {
+        "low_frequency_gain": 99977794.44799046,
+        "low_frequency_dB": 159.99807103608245,
+        "bandwidth_Hz": 318.3214114785177,
+        "peaking_dB": 0.0
+      },
+      "R2_short_counterfactual": {
+        "loop": {
+          "unity_crossings": [
+            {
+              "Hz": 1198983.6834176392,
+              "PM_deg": 24.591490920385382
+            }
+          ],
+          "negative_real_crossings": [
+            {
+              "Hz": 5886449.136363235,
+              "GM_dB": 26.815155173244843
+            }
+          ],
+          "fc_Hz": 1198983.6834176392,
+          "PM_deg": 24.591490920385382,
+          "GM_dB": 26.815155173244843
+        },
+        "transfer": {
+          "low_frequency_gain": 99999789.55245326,
+          "low_frequency_dB": 159.9999817207391,
+          "bandwidth_Hz": 318.3229460333772,
+          "peaking_dB": 0.0
+        }
+      }
+    }
+  ],
+  "Aol": "116 dB AU typical, two poles fitted to 16 MHz unity and 75 degree approximate phase margin, constant 55 ohm output impedance used as sensitivity",
+  "capacitance": "Cpar external plus vendor-model 7pF common-mode and 8pF differential at grounded IN+",
+  "R2_short_counterfactual": "analytical only; ADC R23 still 0.470 ohm and C65 still 330 pF"
+}

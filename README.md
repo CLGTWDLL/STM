@@ -7,6 +7,7 @@
 | 控制板 `Analog` 和前放板 `PreAmp` 的原理图与 PCB | [嘉立创 EDA 专业版工程，2026-12-08](pcb/STM_2026-12-08.epro2) |
 | 屏蔽盒和盖子的 SolidWorks 源文件及 STL、STEP 导出 | [shield_box](shield_box/) |
 | 旧版控制板的电源母线功耗估算 | [2026-11-13 功耗核算](docs/STM_功耗与母线电流核算.md) |
+| 电路 SPICE 仿真代码、TI 宏模型、实测对照与分析报告 | [simulation](simulation/) |
 
 PCB 工程可用嘉立创 EDA 专业版导入。控制板使用 ADS8685 采集前放信号，四颗 AD5761R 提供扫描和偏置输出。前放板使用 OPA627，把隧穿电流转换成电压。
 

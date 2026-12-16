@@ -1,0 +1,1175 @@
+{
+  "method_type": "real_spice",
+  "cases": [
+    {
+      "case_id": "rf_10M",
+      "Rf_ohm": 10000000.0,
+      "Cf_pF": 5,
+      "external_Cin_pF": 15,
+      "macro_internal_nominal_input_pF": 15,
+      "cable_pF": null,
+      "observation_node": "pa_link",
+      "low_frequency_gain": 9999990.784908218,
+      "low_frequency_dB": 139.9999919958693,
+      "bandwidth_Hz": 3186.495308552712,
+      "peaking_dB": 0.0,
+      "noise_100Hz_A_sqrtHz": 4.0616232593551956e-14,
+      "noise_1Hz_100kHz_input_rms_A": 2.43252864221867e-11,
+      "noise_1Hz_1MHz_input_rms_A": 6.54110229354372e-10,
+      "noise_1Hz_1MHz_output_rms_V": 4.530729471251885e-05,
+      "loop": {
+        "unity_crossings": [
+          {
+            "Hz": 2384945.610491658,
+            "PM_deg": 87.51877996195587
+          }
+        ],
+        "negative_real_crossings": [],
+        "fc_Hz": 2384945.610491658,
+        "PM_deg": 87.51877996195587,
+        "GM_dB": null
+      },
+      "opamp_dc_output_with_probe_V": 4.420105071957072e-05,
+      "dc_delta_with_probe_V": 6.776263578034403e-21,
+      "dc": {
+        "slope_ohm": -9999990.788987512,
+        "opamp_offset_V": 4.4201050719570714e-05,
+        "equivalent_input_offset_A": 4.4201091433251236e-12,
+        "limits": {
+          "positive_current": {
+            "first_1pct_deviation_A": 1.325e-06,
+            "last_linear_bracket_A": 1.3e-06,
+            "endpoint_current_A": 1.8e-06,
+            "endpoint_opamp_V": -12.962424574988473
+          },
+          "negative_current": {
+            "first_1pct_deviation_A": -1.325e-06,
+            "last_linear_bracket_A": -1.3e-06,
+            "endpoint_current_A": -1.8e-06,
+            "endpoint_opamp_V": 12.963022364243278
+          }
+        },
+        "linear_sweep": "ngspice .dc through ±12.5 V nominal command",
+        "saturation": "unchanged-circuit transient holds, output validated to 0.2 mV"
+      }
+    },
+    {
+      "case_id": "rf_50M",
+      "Rf_ohm": 50000000.0,
+      "Cf_pF": 5,
+      "external_Cin_pF": 15,
+      "macro_internal_nominal_input_pF": 15,
+      "cable_pF": null,
+      "observation_node": "pa_link",
+      "low_frequency_gain": 49999953.33461299,
+      "low_frequency_dB": 153.97939198010857,
+      "bandwidth_Hz": 636.7137513701123,
+      "peaking_dB": 0.0,
+      "noise_100Hz_A_sqrtHz": 1.8216983686312248e-14,
+      "noise_1Hz_100kHz_input_rms_A": 2.1446901738246517e-11,
+      "noise_1Hz_1MHz_input_rms_A": 6.531044252655073e-10,
+      "noise_1Hz_1MHz_output_rms_V": 4.539843845992829e-05,
+      "loop": {
+        "unity_crossings": [
+          {
+            "Hz": 2384950.380064225,
+            "PM_deg": 87.57121191845829
+          }
+        ],
+        "negative_real_crossings": [],
+        "fc_Hz": 2384950.380064225,
+        "PM_deg": 87.57121191845829,
+        "GM_dB": null
+      },
+      "opamp_dc_output_with_probe_V": 6.420337394131767e-05,
+      "dc_delta_with_probe_V": 9.41742072779056e-15,
+      "dc": {
+        "slope_ohm": -49999953.93861059,
+        "opamp_offset_V": 6.420337393190025e-05,
+        "equivalent_input_offset_A": 1.284068661557738e-12,
+        "limits": {
+          "positive_current": {
+            "first_1pct_deviation_A": 2.65e-07,
+            "last_linear_bracket_A": 2.6e-07,
+            "endpoint_current_A": 3.6e-07,
+            "endpoint_opamp_V": -12.96246966400792
+          },
+          "negative_current": {
+            "first_1pct_deviation_A": -2.65e-07,
+            "last_linear_bracket_A": -2.6e-07,
+            "endpoint_current_A": -3.6e-07,
+            "endpoint_opamp_V": 12.963067602771273
+          }
+        },
+        "linear_sweep": "ngspice .dc through ±12.5 V nominal command",
+        "saturation": "unchanged-circuit transient holds, output validated to 0.2 mV"
+      }
+    },
+    {
+      "case_id": "rf_100M",
+      "Rf_ohm": 100000000.0,
+      "Cf_pF": 5,
+      "external_Cin_pF": 15,
+      "macro_internal_nominal_input_pF": 15,
+      "cable_pF": null,
+      "observation_node": "pa_link",
+      "low_frequency_gain": 99999902.97286108,
+      "low_frequency_dB": 159.9999915723257,
+      "bandwidth_Hz": 318.32450075566254,
+      "peaking_dB": 0.0,
+      "noise_100Hz_A_sqrtHz": 1.2929985229675699e-14,
+      "noise_1Hz_100kHz_input_rms_A": 2.1059524610831106e-11,
+      "noise_1Hz_1MHz_input_rms_A": 6.52978611505915e-10,
+      "noise_1Hz_1MHz_output_rms_V": 4.546402513979109e-05,
+      "loop": {
+        "unity_crossings": [
+          {
+            "Hz": 2384951.162298059,
+            "PM_deg": 87.57776571801428
+          }
+        ],
+        "negative_real_crossings": [],
+        "fc_Hz": 2384951.162298059,
+        "PM_deg": 87.57776571801428,
+        "GM_dB": null
+      },
+      "opamp_dc_output_with_probe_V": 8.920629188481314e-05,
+      "dc_delta_with_probe_V": 1.3552527156068805e-20,
+      "dc": {
+        "slope_ohm": -99999901.9093687,
+        "opamp_offset_V": 8.920629188481313e-05,
+        "equivalent_input_offset_A": 8.920637938791383e-13,
+        "limits": {
+          "positive_current": {
+            "first_1pct_deviation_A": 1.325e-07,
+            "last_linear_bracket_A": 1.3e-07,
+            "endpoint_current_A": 1.8e-07,
+            "endpoint_opamp_V": -12.962475257700175
+          },
+          "negative_current": {
+            "first_1pct_deviation_A": -1.325e-07,
+            "last_linear_bracket_A": -1.3e-07,
+            "endpoint_current_A": -1.8e-07,
+            "endpoint_opamp_V": 12.963073051621631
+          }
+        },
+        "linear_sweep": "ngspice .dc through ±12.5 V nominal command",
+        "saturation": "unchanged-circuit transient holds, output validated to 0.2 mV"
+      }
+    },
+    {
+      "case_id": "rf_500M",
+      "Rf_ohm": 500000000.0,
+      "Cf_pF": 5,
+      "external_Cin_pF": 15,
+      "macro_internal_nominal_input_pF": 15,
+      "cable_pF": null,
+      "observation_node": "pa_link",
+      "low_frequency_gain": 499998922.8721317,
+      "low_frequency_dB": 173.97938137507265,
+      "bandwidth_Hz": 63.65851459388003,
+      "peaking_dB": 0.0,
+      "noise_100Hz_A_sqrtHz": 5.954317560988483e-15,
+      "noise_1Hz_100kHz_input_rms_A": 2.0744425745240676e-11,
+      "noise_1Hz_1MHz_input_rms_A": 6.528779463518466e-10,
+      "noise_1Hz_1MHz_output_rms_V": 4.593807222858091e-05,
+      "loop": {
+        "unity_crossings": [
+          {
+            "Hz": 2384951.8178510447,
+            "PM_deg": 87.58300872582404
+          }
+        ],
+        "negative_real_crossings": [],
+        "fc_Hz": 2384951.8178510447,
+        "PM_deg": 87.58300872582404,
+        "GM_dB": null
+      },
+      "opamp_dc_output_with_probe_V": 0.0002892295238364117,
+      "dc_delta_with_probe_V": 5.421010862427522e-20,
+      "dc": {
+        "slope_ohm": -499999535.20202893,
+        "opamp_offset_V": 0.00028922952383641164,
+        "equivalent_input_offset_A": 5.784595854065065e-13,
+        "limits": {
+          "positive_current": {
+            "first_1pct_deviation_A": 2.65e-08,
+            "last_linear_bracket_A": 2.6e-08,
+            "endpoint_current_A": 3.6e-08,
+            "endpoint_opamp_V": -12.962479709935401
+          },
+          "negative_current": {
+            "first_1pct_deviation_A": -2.65e-08,
+            "last_linear_bracket_A": -2.6e-08,
+            "endpoint_current_A": -3.6e-08,
+            "endpoint_opamp_V": 12.9630775218174
+          }
+        },
+        "linear_sweep": "ngspice .dc through ±12.5 V nominal command",
+        "saturation": "unchanged-circuit transient holds, output validated to 0.2 mV"
+      }
+    },
+    {
+      "case_id": "rf_1000M",
+      "Rf_ohm": 1000000000.0,
+      "Cf_pF": 5,
+      "external_Cin_pF": 15,
+      "macro_internal_nominal_input_pF": 15,
+      "cable_pF": null,
+      "observation_node": "pa_link",
+      "low_frequency_gain": 999994145.1141789,
+      "low_frequency_dB": 179.99994914495903,
+      "bandwidth_Hz": 31.82951304922941,
+      "peaking_dB": 0.0,
+      "noise_100Hz_A_sqrtHz": 4.35753429334229e-15,
+      "noise_1Hz_100kHz_input_rms_A": 2.0704701872193865e-11,
+      "noise_1Hz_1MHz_input_rms_A": 6.528653623231539e-10,
+      "noise_1Hz_1MHz_output_rms_V": 4.650532364338094e-05,
+      "loop": {
+        "unity_crossings": [
+          {
+            "Hz": 2384951.901655553,
+            "PM_deg": 87.58366409915267
+          }
+        ],
+        "negative_real_crossings": [],
+        "fc_Hz": 2384951.901655553,
+        "PM_deg": 87.58366409915267,
+        "GM_dB": null
+      },
+      "opamp_dc_output_with_probe_V": 0.0005392584235644913,
+      "dc_delta_with_probe_V": 0.0,
+      "dc": {
+        "slope_ohm": -999999074.7918099,
+        "opamp_offset_V": 0.0005392584235644913,
+        "equivalent_input_offset_A": 5.39258922491263e-13,
+        "limits": {
+          "positive_current": {
+            "first_1pct_deviation_A": 1.325e-08,
+            "last_linear_bracket_A": 1.3e-08,
+            "endpoint_current_A": 1.8e-08,
+            "endpoint_opamp_V": -12.962480187777308
+          },
+          "negative_current": {
+            "first_1pct_deviation_A": -1.325e-08,
+            "last_linear_bracket_A": -1.3e-08,
+            "endpoint_current_A": -1.8e-08,
+            "endpoint_opamp_V": 12.963077861124171
+          }
+        },
+        "linear_sweep": "ngspice .dc through ±12.5 V nominal command",
+        "saturation": "unchanged-circuit transient holds, output validated to 0.2 mV"
+      }
+    },
+    {
+      "case_id": "cf_0.2p_cin_10p",
+      "Rf_ohm": 100000000.0,
+      "Cf_pF": 0.2,
+      "external_Cin_pF": 10,
+      "macro_internal_nominal_input_pF": 15,
+      "cable_pF": null,
+      "observation_node": "pa_link",
+      "low_frequency_gain": 99999907.89962906,
+      "low_frequency_dB": 159.99999200025974,
+      "bandwidth_Hz": 8455.858119873208,
+      "peaking_dB": 0.0,
+      "noise_100Hz_A_sqrtHz": 1.2929481027078151e-14,
+      "noise_1Hz_100kHz_input_rms_A": 1.5406055387351742e-11,
+      "noise_1Hz_1MHz_input_rms_A": 4.696049604381389e-10,
+      "noise_1Hz_1MHz_output_rms_V": 0.00031809236317217773,
+      "loop": {
+        "unity_crossings": [
+          {
+            "Hz": 133202.18258182696,
+            "PM_deg": 86.48742880772086
+          }
+        ],
+        "negative_real_crossings": [],
+        "fc_Hz": 133202.18258182696,
+        "PM_deg": 86.48742880772086,
+        "GM_dB": null
+      },
+      "opamp_dc_output_with_probe_V": 8.920629188481314e-05,
+      "dc_delta_with_probe_V": 1.3552527156068805e-20,
+      "step": {
+        "rise_10_90_s": 4.1282415880213705e-05,
+        "settle_1pct_s": 8.761583760560412e-05,
+        "settle_0p1pct_s": 0.00013075005101323807,
+        "overshoot_pct": 2.9784574806512865e-08,
+        "final_V": -0.09991070139419006
+      }
+    },
+    {
+      "case_id": "cf_0.5p_cin_10p",
+      "Rf_ohm": 100000000.0,
+      "Cf_pF": 0.5,
+      "external_Cin_pF": 10,
+      "macro_internal_nominal_input_pF": 15,
+      "cable_pF": null,
+      "observation_node": "pa_link",
+      "low_frequency_gain": 99999907.85817401,
+      "low_frequency_dB": 159.999991996659,
+      "bandwidth_Hz": 3213.2233339995014,
+      "peaking_dB": 0.0,
+      "noise_100Hz_A_sqrtHz": 1.2929494002405937e-14,
+      "noise_1Hz_100kHz_input_rms_A": 1.557693455242922e-11,
+      "noise_1Hz_1MHz_input_rms_A": 4.751997608526264e-10,
+      "noise_1Hz_1MHz_output_rms_V": 0.00019163529436138732,
+      "loop": {
+        "unity_crossings": [
+          {
+            "Hz": 328498.73112062534,
+            "PM_deg": 89.14286826467747
+          }
+        ],
+        "negative_real_crossings": [],
+        "fc_Hz": 328498.73112062534,
+        "PM_deg": 89.14286826467747,
+        "GM_dB": null
+      },
+      "opamp_dc_output_with_probe_V": 8.920629188481314e-05,
+      "dc_delta_with_probe_V": 1.3552527156068805e-20,
+      "step": {
+        "rise_10_90_s": 0.00010880514897711215,
+        "settle_1pct_s": 0.00022856359671859743,
+        "settle_0p1pct_s": 0.0003425814138664219,
+        "overshoot_pct": 3.702162865160119e-06,
+        "final_V": -0.09991068963257327
+      }
+    },
+    {
+      "case_id": "cf_1p_cin_10p",
+      "Rf_ohm": 100000000.0,
+      "Cf_pF": 1,
+      "external_Cin_pF": 10,
+      "macro_internal_nominal_input_pF": 15,
+      "cable_pF": null,
+      "observation_node": "pa_link",
+      "low_frequency_gain": 99999907.71012558,
+      "low_frequency_dB": 159.99999198379965,
+      "bandwidth_Hz": 1595.2024700471075,
+      "peaking_dB": 0.0,
+      "noise_100Hz_A_sqrtHz": 1.2929515990969826e-14,
+      "noise_1Hz_100kHz_input_rms_A": 1.586262404232134e-11,
+      "noise_1Hz_1MHz_input_rms_A": 4.845435828980577e-10,
+      "noise_1Hz_1MHz_output_rms_V": 0.00012536081002636606,
+      "loop": {
+        "unity_crossings": [
+          {
+            "Hz": 644210.0050544027,
+            "PM_deg": 89.24173970633059
+          }
+        ],
+        "negative_real_crossings": [],
+        "fc_Hz": 644210.0050544027,
+        "PM_deg": 89.24173970633059,
+        "GM_dB": null
+      },
+      "opamp_dc_output_with_probe_V": 8.920629188481314e-05,
+      "dc_delta_with_probe_V": 1.3552527156068805e-20,
+      "step": {
+        "rise_10_90_s": 0.00021917358942428236,
+        "settle_1pct_s": 0.0004594775144017372,
+        "settle_0p1pct_s": 0.0006873747235065174,
+        "overshoot_pct": 0.0003830483263245199,
+        "final_V": -0.09990887201864887
+      }
+    },
+    {
+      "case_id": "cf_2p_cin_10p",
+      "Rf_ohm": 100000000.0,
+      "Cf_pF": 2,
+      "external_Cin_pF": 10,
+      "macro_internal_nominal_input_pF": 15,
+      "cable_pF": null,
+      "observation_node": "pa_link",
+      "low_frequency_gain": 99999907.1179408,
+      "low_frequency_dB": 159.9999919323631,
+      "bandwidth_Hz": 796.2164100394374,
+      "peaking_dB": 0.0,
+      "noise_100Hz_A_sqrtHz": 1.292956132940519e-14,
+      "noise_1Hz_100kHz_input_rms_A": 1.643713450015864e-11,
+      "noise_1Hz_1MHz_input_rms_A": 5.032982289294767e-10,
+      "noise_1Hz_1MHz_output_rms_V": 7.848425974694738e-05,
+      "loop": {
+        "unity_crossings": [
+          {
+            "Hz": 1239823.3298211524,
+            "PM_deg": 88.7508139866185
+          }
+        ],
+        "negative_real_crossings": [],
+        "fc_Hz": 1239823.3298211524,
+        "PM_deg": 88.7508139866185,
+        "GM_dB": null
+      },
+      "opamp_dc_output_with_probe_V": 8.920629188481314e-05,
+      "dc_delta_with_probe_V": 1.3552527156068805e-20,
+      "step": {
+        "rise_10_90_s": 0.00043913886248254534,
+        "settle_1pct_s": 0.0009202164952775086,
+        "settle_0p1pct_s": 0.0013767685827341869,
+        "overshoot_pct": 0.00040880246519048313,
+        "final_V": -0.09990883911601667
+      }
+    },
+    {
+      "case_id": "cf_5p_cin_10p",
+      "Rf_ohm": 100000000.0,
+      "Cf_pF": 5,
+      "external_Cin_pF": 10,
+      "macro_internal_nominal_input_pF": 15,
+      "cable_pF": null,
+      "observation_node": "pa_link",
+      "low_frequency_gain": 99999902.97268385,
+      "low_frequency_dB": 159.9999915723103,
+      "bandwidth_Hz": 318.3187795326475,
+      "peaking_dB": 0.0,
+      "noise_100Hz_A_sqrtHz": 1.2929708234996158e-14,
+      "noise_1Hz_100kHz_input_rms_A": 1.818213965265179e-11,
+      "noise_1Hz_1MHz_input_rms_A": 5.600167536097222e-10,
+      "noise_1Hz_1MHz_output_rms_V": 4.186630273180135e-05,
+      "loop": {
+        "unity_crossings": [
+          {
+            "Hz": 2779062.0115458057,
+            "PM_deg": 87.19881566607056
+          }
+        ],
+        "negative_real_crossings": [],
+        "fc_Hz": 2779062.0115458057,
+        "PM_deg": 87.19881566607056,
+        "GM_dB": null
+      },
+      "opamp_dc_output_with_probe_V": 8.920629188481314e-05,
+      "dc_delta_with_probe_V": 1.3552527156068805e-20,
+      "step": {
+        "rise_10_90_s": 0.0010984147779594838,
+        "settle_1pct_s": 0.002301420911961968,
+        "settle_0p1pct_s": 0.0034433525235007985,
+        "overshoot_pct": 0.000410682247298233,
+        "final_V": -0.09990882974447375
+      }
+    },
+    {
+      "case_id": "cf_10p_cin_10p",
+      "Rf_ohm": 100000000.0,
+      "Cf_pF": 10,
+      "external_Cin_pF": 10,
+      "macro_internal_nominal_input_pF": 15,
+      "cable_pF": null,
+      "observation_node": "pa_link",
+      "low_frequency_gain": 99999888.16825086,
+      "low_frequency_dB": 159.99999028641224,
+      "bandwidth_Hz": 159.15131945864547,
+      "peaking_dB": 0.0,
+      "noise_100Hz_A_sqrtHz": 1.292998937731404e-14,
+      "noise_1Hz_100kHz_input_rms_A": 2.114423655396867e-11,
+      "noise_1Hz_1MHz_input_rms_A": 6.556658543769583e-10,
+      "noise_1Hz_1MHz_output_rms_V": 2.7187743270138666e-05,
+      "loop": {
+        "unity_crossings": [
+          {
+            "Hz": 4724885.335034367,
+            "PM_deg": 85.15089320433327
+          }
+        ],
+        "negative_real_crossings": [],
+        "fc_Hz": 4724885.335034367,
+        "PM_deg": 85.15089320433327,
+        "GM_dB": null
+      },
+      "opamp_dc_output_with_probe_V": 8.920629188481314e-05,
+      "dc_delta_with_probe_V": 1.3552527156068805e-20,
+      "step": {
+        "rise_10_90_s": 0.0021969899793343128,
+        "settle_1pct_s": 0.004603066342520579,
+        "settle_0p1pct_s": 0.006887083557435306,
+        "overshoot_pct": 0.0004108367374744404,
+        "final_V": -0.09990882841837759
+      }
+    },
+    {
+      "case_id": "cf_20p_cin_10p",
+      "Rf_ohm": 100000000.0,
+      "Cf_pF": 20,
+      "external_Cin_pF": 10,
+      "macro_internal_nominal_input_pF": 15,
+      "cable_pF": null,
+      "observation_node": "pa_link",
+      "low_frequency_gain": 99999828.95067583,
+      "low_frequency_dB": 159.99998514283178,
+      "bandwidth_Hz": 79.57627224904287,
+      "peaking_dB": 0.0,
+      "noise_100Hz_A_sqrtHz": 1.29306877744415e-14,
+      "noise_1Hz_100kHz_input_rms_A": 2.719043988481717e-11,
+      "noise_1Hz_1MHz_input_rms_A": 8.494369030554621e-10,
+      "noise_1Hz_1MHz_output_rms_V": 1.8544656386523474e-05,
+      "loop": {
+        "unity_crossings": [
+          {
+            "Hz": 7242954.949674521,
+            "PM_deg": 82.46114901376032
+          }
+        ],
+        "negative_real_crossings": [],
+        "fc_Hz": 7242954.949674521,
+        "PM_deg": 82.46114901376032,
+        "GM_dB": null
+      },
+      "opamp_dc_output_with_probe_V": 8.920629188481314e-05,
+      "dc_delta_with_probe_V": 1.3552527156068805e-20,
+      "step": {
+        "rise_10_90_s": 0.0043940576649395355,
+        "settle_1pct_s": 0.009206224252773638,
+        "settle_0p1pct_s": 0.013774332808115415,
+        "overshoot_pct": 0.0004095422139860361,
+        "final_V": -0.09990882806352346
+      }
+    },
+    {
+      "case_id": "cf_0.2p_cin_50p",
+      "Rf_ohm": 100000000.0,
+      "Cf_pF": 0.2,
+      "external_Cin_pF": 50,
+      "macro_internal_nominal_input_pF": 15,
+      "cable_pF": null,
+      "observation_node": "pa_link",
+      "low_frequency_gain": 99999907.90111667,
+      "low_frequency_dB": 159.99999200038894,
+      "bandwidth_Hz": 9345.895685535606,
+      "peaking_dB": 0.0,
+      "noise_100Hz_A_sqrtHz": 1.2932562632605717e-14,
+      "noise_1Hz_100kHz_input_rms_A": 3.864763580130118e-11,
+      "noise_1Hz_1MHz_input_rms_A": 1.2146143937394665e-09,
+      "noise_1Hz_1MHz_output_rms_V": 0.0004902773978197402,
+      "loop": {
+        "unity_crossings": [
+          {
+            "Hz": 51990.5022609644,
+            "PM_deg": 81.2915493275036
+          }
+        ],
+        "negative_real_crossings": [],
+        "fc_Hz": 51990.5022609644,
+        "PM_deg": 81.2915493275036,
+        "GM_dB": null
+      },
+      "opamp_dc_output_with_probe_V": 8.920629188481314e-05,
+      "dc_delta_with_probe_V": 1.3552527156068805e-20,
+      "step": {
+        "rise_10_90_s": 3.7238100934183535e-05,
+        "settle_1pct_s": 7.894086012241395e-05,
+        "settle_0p1pct_s": 0.00011621752294187144,
+        "overshoot_pct": 1.9230061987229874e-08,
+        "final_V": -0.09991070122106464
+      }
+    },
+    {
+      "case_id": "cf_0.5p_cin_50p",
+      "Rf_ohm": 100000000.0,
+      "Cf_pF": 0.5,
+      "external_Cin_pF": 50,
+      "macro_internal_nominal_input_pF": 15,
+      "cable_pF": null,
+      "observation_node": "pa_link",
+      "low_frequency_gain": 99999907.85965727,
+      "low_frequency_dB": 159.99999199678783,
+      "bandwidth_Hz": 3263.048048415017,
+      "peaking_dB": 0.0,
+      "noise_100Hz_A_sqrtHz": 1.2932596055506877e-14,
+      "noise_1Hz_100kHz_input_rms_A": 3.8823604211501553e-11,
+      "noise_1Hz_1MHz_input_rms_A": 1.2202021149257022e-09,
+      "noise_1Hz_1MHz_output_rms_V": 0.00030362713478948215,
+      "loop": {
+        "unity_crossings": [
+          {
+            "Hz": 127929.77469684354,
+            "PM_deg": 88.46946511433003
+          }
+        ],
+        "negative_real_crossings": [],
+        "fc_Hz": 127929.77469684354,
+        "PM_deg": 88.46946511433003,
+        "GM_dB": null
+      },
+      "opamp_dc_output_with_probe_V": 8.920629188481314e-05,
+      "dc_delta_with_probe_V": 1.3552527156068805e-20,
+      "step": {
+        "rise_10_90_s": 0.00010709008492847012,
+        "settle_1pct_s": 0.000225755086936704,
+        "settle_0p1pct_s": 0.00033797007048492155,
+        "overshoot_pct": 2.9674922519262736e-06,
+        "final_V": -0.09991069202250817
+      }
+    },
+    {
+      "case_id": "cf_1p_cin_50p",
+      "Rf_ohm": 100000000.0,
+      "Cf_pF": 1,
+      "external_Cin_pF": 50,
+      "macro_internal_nominal_input_pF": 15,
+      "cable_pF": null,
+      "observation_node": "pa_link",
+      "low_frequency_gain": 99999907.71160157,
+      "low_frequency_dB": 159.99999198392786,
+      "bandwidth_Hz": 1601.2145036890981,
+      "peaking_dB": 0.0,
+      "noise_100Hz_A_sqrtHz": 1.2932652123108721e-14,
+      "noise_1Hz_100kHz_input_rms_A": 3.911714583974506e-11,
+      "noise_1Hz_1MHz_input_rms_A": 1.2295225698050199e-09,
+      "noise_1Hz_1MHz_output_rms_V": 0.00020712903493323915,
+      "loop": {
+        "unity_crossings": [
+          {
+            "Hz": 253839.93393185828,
+            "PM_deg": 89.40361963530177
+          }
+        ],
+        "negative_real_crossings": [],
+        "fc_Hz": 253839.93393185828,
+        "PM_deg": 89.40361963530177,
+        "GM_dB": null
+      },
+      "opamp_dc_output_with_probe_V": 8.920629188481314e-05,
+      "dc_delta_with_probe_V": 1.3552527156068805e-20,
+      "step": {
+        "rise_10_90_s": 0.0002183398164715257,
+        "settle_1pct_s": 0.00045812088889717273,
+        "settle_0p1pct_s": 0.0006852182037519667,
+        "overshoot_pct": 0.00037243199102476865,
+        "final_V": -0.09990893905162343
+      }
+    },
+    {
+      "case_id": "cf_2p_cin_50p",
+      "Rf_ohm": 100000000.0,
+      "Cf_pF": 2,
+      "external_Cin_pF": 50,
+      "macro_internal_nominal_input_pF": 15,
+      "cable_pF": null,
+      "observation_node": "pa_link",
+      "low_frequency_gain": 99999907.11940221,
+      "low_frequency_dB": 159.99999193249005,
+      "bandwidth_Hz": 796.9519361951885,
+      "peaking_dB": 0.0,
+      "noise_100Hz_A_sqrtHz": 1.2932765618665431e-14,
+      "noise_1Hz_100kHz_input_rms_A": 3.970518158150573e-11,
+      "noise_1Hz_1MHz_input_rms_A": 1.248191153622977e-09,
+      "noise_1Hz_1MHz_output_rms_V": 0.0001362820555470677,
+      "loop": {
+        "unity_crossings": [
+          {
+            "Hz": 500034.6014813941,
+            "PM_deg": 89.42054229762769
+          }
+        ],
+        "negative_real_crossings": [],
+        "fc_Hz": 500034.6014813941,
+        "PM_deg": 89.42054229762769,
+        "GM_dB": null
+      },
+      "opamp_dc_output_with_probe_V": 8.920629188481314e-05,
+      "dc_delta_with_probe_V": 1.3552527156068805e-20,
+      "step": {
+        "rise_10_90_s": 0.0004387267834793402,
+        "settle_1pct_s": 0.0009195475886658508,
+        "settle_0p1pct_s": 0.0013757073457075118,
+        "overshoot_pct": 0.0004019373150088157,
+        "final_V": -0.09990885596204067
+      }
+    },
+    {
+      "case_id": "cf_5p_cin_50p",
+      "Rf_ohm": 100000000.0,
+      "Cf_pF": 5,
+      "external_Cin_pF": 50,
+      "macro_internal_nominal_input_pF": 15,
+      "cable_pF": null,
+      "observation_node": "pa_link",
+      "low_frequency_gain": 99999902.97410165,
+      "low_frequency_dB": 159.99999157243346,
+      "bandwidth_Hz": 318.3645576435686,
+      "peaking_dB": 0.0,
+      "noise_100Hz_A_sqrtHz": 1.293311698772802e-14,
+      "noise_1Hz_100kHz_input_rms_A": 4.147642183740442e-11,
+      "noise_1Hz_1MHz_input_rms_A": 1.3044038433692374e-09,
+      "noise_1Hz_1MHz_output_rms_V": 7.191127423366228e-05,
+      "loop": {
+        "unity_crossings": [
+          {
+            "Hz": 1195612.560531191,
+            "PM_deg": 88.75542563917767
+          }
+        ],
+        "negative_real_crossings": [],
+        "fc_Hz": 1195612.560531191,
+        "PM_deg": 88.75542563917767,
+        "GM_dB": null
+      },
+      "opamp_dc_output_with_probe_V": 8.920629188481314e-05,
+      "dc_delta_with_probe_V": 1.3552527156068805e-20,
+      "step": {
+        "rise_10_90_s": 0.0010982569763478066,
+        "settle_1pct_s": 0.0023011637560448298,
+        "settle_0p1pct_s": 0.0034429438100858573,
+        "overshoot_pct": 0.0004101543784829076,
+        "final_V": -0.09990883220690003
+      }
+    },
+    {
+      "case_id": "cf_10p_cin_50p",
+      "Rf_ohm": 100000000.0,
+      "Cf_pF": 10,
+      "external_Cin_pF": 50,
+      "macro_internal_nominal_input_pF": 15,
+      "cable_pF": null,
+      "observation_node": "pa_link",
+      "low_frequency_gain": 99999888.16959597,
+      "low_frequency_dB": 159.9999902865291,
+      "bandwidth_Hz": 159.15673714326923,
+      "peaking_dB": 0.0,
+      "noise_100Hz_A_sqrtHz": 1.2933738874470646e-14,
+      "noise_1Hz_100kHz_input_rms_A": 4.444941731564511e-11,
+      "noise_1Hz_1MHz_input_rms_A": 1.398697029067248e-09,
+      "noise_1Hz_1MHz_output_rms_V": 4.26813462828814e-05,
+      "loop": {
+        "unity_crossings": [
+          {
+            "Hz": 2226809.527821716,
+            "PM_deg": 87.56671752074071
+          }
+        ],
+        "negative_real_crossings": [],
+        "fc_Hz": 2226809.527821716,
+        "PM_deg": 87.56671752074071,
+        "GM_dB": null
+      },
+      "opamp_dc_output_with_probe_V": 8.920629188481314e-05,
+      "dc_delta_with_probe_V": 1.3552527156068805e-20,
+      "step": {
+        "rise_10_90_s": 0.0021969147887045317,
+        "settle_1pct_s": 0.00460294774584123,
+        "settle_0p1pct_s": 0.00688689227009478,
+        "overshoot_pct": 0.00041056387110049997,
+        "final_V": -0.09990882898436138
+      }
+    },
+    {
+      "case_id": "cf_20p_cin_50p",
+      "Rf_ohm": 100000000.0,
+      "Cf_pF": 20,
+      "external_Cin_pF": 50,
+      "macro_internal_nominal_input_pF": 15,
+      "cable_pF": null,
+      "observation_node": "pa_link",
+      "low_frequency_gain": 99999828.95187548,
+      "low_frequency_dB": 159.99998514293597,
+      "bandwidth_Hz": 79.57687563467297,
+      "peaking_dB": 0.0,
+      "noise_100Hz_A_sqrtHz": 1.2935118642457464e-14,
+      "noise_1Hz_100kHz_input_rms_A": 5.0457191720507155e-11,
+      "noise_1Hz_1MHz_input_rms_A": 1.5890599968374797e-09,
+      "noise_1Hz_1MHz_output_rms_V": 2.6060337654161966e-05,
+      "loop": {
+        "unity_crossings": [
+          {
+            "Hz": 3904549.5404737242,
+            "PM_deg": 85.37948142014395
+          }
+        ],
+        "negative_real_crossings": [],
+        "fc_Hz": 3904549.5404737242,
+        "PM_deg": 85.37948142014395,
+        "GM_dB": null
+      },
+      "opamp_dc_output_with_probe_V": 8.920629188481314e-05,
+      "dc_delta_with_probe_V": 1.3552527156068805e-20,
+      "step": {
+        "rise_10_90_s": 0.00439402384666236,
+        "settle_1pct_s": 0.009206172582446888,
+        "settle_0p1pct_s": 0.013774249261790592,
+        "overshoot_pct": 0.0004096941931486242,
+        "final_V": -0.0999088281427716
+      }
+    },
+    {
+      "case_id": "cin_5p",
+      "Rf_ohm": 100000000.0,
+      "Cf_pF": 5,
+      "external_Cin_pF": 5,
+      "macro_internal_nominal_input_pF": 15,
+      "cable_pF": null,
+      "observation_node": "pa_link",
+      "low_frequency_gain": 99999902.97250664,
+      "low_frequency_dB": 159.99999157229493,
+      "bandwidth_Hz": 318.3130586069766,
+      "peaking_dB": 0.0,
+      "noise_100Hz_A_sqrtHz": 1.2929473850257184e-14,
+      "noise_1Hz_100kHz_input_rms_A": 1.5331279359487016e-11,
+      "noise_1Hz_1MHz_input_rms_A": 4.67123917635168e-10,
+      "noise_1Hz_1MHz_output_rms_V": 3.847651566696803e-05,
+      "loop": {
+        "unity_crossings": [
+          {
+            "Hz": 3328368.109022106,
+            "PM_deg": 86.6826256551188
+          }
+        ],
+        "negative_real_crossings": [],
+        "fc_Hz": 3328368.109022106,
+        "PM_deg": 86.6826256551188,
+        "GM_dB": null
+      },
+      "opamp_dc_output_with_probe_V": 8.920629188481314e-05,
+      "dc_delta_with_probe_V": 1.3552527156068805e-20
+    },
+    {
+      "case_id": "cin_15p",
+      "Rf_ohm": 100000000.0,
+      "Cf_pF": 5,
+      "external_Cin_pF": 15,
+      "macro_internal_nominal_input_pF": 15,
+      "cable_pF": null,
+      "observation_node": "pa_link",
+      "low_frequency_gain": 99999902.97286108,
+      "low_frequency_dB": 159.9999915723257,
+      "bandwidth_Hz": 318.32450075566254,
+      "peaking_dB": 0.0,
+      "noise_100Hz_A_sqrtHz": 1.2929985229675699e-14,
+      "noise_1Hz_100kHz_input_rms_A": 2.1059524610831106e-11,
+      "noise_1Hz_1MHz_input_rms_A": 6.52978611505915e-10,
+      "noise_1Hz_1MHz_output_rms_V": 4.546402513979109e-05,
+      "loop": {
+        "unity_crossings": [
+          {
+            "Hz": 2384951.162298059,
+            "PM_deg": 87.57776571801428
+          }
+        ],
+        "negative_real_crossings": [],
+        "fc_Hz": 2384951.162298059,
+        "PM_deg": 87.57776571801428,
+        "GM_dB": null
+      },
+      "opamp_dc_output_with_probe_V": 8.920629188481314e-05,
+      "dc_delta_with_probe_V": 1.3552527156068805e-20
+    },
+    {
+      "case_id": "cin_30p",
+      "Rf_ohm": 100000000.0,
+      "Cf_pF": 5,
+      "external_Cin_pF": 30,
+      "macro_internal_nominal_input_pF": 15,
+      "cable_pF": null,
+      "observation_node": "pa_link",
+      "low_frequency_gain": 99999902.97339271,
+      "low_frequency_dB": 159.99999157237187,
+      "bandwidth_Hz": 318.3416662089228,
+      "peaking_dB": 0.0,
+      "noise_100Hz_A_sqrtHz": 1.2931071843869204e-14,
+      "noise_1Hz_100kHz_input_rms_A": 2.9773671152641135e-11,
+      "noise_1Hz_1MHz_input_rms_A": 9.320717421685635e-10,
+      "noise_1Hz_1MHz_output_rms_V": 5.6818863006114966e-05,
+      "loop": {
+        "unity_crossings": [
+          {
+            "Hz": 1672425.0562182027,
+            "PM_deg": 88.27845011094007
+          }
+        ],
+        "negative_real_crossings": [],
+        "fc_Hz": 1672425.0562182027,
+        "PM_deg": 88.27845011094007,
+        "GM_dB": null
+      },
+      "opamp_dc_output_with_probe_V": 8.920629188481314e-05,
+      "dc_delta_with_probe_V": 1.3552527156068805e-20
+    },
+    {
+      "case_id": "cin_50p",
+      "Rf_ohm": 100000000.0,
+      "Cf_pF": 5,
+      "external_Cin_pF": 50,
+      "macro_internal_nominal_input_pF": 15,
+      "cable_pF": null,
+      "observation_node": "pa_link",
+      "low_frequency_gain": 99999902.97410165,
+      "low_frequency_dB": 159.99999157243346,
+      "bandwidth_Hz": 318.3645576435686,
+      "peaking_dB": 0.0,
+      "noise_100Hz_A_sqrtHz": 1.293311698772802e-14,
+      "noise_1Hz_100kHz_input_rms_A": 4.147642183740442e-11,
+      "noise_1Hz_1MHz_input_rms_A": 1.3044038433692374e-09,
+      "noise_1Hz_1MHz_output_rms_V": 7.191127423366228e-05,
+      "loop": {
+        "unity_crossings": [
+          {
+            "Hz": 1195612.560531191,
+            "PM_deg": 88.75542563917767
+          }
+        ],
+        "negative_real_crossings": [],
+        "fc_Hz": 1195612.560531191,
+        "PM_deg": 88.75542563917767,
+        "GM_dB": null
+      },
+      "opamp_dc_output_with_probe_V": 8.920629188481314e-05,
+      "dc_delta_with_probe_V": 1.3552527156068805e-20
+    },
+    {
+      "case_id": "cin_100p",
+      "Rf_ohm": 100000000.0,
+      "Cf_pF": 5,
+      "external_Cin_pF": 100,
+      "macro_internal_nominal_input_pF": 15,
+      "cable_pF": null,
+      "observation_node": "pa_link",
+      "low_frequency_gain": 99999902.97587393,
+      "low_frequency_dB": 159.9999915725874,
+      "bandwidth_Hz": 318.42180705343026,
+      "peaking_dB": 0.0,
+      "noise_100Hz_A_sqrtHz": 1.2941209177503168e-14,
+      "noise_1Hz_100kHz_input_rms_A": 7.08578836845746e-11,
+      "noise_1Hz_1MHz_input_rms_A": 2.2355377478773826e-09,
+      "noise_1Hz_1MHz_output_rms_V": 0.00010536378327128125,
+      "loop": {
+        "unity_crossings": [
+          {
+            "Hz": 697857.4358055925,
+            "PM_deg": 89.25416053987277
+          }
+        ],
+        "negative_real_crossings": [],
+        "fc_Hz": 697857.4358055925,
+        "PM_deg": 89.25416053987277,
+        "GM_dB": null
+      },
+      "opamp_dc_output_with_probe_V": 8.920629188481314e-05,
+      "dc_delta_with_probe_V": 1.3552527156068805e-20
+    },
+    {
+      "case_id": "cin_200p",
+      "Rf_ohm": 100000000.0,
+      "Cf_pF": 5,
+      "external_Cin_pF": 200,
+      "macro_internal_nominal_input_pF": 15,
+      "cable_pF": null,
+      "observation_node": "pa_link",
+      "low_frequency_gain": 99999902.97941846,
+      "low_frequency_dB": 159.99999157289528,
+      "bandwidth_Hz": 318.53639515899454,
+      "peaking_dB": 0.0,
+      "noise_100Hz_A_sqrtHz": 1.2970129330480286e-14,
+      "noise_1Hz_100kHz_input_rms_A": 1.2974329109676302e-10,
+      "noise_1Hz_1MHz_input_rms_A": 4.098101530284285e-09,
+      "noise_1Hz_1MHz_output_rms_V": 0.00015633134300236816,
+      "loop": {
+        "unity_crossings": [
+          {
+            "Hz": 380732.7040952883,
+            "PM_deg": 89.5606039030934
+          }
+        ],
+        "negative_real_crossings": [],
+        "fc_Hz": 380732.7040952883,
+        "PM_deg": 89.5606039030934,
+        "GM_dB": null
+      },
+      "opamp_dc_output_with_probe_V": 8.920629188481314e-05,
+      "dc_delta_with_probe_V": 1.3552527156068805e-20
+    },
+    {
+      "case_id": "cin_500p",
+      "Rf_ohm": 100000000.0,
+      "Cf_pF": 5,
+      "external_Cin_pF": 500,
+      "macro_internal_nominal_input_pF": 15,
+      "cable_pF": null,
+      "observation_node": "pa_link",
+      "low_frequency_gain": 99999902.99005194,
+      "low_frequency_dB": 159.9999915738189,
+      "bandwidth_Hz": 318.88087467948833,
+      "peaking_dB": 0.0,
+      "noise_100Hz_A_sqrtHz": 1.3157398456218732e-14,
+      "noise_1Hz_100kHz_input_rms_A": 3.0653202890309634e-10,
+      "noise_1Hz_1MHz_input_rms_A": 9.686111728489274e-09,
+      "noise_1Hz_1MHz_output_rms_V": 0.00025688787338431335,
+      "loop": {
+        "unity_crossings": [
+          {
+            "Hz": 161091.74471555252,
+            "PM_deg": 89.72601099546546
+          }
+        ],
+        "negative_real_crossings": [],
+        "fc_Hz": 161091.74471555252,
+        "PM_deg": 89.72601099546546,
+        "GM_dB": null
+      },
+      "opamp_dc_output_with_probe_V": 8.920629188481314e-05,
+      "dc_delta_with_probe_V": 1.3552527156068805e-20
+    },
+    {
+      "case_id": "output_total_330p",
+      "Rf_ohm": 100000000.0,
+      "Cf_pF": 5,
+      "external_Cin_pF": 10,
+      "macro_internal_nominal_input_pF": 15,
+      "cable_pF": 0,
+      "observation_node": "adc",
+      "low_frequency_gain": 99977860.84450544,
+      "low_frequency_dB": 159.99807680448947,
+      "bandwidth_Hz": 318.3187755961086,
+      "peaking_dB": 0.0,
+      "noise_100Hz_A_sqrtHz": 1.2929708271276283e-14,
+      "noise_1Hz_100kHz_input_rms_A": 1.818221696132709e-11,
+      "noise_1Hz_1MHz_input_rms_A": 5.600194441216112e-10,
+      "noise_1Hz_1MHz_output_rms_V": 4.137006280130223e-05,
+      "loop": {
+        "unity_crossings": [
+          {
+            "Hz": 2461426.87645992,
+            "PM_deg": 82.0872838298461
+          }
+        ],
+        "negative_real_crossings": [],
+        "fc_Hz": 2461426.87645992,
+        "PM_deg": 82.0872838298461,
+        "GM_dB": null
+      },
+      "opamp_dc_output_with_probe_V": 8.92062918828438e-05,
+      "dc_delta_with_probe_V": 1.9662976070148252e-08
+    },
+    {
+      "case_id": "output_total_480p",
+      "Rf_ohm": 100000000.0,
+      "Cf_pF": 5,
+      "external_Cin_pF": 10,
+      "macro_internal_nominal_input_pF": 15,
+      "cable_pF": 150,
+      "observation_node": "adc",
+      "low_frequency_gain": 99977860.84450531,
+      "low_frequency_dB": 159.99807680448947,
+      "bandwidth_Hz": 318.31876880933413,
+      "peaking_dB": 0.0,
+      "noise_100Hz_A_sqrtHz": 1.2929708271276322e-14,
+      "noise_1Hz_100kHz_input_rms_A": 1.8182216965648752e-11,
+      "noise_1Hz_1MHz_input_rms_A": 5.600194655754676e-10,
+      "noise_1Hz_1MHz_output_rms_V": 4.0792534782538353e-05,
+      "loop": {
+        "unity_crossings": [
+          {
+            "Hz": 2391108.5731158154,
+            "PM_deg": 82.83288357653633
+          }
+        ],
+        "negative_real_crossings": [],
+        "fc_Hz": 2391108.5731158154,
+        "PM_deg": 82.83288357653633,
+        "GM_dB": null
+      },
+      "opamp_dc_output_with_probe_V": 8.92062918828438e-05,
+      "dc_delta_with_probe_V": 1.9662976069375758e-08
+    },
+    {
+      "case_id": "output_total_1000p",
+      "Rf_ohm": 100000000.0,
+      "Cf_pF": 5,
+      "external_Cin_pF": 10,
+      "macro_internal_nominal_input_pF": 15,
+      "cable_pF": 670,
+      "observation_node": "adc",
+      "low_frequency_gain": 99977860.84450461,
+      "low_frequency_dB": 159.9980768044894,
+      "bandwidth_Hz": 318.3187239453933,
+      "peaking_dB": 0.0,
+      "noise_100Hz_A_sqrtHz": 1.2929708271276286e-14,
+      "noise_1Hz_100kHz_input_rms_A": 1.8182217260807952e-11,
+      "noise_1Hz_1MHz_input_rms_A": 5.600205632898189e-10,
+      "noise_1Hz_1MHz_output_rms_V": 3.8477523809188106e-05,
+      "loop": {
+        "unity_crossings": [
+          {
+            "Hz": 2312562.533729623,
+            "PM_deg": 84.84289311993093
+          }
+        ],
+        "negative_real_crossings": [],
+        "fc_Hz": 2312562.533729623,
+        "PM_deg": 84.84289311993093,
+        "GM_dB": null
+      },
+      "opamp_dc_output_with_probe_V": 8.92062918828438e-05,
+      "dc_delta_with_probe_V": 1.9662976069375758e-08
+    },
+    {
+      "case_id": "output_total_2000p",
+      "Rf_ohm": 100000000.0,
+      "Cf_pF": 5,
+      "external_Cin_pF": 10,
+      "macro_internal_nominal_input_pF": 15,
+      "cable_pF": 1670,
+      "observation_node": "adc",
+      "low_frequency_gain": 99977860.84450173,
+      "low_frequency_dB": 159.99807680448913,
+      "bandwidth_Hz": 318.31854458219016,
+      "peaking_dB": 0.0,
+      "noise_100Hz_A_sqrtHz": 1.2929708271276295e-14,
+      "noise_1Hz_100kHz_input_rms_A": 1.818221905078017e-11,
+      "noise_1Hz_1MHz_input_rms_A": 5.600271388676794e-10,
+      "noise_1Hz_1MHz_output_rms_V": 3.5399732693733455e-05,
+      "loop": {
+        "unity_crossings": [
+          {
+            "Hz": 2288594.289672222,
+            "PM_deg": 86.26440536907208
+          }
+        ],
+        "negative_real_crossings": [],
+        "fc_Hz": 2288594.289672222,
+        "PM_deg": 86.26440536907208,
+        "GM_dB": null
+      },
+      "opamp_dc_output_with_probe_V": 8.92062918828438e-05,
+      "dc_delta_with_probe_V": 1.9662976069375758e-08
+    },
+    {
+      "case_id": "output_total_5000p",
+      "Rf_ohm": 100000000.0,
+      "Cf_pF": 5,
+      "external_Cin_pF": 10,
+      "macro_internal_nominal_input_pF": 15,
+      "cable_pF": 4670,
+      "observation_node": "adc",
+      "low_frequency_gain": 99977860.8444818,
+      "low_frequency_dB": 159.99807680448743,
+      "bandwidth_Hz": 318.317271616093,
+      "peaking_dB": 0.0,
+      "noise_100Hz_A_sqrtHz": 1.2929708271276316e-14,
+      "noise_1Hz_100kHz_input_rms_A": 1.8182234070887872e-11,
+      "noise_1Hz_1MHz_input_rms_A": 5.600821094479071e-10,
+      "noise_1Hz_1MHz_output_rms_V": 3.206875033299898e-05,
+      "loop": {
+        "unity_crossings": [
+          {
+            "Hz": 2281513.611898153,
+            "PM_deg": 87.22193028312384
+          }
+        ],
+        "negative_real_crossings": [],
+        "fc_Hz": 2281513.611898153,
+        "PM_deg": 87.22193028312384,
+        "GM_dB": null
+      },
+      "opamp_dc_output_with_probe_V": 8.92062918828438e-05,
+      "dc_delta_with_probe_V": 1.9662976069375758e-08
+    }
+  ],
+  "probe": "Tian two-port voltage/current injection, zero DC drop",
+  "frequency_Hz": [
+    0.1,
+    100000000.0
+  ],
+  "GM_null": "no negative-real-axis crossing within the scan"
+}

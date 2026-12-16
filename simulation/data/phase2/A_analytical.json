@@ -1,0 +1,236 @@
+{
+  "method_type": "analytical",
+  "pole_Hz": 318.3098861837907,
+  "intrinsic_R3_thermal_A_sqrtHz": 1.283184319339977e-14,
+  "shot_equal_resistor_thermal_at_A": 5.13851582421717e-10,
+  "nominal_current_at_phase1_12p23V_clamp_A": 1.223e-07,
+  "input_offset_Vos_only_A": {
+    "model": 3.92005e-13,
+    "AU_typical": 2.7999999999999998e-12,
+    "AU_max": 5.0000000000000005e-12
+  },
+  "offset_voltage_plus_same_sign_ib_A": {
+    "AU_typical_example": 4.8e-12,
+    "AU_bound_25C": 1.5e-11
+  },
+  "AU_en_extrapolation": "log interpolation at table spots, sqrt(1/f) from 1 to 10 Hz and constant above 10 kHz",
+  "AU_in_extrapolation": "2.5 fA/sqrtHz flat sensitivity scenario from the datasheet 100 Hz spot, not specified elsewhere",
+  "capacitance_comparisons": [
+    {
+      "case": {
+        "Rf_ohm": 100000000.0,
+        "Cf_pF": 5,
+        "external_Cin_pF": 10,
+        "macro_internal_nominal_input_pF": 15,
+        "cable_pF": null,
+        "observation_node": "pa_link"
+      },
+      "voltage_noise_dominance_theory_Hz": 13335.214321633492,
+      "voltage_contribution_spice_over_theory_at_100k": 1.0000006147695328,
+      "thermal_spice_vs_theory_at_100Hz": 0.9999998261641195,
+      "shot_at_0p1_1_10nA_A_sqrtHz": [
+        5.66070072340872e-15,
+        1.790070743853438e-14,
+        5.660700723408719e-14
+      ],
+      "voltage_exceeds_shot_0p1_1_10nA_Hz": [
+        5956.621435290206,
+        18836.490894898372,
+        59566.21435290237
+      ]
+    },
+    {
+      "case": {
+        "Rf_ohm": 100000000.0,
+        "Cf_pF": 5,
+        "external_Cin_pF": 5,
+        "macro_internal_nominal_input_pF": 15,
+        "cable_pF": null,
+        "observation_node": "pa_link"
+      },
+      "voltage_noise_dominance_theory_Hz": 16311.729092278696,
+      "voltage_contribution_spice_over_theory_at_100k": 1.000000614771674,
+      "thermal_spice_vs_theory_at_100Hz": 0.9999998261650274,
+      "shot_at_0p1_1_10nA_A_sqrtHz": [
+        5.66070072340872e-15,
+        1.790070743853438e-14,
+        5.660700723408719e-14
+      ],
+      "voltage_exceeds_shot_0p1_1_10nA_Hz": [
+        7079.457843841503,
+        22387.21138568384,
+        70794.57843841538
+      ]
+    },
+    {
+      "case": {
+        "Rf_ohm": 100000000.0,
+        "Cf_pF": 5,
+        "external_Cin_pF": 20,
+        "macro_internal_nominal_input_pF": 15,
+        "cable_pF": null,
+        "observation_node": "pa_link"
+      },
+      "voltage_noise_dominance_theory_Hz": 10000.000000000182,
+      "voltage_contribution_spice_over_theory_at_100k": 1.0000006147666458,
+      "thermal_spice_vs_theory_at_100Hz": 0.9999998261623032,
+      "shot_at_0p1_1_10nA_A_sqrtHz": [
+        5.66070072340872e-15,
+        1.790070743853438e-14,
+        5.660700723408719e-14
+      ],
+      "voltage_exceeds_shot_0p1_1_10nA_Hz": [
+        4340.102636447509,
+        14125.37544622781,
+        44668.35921509728
+      ]
+    },
+    {
+      "case": {
+        "Rf_ohm": 100000000.0,
+        "Cf_pF": 5,
+        "external_Cin_pF": 50,
+        "macro_internal_nominal_input_pF": 15,
+        "cable_pF": null,
+        "observation_node": "pa_link"
+      },
+      "voltage_noise_dominance_theory_Hz": 5787.619883491305,
+      "voltage_contribution_spice_over_theory_at_100k": 1.0000006147641345,
+      "thermal_spice_vs_theory_at_100Hz": 0.9999998261568547,
+      "shot_at_0p1_1_10nA_A_sqrtHz": [
+        5.66070072340872e-15,
+        1.790070743853438e-14,
+        5.660700723408719e-14
+      ],
+      "voltage_exceeds_shot_0p1_1_10nA_Hz": [
+        2511.886431509618,
+        7943.282347242955,
+        25118.86431509631
+      ]
+    },
+    {
+      "case": {
+        "Rf_ohm": 100000000.0,
+        "Cf_pF": 5,
+        "external_Cin_pF": 100,
+        "macro_internal_nominal_input_pF": 15,
+        "cable_pF": null,
+        "observation_node": "pa_link"
+      },
+      "voltage_noise_dominance_theory_Hz": 3349.654391578329,
+      "voltage_contribution_spice_over_theory_at_100k": 1.0000006147633989,
+      "thermal_spice_vs_theory_at_100Hz": 0.9999998261477737,
+      "shot_at_0p1_1_10nA_A_sqrtHz": [
+        5.66070072340872e-15,
+        1.790070743853438e-14,
+        5.660700723408719e-14
+      ],
+      "voltage_exceeds_shot_0p1_1_10nA_Hz": [
+        1412.5375446227738,
+        4597.269885308798,
+        14962.356560944618
+      ]
+    }
+  ],
+  "shot_and_total_band_RMS_A_nominal": {
+    "10": {
+      "1e-10": {
+        "shot_A": 1.698210217022616e-14,
+        "total_with_circuit_model_A": 4.2349311061329015e-14
+      },
+      "1e-09": {
+        "shot_A": 5.370212231560313e-14,
+        "total_with_circuit_model_A": 6.624945505020553e-14
+      },
+      "1e-08": {
+        "shot_A": 1.6982102170226156e-13,
+        "total_with_circuit_model_A": 1.7419601535410964e-13
+      }
+    },
+    "100": {
+      "1e-10": {
+        "shot_A": 5.6323261050120315e-14,
+        "total_with_circuit_model_A": 1.4043778680458356e-13
+      },
+      "1e-09": {
+        "shot_A": 1.7810979016662728e-13,
+        "total_with_circuit_model_A": 2.197124474863672e-13
+      },
+      "1e-08": {
+        "shot_A": 5.632326105012031e-13,
+        "total_with_circuit_model_A": 5.777382069408684e-13
+      }
+    },
+    "318": {
+      "1e-10": {
+        "shot_A": 1.0078591101716549e-13,
+        "total_with_circuit_model_A": 2.5132195127469845e-13
+      },
+      "1e-09": {
+        "shot_A": 3.187130348693006e-13,
+        "total_with_circuit_model_A": 3.9317034721424026e-13
+      },
+      "1e-08": {
+        "shot_A": 1.0078591101716548e-12,
+        "total_with_circuit_model_A": 1.0338205401755995e-12
+      }
+    },
+    "1000": {
+      "1e-10": {
+        "shot_A": 1.7891754846107188e-13,
+        "total_with_circuit_model_A": 4.4650321800912476e-13
+      },
+      "1e-09": {
+        "shot_A": 5.65786966510541e-13,
+        "total_with_circuit_model_A": 6.981894628382642e-13
+      },
+      "1e-08": {
+        "shot_A": 1.7891754846107186e-12,
+        "total_with_circuit_model_A": 1.835348073057856e-12
+      }
+    },
+    "10000": {
+      "1e-10": {
+        "shot_A": 5.660417681296319e-13,
+        "total_with_circuit_model_A": 1.5195971935373991e-12
+      },
+      "1e-09": {
+        "shot_A": 1.7899812380785447e-12,
+        "total_with_circuit_model_A": 2.2787727354900092e-12
+      },
+      "1e-08": {
+        "shot_A": 5.660417681296319e-12,
+        "total_with_circuit_model_A": 5.833446723342163e-12
+      }
+    },
+    "100000": {
+      "1e-10": {
+        "shot_A": 1.7900617934773424e-12,
+        "total_with_circuit_model_A": 1.823736361670426e-11
+      },
+      "1e-09": {
+        "shot_A": 5.660672419834344e-12,
+        "total_with_circuit_model_A": 1.9011583908451557e-11
+      },
+      "1e-08": {
+        "shot_A": 1.7900617934773425e-11,
+        "total_with_circuit_model_A": 2.5491748329805723e-11
+      }
+    },
+    "1000000": {
+      "1e-10": {
+        "shot_A": 5.66069789305765e-12,
+        "total_with_circuit_model_A": 5.589362995350448e-10
+      },
+      "1e-09": {
+        "shot_A": 1.790069848817842e-11,
+        "total_with_circuit_model_A": 5.591942224698477e-10
+      },
+      "1e-08": {
+        "shot_A": 5.66069789305765e-11,
+        "total_with_circuit_model_A": 5.617669387752715e-10
+      }
+    }
+  },
+  "alias_band": "250 kHz Nyquist illustration for a 500 kSPS case; no actual ADC/filter or aliased PSD assumed"
+}

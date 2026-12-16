@@ -1,0 +1,1010 @@
+{
+  "method_type": "analytical",
+  "ranges": [
+    {
+      "range": "b10",
+      "min_V": -10,
+      "max_V": 10,
+      "lsb_V": 0.00030517578125,
+      "overrange_5pct_lsb_V": 0.0003204345703125,
+      "quantization_uniform_RMS_V": 8.809665972742093e-05,
+      "NSD_external_10k_V_sqrtHz": 8e-08,
+      "external_100k_rms_V": 3.5e-05,
+      "INL_max_abs_LSB": 2,
+      "DNL_max_abs_LSB": 1
+    },
+    {
+      "range": "b5",
+      "min_V": -5,
+      "max_V": 5,
+      "lsb_V": 0.000152587890625,
+      "overrange_5pct_lsb_V": 0.00016021728515625,
+      "quantization_uniform_RMS_V": 4.4048329863710466e-05,
+      "NSD_external_10k_V_sqrtHz": 7e-08,
+      "external_100k_rms_V": 2.4999999999999998e-05,
+      "INL_max_abs_LSB": 2,
+      "DNL_max_abs_LSB": 1
+    },
+    {
+      "range": "b3",
+      "min_V": -3,
+      "max_V": 3,
+      "lsb_V": 9.1552734375e-05,
+      "overrange_5pct_lsb_V": 9.613037109375001e-05,
+      "quantization_uniform_RMS_V": 2.642899791822628e-05,
+      "NSD_external_10k_V_sqrtHz": 3.5e-08,
+      "external_100k_rms_V": 1.4999999999999999e-05,
+      "INL_max_abs_LSB": 2,
+      "DNL_max_abs_LSB": 1
+    },
+    {
+      "range": "u10",
+      "min_V": 0,
+      "max_V": 10,
+      "lsb_V": 0.000152587890625,
+      "overrange_5pct_lsb_V": 0.00016021728515625,
+      "quantization_uniform_RMS_V": 4.4048329863710466e-05,
+      "NSD_external_10k_V_sqrtHz": 7e-08,
+      "external_100k_rms_V": 3.5e-05,
+      "INL_max_abs_LSB": 2,
+      "DNL_max_abs_LSB": 1
+    },
+    {
+      "range": "u5",
+      "min_V": 0,
+      "max_V": 5,
+      "lsb_V": 7.62939453125e-05,
+      "overrange_5pct_lsb_V": 8.0108642578125e-05,
+      "quantization_uniform_RMS_V": 2.2024164931855233e-05,
+      "NSD_external_10k_V_sqrtHz": 4.5000000000000006e-08,
+      "external_100k_rms_V": 1.4999999999999999e-05,
+      "INL_max_abs_LSB": 2,
+      "DNL_max_abs_LSB": 1
+    },
+    {
+      "range": "u16",
+      "min_V": 0,
+      "max_V": 16,
+      "lsb_V": 0.000244140625,
+      "overrange_5pct_lsb_V": 0.00025634765625,
+      "quantization_uniform_RMS_V": 7.047732778193675e-05,
+      "NSD_external_10k_V_sqrtHz": 9.000000000000001e-08,
+      "external_100k_rms_V": 4.4999999999999996e-05,
+      "INL_max_abs_LSB": 4,
+      "DNL_max_abs_LSB": 1
+    },
+    {
+      "range": "u20",
+      "min_V": 0,
+      "max_V": 20,
+      "lsb_V": 0.00030517578125,
+      "overrange_5pct_lsb_V": 0.0003204345703125,
+      "quantization_uniform_RMS_V": 8.809665972742093e-05,
+      "NSD_external_10k_V_sqrtHz": 1.1e-07,
+      "external_100k_rms_V": 4.4999999999999996e-05,
+      "INL_max_abs_LSB": 4,
+      "DNL_max_abs_LSB": 1
+    },
+    {
+      "range": "asym10",
+      "min_V": -2.5,
+      "max_V": 7.5,
+      "lsb_V": 0.000152587890625,
+      "overrange_5pct_lsb_V": 0.00016021728515625,
+      "quantization_uniform_RMS_V": 4.4048329863710466e-05,
+      "NSD_external_10k_V_sqrtHz": 7e-08,
+      "external_100k_rms_V": 3.5e-05,
+      "INL_max_abs_LSB": 2,
+      "DNL_max_abs_LSB": 1
+    }
+  ],
+  "noise_bands_Hz": [
+    0.1,
+    10,
+    100,
+    1000,
+    11300,
+    100000
+  ],
+  "noise_budget_rows": 1350,
+  "budget_files": [
+    "piezo_noise_budget.csv",
+    "piezo_shared_reference_coefficients.csv"
+  ],
+  "reference_equation": "AD5761R Vout(D) = Vref × (m D / 65536 − c), so at fixed D, g_i = V_i/Vref. For shared noise and arbitrary output projection w, PSD = |w^T H g|^2 S_ref. Sum complex paths before squaring. ±10V m=8/c=4, full-span gain 8 and DC excursion sensitivity ±4, midscale sensitivity 0.",
+  "reference_examples": [
+    {
+      "range": "b10",
+      "cap_nF": 10,
+      "code_case": "zero",
+      "projection": "X-Z",
+      "X_code_V": 0.0,
+      "Y_code_V": 0.0,
+      "Z_code_V": 0.0,
+      "sample_code_V": 0.0,
+      "common_Vref_gain_near_DC_V_per_V": 0.0,
+      "common_Vref_gain_20kHz_V_per_V": 0.0
+    },
+    {
+      "range": "b10",
+      "cap_nF": 10,
+      "code_case": "zero",
+      "projection": "-Z-X",
+      "X_code_V": 0.0,
+      "Y_code_V": 0.0,
+      "Z_code_V": 0.0,
+      "sample_code_V": 0.0,
+      "common_Vref_gain_near_DC_V_per_V": 0.0,
+      "common_Vref_gain_20kHz_V_per_V": 0.0
+    },
+    {
+      "range": "b10",
+      "cap_nF": 10,
+      "code_case": "zero",
+      "projection": "BIAS",
+      "X_code_V": 0.0,
+      "Y_code_V": 0.0,
+      "Z_code_V": 0.0,
+      "sample_code_V": 0.0,
+      "common_Vref_gain_near_DC_V_per_V": 0.0,
+      "common_Vref_gain_20kHz_V_per_V": 0.0
+    },
+    {
+      "range": "b10",
+      "cap_nF": 10,
+      "code_case": "zero",
+      "projection": "Xdiff",
+      "X_code_V": 0.0,
+      "Y_code_V": 0.0,
+      "Z_code_V": 0.0,
+      "sample_code_V": 0.0,
+      "common_Vref_gain_near_DC_V_per_V": 0.0,
+      "common_Vref_gain_20kHz_V_per_V": 0.0
+    },
+    {
+      "range": "b10",
+      "cap_nF": 10,
+      "code_case": "zero",
+      "projection": "Zcm_X",
+      "X_code_V": 0.0,
+      "Y_code_V": 0.0,
+      "Z_code_V": 0.0,
+      "sample_code_V": 0.0,
+      "common_Vref_gain_near_DC_V_per_V": 0.0,
+      "common_Vref_gain_20kHz_V_per_V": 0.0
+    },
+    {
+      "range": "b10",
+      "cap_nF": 10,
+      "code_case": "X1",
+      "projection": "X-Z",
+      "X_code_V": 1.00006103515625,
+      "Y_code_V": 0.0,
+      "Z_code_V": 0.0,
+      "sample_code_V": 0.10009765625,
+      "common_Vref_gain_near_DC_V_per_V": 0.4000244691699475,
+      "common_Vref_gain_20kHz_V_per_V": 0.18931955430022906
+    },
+    {
+      "range": "b10",
+      "cap_nF": 10,
+      "code_case": "X1",
+      "projection": "-Z-X",
+      "X_code_V": 1.00006103515625,
+      "Y_code_V": 0.0,
+      "Z_code_V": 0.0,
+      "sample_code_V": 0.10009765625,
+      "common_Vref_gain_near_DC_V_per_V": -0.40002439609363344,
+      "common_Vref_gain_20kHz_V_per_V": 0.18912534014465424
+    },
+    {
+      "range": "b10",
+      "cap_nF": 10,
+      "code_case": "X1",
+      "projection": "BIAS",
+      "X_code_V": 1.00006103515625,
+      "Y_code_V": 0.0,
+      "Z_code_V": 0.0,
+      "sample_code_V": 0.10009765625,
+      "common_Vref_gain_near_DC_V_per_V": -0.04003906123428557,
+      "common_Vref_gain_20kHz_V_per_V": 0.019659237001503793
+    },
+    {
+      "range": "b10",
+      "cap_nF": 10,
+      "code_case": "X1",
+      "projection": "Xdiff",
+      "X_code_V": 1.00006103515625,
+      "Y_code_V": 0.0,
+      "Z_code_V": 0.0,
+      "sample_code_V": 0.10009765625,
+      "common_Vref_gain_near_DC_V_per_V": 0.8000488652635809,
+      "common_Vref_gain_20kHz_V_per_V": 0.378444871388849
+    },
+    {
+      "range": "b10",
+      "cap_nF": 10,
+      "code_case": "X1",
+      "projection": "Zcm_X",
+      "X_code_V": 1.00006103515625,
+      "Y_code_V": 0.0,
+      "Z_code_V": 0.0,
+      "sample_code_V": 0.10009765625,
+      "common_Vref_gain_near_DC_V_per_V": -3.653815703755979e-08,
+      "common_Vref_gain_20kHz_V_per_V": 0.00011744155416973862
+    },
+    {
+      "range": "b10",
+      "cap_nF": 10,
+      "code_case": "XeqZ5",
+      "projection": "X-Z",
+      "X_code_V": 5.0,
+      "Y_code_V": 0.0,
+      "Z_code_V": 5.0,
+      "sample_code_V": 0.10009765625,
+      "common_Vref_gain_near_DC_V_per_V": 3.415826106412112e-07,
+      "common_Vref_gain_20kHz_V_per_V": 5.425578850803819e-05
+    },
+    {
+      "range": "b10",
+      "cap_nF": 10,
+      "code_case": "XeqZ5",
+      "projection": "-Z-X",
+      "X_code_V": 5.0,
+      "Y_code_V": 0.0,
+      "Z_code_V": 5.0,
+      "sample_code_V": 0.10009765625,
+      "common_Vref_gain_near_DC_V_per_V": -3.999999820322301,
+      "common_Vref_gain_20kHz_V_per_V": 1.8911379755447146
+    },
+    {
+      "range": "b10",
+      "cap_nF": 10,
+      "code_case": "XeqZ5",
+      "projection": "BIAS",
+      "X_code_V": 5.0,
+      "Y_code_V": 0.0,
+      "Z_code_V": 5.0,
+      "sample_code_V": 0.10009765625,
+      "common_Vref_gain_near_DC_V_per_V": -0.04003906123428557,
+      "common_Vref_gain_20kHz_V_per_V": 0.019659237001503793
+    },
+    {
+      "range": "b10",
+      "cap_nF": 10,
+      "code_case": "XeqZ5",
+      "projection": "Xdiff",
+      "X_code_V": 5.0,
+      "Y_code_V": 0.0,
+      "Z_code_V": 5.0,
+      "sample_code_V": 0.10009765625,
+      "common_Vref_gain_near_DC_V_per_V": 4.000000161904912,
+      "common_Vref_gain_20kHz_V_per_V": 1.891101934895647
+    },
+    {
+      "range": "b10",
+      "cap_nF": 10,
+      "code_case": "XeqZ5",
+      "projection": "Zcm_X",
+      "X_code_V": 5.0,
+      "Y_code_V": 0.0,
+      "Z_code_V": 5.0,
+      "sample_code_V": 0.10009765625,
+      "common_Vref_gain_near_DC_V_per_V": 1.9999997393698452,
+      "common_Vref_gain_20kHz_V_per_V": 0.9455870085317464
+    },
+    {
+      "range": "b10",
+      "cap_nF": 10,
+      "code_case": "Z10_X1",
+      "projection": "X-Z",
+      "X_code_V": 1.00006103515625,
+      "Y_code_V": 1.00006103515625,
+      "Z_code_V": 9.99969482421875,
+      "sample_code_V": 0.4998779296875,
+      "common_Vref_gain_near_DC_V_per_V": -3.599853328397206,
+      "common_Vref_gain_20kHz_V_per_V": 1.7037746973117631
+    },
+    {
+      "range": "b10",
+      "cap_nF": 10,
+      "code_case": "Z10_X1",
+      "projection": "-Z-X",
+      "X_code_V": 1.00006103515625,
+      "Y_code_V": 1.00006103515625,
+      "Z_code_V": 9.99969482421875,
+      "sample_code_V": 0.4998779296875,
+      "common_Vref_gain_near_DC_V_per_V": -4.399902146108918,
+      "common_Vref_gain_20kHz_V_per_V": 2.0802056027384555
+    },
+    {
+      "range": "b10",
+      "cap_nF": 10,
+      "code_case": "Z10_X1",
+      "projection": "BIAS",
+      "X_code_V": 1.00006103515625,
+      "Y_code_V": 1.00006103515625,
+      "Z_code_V": 9.99969482421875,
+      "sample_code_V": 0.4998779296875,
+      "common_Vref_gain_near_DC_V_per_V": -0.1999511655541456,
+      "common_Vref_gain_20kHz_V_per_V": 0.09817631161116833
+    },
+    {
+      "range": "b10",
+      "cap_nF": 10,
+      "code_case": "Z10_X1",
+      "projection": "Xdiff",
+      "X_code_V": 1.00006103515625,
+      "Y_code_V": 1.00006103515625,
+      "Z_code_V": 9.99969482421875,
+      "sample_code_V": 0.4998779296875,
+      "common_Vref_gain_near_DC_V_per_V": 0.8000488177117121,
+      "common_Vref_gain_20kHz_V_per_V": 0.37643289743229047
+    },
+    {
+      "range": "b10",
+      "cap_nF": 10,
+      "code_case": "Z10_X1",
+      "projection": "Zcm_X",
+      "X_code_V": 1.00006103515625,
+      "Y_code_V": 1.00006103515625,
+      "Z_code_V": 9.99969482421875,
+      "sample_code_V": 0.4998779296875,
+      "common_Vref_gain_near_DC_V_per_V": 3.999877737253062,
+      "common_Vref_gain_20kHz_V_per_V": 1.89199005094234
+    }
+  ],
+  "PSD_assumptions": "ADR fit uses 80 nV/√Hz at 1 kHz and 1.75 µVpp 0.1–10 Hz converted by 6.6. DAC proxy fits each external-reference 10 kHz and 100 kHz figure and applies the shared low-band row as a shape scenario. That spec includes the test reference of unknown spectrum; adding board shared ADR may double-count that part. DAC-only + OPA is included as comparison, not an asserted lower bound. No cross-core rail correlation measured; separate DAC and OPA devices use independent terms after modeling shared reference.",
+  "DR": "reference full-scale sinusoidal RMS divided by output noise; noise-equivalent bits (DR−1.76)/6.02 do not represent code INL, drift, effective DAC bit depth or usable headroom under stacked axes.",
+  "crosstalk": "Phase 2 samples interpolated in complex response on log-frequency. Triangle harmonic projection through 20 kHz; pseudo Z is electrical, -half sum. 100 run P95 is across X and Y, independent uniform 0.5% R and 5% C from Phase 2.",
+  "raster_crosstalk": [
+    {
+      "scan_Hz": 1,
+      "MC_p95_apparent_Z_rms_V": 0.0024809798869091784,
+      "capacitors_only_max_apparent_Z_rms_V": 1.4085198272673038e-07
+    },
+    {
+      "scan_Hz": 10,
+      "MC_p95_apparent_Z_rms_V": 0.0024817150844073516,
+      "capacitors_only_max_apparent_Z_rms_V": 1.9287291358533948e-06
+    },
+    {
+      "scan_Hz": 50,
+      "MC_p95_apparent_Z_rms_V": 0.002482958202898751,
+      "capacitors_only_max_apparent_Z_rms_V": 4.3891529361155935e-06
+    },
+    {
+      "scan_Hz": 100,
+      "MC_p95_apparent_Z_rms_V": 0.0024841930588343788,
+      "capacitors_only_max_apparent_Z_rms_V": 8.010919027560158e-06
+    }
+  ],
+  "spatial_note": "All 2/10/50 nm/V are sensitivity scenarios on normalized Xdiff/2 or Ydiff/2, Zcm, or individual drive. A physical calibration in nm per full difference instead would change the factor. Baseline uses electrode model 10 nF.",
+  "spatial_examples": [
+    {
+      "range": "b10",
+      "band_Hz": 1000,
+      "projection": "Xdiff",
+      "sensitivity_nm_per_normalized_command_V": 2,
+      "DAC_step_pm": 0.6103515625,
+      "displacement_rms_pm": 0.00835348566006078,
+      "ten_pm_to_step_margin": 16.384,
+      "ten_pm_to_noise_margin": 1197.1050657106462,
+      "pseudo_Z_from_1V_XY_triangle_50Hz_MC_p95_pm": 4.965916405797502,
+      "pseudo_Z_from_1V_XY_triangle_50Hz_caps_only_pm": 0.008778305872231187
+    },
+    {
+      "range": "b10",
+      "band_Hz": 1000,
+      "projection": "Xdiff",
+      "sensitivity_nm_per_normalized_command_V": 10,
+      "DAC_step_pm": 3.0517578125,
+      "displacement_rms_pm": 0.041767428300303895,
+      "ten_pm_to_step_margin": 3.2768,
+      "ten_pm_to_noise_margin": 239.42101314212925,
+      "pseudo_Z_from_1V_XY_triangle_50Hz_MC_p95_pm": 24.82958202898751,
+      "pseudo_Z_from_1V_XY_triangle_50Hz_caps_only_pm": 0.04389152936115594
+    },
+    {
+      "range": "b10",
+      "band_Hz": 1000,
+      "projection": "Xdiff",
+      "sensitivity_nm_per_normalized_command_V": 50,
+      "DAC_step_pm": 15.2587890625,
+      "displacement_rms_pm": 0.20883714150151947,
+      "ten_pm_to_step_margin": 0.65536,
+      "ten_pm_to_noise_margin": 47.884202628425854,
+      "pseudo_Z_from_1V_XY_triangle_50Hz_MC_p95_pm": 124.14791014493757,
+      "pseudo_Z_from_1V_XY_triangle_50Hz_caps_only_pm": 0.21945764680577967
+    },
+    {
+      "range": "b10",
+      "band_Hz": 1000,
+      "projection": "Zcm_X",
+      "sensitivity_nm_per_normalized_command_V": 2,
+      "DAC_step_pm": 0.6103515625,
+      "displacement_rms_pm": 0.008104792055885955,
+      "ten_pm_to_step_margin": 16.384,
+      "ten_pm_to_noise_margin": 1233.8379480985802,
+      "pseudo_Z_from_1V_XY_triangle_50Hz_MC_p95_pm": 4.965916405797502,
+      "pseudo_Z_from_1V_XY_triangle_50Hz_caps_only_pm": 0.008778305872231187
+    },
+    {
+      "range": "b10",
+      "band_Hz": 1000,
+      "projection": "Zcm_X",
+      "sensitivity_nm_per_normalized_command_V": 10,
+      "DAC_step_pm": 3.0517578125,
+      "displacement_rms_pm": 0.040523960279429776,
+      "ten_pm_to_step_margin": 3.2768,
+      "ten_pm_to_noise_margin": 246.76758961971603,
+      "pseudo_Z_from_1V_XY_triangle_50Hz_MC_p95_pm": 24.82958202898751,
+      "pseudo_Z_from_1V_XY_triangle_50Hz_caps_only_pm": 0.04389152936115594
+    },
+    {
+      "range": "b10",
+      "band_Hz": 1000,
+      "projection": "Zcm_X",
+      "sensitivity_nm_per_normalized_command_V": 50,
+      "DAC_step_pm": 15.2587890625,
+      "displacement_rms_pm": 0.20261980139714889,
+      "ten_pm_to_step_margin": 0.65536,
+      "ten_pm_to_noise_margin": 49.35351792394321,
+      "pseudo_Z_from_1V_XY_triangle_50Hz_MC_p95_pm": 124.14791014493757,
+      "pseudo_Z_from_1V_XY_triangle_50Hz_caps_only_pm": 0.21945764680577967
+    }
+  ],
+  "bias_coupling": [
+    {
+      "range": "b10",
+      "band_Hz": 10,
+      "conductance_S": 1e-09,
+      "input_voltage_noise_V_rms": 2.2735642570830994e-06,
+      "tunnel_current_rms_A": 2.2735642570830995e-15
+    },
+    {
+      "range": "b10",
+      "band_Hz": 10,
+      "conductance_S": 1e-08,
+      "input_voltage_noise_V_rms": 2.2735642570830994e-06,
+      "tunnel_current_rms_A": 2.2735642570830995e-14
+    },
+    {
+      "range": "b10",
+      "band_Hz": 10,
+      "conductance_S": 1e-07,
+      "input_voltage_noise_V_rms": 2.2735642570830994e-06,
+      "tunnel_current_rms_A": 2.2735642570830994e-13
+    },
+    {
+      "range": "b10",
+      "band_Hz": 100,
+      "conductance_S": 1e-09,
+      "input_voltage_noise_V_rms": 2.8785681656959154e-06,
+      "tunnel_current_rms_A": 2.8785681656959154e-15
+    },
+    {
+      "range": "b10",
+      "band_Hz": 100,
+      "conductance_S": 1e-08,
+      "input_voltage_noise_V_rms": 2.8785681656959154e-06,
+      "tunnel_current_rms_A": 2.8785681656959157e-14
+    },
+    {
+      "range": "b10",
+      "band_Hz": 100,
+      "conductance_S": 1e-07,
+      "input_voltage_noise_V_rms": 2.8785681656959154e-06,
+      "tunnel_current_rms_A": 2.878568165695915e-13
+    },
+    {
+      "range": "b10",
+      "band_Hz": 1000,
+      "conductance_S": 1e-09,
+      "input_voltage_noise_V_rms": 4.056522017862784e-06,
+      "tunnel_current_rms_A": 4.0565220178627844e-15
+    },
+    {
+      "range": "b10",
+      "band_Hz": 1000,
+      "conductance_S": 1e-08,
+      "input_voltage_noise_V_rms": 4.056522017862784e-06,
+      "tunnel_current_rms_A": 4.056522017862784e-14
+    },
+    {
+      "range": "b10",
+      "band_Hz": 1000,
+      "conductance_S": 1e-07,
+      "input_voltage_noise_V_rms": 4.056522017862784e-06,
+      "tunnel_current_rms_A": 4.056522017862784e-13
+    },
+    {
+      "range": "b10",
+      "band_Hz": 11300,
+      "conductance_S": 1e-09,
+      "input_voltage_noise_V_rms": 8.28408750109814e-06,
+      "tunnel_current_rms_A": 8.28408750109814e-15
+    },
+    {
+      "range": "b10",
+      "band_Hz": 11300,
+      "conductance_S": 1e-08,
+      "input_voltage_noise_V_rms": 8.28408750109814e-06,
+      "tunnel_current_rms_A": 8.284087501098139e-14
+    },
+    {
+      "range": "b10",
+      "band_Hz": 11300,
+      "conductance_S": 1e-07,
+      "input_voltage_noise_V_rms": 8.28408750109814e-06,
+      "tunnel_current_rms_A": 8.284087501098139e-13
+    },
+    {
+      "range": "b10",
+      "band_Hz": 100000,
+      "conductance_S": 1e-09,
+      "input_voltage_noise_V_rms": 1.1663629111724014e-05,
+      "tunnel_current_rms_A": 1.1663629111724015e-14
+    },
+    {
+      "range": "b10",
+      "band_Hz": 100000,
+      "conductance_S": 1e-08,
+      "input_voltage_noise_V_rms": 1.1663629111724014e-05,
+      "tunnel_current_rms_A": 1.1663629111724014e-13
+    },
+    {
+      "range": "b10",
+      "band_Hz": 100000,
+      "conductance_S": 1e-07,
+      "input_voltage_noise_V_rms": 1.1663629111724014e-05,
+      "tunnel_current_rms_A": 1.1663629111724013e-12
+    },
+    {
+      "range": "b5",
+      "band_Hz": 10,
+      "conductance_S": 1e-09,
+      "input_voltage_noise_V_rms": 2.2735642111917518e-06,
+      "tunnel_current_rms_A": 2.2735642111917517e-15
+    },
+    {
+      "range": "b5",
+      "band_Hz": 10,
+      "conductance_S": 1e-08,
+      "input_voltage_noise_V_rms": 2.2735642111917518e-06,
+      "tunnel_current_rms_A": 2.273564211191752e-14
+    },
+    {
+      "range": "b5",
+      "band_Hz": 10,
+      "conductance_S": 1e-07,
+      "input_voltage_noise_V_rms": 2.2735642111917518e-06,
+      "tunnel_current_rms_A": 2.2735642111917516e-13
+    },
+    {
+      "range": "b5",
+      "band_Hz": 100,
+      "conductance_S": 1e-09,
+      "input_voltage_noise_V_rms": 2.8583897523022587e-06,
+      "tunnel_current_rms_A": 2.858389752302259e-15
+    },
+    {
+      "range": "b5",
+      "band_Hz": 100,
+      "conductance_S": 1e-08,
+      "input_voltage_noise_V_rms": 2.8583897523022587e-06,
+      "tunnel_current_rms_A": 2.858389752302259e-14
+    },
+    {
+      "range": "b5",
+      "band_Hz": 100,
+      "conductance_S": 1e-07,
+      "input_voltage_noise_V_rms": 2.8583897523022587e-06,
+      "tunnel_current_rms_A": 2.8583897523022585e-13
+    },
+    {
+      "range": "b5",
+      "band_Hz": 1000,
+      "conductance_S": 1e-09,
+      "input_voltage_noise_V_rms": 3.8890094383974695e-06,
+      "tunnel_current_rms_A": 3.88900943839747e-15
+    },
+    {
+      "range": "b5",
+      "band_Hz": 1000,
+      "conductance_S": 1e-08,
+      "input_voltage_noise_V_rms": 3.8890094383974695e-06,
+      "tunnel_current_rms_A": 3.8890094383974695e-14
+    },
+    {
+      "range": "b5",
+      "band_Hz": 1000,
+      "conductance_S": 1e-07,
+      "input_voltage_noise_V_rms": 3.8890094383974695e-06,
+      "tunnel_current_rms_A": 3.889009438397469e-13
+    },
+    {
+      "range": "b5",
+      "band_Hz": 11300,
+      "conductance_S": 1e-09,
+      "input_voltage_noise_V_rms": 7.494013082497574e-06,
+      "tunnel_current_rms_A": 7.494013082497575e-15
+    },
+    {
+      "range": "b5",
+      "band_Hz": 11300,
+      "conductance_S": 1e-08,
+      "input_voltage_noise_V_rms": 7.494013082497574e-06,
+      "tunnel_current_rms_A": 7.494013082497574e-14
+    },
+    {
+      "range": "b5",
+      "band_Hz": 11300,
+      "conductance_S": 1e-07,
+      "input_voltage_noise_V_rms": 7.494013082497574e-06,
+      "tunnel_current_rms_A": 7.494013082497574e-13
+    },
+    {
+      "range": "b5",
+      "band_Hz": 100000,
+      "conductance_S": 1e-09,
+      "input_voltage_noise_V_rms": 9.945162970336455e-06,
+      "tunnel_current_rms_A": 9.945162970336457e-15
+    },
+    {
+      "range": "b5",
+      "band_Hz": 100000,
+      "conductance_S": 1e-08,
+      "input_voltage_noise_V_rms": 9.945162970336455e-06,
+      "tunnel_current_rms_A": 9.945162970336455e-14
+    },
+    {
+      "range": "b5",
+      "band_Hz": 100000,
+      "conductance_S": 1e-07,
+      "input_voltage_noise_V_rms": 9.945162970336455e-06,
+      "tunnel_current_rms_A": 9.945162970336455e-13
+    },
+    {
+      "range": "b3",
+      "band_Hz": 10,
+      "conductance_S": 1e-09,
+      "input_voltage_noise_V_rms": 2.273564306057799e-06,
+      "tunnel_current_rms_A": 2.273564306057799e-15
+    },
+    {
+      "range": "b3",
+      "band_Hz": 10,
+      "conductance_S": 1e-08,
+      "input_voltage_noise_V_rms": 2.273564306057799e-06,
+      "tunnel_current_rms_A": 2.273564306057799e-14
+    },
+    {
+      "range": "b3",
+      "band_Hz": 10,
+      "conductance_S": 1e-07,
+      "input_voltage_noise_V_rms": 2.273564306057799e-06,
+      "tunnel_current_rms_A": 2.273564306057799e-13
+    },
+    {
+      "range": "b3",
+      "band_Hz": 100,
+      "conductance_S": 1e-09,
+      "input_voltage_noise_V_rms": 2.803325230368709e-06,
+      "tunnel_current_rms_A": 2.803325230368709e-15
+    },
+    {
+      "range": "b3",
+      "band_Hz": 100,
+      "conductance_S": 1e-08,
+      "input_voltage_noise_V_rms": 2.803325230368709e-06,
+      "tunnel_current_rms_A": 2.803325230368709e-14
+    },
+    {
+      "range": "b3",
+      "band_Hz": 100,
+      "conductance_S": 1e-07,
+      "input_voltage_noise_V_rms": 2.803325230368709e-06,
+      "tunnel_current_rms_A": 2.8033252303687086e-13
+    },
+    {
+      "range": "b3",
+      "band_Hz": 1000,
+      "conductance_S": 1e-09,
+      "input_voltage_noise_V_rms": 3.397224359378467e-06,
+      "tunnel_current_rms_A": 3.397224359378467e-15
+    },
+    {
+      "range": "b3",
+      "band_Hz": 1000,
+      "conductance_S": 1e-08,
+      "input_voltage_noise_V_rms": 3.397224359378467e-06,
+      "tunnel_current_rms_A": 3.397224359378467e-14
+    },
+    {
+      "range": "b3",
+      "band_Hz": 1000,
+      "conductance_S": 1e-07,
+      "input_voltage_noise_V_rms": 3.397224359378467e-06,
+      "tunnel_current_rms_A": 3.397224359378467e-13
+    },
+    {
+      "range": "b3",
+      "band_Hz": 11300,
+      "conductance_S": 1e-09,
+      "input_voltage_noise_V_rms": 4.8698805340681595e-06,
+      "tunnel_current_rms_A": 4.86988053406816e-15
+    },
+    {
+      "range": "b3",
+      "band_Hz": 11300,
+      "conductance_S": 1e-08,
+      "input_voltage_noise_V_rms": 4.8698805340681595e-06,
+      "tunnel_current_rms_A": 4.8698805340681595e-14
+    },
+    {
+      "range": "b3",
+      "band_Hz": 11300,
+      "conductance_S": 1e-07,
+      "input_voltage_noise_V_rms": 4.8698805340681595e-06,
+      "tunnel_current_rms_A": 4.86988053406816e-13
+    },
+    {
+      "range": "b3",
+      "band_Hz": 100000,
+      "conductance_S": 1e-09,
+      "input_voltage_noise_V_rms": 6.1364489023696265e-06,
+      "tunnel_current_rms_A": 6.136448902369627e-15
+    },
+    {
+      "range": "b3",
+      "band_Hz": 100000,
+      "conductance_S": 1e-08,
+      "input_voltage_noise_V_rms": 6.1364489023696265e-06,
+      "tunnel_current_rms_A": 6.136448902369627e-14
+    },
+    {
+      "range": "b3",
+      "band_Hz": 100000,
+      "conductance_S": 1e-07,
+      "input_voltage_noise_V_rms": 6.1364489023696265e-06,
+      "tunnel_current_rms_A": 6.136448902369626e-13
+    },
+    {
+      "range": "u10",
+      "band_Hz": 10,
+      "conductance_S": 1e-09,
+      "input_voltage_noise_V_rms": 2.2735642152308872e-06,
+      "tunnel_current_rms_A": 2.2735642152308872e-15
+    },
+    {
+      "range": "u10",
+      "band_Hz": 10,
+      "conductance_S": 1e-08,
+      "input_voltage_noise_V_rms": 2.2735642152308872e-06,
+      "tunnel_current_rms_A": 2.2735642152308873e-14
+    },
+    {
+      "range": "u10",
+      "band_Hz": 10,
+      "conductance_S": 1e-07,
+      "input_voltage_noise_V_rms": 2.2735642152308872e-06,
+      "tunnel_current_rms_A": 2.273564215230887e-13
+    },
+    {
+      "range": "u10",
+      "band_Hz": 100,
+      "conductance_S": 1e-09,
+      "input_voltage_noise_V_rms": 2.8556272980897016e-06,
+      "tunnel_current_rms_A": 2.855627298089702e-15
+    },
+    {
+      "range": "u10",
+      "band_Hz": 100,
+      "conductance_S": 1e-08,
+      "input_voltage_noise_V_rms": 2.8556272980897016e-06,
+      "tunnel_current_rms_A": 2.8556272980897016e-14
+    },
+    {
+      "range": "u10",
+      "band_Hz": 100,
+      "conductance_S": 1e-07,
+      "input_voltage_noise_V_rms": 2.8556272980897016e-06,
+      "tunnel_current_rms_A": 2.8556272980897015e-13
+    },
+    {
+      "range": "u10",
+      "band_Hz": 1000,
+      "conductance_S": 1e-09,
+      "input_voltage_noise_V_rms": 3.865692758109441e-06,
+      "tunnel_current_rms_A": 3.8656927581094414e-15
+    },
+    {
+      "range": "u10",
+      "band_Hz": 1000,
+      "conductance_S": 1e-08,
+      "input_voltage_noise_V_rms": 3.865692758109441e-06,
+      "tunnel_current_rms_A": 3.865692758109441e-14
+    },
+    {
+      "range": "u10",
+      "band_Hz": 1000,
+      "conductance_S": 1e-07,
+      "input_voltage_noise_V_rms": 3.865692758109441e-06,
+      "tunnel_current_rms_A": 3.865692758109441e-13
+    },
+    {
+      "range": "u10",
+      "band_Hz": 11300,
+      "conductance_S": 1e-09,
+      "input_voltage_noise_V_rms": 7.422442888693343e-06,
+      "tunnel_current_rms_A": 7.422442888693344e-15
+    },
+    {
+      "range": "u10",
+      "band_Hz": 11300,
+      "conductance_S": 1e-08,
+      "input_voltage_noise_V_rms": 7.422442888693343e-06,
+      "tunnel_current_rms_A": 7.422442888693343e-14
+    },
+    {
+      "range": "u10",
+      "band_Hz": 11300,
+      "conductance_S": 1e-07,
+      "input_voltage_noise_V_rms": 7.422442888693343e-06,
+      "tunnel_current_rms_A": 7.422442888693343e-13
+    },
+    {
+      "range": "u10",
+      "band_Hz": 100000,
+      "conductance_S": 1e-09,
+      "input_voltage_noise_V_rms": 1.0750599995288278e-05,
+      "tunnel_current_rms_A": 1.0750599995288278e-14
+    },
+    {
+      "range": "u10",
+      "band_Hz": 100000,
+      "conductance_S": 1e-08,
+      "input_voltage_noise_V_rms": 1.0750599995288278e-05,
+      "tunnel_current_rms_A": 1.0750599995288278e-13
+    },
+    {
+      "range": "u10",
+      "band_Hz": 100000,
+      "conductance_S": 1e-07,
+      "input_voltage_noise_V_rms": 1.0750599995288278e-05,
+      "tunnel_current_rms_A": 1.0750599995288278e-12
+    }
+  ],
+  "DAC_DC_output_loading": [
+    {
+      "case": "X1",
+      "axis": "x",
+      "command_V": 1.0,
+      "output_V": 0.9997500624843788,
+      "deviation_V": -0.00024993751562119026,
+      "DAC_load_current_A": 0.0004998750312421894
+    },
+    {
+      "case": "X1",
+      "axis": "y",
+      "command_V": 0.0,
+      "output_V": 0.0,
+      "deviation_V": 0.0,
+      "DAC_load_current_A": 0.0
+    },
+    {
+      "case": "X1",
+      "axis": "z",
+      "command_V": 0.0,
+      "output_V": 8.325700054000491e-05,
+      "deviation_V": 8.325700054000491e-05,
+      "DAC_load_current_A": -0.0001665140010800098
+    },
+    {
+      "case": "X1",
+      "axis": "s",
+      "command_V": 0.1,
+      "output_V": 0.09998333611064823,
+      "deviation_V": -1.6663889351772876e-05,
+      "DAC_load_current_A": 3.332777870354941e-05
+    },
+    {
+      "case": "Z10_X1",
+      "axis": "x",
+      "command_V": 1.0,
+      "output_V": 0.9997500624843788,
+      "deviation_V": -0.00024993751562119026,
+      "DAC_load_current_A": 0.0004998750312421894
+    },
+    {
+      "case": "Z10_X1",
+      "axis": "y",
+      "command_V": 1.0,
+      "output_V": 0.9997500624843788,
+      "deviation_V": -0.00024993751562119026,
+      "DAC_load_current_A": 0.0004998750312421894
+    },
+    {
+      "case": "Z10_X1",
+      "axis": "z",
+      "command_V": 10.0,
+      "output_V": 9.99350428881787,
+      "deviation_V": -0.006495711182129327,
+      "DAC_load_current_A": 0.012991422364262366
+    },
+    {
+      "case": "Z10_X1",
+      "axis": "s",
+      "command_V": 0.5,
+      "output_V": 0.4999166805532411,
+      "deviation_V": -8.331944675887826e-05,
+      "DAC_load_current_A": 0.00016663889351774703
+    },
+    {
+      "case": "fullscale_equal",
+      "axis": "x",
+      "command_V": 10.0,
+      "output_V": 9.997500624843788,
+      "deviation_V": -0.0024993751562121247,
+      "DAC_load_current_A": 0.004998750312421894
+    },
+    {
+      "case": "fullscale_equal",
+      "axis": "y",
+      "command_V": 10.0,
+      "output_V": 9.997500624843788,
+      "deviation_V": -0.0024993751562121247,
+      "DAC_load_current_A": 0.004998750312421894
+    },
+    {
+      "case": "fullscale_equal",
+      "axis": "z",
+      "command_V": 10.0,
+      "output_V": 9.99500291482759,
+      "deviation_V": -0.00499708517241082,
+      "DAC_load_current_A": 0.00999417034482219
+    },
+    {
+      "case": "fullscale_equal",
+      "axis": "s",
+      "command_V": 10.0,
+      "output_V": 9.998333611064822,
+      "deviation_V": -0.0016663889351775651,
+      "DAC_load_current_A": 0.0033327778703549408
+    },
+    {
+      "case": "Z10_Xm10_Ym10",
+      "axis": "x",
+      "command_V": -10.0,
+      "output_V": -9.997500624843788,
+      "deviation_V": 0.0024993751562121247,
+      "DAC_load_current_A": -0.004998750312421894
+    },
+    {
+      "case": "Z10_Xm10_Ym10",
+      "axis": "y",
+      "command_V": -10.0,
+      "output_V": -9.997500624843788,
+      "deviation_V": 0.0024993751562121247,
+      "DAC_load_current_A": -0.004998750312421894
+    },
+    {
+      "case": "Z10_Xm10_Ym10",
+      "axis": "z",
+      "command_V": 10.0,
+      "output_V": 9.99167263480599,
+      "deviation_V": -0.008327365194009673,
+      "DAC_load_current_A": 0.016654730388022582
+    },
+    {
+      "case": "Z10_Xm10_Ym10",
+      "axis": "s",
+      "command_V": 0.0,
+      "output_V": 0.0,
+      "deviation_V": 0.0,
+      "DAC_load_current_A": 0.0
+    }
+  ],
+  "loading_note": "Ideal DC board summing/divider nodes with datasheet typical unloaded DAC Rout=0.5 ohm, kept out of broadband FFT. Nominal DAC load minimum 1 kohm for ±10 V; ideal small-signal Z at X=Y=0 sees 750 ohm and is outside that characterization load."
+}

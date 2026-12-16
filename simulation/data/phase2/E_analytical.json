@@ -1,0 +1,287 @@
+{
+  "method_type": "analytical",
+  "thresholds": [
+    {
+      "Rbat_each_ohm": 0.05,
+      "regulator": "U17",
+      "model_typical_dropout_ideal_BAT_V": 17.00632396838016,
+      "input_table_min_ideal_BAT_V": 17.50632396838016,
+      "input_table_min_applicable": true
+    },
+    {
+      "Rbat_each_ohm": 0.05,
+      "regulator": "U18",
+      "model_typical_dropout_ideal_BAT_V": 16.104551627241865,
+      "input_table_min_ideal_BAT_V": 18.504551627241863,
+      "input_table_min_applicable": true
+    },
+    {
+      "Rbat_each_ohm": 0.05,
+      "regulator": "U22",
+      "model_typical_dropout_ideal_BAT_V": 7.006323968380158,
+      "input_table_min_ideal_BAT_V": 7.006323968380158,
+      "input_table_min_applicable": true
+    },
+    {
+      "Rbat_each_ohm": 0.05,
+      "regulator": "U16",
+      "model_typical_dropout_ideal_BAT_V": 3.7063239683801577,
+      "input_table_min_ideal_BAT_V": 4.17632396838016,
+      "input_table_min_applicable": false
+    },
+    {
+      "Rbat_each_ohm": 0.2,
+      "regulator": "U17",
+      "model_typical_dropout_ideal_BAT_V": 17.02529549409012,
+      "input_table_min_ideal_BAT_V": 17.52529549409012,
+      "input_table_min_applicable": true
+    },
+    {
+      "Rbat_each_ohm": 0.2,
+      "regulator": "U18",
+      "model_typical_dropout_ideal_BAT_V": 16.118206235875284,
+      "input_table_min_ideal_BAT_V": 18.518206235875283,
+      "input_table_min_applicable": true
+    },
+    {
+      "Rbat_each_ohm": 0.2,
+      "regulator": "U22",
+      "model_typical_dropout_ideal_BAT_V": 7.02529549409012,
+      "input_table_min_ideal_BAT_V": 7.02529549409012,
+      "input_table_min_applicable": true
+    },
+    {
+      "Rbat_each_ohm": 0.2,
+      "regulator": "U16",
+      "model_typical_dropout_ideal_BAT_V": 3.725295494090119,
+      "input_table_min_ideal_BAT_V": 4.1952954940901215,
+      "input_table_min_applicable": false
+    },
+    {
+      "Rbat_each_ohm": 0.5,
+      "regulator": "U17",
+      "model_typical_dropout_ideal_BAT_V": 17.06323683815809,
+      "input_table_min_ideal_BAT_V": 17.56323683815809,
+      "input_table_min_applicable": true
+    },
+    {
+      "Rbat_each_ohm": 0.5,
+      "regulator": "U18",
+      "model_typical_dropout_ideal_BAT_V": 16.145514224288792,
+      "input_table_min_ideal_BAT_V": 18.54551422428879,
+      "input_table_min_applicable": true
+    },
+    {
+      "Rbat_each_ohm": 0.5,
+      "regulator": "U22",
+      "model_typical_dropout_ideal_BAT_V": 7.06323683815809,
+      "input_table_min_ideal_BAT_V": 7.06323683815809,
+      "input_table_min_applicable": true
+    },
+    {
+      "Rbat_each_ohm": 0.5,
+      "regulator": "U16",
+      "model_typical_dropout_ideal_BAT_V": 3.7632368381580896,
+      "input_table_min_ideal_BAT_V": 4.233236838158092,
+      "input_table_min_applicable": false
+    }
+  ],
+  "example_20V_0p2ohm_at_60C": [
+    {
+      "Rbat_each_ohm": 0.2,
+      "battery_OCV_each_V": 19.99999999999983,
+      "regulator": "U17",
+      "abs_input_V": 19.974644507109687,
+      "abs_output_V": 15.000000000000002,
+      "load_current_A": 0.099441,
+      "ground_current_A": 0.009000000000000001,
+      "dissipation_W": 0.6744554249954817,
+      "margin_above_table_min_V": 2.474644507109687,
+      "theta_JA_allowable_C_per_W_at_60C_ambient_125C_limit": 96.37404873781755,
+      "example_thermal_margin_C_at_60C_ambient_125C_limit": null
+    },
+    {
+      "Rbat_each_ohm": 0.2,
+      "battery_OCV_each_V": 19.99999999999983,
+      "regulator": "U18",
+      "abs_input_V": 19.981733765324524,
+      "abs_output_V": 15.000000000000002,
+      "load_current_A": 0.084833,
+      "ground_current_A": 0.0045000000000000005,
+      "dissipation_W": 0.5125332224577357,
+      "margin_above_table_min_V": 1.481733765324524,
+      "theta_JA_allowable_C_per_W_at_60C_ambient_125C_limit": 126.82104720608625,
+      "example_thermal_margin_C_at_60C_ambient_125C_limit": 39.37333887711321
+    },
+    {
+      "Rbat_each_ohm": 0.2,
+      "battery_OCV_each_V": 19.99999999999983,
+      "regulator": "U22",
+      "abs_input_V": 19.974644507109687,
+      "abs_output_V": 5.0,
+      "load_current_A": 0.00725,
+      "ground_current_A": 0.0075,
+      "dissipation_W": 0.25837600647986786,
+      "margin_above_table_min_V": 12.974644507109687,
+      "theta_JA_allowable_C_per_W_at_60C_ambient_125C_limit": 251.5713470672621,
+      "example_thermal_margin_C_at_60C_ambient_125C_limit": 41.22940740385215
+    },
+    {
+      "Rbat_each_ohm": 0.2,
+      "battery_OCV_each_V": 19.99999999999983,
+      "regulator": "U16",
+      "abs_input_V": 19.974644507109687,
+      "abs_output_V": 3.3000000000000003,
+      "load_current_A": 0.0015739999999999999,
+      "ground_current_A": 1.5e-05,
+      "dissipation_W": 0.026545510121797292,
+      "margin_above_table_min_V": 15.804644507109687,
+      "theta_JA_allowable_C_per_W_at_60C_ambient_125C_limit": 2448.625010473112,
+      "example_thermal_margin_C_at_60C_ambient_125C_limit": 64.34963500201596
+    }
+  ],
+  "thermal_calculation": "P=abs(Vin)*(Iload+Ignd)-abs(Vout)*Iload. Example design target 125 C and assumed 60 C ambient, thermal resistance needed expressed separately from datasheet package references. No board-specific junction temperatures guaranteed.",
+  "vendor_theta_JA_C_per_W": {
+    "U17": null,
+    "U18": 50,
+    "U22": 92,
+    "U16": 24.5
+  },
+  "threshold_note": "L7915CV 18.5 V table guarantee and 1.1 V typical dropout are different; SL7815 17.5 V table guarantee and 2.0 V typical dropout are different; U16 4.17 V is operating lower bound, its output accuracy table uses 8–16 V",
+  "ripple": [
+    {
+      "regulator": "U17",
+      "freq_Hz": 120,
+      "regulator_source_type": "datasheet_min",
+      "regulator_PSRR_dB": 54,
+      "rail_V_per_battery_V": 0.001995262314968879,
+      "OPA627_input_offset_V_per_battery_V": 1.995262314968879e-08,
+      "TIA_output_V_per_battery_V": 4.6174142404372225e-08,
+      "TIA_equiv_current_A_per_battery_V": 4.934589933957254e-16,
+      "OPA627_total_rejection_to_output_dB": 146.71202323990173,
+      "OPA2227_input_offset_V_per_battery_V": 3.990524629937757e-09,
+      "piezo_and_BIAS_V_per_battery_V": {
+        "X-Z": 7.980711030102609e-09,
+        "-Z-X": 1.1970972590079613e-08,
+        "Y-Z": 7.980711030102609e-09,
+        "-Z-Y": 1.1970972590079613e-08,
+        "BIAS": 7.980711030102609e-09
+      },
+      "piezo_and_BIAS_rejection_dB": {
+        "X-Z": 161.9591682815224,
+        "-Z-X": 158.43741127199618,
+        "Y-Z": 161.9591682815224,
+        "-Z-Y": 158.43741127199618,
+        "BIAS": 161.9591682815224
+      }
+    },
+    {
+      "regulator": "U17",
+      "freq_Hz": 120,
+      "regulator_source_type": "datasheet_typical",
+      "regulator_PSRR_dB": 70,
+      "rail_V_per_battery_V": 0.00031622776601683794,
+      "OPA627_input_offset_V_per_battery_V": 5.011872336272725e-10,
+      "TIA_output_V_per_battery_V": 1.159842017921338e-09,
+      "TIA_equiv_current_A_per_battery_V": 1.2395129500170989e-17,
+      "OPA627_total_rejection_to_output_dB": 178.71202323990173,
+      "OPA2227_input_offset_V_per_battery_V": 1.5811388300841895e-10,
+      "piezo_and_BIAS_V_per_battery_V": {
+        "X-Z": 3.1621436456522373e-10,
+        "-Z-X": 4.743178241288942e-10,
+        "Y-Z": 3.1621436456522373e-10,
+        "-Z-Y": 4.743178241288942e-10,
+        "BIAS": 3.1621436456522373e-10
+      },
+      "piezo_and_BIAS_rejection_dB": {
+        "X-Z": 190.0003681080817,
+        "-Z-X": 186.4786110985554,
+        "Y-Z": 190.0003681080817,
+        "-Z-Y": 186.4786110985554,
+        "BIAS": 190.0003681080817
+      }
+    },
+    {
+      "regulator": "U18",
+      "freq_Hz": 120,
+      "regulator_source_type": "datasheet_min",
+      "regulator_PSRR_dB": 54,
+      "rail_V_per_battery_V": 0.001995262314968879,
+      "OPA627_input_offset_V_per_battery_V": 1.995262314968879e-08,
+      "TIA_output_V_per_battery_V": 4.6174142404372225e-08,
+      "TIA_equiv_current_A_per_battery_V": 4.934589933957254e-16,
+      "OPA627_total_rejection_to_output_dB": 146.71202323990173,
+      "OPA2227_input_offset_V_per_battery_V": 3.990524629937757e-09,
+      "piezo_and_BIAS_V_per_battery_V": {
+        "X-Z": 7.980711030102609e-09,
+        "-Z-X": 1.1970972590079613e-08,
+        "Y-Z": 7.980711030102609e-09,
+        "-Z-Y": 1.1970972590079613e-08,
+        "BIAS": 7.980711030102609e-09
+      },
+      "piezo_and_BIAS_rejection_dB": {
+        "X-Z": 161.9591682815224,
+        "-Z-X": 158.43741127199618,
+        "Y-Z": 161.9591682815224,
+        "-Z-Y": 158.43741127199618,
+        "BIAS": 161.9591682815224
+      }
+    },
+    {
+      "regulator": "U18",
+      "freq_Hz": 120,
+      "regulator_source_type": "datasheet_typical",
+      "regulator_PSRR_dB": 60,
+      "rail_V_per_battery_V": 0.001,
+      "OPA627_input_offset_V_per_battery_V": 1.584893192461114e-09,
+      "TIA_output_V_per_battery_V": 3.6677425025972602e-09,
+      "TIA_equiv_current_A_per_battery_V": 3.919684111328477e-17,
+      "OPA627_total_rejection_to_output_dB": 168.71202323990173,
+      "OPA2227_input_offset_V_per_battery_V": 5e-10,
+      "piezo_and_BIAS_V_per_battery_V": {
+        "X-Z": 9.999576208889467e-10,
+        "-Z-X": 1.4999246590624768e-09,
+        "Y-Z": 9.999576208889467e-10,
+        "-Z-Y": 1.4999246590624768e-09,
+        "BIAS": 9.999576208889467e-10
+      },
+      "piezo_and_BIAS_rejection_dB": {
+        "X-Z": 180.0003681080817,
+        "-Z-X": 176.4786110985554,
+        "Y-Z": 180.0003681080817,
+        "-Z-Y": 176.4786110985554,
+        "BIAS": 180.0003681080817
+      }
+    },
+    {
+      "regulator": "U22",
+      "freq_Hz": 120,
+      "regulator_source_type": "datasheet_min",
+      "regulator_PSRR_dB": 62,
+      "rail_V_per_battery_V": 0.0007943282347242813
+    },
+    {
+      "regulator": "U22",
+      "freq_Hz": 120,
+      "regulator_source_type": "datasheet_typical",
+      "regulator_PSRR_dB": 83,
+      "rail_V_per_battery_V": 7.079457843841373e-05
+    },
+    {
+      "regulator": "U16",
+      "freq_Hz": 120,
+      "regulator_source_type": "datasheet_min",
+      "regulator_PSRR_dB": 50,
+      "rail_V_per_battery_V": 0.0031622776601683794
+    },
+    {
+      "regulator": "U16",
+      "freq_Hz": 120,
+      "regulator_source_type": "datasheet_typical",
+      "regulator_PSRR_dB": 63,
+      "rail_V_per_battery_V": 0.000707945784384138
+    }
+  ],
+  "ripple_assumption": "single rail disturbed, regulator data 120 Hz, op-amp DC PSRR extrapolated to 120 Hz only as a sensitivity calculation; use each part's conditions. MC7805C ripple table ends at 18 V and ROHM test is at 100 mA, outside the nominal 20V/low-load scenario.",
+  "battery_vs_switching": "ideal battery plus R has zero autonomous switching carrier. External pickup, return-path impedance, BMS switching and regulator intrinsic noise remain unknown. No dB comparison without switching-supply spectrum, frequency and impedance."
+}

@@ -1,0 +1,325 @@
+{
+  "classification": "真实器件 SPICE 仿真（官方宏模型）",
+  "engine": "ngspice-41",
+  "engine_binary": "/home/lhh/miniconda3/envs/stm_sim/bin/ngspice",
+  "temperature_C": 25,
+  "supply_V": [
+    15,
+    -15
+  ],
+  "models": {
+    "OPA627": {
+      "official_model": {
+        "product_url": "https://www.ti.com/product/OPA627",
+        "download_url": "https://www.ti.com/lit/zip/sbom099d",
+        "archive_revision": "D",
+        "archive": "sbom099d.zip",
+        "archive_sha256": "fcf3413f2c6e71fd1bd2400ad800986d9f68ae5921305111acd33e69a1edc6d7",
+        "library": "OPA627.LIB",
+        "library_sha256": "295f16be5af3747f39e41bedb96c856b4177f4938e3f752f5129996bf8b55f26"
+      },
+      "pins": [
+        "IN+",
+        "IN-",
+        "VCC",
+        "VEE",
+        "OUT"
+      ],
+      "native_probe_passed": false,
+      "ps_mode_passed": true,
+      "library_modified": true,
+      "adapted_sha256": "6dab048412f11179693f3b636426072c45f80f0939c2b457b24da660e362102d",
+      "test_and_datasheet": {
+        "subckt": "OPA627",
+        "rl": 1000,
+        "slew_load_pf": 0,
+        "femt": [
+          "37",
+          "38"
+        ],
+        "reference": "OPA627",
+        "pdf_revision": "SBOS165A，§6.5、图 5",
+        "product": "OPA627AU/2K5",
+        "package_map": {
+          "A": [
+            3,
+            2,
+            7,
+            4,
+            6
+          ]
+        },
+        "vos_uV": [
+          280,
+          500
+        ],
+        "ib_pA": [
+          2,
+          10
+        ],
+        "iq_mA": [
+          7,
+          7.5
+        ],
+        "aol_dB": [
+          116,
+          106
+        ],
+        "gbw_MHz": 16,
+        "pm_deg": 75,
+        "sr_V_per_us": [
+          55,
+          40
+        ],
+        "swing_V": [
+          12.3,
+          11.5
+        ],
+        "en_nV": [
+          20,
+          10,
+          5.6,
+          4.8
+        ],
+        "in_pA": [
+          null,
+          0.0025,
+          null,
+          null
+        ]
+      },
+      "spice_dc": {
+        "vo_V": 3.920048055270487e-05,
+        "vp_V": 0.0,
+        "vn_V": 3.920048055270487e-05,
+        "offset_uV": 39.20051665703574,
+        "servo_output_V": 3.9200516657035743e-11,
+        "ib_pos_pA": 1.0000006600780278,
+        "ib_neg_pA": 0.5000583280789783,
+        "iq_pos_mA": 7.000000090500058,
+        "iq_neg_mA": 7.000000090000156
+      },
+      "spice_ac": {
+        "aol_dB": 119.8870477250398,
+        "aol_frequency_Hz": 0.001,
+        "unity_MHz": 14.949884923533972,
+        "phase_at_unity_deg": -100.01733537144108,
+        "phase_margin_deg": 79.98266462855892
+      },
+      "spice_noise": [
+        {
+          "Hz": 10,
+          "en_vendor_unmodified_nV_per_sqrtHz": 214.16018445294182,
+          "en_nV_per_sqrtHz": 17.919231100141353,
+          "en_flicker_nV_per_sqrtHz": 17.168157056065148,
+          "in_pos_pA_per_sqrtHz": 0.0015796825062813068,
+          "in_neg_pA_per_sqrtHz": 0.001579682506281307,
+          "in_pos_flicker_pA_per_sqrtHz": 0.0,
+          "in_neg_flicker_pA_per_sqrtHz": 0.0
+        },
+        {
+          "Hz": 100,
+          "en_vendor_unmodified_nV_per_sqrtHz": 213.539957747141,
+          "en_nV_per_sqrtHz": 7.471799528185322,
+          "en_flicker_nV_per_sqrtHz": 5.4290479524980135,
+          "in_pos_pA_per_sqrtHz": 0.001579682506281307,
+          "in_neg_pA_per_sqrtHz": 0.0015796825062813066,
+          "in_pos_flicker_pA_per_sqrtHz": 0.0,
+          "in_neg_flicker_pA_per_sqrtHz": 0.0
+        },
+        {
+          "Hz": 1000,
+          "en_vendor_unmodified_nV_per_sqrtHz": 213.47783708290095,
+          "en_nV_per_sqrtHz": 5.413010504406635,
+          "en_flicker_nV_per_sqrtHz": 1.716815706639087,
+          "in_pos_pA_per_sqrtHz": 0.001579682506281307,
+          "in_neg_pA_per_sqrtHz": 0.001579682506281307,
+          "in_pos_flicker_pA_per_sqrtHz": 0.0,
+          "in_neg_flicker_pA_per_sqrtHz": 0.0
+        },
+        {
+          "Hz": 10000,
+          "en_vendor_unmodified_nV_per_sqrtHz": 213.4717355046925,
+          "en_nV_per_sqrtHz": 5.1621676978812,
+          "en_flicker_nV_per_sqrtHz": 0.5429048279027149,
+          "in_pos_pA_per_sqrtHz": 0.0015796825062813062,
+          "in_neg_pA_per_sqrtHz": 0.0015796825062813064,
+          "in_pos_flicker_pA_per_sqrtHz": 0.0,
+          "in_neg_flicker_pA_per_sqrtHz": 0.0
+        }
+      ],
+      "spice_large_signal": {
+        "falling_V_per_us": 54.76591699800436,
+        "rising_V_per_us": 54.76691614140031,
+        "swing_positive_V": 12.228213401587999,
+        "swing_negative_V": -12.22765081980977
+      }
+    },
+    "OPA2227": {
+      "official_model": {
+        "product_url": "https://www.ti.com/product/OPA2227",
+        "download_url": "https://www.ti.com/lit/zip/sbom051e",
+        "archive_revision": "E",
+        "archive": "sbom051e.zip",
+        "archive_sha256": "fcc0777720ba71abda08523cbd1d818fcb3be2646b7236d06c3119c59ed3e3fb",
+        "library": "OPAx227.LIB",
+        "library_sha256": "955e9889eac83f648569719cfa530e82ca362d5c3ca163f04b759937cc56e8fd"
+      },
+      "pins": [
+        "IN+",
+        "IN-",
+        "VCC",
+        "VEE",
+        "OUT"
+      ],
+      "native_probe_passed": false,
+      "ps_mode_passed": true,
+      "library_modified": true,
+      "adapted_sha256": "91a96193e3c902981e8d8cdcd511789791f6f6beaab7cbe1a604b041b7bd8333",
+      "test_and_datasheet": {
+        "subckt": "OPAx227",
+        "rl": 10000,
+        "slew_load_pf": 100,
+        "femt": [
+          "39",
+          "40"
+        ],
+        "reference": "OPA2227P",
+        "pdf_revision": "SBOS110B，§6.6、图 1、图 4",
+        "product": "OPA2227P",
+        "package_map": {
+          "A": [
+            3,
+            2,
+            8,
+            4,
+            1
+          ],
+          "B": [
+            5,
+            6,
+            8,
+            4,
+            7
+          ]
+        },
+        "vos_uV": [
+          5,
+          75
+        ],
+        "ib_pA": [
+          2500,
+          10000
+        ],
+        "iq_mA": [
+          3.7,
+          3.8
+        ],
+        "aol_dB": [
+          160,
+          132
+        ],
+        "gbw_MHz": 8,
+        "pm_deg": 55,
+        "pm_basis": "图 1，OPA227 核心典型曲线估读",
+        "sr_V_per_us": [
+          2.3,
+          null
+        ],
+        "swing_V": [
+          null,
+          13
+        ],
+        "en_nV": [
+          3.5,
+          3,
+          3,
+          null
+        ],
+        "in_pA": [
+          null,
+          null,
+          0.4,
+          null
+        ],
+        "noise_curve_estimates": {
+          "en": {
+            "10000": "≈3"
+          },
+          "in": {
+            "10": "≈2",
+            "100": "≈0.7",
+            "10000": "≈0.4"
+          }
+        }
+      },
+      "spice_dc": {
+        "vo_V": 4.800062878449017e-06,
+        "vp_V": 0.0,
+        "vn_V": 4.800062878449017e-06,
+        "offset_uV": 4.800062936553747,
+        "servo_output_V": 4.8000629365537475e-12,
+        "ib_pos_pA": 2499.951980267746,
+        "ib_neg_pA": -0.00095924787210655,
+        "iq_pos_mA": 3.700000089999981,
+        "iq_neg_mA": 3.7000000900009593
+      },
+      "spice_ac": {
+        "aol_dB": 158.25411013351257,
+        "aol_frequency_Hz": 0.001,
+        "unity_MHz": 8.006312614582816,
+        "phase_at_unity_deg": -122.12844318707339,
+        "phase_margin_deg": 57.87155681292661
+      },
+      "spice_noise": [
+        {
+          "Hz": 10,
+          "en_vendor_unmodified_nV_per_sqrtHz": 17.953020098199804,
+          "en_nV_per_sqrtHz": 3.6640878498191265,
+          "en_flicker_nV_per_sqrtHz": 1.9709233604739427,
+          "in_pos_pA_per_sqrtHz": 1.9584989382107723,
+          "in_neg_pA_per_sqrtHz": 1.9584989382107727,
+          "in_pos_flicker_pA_per_sqrtHz": 1.9155515055203007,
+          "in_neg_flicker_pA_per_sqrtHz": 1.9155515055203016
+        },
+        {
+          "Hz": 100,
+          "en_vendor_unmodified_nV_per_sqrtHz": 17.85538734966032,
+          "en_nV_per_sqrtHz": 3.151103737866404,
+          "en_flicker_nV_per_sqrtHz": 0.6232606912680384,
+          "in_pos_pA_per_sqrtHz": 0.7302836967245951,
+          "in_neg_pA_per_sqrtHz": 0.730283696724595,
+          "in_pos_flicker_pA_per_sqrtHz": 0.6057505732808751,
+          "in_neg_flicker_pA_per_sqrtHz": 0.6057505732808751
+        },
+        {
+          "Hz": 1000,
+          "en_vendor_unmodified_nV_per_sqrtHz": 17.845627625130128,
+          "en_nV_per_sqrtHz": 3.095132670968898,
+          "en_flicker_nV_per_sqrtHz": 0.19709233588655473,
+          "in_pos_pA_per_sqrtHz": 0.4506372114846292,
+          "in_neg_pA_per_sqrtHz": 0.4506372114846293,
+          "in_pos_flicker_pA_per_sqrtHz": 0.19155515055203007,
+          "in_neg_flicker_pA_per_sqrtHz": 0.19155515055203012
+        },
+        {
+          "Hz": 10000,
+          "en_vendor_unmodified_nV_per_sqrtHz": 17.84794413881353,
+          "en_nV_per_sqrtHz": 3.0894795449837007,
+          "en_flicker_nV_per_sqrtHz": 0.06232606404126455,
+          "in_pos_pA_per_sqrtHz": 0.41237102012863697,
+          "in_neg_pA_per_sqrtHz": 0.41237102012863686,
+          "in_pos_flicker_pA_per_sqrtHz": 0.060575057328087545,
+          "in_neg_flicker_pA_per_sqrtHz": 0.06057505732808751
+        }
+      ],
+      "spice_large_signal": {
+        "falling_V_per_us": 2.3019297016707116,
+        "rising_V_per_us": 2.3019355791653417,
+        "swing_positive_V": 13.016889642791286,
+        "swing_negative_V": -13.016671736529641
+      }
+    }
+  },
+  "bench_directory": "validation/models"
+}

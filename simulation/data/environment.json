@@ -1,0 +1,40 @@
+{
+  "prefix": "/home/lhh/miniconda3/envs/stm_sim",
+  "python": "3.14.10",
+  "python_bin": "/home/lhh/miniconda3/envs/stm_sim/bin/python",
+  "conda": "conda 26.7.1",
+  "uv": "uv 0.12.23 (x86_64-unknown-linux-gnu)",
+  "ngspice": "ngspice-41",
+  "ngspice_bin": "/home/lhh/miniconda3/envs/stm_sim/bin/ngspice",
+  "packages": {
+    "numpy": {
+      "version": "2.5.5",
+      "path": "/home/lhh/miniconda3/envs/stm_sim/lib/python3.14/site-packages/numpy/__init__.py"
+    },
+    "scipy": {
+      "version": "1.18.1",
+      "path": "/home/lhh/miniconda3/envs/stm_sim/lib/python3.14/site-packages/scipy/__init__.py"
+    },
+    "matplotlib": {
+      "version": "3.11.2",
+      "path": "/home/lhh/miniconda3/envs/stm_sim/lib/python3.14/site-packages/matplotlib/__init__.py"
+    },
+    "pandas": {
+      "version": "3.1.1",
+      "path": "/home/lhh/miniconda3/envs/stm_sim/lib/python3.14/site-packages/pandas/__init__.py"
+    },
+    "fontTools": {
+      "version": "4.69.1",
+      "path": "/home/lhh/miniconda3/envs/stm_sim/lib/python3.14/site-packages/fontTools/__init__.py"
+    }
+  },
+  "font": {
+    "reported_family": "Noto Sans CJK SC",
+    "family": "Noto Sans CJK SC",
+    "source": "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+    "face": 2,
+    "registered_path": "/home/lhh/STM/sim_project/validation/matplotlib_cache/NotoSansCJK-Regular-2.otf"
+  },
+  "resolved_font": "/home/lhh/STM/sim_project/validation/matplotlib_cache/NotoSansCJK-Regular-2.otf",
+  "missing_glyphs": []
+}

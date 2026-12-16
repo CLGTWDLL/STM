@@ -1,0 +1,20 @@
+{
+  "OPA627": {
+    "product_url": "https://www.ti.com/product/OPA627",
+    "download_url": "https://www.ti.com/lit/zip/sbom099d",
+    "archive_revision": "D",
+    "archive": "sbom099d.zip",
+    "archive_sha256": "fcf3413f2c6e71fd1bd2400ad800986d9f68ae5921305111acd33e69a1edc6d7",
+    "library": "OPA627.LIB",
+    "library_sha256": "295f16be5af3747f39e41bedb96c856b4177f4938e3f752f5129996bf8b55f26"
+  },
+  "OPA2227": {
+    "product_url": "https://www.ti.com/product/OPA2227",
+    "download_url": "https://www.ti.com/lit/zip/sbom051e",
+    "archive_revision": "E",
+    "archive": "sbom051e.zip",
+    "archive_sha256": "fcc0777720ba71abda08523cbd1d818fcb3be2646b7236d06c3119c59ed3e3fb",
+    "library": "OPAx227.LIB",
+    "library_sha256": "955e9889eac83f648569719cfa530e82ca362d5c3ca163f04b759937cc56e8fd"
+  }
+}

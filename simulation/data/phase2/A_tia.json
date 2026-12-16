@@ -1,0 +1,592 @@
+{
+  "method_type": "real_spice",
+  "±rails_V": 15,
+  "temperature_C": 25,
+  "loads_and_dc": {
+    "open": {
+      "case": {
+        "Rf_ohm": 100000000.0,
+        "Cf_pF": 5,
+        "external_Cin_pF": 10,
+        "macro_internal_nominal_input_pF": 15,
+        "cable_pF": null,
+        "observation_node": "pa_link"
+      },
+      "terminal": {
+        "low_frequency_gain": 99999902.97268385,
+        "low_frequency_dB": 159.9999915723103,
+        "bandwidth_Hz": 318.3187795326475,
+        "peaking_dB": 0.0
+      },
+      "opamp": {
+        "low_frequency_gain": 99999902.97268385,
+        "low_frequency_dB": 159.9999915723103,
+        "bandwidth_Hz": 318.3187795326475,
+        "peaking_dB": 0.0
+      },
+      "integrated_noise": [
+        {
+          "band_low_Hz": 1,
+          "band_high_Hz": 10,
+          "output_rms_V": 3.878818172224783e-06,
+          "input_referred_rms_A": 3.8795295778887555e-14,
+          "snr1_input_referred_A": 3.8795295778887555e-14,
+          "snr10_input_referred_A": 3.8795295778887554e-13,
+          "snr1_quasistatic_A": 3.878821935741606e-14,
+          "snr10_quasistatic_A": 3.878821935741606e-13
+        },
+        {
+          "band_low_Hz": 1,
+          "band_high_Hz": 100,
+          "output_rms_V": 1.2661342904541108e-05,
+          "input_referred_rms_A": 1.286487206498661e-13,
+          "snr1_input_referred_A": 1.286487206498661e-13,
+          "snr10_input_referred_A": 1.286487206498661e-12,
+          "snr1_quasistatic_A": 1.2661355189514236e-13,
+          "snr10_quasistatic_A": 1.2661355189514237e-12
+        },
+        {
+          "band_low_Hz": 1,
+          "band_high_Hz": 318,
+          "output_rms_V": 2.039825181500632e-05,
+          "input_referred_rms_A": 2.3022827350309863e-13,
+          "snr1_input_referred_A": 2.3022827350309863e-13,
+          "snr10_input_referred_A": 2.3022827350309864e-12,
+          "snr1_quasistatic_A": 2.0398271606901803e-13,
+          "snr10_quasistatic_A": 2.0398271606901803e-12
+        },
+        {
+          "band_low_Hz": 1,
+          "band_high_Hz": 1000,
+          "output_rms_V": 2.5902600881538066e-05,
+          "input_referred_rms_A": 4.090906147855805e-13,
+          "snr1_input_referred_A": 4.090906147855805e-13,
+          "snr10_input_referred_A": 4.090906147855805e-12,
+          "snr1_quasistatic_A": 2.59026260141609e-13,
+          "snr10_quasistatic_A": 2.5902626014160898e-12
+        },
+        {
+          "band_low_Hz": 1,
+          "band_high_Hz": 10000,
+          "output_rms_V": 2.8753975041893454e-05,
+          "input_referred_rms_A": 1.4106622520173316e-12,
+          "snr1_input_referred_A": 1.4106622520173316e-12,
+          "snr10_input_referred_A": 1.4106622520173315e-11,
+          "snr1_quasistatic_A": 2.8754002941130793e-13,
+          "snr10_quasistatic_A": 2.8754002941130794e-12
+        },
+        {
+          "band_low_Hz": 1,
+          "band_high_Hz": 100000,
+          "output_rms_V": 3.0462443557411755e-05,
+          "input_referred_rms_A": 1.818213965265179e-11,
+          "snr1_input_referred_A": 1.818213965265179e-11,
+          "snr10_input_referred_A": 1.818213965265179e-10,
+          "snr1_quasistatic_A": 3.046247311433185e-13,
+          "snr10_quasistatic_A": 3.0462473114331853e-12
+        },
+        {
+          "band_low_Hz": 1,
+          "band_high_Hz": 1000000,
+          "output_rms_V": 4.186630273180135e-05,
+          "input_referred_rms_A": 5.600167536097222e-10,
+          "snr1_input_referred_A": 5.600167536097222e-10,
+          "snr10_input_referred_A": 5.6001675360972216e-09,
+          "snr1_quasistatic_A": 4.186634335359068e-13,
+          "snr10_quasistatic_A": 4.1866343353590675e-12
+        }
+      ],
+      "fraction_output_noise_variance_250kHz_to_1MHz": 0.38873610893254695,
+      "slopes_dB_per_decade": {
+        "1000-10000Hz": -19.58523625622513,
+        "10000-100000Hz": -20.000598858711058,
+        "100000-1e+06Hz": -20.469444768021816,
+        "1e+06-1e+07Hz": -30.862834430460545
+      },
+      "dc": {
+        "slope_ohm": -99999901.9093687,
+        "opamp_offset_V": 8.920629188481313e-05,
+        "equivalent_input_offset_A": 8.920637938791383e-13,
+        "limits": {
+          "positive_current": {
+            "first_1pct_deviation_A": 1.325e-07,
+            "last_linear_bracket_A": 1.3e-07,
+            "endpoint_current_A": 1.8e-07,
+            "endpoint_opamp_V": -12.962474840092051
+          },
+          "negative_current": {
+            "first_1pct_deviation_A": -1.325e-07,
+            "last_linear_bracket_A": -1.3e-07,
+            "endpoint_current_A": -1.8e-07,
+            "endpoint_opamp_V": 12.963073185756459
+          }
+        },
+        "linear_sweep": "ngspice .dc through ±12.5 V nominal command",
+        "saturation": "unchanged-circuit transient holds, output validated to 0.2 mV"
+      }
+    },
+    "cable_0pF": {
+      "case": {
+        "Rf_ohm": 100000000.0,
+        "Cf_pF": 5,
+        "external_Cin_pF": 10,
+        "macro_internal_nominal_input_pF": 15,
+        "cable_pF": 0,
+        "observation_node": "adc"
+      },
+      "terminal": {
+        "low_frequency_gain": 99977860.84450544,
+        "low_frequency_dB": 159.99807680448947,
+        "bandwidth_Hz": 318.3187755961086,
+        "peaking_dB": 0.0
+      },
+      "opamp": {
+        "low_frequency_gain": 99999902.9634796,
+        "low_frequency_dB": 159.99999157151083,
+        "bandwidth_Hz": 318.31878229399626,
+        "peaking_dB": 0.0
+      },
+      "integrated_noise": [
+        {
+          "band_low_Hz": 1,
+          "band_high_Hz": 10,
+          "output_rms_V": 3.877963207220851e-06,
+          "input_referred_rms_A": 3.8795295877972865e-14,
+          "snr1_input_referred_A": 3.8795295877972865e-14,
+          "snr10_input_referred_A": 3.8795295877972866e-13,
+          "snr1_quasistatic_A": 3.878821945642754e-14,
+          "snr10_quasistatic_A": 3.878821945642754e-13
+        },
+        {
+          "band_low_Hz": 1,
+          "band_high_Hz": 100,
+          "output_rms_V": 1.265855210351933e-05,
+          "input_referred_rms_A": 1.2864872098934564e-13,
+          "snr1_input_referred_A": 1.2864872098934564e-13,
+          "snr10_input_referred_A": 1.2864872098934565e-12,
+          "snr1_quasistatic_A": 1.2661355220639345e-13,
+          "snr10_quasistatic_A": 1.2661355220639347e-12
+        },
+        {
+          "band_low_Hz": 1,
+          "band_high_Hz": 318,
+          "output_rms_V": 2.0393755634781034e-05,
+          "input_referred_rms_A": 2.302282742871634e-13,
+          "snr1_input_referred_A": 2.302282742871634e-13,
+          "snr10_input_referred_A": 2.3022827428716343e-12,
+          "snr1_quasistatic_A": 2.0398271639857584e-13,
+          "snr10_quasistatic_A": 2.0398271639857583e-12
+        },
+        {
+          "band_low_Hz": 1,
+          "band_high_Hz": 1000,
+          "output_rms_V": 2.589689130213567e-05,
+          "input_referred_rms_A": 4.0909061926163017e-13,
+          "snr1_input_referred_A": 4.0909061926163017e-13,
+          "snr10_input_referred_A": 4.090906192616302e-12,
+          "snr1_quasistatic_A": 2.590262592476633e-13,
+          "snr10_quasistatic_A": 2.5902625924766326e-12
+        },
+        {
+          "band_low_Hz": 1,
+          "band_high_Hz": 10000,
+          "output_rms_V": 2.8747633954525297e-05,
+          "input_referred_rms_A": 1.4106632507367294e-12,
+          "snr1_input_referred_A": 1.4106632507367294e-12,
+          "snr10_input_referred_A": 1.4106632507367294e-11,
+          "snr1_quasistatic_A": 2.875399984726239e-13,
+          "snr10_quasistatic_A": 2.8753999847262385e-12
+        },
+        {
+          "band_low_Hz": 1,
+          "band_high_Hz": 100000,
+          "output_rms_V": 3.04549913807689e-05,
+          "input_referred_rms_A": 1.818221696132709e-11,
+          "snr1_input_referred_A": 1.818221696132709e-11,
+          "snr10_input_referred_A": 1.8182216961327088e-10,
+          "snr1_quasistatic_A": 3.046173535172476e-13,
+          "snr10_quasistatic_A": 3.046173535172476e-12
+        },
+        {
+          "band_low_Hz": 1,
+          "band_high_Hz": 1000000,
+          "output_rms_V": 4.137006280130223e-05,
+          "input_referred_rms_A": 5.600194441216112e-10,
+          "snr1_input_referred_A": 5.600194441216112e-10,
+          "snr10_input_referred_A": 5.6001944412161125e-09,
+          "snr1_quasistatic_A": 4.137922381200441e-13,
+          "snr10_quasistatic_A": 4.137922381200441e-12
+        }
+      ],
+      "fraction_output_noise_variance_250kHz_to_1MHz": 0.37465714797352173,
+      "slopes_dB_per_decade": {
+        "1000-10000Hz": -19.585295087115497,
+        "10000-100000Hz": -20.00648715611227,
+        "100000-1e+06Hz": -21.092766237886636,
+        "1e+06-1e+07Hz": -45.225944701729205
+      }
+    },
+    "cable_50pF": {
+      "case": {
+        "Rf_ohm": 100000000.0,
+        "Cf_pF": 5,
+        "external_Cin_pF": 10,
+        "macro_internal_nominal_input_pF": 15,
+        "cable_pF": 50,
+        "observation_node": "adc"
+      },
+      "terminal": {
+        "low_frequency_gain": 99977860.8445054,
+        "low_frequency_dB": 159.99807680448947,
+        "bandwidth_Hz": 318.3187736400581,
+        "peaking_dB": 0.0
+      },
+      "opamp": {
+        "low_frequency_gain": 99999902.96347958,
+        "low_frequency_dB": 159.99999157151083,
+        "bandwidth_Hz": 318.31878251204904,
+        "peaking_dB": 0.0
+      },
+      "integrated_noise": [
+        {
+          "band_low_Hz": 1,
+          "band_high_Hz": 10,
+          "output_rms_V": 3.877963207216151e-06,
+          "input_referred_rms_A": 3.879529587797266e-14,
+          "snr1_input_referred_A": 3.879529587797266e-14,
+          "snr10_input_referred_A": 3.8795295877972664e-13,
+          "snr1_quasistatic_A": 3.878821945638054e-14,
+          "snr10_quasistatic_A": 3.878821945638055e-13
+        },
+        {
+          "band_low_Hz": 1,
+          "band_high_Hz": 100,
+          "output_rms_V": 1.2658552102174972e-05,
+          "input_referred_rms_A": 1.2864872098934567e-13,
+          "snr1_input_referred_A": 1.2864872098934567e-13,
+          "snr10_input_referred_A": 1.2864872098934567e-12,
+          "snr1_quasistatic_A": 1.2661355219294697e-13,
+          "snr10_quasistatic_A": 1.2661355219294696e-12
+        },
+        {
+          "band_low_Hz": 1,
+          "band_high_Hz": 318,
+          "output_rms_V": 2.0393755617130548e-05,
+          "input_referred_rms_A": 2.302282742871634e-13,
+          "snr1_input_referred_A": 2.302282742871634e-13,
+          "snr10_input_referred_A": 2.3022827428716343e-12,
+          "snr1_quasistatic_A": 2.0398271622203198e-13,
+          "snr10_quasistatic_A": 2.03982716222032e-12
+        },
+        {
+          "band_low_Hz": 1,
+          "band_high_Hz": 1000,
+          "output_rms_V": 2.5896891186416585e-05,
+          "input_referred_rms_A": 4.0909061926163037e-13,
+          "snr1_input_referred_A": 4.0909061926163037e-13,
+          "snr10_input_referred_A": 4.090906192616303e-12,
+          "snr1_quasistatic_A": 2.5902625809021627e-13,
+          "snr10_quasistatic_A": 2.5902625809021625e-12
+        },
+        {
+          "band_low_Hz": 1,
+          "band_high_Hz": 10000,
+          "output_rms_V": 2.8747632037198658e-05,
+          "input_referred_rms_A": 1.4106632507363966e-12,
+          "snr1_input_referred_A": 1.4106632507363966e-12,
+          "snr10_input_referred_A": 1.4106632507363966e-11,
+          "snr1_quasistatic_A": 2.8753997929511184e-13,
+          "snr10_quasistatic_A": 2.8753997929511185e-12
+        },
+        {
+          "band_low_Hz": 1,
+          "band_high_Hz": 100000,
+          "output_rms_V": 3.0454679370492425e-05,
+          "input_referred_rms_A": 1.8182216958746725e-11,
+          "snr1_input_referred_A": 1.8182216958746725e-11,
+          "snr10_input_referred_A": 1.8182216958746724e-10,
+          "snr1_quasistatic_A": 3.046142327235656e-13,
+          "snr10_quasistatic_A": 3.0461423272356563e-12
+        },
+        {
+          "band_low_Hz": 1,
+          "band_high_Hz": 1000000,
+          "output_rms_V": 4.119339862246879e-05,
+          "input_referred_rms_A": 5.600194365865865e-10,
+          "snr1_input_referred_A": 5.600194365865865e-10,
+          "snr10_input_referred_A": 5.600194365865865e-09,
+          "snr1_quasistatic_A": 4.120252051255276e-13,
+          "snr10_quasistatic_A": 4.120252051255276e-12
+        }
+      ],
+      "fraction_output_noise_variance_250kHz_to_1MHz": 0.36944748298812735,
+      "slopes_dB_per_decade": {
+        "1000-10000Hz": -19.58531954404404,
+        "10000-100000Hz": -20.008931108274595,
+        "100000-1e+06Hz": -21.316378914786412,
+        "1e+06-1e+07Hz": -46.19446543500263
+      }
+    },
+    "cable_150pF": {
+      "case": {
+        "Rf_ohm": 100000000.0,
+        "Cf_pF": 5,
+        "external_Cin_pF": 10,
+        "macro_internal_nominal_input_pF": 15,
+        "cable_pF": 150,
+        "observation_node": "adc"
+      },
+      "terminal": {
+        "low_frequency_gain": 99977860.84450531,
+        "low_frequency_dB": 159.99807680448947,
+        "bandwidth_Hz": 318.31876880933413,
+        "peaking_dB": 0.0
+      },
+      "opamp": {
+        "low_frequency_gain": 99999902.9634796,
+        "low_frequency_dB": 159.99999157151083,
+        "bandwidth_Hz": 318.31878294817295,
+        "peaking_dB": 0.0
+      },
+      "integrated_noise": [
+        {
+          "band_low_Hz": 1,
+          "band_high_Hz": 10,
+          "output_rms_V": 3.87796320720472e-06,
+          "input_referred_rms_A": 3.87952958779725e-14,
+          "snr1_input_referred_A": 3.87952958779725e-14,
+          "snr10_input_referred_A": 3.87952958779725e-13,
+          "snr1_quasistatic_A": 3.8788219456266246e-14,
+          "snr10_quasistatic_A": 3.878821945626625e-13
+        },
+        {
+          "band_low_Hz": 1,
+          "band_high_Hz": 100,
+          "output_rms_V": 1.2658552098890768e-05,
+          "input_referred_rms_A": 1.2864872098934557e-13,
+          "snr1_input_referred_A": 1.2864872098934557e-13,
+          "snr10_input_referred_A": 1.2864872098934557e-12,
+          "snr1_quasistatic_A": 1.2661355216009776e-13,
+          "snr10_quasistatic_A": 1.2661355216009777e-12
+        },
+        {
+          "band_low_Hz": 1,
+          "band_high_Hz": 318,
+          "output_rms_V": 2.039375557372153e-05,
+          "input_referred_rms_A": 2.3022827428716336e-13,
+          "snr1_input_referred_A": 2.3022827428716336e-13,
+          "snr10_input_referred_A": 2.3022827428716335e-12,
+          "snr1_quasistatic_A": 2.0398271578784584e-13,
+          "snr10_quasistatic_A": 2.0398271578784585e-12
+        },
+        {
+          "band_low_Hz": 1,
+          "band_high_Hz": 1000,
+          "output_rms_V": 2.589689089880483e-05,
+          "input_referred_rms_A": 4.0909061926163027e-13,
+          "snr1_input_referred_A": 4.0909061926163027e-13,
+          "snr10_input_referred_A": 4.0909061926163025e-12,
+          "snr1_quasistatic_A": 2.590262552134621e-13,
+          "snr10_quasistatic_A": 2.5902625521346205e-12
+        },
+        {
+          "band_low_Hz": 1,
+          "band_high_Hz": 10000,
+          "output_rms_V": 2.8747627239964267e-05,
+          "input_referred_rms_A": 1.4106632507372861e-12,
+          "snr1_input_referred_A": 1.4106632507372861e-12,
+          "snr10_input_referred_A": 1.4106632507372861e-11,
+          "snr1_quasistatic_A": 2.875399313121452e-13,
+          "snr10_quasistatic_A": 2.875399313121452e-12
+        },
+        {
+          "band_low_Hz": 1,
+          "band_high_Hz": 100000,
+          "output_rms_V": 3.04538991471118e-05,
+          "input_referred_rms_A": 1.8182216965648752e-11,
+          "snr1_input_referred_A": 1.8182216965648752e-11,
+          "snr10_input_referred_A": 1.8182216965648753e-10,
+          "snr1_quasistatic_A": 3.0460642876202844e-13,
+          "snr10_quasistatic_A": 3.046064287620284e-12
+        },
+        {
+          "band_low_Hz": 1,
+          "band_high_Hz": 1000000,
+          "output_rms_V": 4.0792534782538353e-05,
+          "input_referred_rms_A": 5.600194655754676e-10,
+          "snr1_input_referred_A": 5.600194655754676e-10,
+          "snr10_input_referred_A": 5.600194655754676e-09,
+          "snr1_quasistatic_A": 4.0801567905101137e-13,
+          "snr10_quasistatic_A": 4.0801567905101135e-12
+        }
+      ],
+      "fraction_output_noise_variance_250kHz_to_1MHz": 0.3574134053574322,
+      "slopes_dB_per_decade": {
+        "1000-10000Hz": -19.585380774260926,
+        "10000-100000Hz": -20.01504328180887,
+        "100000-1e+06Hz": -21.82663579221108,
+        "1e+06-1e+07Hz": -47.673272860556374
+      }
+    },
+    "adc": {
+      "dc": {
+        "slope_ohm": -99999913.76558617,
+        "opamp_offset_V": 8.920629188284384e-05,
+        "equivalent_input_offset_A": 8.920636880943308e-13,
+        "limits": {
+          "positive_current": {
+            "first_1pct_deviation_A": 1.325e-07,
+            "last_linear_bracket_A": 1.3e-07,
+            "endpoint_current_A": 1.8e-07,
+            "endpoint_opamp_V": -12.96206953738949
+          },
+          "negative_current": {
+            "first_1pct_deviation_A": -1.325e-07,
+            "last_linear_bracket_A": -1.3e-07,
+            "endpoint_current_A": -1.8e-07,
+            "endpoint_opamp_V": 12.96266751801923
+          }
+        },
+        "linear_sweep": "ngspice .dc through ±12.5 V nominal command",
+        "saturation": "unchanged-circuit transient holds, output validated to 0.2 mV"
+      }
+    }
+  },
+  "step": {
+    "open_0p1_to_1nA": {
+      "rise_10_90_s": 0.0010984147779594838,
+      "settle_1pct_s": 0.002301420911961968,
+      "settle_0p1pct_s": 0.0034433525235007985,
+      "overshoot_pct": 0.000410682247298233,
+      "final_V": -0.09990882974447375
+    },
+    "open_1_to_10nA": {
+      "rise_10_90_s": 0.0010984157211468251,
+      "settle_1pct_s": 0.0023014200794592094,
+      "settle_0p1pct_s": 0.0034433513474348364,
+      "overshoot_pct": 0.0004106746595233801,
+      "final_V": -0.9998911597735916
+    },
+    "cable_50pF_0p1_to_1nA": {
+      "rise_10_90_s": 0.0010984155653267905,
+      "settle_1pct_s": 0.0023015036624331915,
+      "settle_0p1pct_s": 0.00344343502071478,
+      "overshoot_pct": 0.00041074927235040803,
+      "final_V": -0.09988680737883682
+    },
+    "cable_50pF_1_to_10nA": {
+      "rise_10_90_s": 0.0010984154953761426,
+      "settle_1pct_s": 0.0023015043518018977,
+      "settle_0p1pct_s": 0.003443433747865463,
+      "overshoot_pct": 0.00041074630909854193,
+      "final_V": -0.9996707590961019
+    },
+    "overload": {
+      "rise_10_90_s": 0.000403989825768269,
+      "settle_1pct_s": 0.0005129094087228558,
+      "settle_0p1pct_s": 0.0005273907840023586,
+      "overshoot_pct": 0.0029302752045046176,
+      "final_V": -12.9624755397298,
+      "recovery_rise_10_90_s": 0.001098508480949654,
+      "recovery_settle_1pct_s": 0.00287756168847687,
+      "recovery_settle_0p1pct_s": 0.004028744408609864,
+      "recovery_overshoot_pct": 0.0,
+      "recovery_final_V": -0.00991078438454767,
+      "extreme_output_V": -12.962855085523172,
+      "recover_1pct_of_baseline_signal_s": 0.006461843490896568
+    }
+  },
+  "tone": [
+    {
+      "frequency_Hz": 50,
+      "input_amplitude_A": 1e-11,
+      "output_amplitude_V": 0.0009878878643989441,
+      "amplitude_vs_RF": 0.9878878643989442,
+      "phase_excluding_inversion_deg": -8.9272767221961,
+      "THD_to_fifth_harmonic": 3.861223722667783e-07
+    },
+    {
+      "frequency_Hz": 300,
+      "input_amplitude_A": 1e-09,
+      "output_amplitude_V": 0.07277544364993623,
+      "amplitude_vs_RF": 0.7277544364993622,
+      "phase_excluding_inversion_deg": -43.307462448629224,
+      "THD_to_fifth_harmonic": 1.3159722017841207e-06
+    },
+    {
+      "frequency_Hz": 1000,
+      "input_amplitude_A": 1e-09,
+      "output_amplitude_V": 0.030332006515485448,
+      "amplitude_vs_RF": 0.30332006515485443,
+      "phase_excluding_inversion_deg": -72.36113280566265,
+      "THD_to_fifth_harmonic": 2.351808506304306e-05
+    }
+  ],
+  "weak_pulse": {
+    "input_dc_A": 1e-10,
+    "input_height_A": 1e-11,
+    "width_s": 0.001,
+    "peak_excursion_V": 0.0008646664534100769,
+    "fraction_of_quasistatic_peak": 0.8646664534100769
+  },
+  "voltage_noise_dominance": [
+    {
+      "case": {
+        "Rf_ohm": 100000000.0,
+        "Cf_pF": 5,
+        "external_Cin_pF": 10,
+        "macro_internal_nominal_input_pF": 15,
+        "cable_pF": null,
+        "observation_node": "pa_link"
+      },
+      "voltage_noise_dominance_Hz": 13335.214321633492
+    },
+    {
+      "case": {
+        "Rf_ohm": 100000000.0,
+        "Cf_pF": 5,
+        "external_Cin_pF": 5,
+        "macro_internal_nominal_input_pF": 15,
+        "cable_pF": null,
+        "observation_node": "pa_link"
+      },
+      "voltage_noise_dominance_Hz": 16311.729092278696
+    },
+    {
+      "case": {
+        "Rf_ohm": 100000000.0,
+        "Cf_pF": 5,
+        "external_Cin_pF": 20,
+        "macro_internal_nominal_input_pF": 15,
+        "cable_pF": null,
+        "observation_node": "pa_link"
+      },
+      "voltage_noise_dominance_Hz": 10000.000000000182
+    },
+    {
+      "case": {
+        "Rf_ohm": 100000000.0,
+        "Cf_pF": 5,
+        "external_Cin_pF": 50,
+        "macro_internal_nominal_input_pF": 15,
+        "cable_pF": null,
+        "observation_node": "pa_link"
+      },
+      "voltage_noise_dominance_Hz": 5787.619883491305
+    },
+    {
+      "case": {
+        "Rf_ohm": 100000000.0,
+        "Cf_pF": 5,
+        "external_Cin_pF": 100,
+        "macro_internal_nominal_input_pF": 15,
+        "cable_pF": null,
+        "observation_node": "pa_link"
+      },
+      "voltage_noise_dominance_Hz": 3349.654391578329
+    }
+  ],
+  "signal_boundary": "Cpar is external to the TI macromodel; candidate ADC is linear 1 MΩ // board C65, no sampling",
+  "overload_work_condition": "2 ms 200 nA pulse from 0.1 nA with imposed 50 ns rise/fall",
+  "tone_work_condition": "1 nA bias, modulation amplitude above, leading four periods discarded"
+}

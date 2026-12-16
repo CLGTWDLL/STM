@@ -1,0 +1,108 @@
+{
+  "method_type": "real_spice",
+  "check": "R3 branch KCL, OPA627 modeled input current, inverting-node operating point and linear transfer continuity",
+  "sweep_input_nA": [
+    -125,
+    125,
+    0.25
+  ],
+  "sweeps": {
+    "open": {
+      "accepted_DC_points": 1001,
+      "max_KCL_residual_A": 1.165014409609485e-18,
+      "max_discrepancy_to_Phase2_quasistatic_gain_V": 1.1525846069559975e-05,
+      "original_phase2_dense_outliers_above_5mV": 20,
+      "attempts_by_sign": {
+        "negative": [
+          {
+            "attempt": 1,
+            "returned": 0,
+            "KCL_qualified": 0,
+            "selected": 0
+          },
+          {
+            "attempt": 2,
+            "returned": 501,
+            "KCL_qualified": 493,
+            "selected": 493
+          },
+          {
+            "attempt": 3,
+            "returned": 501,
+            "KCL_qualified": 500,
+            "selected": 8
+          }
+        ],
+        "positive": [
+          {
+            "attempt": 1,
+            "returned": 0,
+            "KCL_qualified": 0,
+            "selected": 0
+          },
+          {
+            "attempt": 2,
+            "returned": 501,
+            "KCL_qualified": 491,
+            "selected": 491
+          },
+          {
+            "attempt": 3,
+            "returned": 501,
+            "KCL_qualified": 500,
+            "selected": 10
+          }
+        ]
+      }
+    },
+    "adc": {
+      "accepted_DC_points": 1001,
+      "max_KCL_residual_A": 1.2149893534974887e-18,
+      "max_discrepancy_to_Phase2_quasistatic_gain_V": 1.1525404733703226e-05,
+      "original_phase2_dense_outliers_above_5mV": 12,
+      "attempts_by_sign": {
+        "negative": [
+          {
+            "attempt": 1,
+            "returned": 501,
+            "KCL_qualified": 488,
+            "selected": 488
+          },
+          {
+            "attempt": 2,
+            "returned": 501,
+            "KCL_qualified": 490,
+            "selected": 6
+          },
+          {
+            "attempt": 3,
+            "returned": 501,
+            "KCL_qualified": 495,
+            "selected": 7
+          }
+        ],
+        "positive": [
+          {
+            "attempt": 1,
+            "returned": 0,
+            "KCL_qualified": 0,
+            "selected": 0
+          },
+          {
+            "attempt": 2,
+            "returned": 501,
+            "KCL_qualified": 490,
+            "selected": 490
+          },
+          {
+            "attempt": 3,
+            "returned": 501,
+            "KCL_qualified": 500,
+            "selected": 11
+          }
+        ]
+      }
+    }
+  },
+  "old_requested_DC_points_and_overload_holds": "Independent reference points confirmed; publication plotting uses the verified dense curve and Phase 2 overload holds."
+}

@@ -1,0 +1,467 @@
+{
+  "method": "real ngspice transient and AC using existing PreAmp and TI OPA627 macro-model",
+  "python_executable": "/home/lhh/miniconda3/envs/stm_sim/bin/python",
+  "ngspice_executable": "/home/lhh/miniconda3/envs/stm_sim/bin/ngspice",
+  "model_path": "/home/lhh/STM/sim_project/models/ngspice/OPA627.LIB",
+  "model_sha256": "6dab048412f11179693f3b636426072c45f80f0939c2b457b24da660e362102d",
+  "topology": {
+    "opamp": "U2 OPA627AU (OPA627.LIB macro-model)",
+    "supply_V": [
+      15,
+      -15
+    ],
+    "decoupling": "C1-C6 from phase2_tia.circuit / circuit_truth.json",
+    "R3_ohm": 100000000.0,
+    "R2_ohm": 220.0,
+    "Cpar_pF": 10,
+    "probe_load": {
+      "R_ohm": 1000000.0,
+      "C_pF": 20,
+      "description": "10x oscilloscope probe"
+    },
+    "Rin_ohm": 200000000.0,
+    "output_node": "pa_link, after R2",
+    "feedback_node": "n_output, before R2"
+  },
+  "stimulus": {
+    "frequency_Hz": 5,
+    "period_ms": 200,
+    "rise_ms": 199.9,
+    "reset_fall_us": 100,
+    "voltage_range_V": [
+      0,
+      3.3
+    ],
+    "resistive_input_current_range_nA": [
+      0,
+      16.5
+    ],
+    "ideal_output_expression": "-0.5 * Vin",
+    "ideal_output_full_scale_V": -1.65
+  },
+  "analysis": {
+    "transient_simulation_ms": [
+      0,
+      600
+    ],
+    "steady_analysis_ms": [
+      200,
+      600
+    ],
+    "maximum_timestep_us": 2.0,
+    "ac_sweep_Hz": [
+      0.01,
+      100000.0
+    ],
+    "ac_points_per_decade": 400,
+    "ramp_fit_local_ms_each_cycle": [
+      50,
+      150
+    ],
+    "plotted_ramp_window_ms": [
+      95,
+      110
+    ],
+    "reset_end_absolute_ms": 400,
+    "phase_convention": "arg(-Vout/Vin); negative values mean lag; phase_lag_deg is positive",
+    "AC_attenuation_reference": "measured low-frequency gain at 0.01 Hz; ideal-0.5 ratio also saved",
+    "bandwidth_reference": "measured 0.01 Hz gain minus 10*log10(2) dB",
+    "ramp_dynamic_lag_definition": "mean[Vout - (DC_offset - measured_DC_gain*Vin)]/(measured_DC_gain*dVin/dt)",
+    "valley_definition": "local minimum of |Vout| after reset, i.e. local maximum of the signed negative output; negative edge peak saved separately",
+    "settling_definition": "last entry into |Vout - (-0.5*Vin)| <= 16.5 mV after reset end; remains inside until 1 ns before the next reset starts",
+    "error_band_mV": 16.5,
+    "first_order_transfer": "-0.5*(1+s*Rin*Cp)/(1+s*Rf*C8)",
+    "first_order_assumptions": "ideal opamp, no probe attenuation, exact finite-slope PWL forcing; no fitted time constants",
+    "raw_vector_location": "/home/lhh/STM/sim_project/validation/sawtooth_15pf",
+    "decks": "/home/lhh/STM/sim_project/netlists/sawtooth_15pf",
+    "ngspice_logs": "/home/lhh/STM/sim_project/validation/phase2/sawtooth_15pf"
+  },
+  "cases": {
+    "c15_rin_c0": {
+      "C8_pF": 15.0,
+      "Rin_parallel_parasitic_pF": 0.0,
+      "operating_point_output_offset_mV": 0.10878250973294755,
+      "low_frequency_gain_magnitude_V_per_V": 0.4998893313367198,
+      "bandwidth_3dB_Hz": 106.1036049919395,
+      "phase_45deg_frequency_Hz": 106.09976045896535,
+      "ac": [
+        {
+          "frequency_Hz": 5.0,
+          "phase_excluding_inversion_deg": -2.6980511864579997,
+          "phase_lag_deg": 2.6980511864579997,
+          "amplitude_ratio_to_measured_low_frequency_gain": 0.9988915169153764,
+          "amplitude_attenuation_dB": 0.009633502012681493,
+          "amplitude_loss_percent": 0.11084830846236349,
+          "gain_magnitude_V_per_V": 0.49933521246874923,
+          "amplitude_ratio_to_ideal_0p5": 0.9986704249374985,
+          "first_order_phase_excluding_inversion_deg": -2.698004063813199,
+          "first_order_amplitude_ratio": 0.9988915153400938,
+          "phase_error_deg": -4.71226448008899e-05,
+          "amplitude_ratio_relative_error_percent": 1.5770307282281237e-07
+        },
+        {
+          "frequency_Hz": 50.0,
+          "phase_excluding_inversion_deg": -25.23208908592511,
+          "phase_lag_deg": 25.23208908592511,
+          "amplitude_ratio_to_measured_low_frequency_gain": 0.9045918997784348,
+          "amplitude_attenuation_dB": 0.870946109765268,
+          "amplitude_loss_percent": 9.54081002215652,
+          "gain_magnitude_V_per_V": 0.45219583991285484,
+          "amplitude_ratio_to_ideal_0p5": 0.9043916798257097,
+          "first_order_phase_excluding_inversion_deg": -25.231637200867826,
+          "first_order_amplitude_ratio": 0.904591810573631,
+          "phase_error_deg": -0.00045188505728432915,
+          "amplitude_ratio_relative_error_percent": 9.86133223968011e-06
+        },
+        {
+          "frequency_Hz": 100.0,
+          "phase_excluding_inversion_deg": -43.30469685172072,
+          "phase_lag_deg": 43.30469685172072,
+          "amplitude_ratio_to_measured_low_frequency_gain": 0.7277293554616086,
+          "amplitude_attenuation_dB": 2.760602119329624,
+          "amplitude_loss_percent": 27.227064453839144,
+          "gain_magnitude_V_per_V": 0.3637841408958056,
+          "amplitude_ratio_to_ideal_0p5": 0.7275682817916111,
+          "first_order_phase_excluding_inversion_deg": -43.303807307170665,
+          "first_order_amplitude_ratio": 0.7277271833895272,
+          "phase_error_deg": -0.000889544550055632,
+          "amplitude_ratio_relative_error_percent": 0.000298473401971755
+        }
+      ],
+      "transient": {
+        "ramp_dynamic_lag_ms": 1.500019867095318,
+        "ramp_dynamic_lag_each_cycle_ms": [
+          1.5000198671101614,
+          1.5000198670804747
+        ],
+        "ramp_raw_horizontal_shift_vs_ideal_ms": 1.535000755240315,
+        "ramp_fitted_output_slope_V_per_s": -8.252300150600814,
+        "pre_reset_output_V": -1.6371474000417687,
+        "negative_peak_delay_from_reset_start_ms": 0.0007541032502333955,
+        "negative_peak_output_V": -1.6371502890891367,
+        "post_reset_valley_abs_output_time_ms": 7.289545427751342,
+        "post_reset_valley_residual_output_mV": -60.04647197048162,
+        "post_reset_valley_abs_output_mV": 60.04647197048162,
+        "return_to_1pct_full_scale_error_band_ms": 6.012618986800778,
+        "return_to_1pct_from_reset_start_ms": 6.112618986800767,
+        "steady_cycle_2_vs_3_max_difference_uV": 3.5563264833005093
+      },
+      "first_order_analytic": {
+        "ramp_dynamic_lag_ms": 1.5,
+        "ramp_dynamic_lag_each_cycle_ms": [
+          1.49999999999999,
+          1.4999999999999891
+        ],
+        "ramp_raw_horizontal_shift_vs_ideal_ms": 1.5,
+        "ramp_fitted_output_slope_V_per_s": -8.254127063531755,
+        "pre_reset_output_V": -1.6376188094046995,
+        "negative_peak_delay_from_reset_start_ms": 0.0007501877645199606,
+        "negative_peak_output_V": -1.637621905218293,
+        "post_reset_valley_abs_output_time_ms": 7.289556155905088,
+        "post_reset_valley_residual_output_mV": -60.1689227413602,
+        "post_reset_valley_abs_output_mV": 60.1689227413602,
+        "return_to_1pct_full_scale_error_band_ms": 6.01903799723417,
+        "return_to_1pct_from_reset_start_ms": 6.119038531179067,
+        "steady_cycle_2_vs_3_max_difference_uV": 8.314310758539278,
+        "tau_ms": 1.5,
+        "input_resistor_zero_time_constant_ms": 0.0,
+        "bandwidth_3dB_Hz": 106.1032953945969,
+        "phase_45deg_frequency_Hz": 106.1032953945969,
+        "ideal_step_1pct_settling_ms": 6.907755278982138
+      },
+      "simulation_vs_first_order_errors": {
+        "ramp_dynamic_lag_ms": {
+          "simulation_minus_first_order": 1.9867095317982475e-05,
+          "relative_error_percent": 0.0013244730211914302
+        },
+        "pre_reset_output_V": {
+          "simulation_minus_first_order": 0.00047140936293077473,
+          "relative_error_percent": -0.028786269443381585
+        },
+        "post_reset_valley_abs_output_time_ms": {
+          "simulation_minus_first_order": -1.0728153745809266e-05,
+          "relative_error_percent": -0.00014717156321397695
+        },
+        "post_reset_valley_residual_output_mV": {
+          "simulation_minus_first_order": 0.12245077087857936,
+          "relative_error_percent": -0.203511655684685
+        },
+        "return_to_1pct_full_scale_error_band_ms": {
+          "simulation_minus_first_order": -0.006419010433392103,
+          "relative_error_percent": -0.10664512229930923
+        },
+        "bandwidth_3dB_Hz": {
+          "simulation_minus_first_order": 0.00030959734260704863,
+          "relative_error_percent": 0.0002917886211317722
+        },
+        "steady_transient_raw_vs_first_order_RMS_mV": 0.30912718973727404,
+        "steady_transient_static_calibrated_vs_first_order_RMS_mV": 0.0016305484032185492
+      }
+    },
+    "c5_rin_c0": {
+      "C8_pF": 5.0,
+      "Rin_parallel_parasitic_pF": 0.0,
+      "operating_point_output_offset_mV": 0.10878250973294755,
+      "low_frequency_gain_magnitude_V_per_V": 0.49988933331021596,
+      "bandwidth_3dB_Hz": 318.33510985239445,
+      "phase_45deg_frequency_Hz": 318.25763034997766,
+      "ac": [
+        {
+          "frequency_Hz": 5.0,
+          "phase_excluding_inversion_deg": -0.8999667670559135,
+          "phase_lag_deg": 0.8999667670559135,
+          "amplitude_ratio_to_measured_low_frequency_gain": 0.9998766721851917,
+          "amplitude_attenuation_dB": 0.0010712778492644745,
+          "amplitude_loss_percent": 0.012332781480828281,
+          "gain_magnitude_V_per_V": 0.4998276830510928,
+          "amplitude_ratio_to_ideal_0p5": 0.9996553661021856,
+          "first_order_phase_excluding_inversion_deg": -0.8999259889235837,
+          "first_order_amplitude_ratio": 0.9998766527705488,
+          "phase_error_deg": -4.077813232983285e-05,
+          "amplitude_ratio_relative_error_percent": 1.941703797747607e-06
+        },
+        {
+          "frequency_Hz": 50.0,
+          "phase_excluding_inversion_deg": -8.927478724775952,
+          "phase_lag_deg": 8.927478724775952,
+          "amplitude_ratio_to_measured_low_frequency_gain": 0.9878884604589779,
+          "amplitude_attenuation_dB": 0.10584175079281904,
+          "amplitude_loss_percent": 1.2111539541022065,
+          "gain_magnitude_V_per_V": 0.4938349038836941,
+          "amplitude_ratio_to_ideal_0p5": 0.9876698077673882,
+          "first_order_phase_excluding_inversion_deg": -8.927054868959932,
+          "first_order_amplitude_ratio": 0.9878867019201812,
+          "phase_error_deg": -0.0004238558160203354,
+          "amplitude_ratio_relative_error_percent": 0.00017801016991558782
+        },
+        {
+          "frequency_Hz": 100.0,
+          "phase_excluding_inversion_deg": -17.441471559417238,
+          "phase_lag_deg": 17.441471559417238,
+          "amplitude_ratio_to_measured_low_frequency_gain": 0.954035197414073,
+          "amplitude_attenuation_dB": 0.4087120497183034,
+          "amplitude_loss_percent": 4.5964802585926945,
+          "gain_magnitude_V_per_V": 0.4769120187898012,
+          "amplitude_ratio_to_ideal_0p5": 0.9538240375796024,
+          "first_order_phase_excluding_inversion_deg": -17.44059449051187,
+          "first_order_amplitude_ratio": 0.9540282163784651,
+          "phase_error_deg": -0.0008770689053676506,
+          "amplitude_ratio_relative_error_percent": 0.0007317430960718241
+        }
+      ],
+      "transient": {
+        "ramp_dynamic_lag_ms": 0.5000207156601836,
+        "ramp_dynamic_lag_each_cycle_ms": [
+          0.5000207156563947,
+          0.5000207156639724
+        ],
+        "ramp_raw_horizontal_shift_vs_ideal_ms": 0.5352225482182711,
+        "ramp_fitted_output_slope_V_per_s": -8.252300150475847,
+        "pre_reset_output_V": -1.6453996963923054,
+        "negative_peak_delay_from_reset_start_ms": 0.0002288340207878825,
+        "negative_peak_output_V": -1.6454003565763555,
+        "post_reset_valley_abs_output_time_ms": 2.946414491703464,
+        "post_reset_valley_residual_output_mV": -24.205369690571292,
+        "post_reset_valley_abs_output_mV": 24.205369690571292,
+        "return_to_1pct_full_scale_error_band_ms": 2.139105302670641,
+        "return_to_1pct_from_reset_start_ms": 2.23910530267063,
+        "steady_cycle_2_vs_3_max_difference_uV": 3.6394186035959564
+      },
+      "first_order_analytic": {
+        "ramp_dynamic_lag_ms": 0.5,
+        "ramp_dynamic_lag_each_cycle_ms": [
+          0.49999999999999906,
+          0.4999999999999984
+        ],
+        "ramp_raw_horizontal_shift_vs_ideal_ms": 0.5,
+        "ramp_fitted_output_slope_V_per_s": -8.25412706353176,
+        "pre_reset_output_V": -1.6458729364682352,
+        "negative_peak_delay_from_reset_start_ms": 0.0002500629077140104,
+        "negative_peak_output_V": -1.6458739684054637,
+        "post_reset_valley_abs_output_time_ms": 2.9465653155250093,
+        "post_reset_valley_residual_output_mV": -24.321324628922195,
+        "post_reset_valley_abs_output_mV": 24.321324628922195,
+        "return_to_1pct_full_scale_error_band_ms": 2.1420464130793966,
+        "return_to_1pct_from_reset_start_ms": 2.2420485363058296,
+        "steady_cycle_2_vs_3_max_difference_uV": 24.651383659257675,
+        "tau_ms": 0.5,
+        "input_resistor_zero_time_constant_ms": 0.0,
+        "bandwidth_3dB_Hz": 318.30988618379064,
+        "phase_45deg_frequency_Hz": 318.30988618379064,
+        "ideal_step_1pct_settling_ms": 2.302585092994046
+      },
+      "simulation_vs_first_order_errors": {
+        "ramp_dynamic_lag_ms": {
+          "simulation_minus_first_order": 2.0715660183578954e-05,
+          "relative_error_percent": 0.004143132036715791
+        },
+        "pre_reset_output_V": {
+          "simulation_minus_first_order": 0.00047324007592974837,
+          "relative_error_percent": -0.028753135521220052
+        },
+        "post_reset_valley_abs_output_time_ms": {
+          "simulation_minus_first_order": -0.0001508238215452984,
+          "relative_error_percent": -0.005118631538580942
+        },
+        "post_reset_valley_residual_output_mV": {
+          "simulation_minus_first_order": 0.11595493835090309,
+          "relative_error_percent": -0.4767624301721285
+        },
+        "return_to_1pct_full_scale_error_band_ms": {
+          "simulation_minus_first_order": -0.002941110408755776,
+          "relative_error_percent": -0.1373037666596466
+        },
+        "bandwidth_3dB_Hz": {
+          "simulation_minus_first_order": 0.02522366860381453,
+          "relative_error_percent": 0.007924249198243416
+        },
+        "steady_transient_raw_vs_first_order_RMS_mV": 0.3096056241144492,
+        "steady_transient_static_calibrated_vs_first_order_RMS_mV": 0.005306273656477679
+      }
+    },
+    "c15_rin_c0p5": {
+      "C8_pF": 15.0,
+      "Rin_parallel_parasitic_pF": 0.5,
+      "operating_point_output_offset_mV": 0.10878250973294755,
+      "low_frequency_gain_magnitude_V_per_V": 0.4998893313465881,
+      "bandwidth_3dB_Hz": 106.57862394846556,
+      "phase_45deg_frequency_Hz": 124.03402266439197,
+      "ac": [
+        {
+          "frequency_Hz": 5.0,
+          "phase_excluding_inversion_deg": -2.5180511403277066,
+          "phase_lag_deg": 2.5180511403277066,
+          "amplitude_ratio_to_measured_low_frequency_gain": 0.998896446691201,
+          "amplitude_attenuation_dB": 0.009590635112356133,
+          "amplitude_loss_percent": 0.11035533087989657,
+          "gain_magnitude_V_per_V": 0.49933767682094726,
+          "amplitude_ratio_to_ideal_0p5": 0.9986753536418945,
+          "first_order_phase_excluding_inversion_deg": -2.518004655985956,
+          "first_order_amplitude_ratio": 0.9988964446599793,
+          "phase_error_deg": -4.6484341750474556e-05,
+          "amplitude_ratio_relative_error_percent": 2.033465840156623e-07
+        },
+        {
+          "frequency_Hz": 50.0,
+          "phase_excluding_inversion_deg": -23.432675420972686,
+          "phase_lag_deg": 23.432675420972686,
+          "amplitude_ratio_to_measured_low_frequency_gain": 0.9050382234172256,
+          "amplitude_attenuation_dB": 0.8666615679704417,
+          "amplitude_loss_percent": 9.496177658277439,
+          "gain_magnitude_V_per_V": 0.4524189523471409,
+          "amplitude_ratio_to_ideal_0p5": 0.9048379046942818,
+          "first_order_phase_excluding_inversion_deg": -23.43222902670619,
+          "first_order_amplitude_ratio": 0.9050380986493602,
+          "phase_error_deg": -0.00044639426649695224,
+          "amplitude_ratio_relative_error_percent": 1.3785924091180846e-05
+        },
+        {
+          "frequency_Hz": 100.0,
+          "phase_excluding_inversion_deg": -39.70942930743049,
+          "phase_lag_deg": 39.70942930743049,
+          "amplitude_ratio_to_measured_low_frequency_gain": 0.7291644825896784,
+          "amplitude_attenuation_dB": 2.7434898774389307,
+          "amplitude_loss_percent": 27.083551741032164,
+          "gain_magnitude_V_per_V": 0.3645015456434352,
+          "amplitude_ratio_to_ideal_0p5": 0.7290030912868704,
+          "first_order_phase_excluding_inversion_deg": -39.70853352730249,
+          "first_order_amplitude_ratio": 0.7291622443186829,
+          "phase_error_deg": -0.0008957801279976252,
+          "amplitude_ratio_relative_error_percent": 0.00030696474109248584
+        }
+      ],
+      "transient": {
+        "ramp_dynamic_lag_ms": 1.400019921113872,
+        "ramp_dynamic_lag_each_cycle_ms": [
+          1.400019921117258,
+          1.4000199211104858
+        ],
+        "ramp_raw_horizontal_shift_vs_ideal_ms": 1.4350229410335456,
+        "ramp_fitted_output_slope_V_per_s": -8.252300150569365,
+        "pre_reset_output_V": -1.637972629612787,
+        "negative_peak_delay_from_reset_start_ms": 2.3521892211775253e-06,
+        "negative_peak_output_V": -1.6379726657128295,
+        "post_reset_valley_abs_output_time_ms": 7.186058023543939,
+        "post_reset_valley_residual_output_mV": -60.017690285220986,
+        "post_reset_valley_abs_output_mV": 60.017690285220986,
+        "return_to_1pct_full_scale_error_band_ms": 5.952442948702563,
+        "return_to_1pct_from_reset_start_ms": 6.052442948702552,
+        "steady_cycle_2_vs_3_max_difference_uV": 0.09271237755292816
+      },
+      "first_order_analytic": {
+        "ramp_dynamic_lag_ms": 1.4,
+        "ramp_dynamic_lag_each_cycle_ms": [
+          1.3999999999999917,
+          1.3999999999999906
+        ],
+        "ramp_raw_horizontal_shift_vs_ideal_ms": 1.4,
+        "ramp_fitted_output_slope_V_per_s": -8.254127063531758,
+        "pre_reset_output_V": -1.6384442221110547,
+        "negative_peak_delay_from_reset_start_ms": 0.0,
+        "negative_peak_output_V": -1.6384442221110547,
+        "post_reset_valley_abs_output_time_ms": 7.186066848546023,
+        "post_reset_valley_residual_output_mV": -60.14012155611655,
+        "post_reset_valley_abs_output_mV": 60.14012155611655,
+        "return_to_1pct_full_scale_error_band_ms": 5.959042604011126,
+        "return_to_1pct_from_reset_start_ms": 6.059043116750262,
+        "steady_cycle_2_vs_3_max_difference_uV": 7.760023314373754,
+        "tau_ms": 1.5,
+        "input_resistor_zero_time_constant_ms": 0.09999999999999999,
+        "bandwidth_3dB_Hz": 106.57803286769831,
+        "phase_45deg_frequency_Hz": 124.03985643172285,
+        "ideal_step_1pct_settling_ms": 6.907755278982138
+      },
+      "simulation_vs_first_order_errors": {
+        "ramp_dynamic_lag_ms": {
+          "simulation_minus_first_order": 1.992111387205675e-05,
+          "relative_error_percent": 0.0014229367051532549
+        },
+        "pre_reset_output_V": {
+          "simulation_minus_first_order": 0.00047159249826767,
+          "relative_error_percent": -0.028782944936633914
+        },
+        "post_reset_valley_abs_output_time_ms": {
+          "simulation_minus_first_order": -8.825002083767686e-06,
+          "relative_error_percent": -0.0001228071248138285
+        },
+        "post_reset_valley_residual_output_mV": {
+          "simulation_minus_first_order": 0.12243127089556083,
+          "relative_error_percent": -0.2035766934413652
+        },
+        "return_to_1pct_full_scale_error_band_ms": {
+          "simulation_minus_first_order": -0.0065996553085625465,
+          "relative_error_percent": -0.11075026220017659
+        },
+        "bandwidth_3dB_Hz": {
+          "simulation_minus_first_order": 0.0005910807672506735,
+          "relative_error_percent": 0.0005545990588773364
+        },
+        "steady_transient_raw_vs_first_order_RMS_mV": 0.30912018863613383,
+        "steady_transient_static_calibrated_vs_first_order_RMS_mV": 0.002070628463806903
+      },
+      "parasitic_feedthrough_comparison": {
+        "reference_case": "c15_rin_c0",
+        "extra_output_at_reset_end_mV": 105.58463621905179,
+        "peak_positive_difference_in_reset_plus_5ms_mV": 105.58463621905179,
+        "instantaneous_reset_capacitive_divider_estimate_mV": 110.0
+      }
+    }
+  },
+  "validation": {
+    "font_source": "/home/lhh/STM/sim_project/validation/phase3/fonts/NotoSansCJKsc-VF.ttf",
+    "warnings": [],
+    "missing_glyph_warnings": 0,
+    "PNG_pixels": [
+      4800,
+      3420
+    ],
+    "PNG_dpi": [
+      299.9994,
+      299.9994
+    ],
+    "all_simulation_vectors_finite": true,
+    "all_transients_reach_600ms": true,
+    "cycles_2_and_3_agree_within_uV": 5
+  },
+  "figure": "/home/lhh/STM/sim_project/figures/fig09_sawtooth_5Hz_15pF_vs_5pF.png"
+}

@@ -1,0 +1,103 @@
+{
+  "method_type": "analytical",
+  "feedback_pole_Hz": 11287.584616446478,
+  "connector_poles": [
+    {
+      "cap_nF": 0,
+      "pole_from_220ohm_Hz": null
+    },
+    {
+      "cap_nF": 1,
+      "pole_from_220ohm_Hz": 723431.5595086152
+    },
+    {
+      "cap_nF": 5,
+      "pole_from_220ohm_Hz": 144686.311901723
+    },
+    {
+      "cap_nF": 10,
+      "pole_from_220ohm_Hz": 72343.1559508615
+    },
+    {
+      "cap_nF": 33,
+      "pole_from_220ohm_Hz": 21922.168469958033
+    },
+    {
+      "cap_nF": 100,
+      "pole_from_220ohm_Hz": 7234.315595086151
+    }
+  ],
+  "dc_transfer_V_per_V": [
+    [
+      1,
+      0,
+      -1,
+      0
+    ],
+    [
+      -1,
+      0,
+      -1,
+      0
+    ],
+    [
+      0,
+      1,
+      -1,
+      0
+    ],
+    [
+      0,
+      -1,
+      -1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      -1
+    ]
+  ],
+  "headroom_rule": "for both X electrodes |X|+|Z| ≤ Vsat, for Y use |Y|+|Z|",
+  "no_load_nominal_cap_example_V": 13,
+  "max_abs_axis_command_at_z_10V_using_13V_reference_V": 3,
+  "max_abs_axis_command_at_z_10p5V_using_13V_reference_V": 2.5,
+  "square_fraction_inside_diamond": {
+    "10": 0.755,
+    "10.5": 0.7097505668934241
+  },
+  "conversion": "i_bias(f)=dI/dV × v_BIAS(f), absolute coupling unverified, scenario conductance only",
+  "bias_noise_coupling_from_simulated_noise": [
+    {
+      "hypothetical_junction_dIdV_S": 1e-09,
+      "current_rms_A_by_BW_Hz": {
+        "100": 1.3247034322980463e-16,
+        "1000": 3.8236058532614967e-16,
+        "10000": 1.0916219149004675e-15,
+        "100000": 1.8559809054603754e-15,
+        "1000000": 3.9327116415818346e-15
+      }
+    },
+    {
+      "hypothetical_junction_dIdV_S": 1e-08,
+      "current_rms_A_by_BW_Hz": {
+        "100": 1.324703432298046e-15,
+        "1000": 3.823605853261497e-15,
+        "10000": 1.0916219149004674e-14,
+        "100000": 1.855980905460375e-14,
+        "1000000": 3.932711641581834e-14
+      }
+    },
+    {
+      "hypothetical_junction_dIdV_S": 1e-07,
+      "current_rms_A_by_BW_Hz": {
+        "100": 1.3247034322980461e-14,
+        "1000": 3.8236058532614964e-14,
+        "10000": 1.0916219149004673e-13,
+        "100000": 1.855980905460375e-13,
+        "1000000": 3.932711641581834e-13
+      }
+    }
+  ]
+}

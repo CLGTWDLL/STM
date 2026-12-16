@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+
+# 仿真运行产生的临时缓存、大体积原始向量与自动生成网表
+simulation/netlists/
+simulation/data/phase2/*.csv
+simulation/data/phase3/*.csv
+simulation/data/r33_vs_r22/*.csv
+simulation/validation/*
+!simulation/validation/model_noise.png

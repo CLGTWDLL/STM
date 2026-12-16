@@ -1,0 +1,670 @@
+{
+  "method": "Actual ngspice-41 transient / existing TI OPA627 macro-model; explicit parasitic fixture",
+  "python": "/home/lhh/miniconda3/envs/stm_sim/bin/python",
+  "ngspice": "/home/lhh/miniconda3/envs/stm_sim/bin/ngspice",
+  "model": {
+    "path": "/home/lhh/STM/sim_project/models/ngspice/OPA627.LIB",
+    "sha256": "6dab048412f11179693f3b636426072c45f80f0939c2b457b24da660e362102d",
+    "limitation": "Generic 2022 OPA627 model with existing compatibility adaptation, not AU unit-specific fitting"
+  },
+  "model_scope": "All requested parasitic categories included, not an identified complete physical device model",
+  "parameters": [
+    {
+      "ref": "R3",
+      "value": 100000000.0,
+      "unit": "ohm",
+      "nodes": "INPUT OUT",
+      "basis_category": "原电路标称",
+      "physical_basis": "项目 circuit_truth.json：Ohmite HVC0603T1006FET；按标称，不拟合公差。",
+      "waveform_effect": "约 −0.5 倍低频增益。"
+    },
+    {
+      "ref": "R2",
+      "value": 220,
+      "unit": "ohm",
+      "nodes": "OUT pa_link",
+      "basis_category": "原电路标称",
+      "physical_basis": "原板输出隔离电阻，反馈取自 R2 之前。",
+      "waveform_effect": "隔离输出电缆及示波器电容。"
+    },
+    {
+      "ref": "Cf_par",
+      "value": 3e-13,
+      "unit": "F",
+      "nodes": "INPUT OUT",
+      "basis_category": "标准物理估计（非器件保证值）",
+      "physical_basis": "0603 电阻端电极、焊盘、走线和 C8 空焊盘的合计有效跨反馈电容；0.3 pF 为布局估计，不能声称裸 0603 固有电容都为此值。",
+      "waveform_effect": "Rf×Cf≈30 µs；控制回扫响应与高频稳定性。"
+    },
+    {
+      "ref": "R_leak_fb",
+      "value": 20000000000.0,
+      "unit": "ohm",
+      "nodes": "INPUT OUT",
+      "basis_category": "按实测平台条件设定的量级（未实测）",
+      "physical_basis": "未屏蔽裸板残留物的保守情景；20 GΩ 位于用户指定的 10–50 GΩ 范围，并非绝缘测试结果。",
+      "waveform_effect": "Rf 有效值降至约 99.50 MΩ，使斜坡幅度略减。"
+    },
+    {
+      "ref": "R_leak_gnd",
+      "value": 50000000000.0,
+      "unit": "ohm",
+      "nodes": "INPUT bg",
+      "basis_category": "按实测平台条件设定的量级（未实测）",
+      "physical_basis": "板面高阻节点到本地地的表面绝缘路径；虚地端压差很小。",
+      "waveform_effect": "对 DC 极小，不应按 15 V/50 GΩ 误算此支路。"
+    },
+    {
+      "ref": "R_leak_p",
+      "value": 5000000000000.0,
+      "unit": "ohm",
+      "nodes": "INPUT p15",
+      "basis_category": "按实测平台条件设定的量级（未实测）",
+      "physical_basis": "电源轨通常比相邻反馈焊盘远，采用数 TΩ 微弱漏电；+15 V 约 +3 pA、−15 V 约 −2.5 pA，净约 +0.5 pA。",
+      "waveform_effect": "净漏电仅约 −0.05 mV 输出偏置，不用它拟合数十 mV 偏差。"
+    },
+    {
+      "ref": "R_leak_n",
+      "value": 6000000000000.0,
+      "unit": "ohm",
+      "nodes": "INPUT n15",
+      "basis_category": "按实测平台条件设定的量级（未实测）",
+      "physical_basis": "电源轨通常比相邻反馈焊盘远，采用数 TΩ 微弱漏电；+15 V 约 +3 pA、−15 V 约 −2.5 pA，净约 +0.5 pA。",
+      "waveform_effect": "净漏电仅约 −0.05 mV 输出偏置，不用它拟合数十 mV 偏差。"
+    },
+    {
+      "ref": "Cpar",
+      "value": 1.2e-11,
+      "unit": "F",
+      "nodes": "INPUT bg",
+      "basis_category": "标准物理估计（非器件保证值）",
+      "physical_basis": "PCB 焊盘、U3 触点及短引线合计 10–15 pF 内取 12 pF；不含另列的杜邦线电容，也不重复加入宏模型内部输入电容。",
+      "waveform_effect": "提高噪声增益，影响稳定性；不直接制造 50 Hz 干扰。"
+    },
+    {
+      "ref": "R_in",
+      "value": 200000000.0,
+      "unit": "ohm",
+      "nodes": "vin in_remote",
+      "basis_category": "外部测试电阻标称",
+      "physical_basis": "按标称 200 MΩ；安装位置假设为发生器侧、长高阻输入线之前。",
+      "waveform_effect": "与 R3 决定 −0.5 倍增益。"
+    },
+    {
+      "ref": "Cp_in",
+      "value": 2.75e-13,
+      "unit": "F",
+      "nodes": "vin in_remote",
+      "basis_category": "标准物理估计（非器件保证值）",
+      "physical_basis": "插件高阻电阻体、端帽与安装引线之间的有效并联电容；在用户给定 0.25–0.30 pF 区间取中值。具体型号未知，非手册典型值。",
+      "waveform_effect": "100 µs 快速回扫产生电容前馈与正尖峰。"
+    },
+    {
+      "ref": "R_sig",
+      "value": 0.4,
+      "unit": "ohm",
+      "nodes": "in_remote sig_mid",
+      "basis_category": "按实测平台条件设定的量级（未实测）",
+      "physical_basis": "假设约 20 cm 杜邦跳线，细铜线电阻约数十 mΩ，叠加 DSUB、杜邦端子及接触电阻后按总计 0.4 Ω；不是杜邦线统一规格。",
+      "waveform_effect": "有限信号/电源/地回流压降。"
+    },
+    {
+      "ref": "L_sig",
+      "value": 2e-07,
+      "unit": "H",
+      "nodes": "sig_mid INPUT",
+      "basis_category": "标准物理估计（非器件保证值）",
+      "physical_basis": "20 cm、线半径约 0.15 mm，直导线部分电感 L≈μ0l/(2π)[ln(2l/r)−1]≈0.28 µH；邻近回线降低有效值，取 0.2 µH，未测互感。",
+      "waveform_effect": "作用集中在快速边沿；50 Hz 电抗仅约 63 µΩ。"
+    },
+    {
+      "ref": "R_out",
+      "value": 0.4,
+      "unit": "ohm",
+      "nodes": "pa_link out_mid",
+      "basis_category": "按实测平台条件设定的量级（未实测）",
+      "physical_basis": "假设约 20 cm 杜邦跳线，细铜线电阻约数十 mΩ，叠加 DSUB、杜邦端子及接触电阻后按总计 0.4 Ω；不是杜邦线统一规格。",
+      "waveform_effect": "有限信号/电源/地回流压降。"
+    },
+    {
+      "ref": "L_out",
+      "value": 2e-07,
+      "unit": "H",
+      "nodes": "out_mid scope",
+      "basis_category": "标准物理估计（非器件保证值）",
+      "physical_basis": "20 cm、线半径约 0.15 mm，直导线部分电感 L≈μ0l/(2π)[ln(2l/r)−1]≈0.28 µH；邻近回线降低有效值，取 0.2 µH，未测互感。",
+      "waveform_effect": "作用集中在快速边沿；50 Hz 电抗仅约 63 µΩ。"
+    },
+    {
+      "ref": "R_gnd",
+      "value": 0.4,
+      "unit": "ohm",
+      "nodes": "bg gnd_mid",
+      "basis_category": "按实测平台条件设定的量级（未实测）",
+      "physical_basis": "假设约 20 cm 杜邦跳线，细铜线电阻约数十 mΩ，叠加 DSUB、杜邦端子及接触电阻后按总计 0.4 Ω；不是杜邦线统一规格。",
+      "waveform_effect": "有限信号/电源/地回流压降。"
+    },
+    {
+      "ref": "L_gnd",
+      "value": 2e-07,
+      "unit": "H",
+      "nodes": "gnd_mid 0",
+      "basis_category": "标准物理估计（非器件保证值）",
+      "physical_basis": "20 cm、线半径约 0.15 mm，直导线部分电感 L≈μ0l/(2π)[ln(2l/r)−1]≈0.28 µH；邻近回线降低有效值，取 0.2 µH，未测互感。",
+      "waveform_effect": "作用集中在快速边沿；50 Hz 电抗仅约 63 µΩ。"
+    },
+    {
+      "ref": "R_pwr_p",
+      "value": 0.4,
+      "unit": "ohm",
+      "nodes": "supply_p pwr_p_mid",
+      "basis_category": "按实测平台条件设定的量级（未实测）",
+      "physical_basis": "假设约 20 cm 杜邦跳线，细铜线电阻约数十 mΩ，叠加 DSUB、杜邦端子及接触电阻后按总计 0.4 Ω；不是杜邦线统一规格。",
+      "waveform_effect": "有限信号/电源/地回流压降。"
+    },
+    {
+      "ref": "L_pwr_p",
+      "value": 2e-07,
+      "unit": "H",
+      "nodes": "pwr_p_mid p15",
+      "basis_category": "标准物理估计（非器件保证值）",
+      "physical_basis": "20 cm、线半径约 0.15 mm，直导线部分电感 L≈μ0l/(2π)[ln(2l/r)−1]≈0.28 µH；邻近回线降低有效值，取 0.2 µH，未测互感。",
+      "waveform_effect": "作用集中在快速边沿；50 Hz 电抗仅约 63 µΩ。"
+    },
+    {
+      "ref": "R_pwr_n",
+      "value": 0.4,
+      "unit": "ohm",
+      "nodes": "supply_n pwr_n_mid",
+      "basis_category": "按实测平台条件设定的量级（未实测）",
+      "physical_basis": "假设约 20 cm 杜邦跳线，细铜线电阻约数十 mΩ，叠加 DSUB、杜邦端子及接触电阻后按总计 0.4 Ω；不是杜邦线统一规格。",
+      "waveform_effect": "有限信号/电源/地回流压降。"
+    },
+    {
+      "ref": "L_pwr_n",
+      "value": 2e-07,
+      "unit": "H",
+      "nodes": "pwr_n_mid n15",
+      "basis_category": "标准物理估计（非器件保证值）",
+      "physical_basis": "20 cm、线半径约 0.15 mm，直导线部分电感 L≈μ0l/(2π)[ln(2l/r)−1]≈0.28 µH；邻近回线降低有效值，取 0.2 µH，未测互感。",
+      "waveform_effect": "作用集中在快速边沿；50 Hz 电抗仅约 63 µΩ。"
+    },
+    {
+      "ref": "C_sig_remote",
+      "value": 1.5e-11,
+      "unit": "F",
+      "nodes": "in_remote 0",
+      "basis_category": "按实测平台条件设定的量级（未实测）",
+      "physical_basis": "信号及输出各用 π 型两端 15 pF，总计 30 pF；涵盖 DSUB、端子及线对回线/环境耦合。电源线各 30 pF、地线对仪器地 30 pF；几何未知，不做电磁提取。",
+      "waveform_effect": "输入电容负载或输出容性负载；避免把同一线间电容重复计算为对地电容。"
+    },
+    {
+      "ref": "C_sig_board",
+      "value": 1.5e-11,
+      "unit": "F",
+      "nodes": "INPUT bg",
+      "basis_category": "按实测平台条件设定的量级（未实测）",
+      "physical_basis": "信号及输出各用 π 型两端 15 pF，总计 30 pF；涵盖 DSUB、端子及线对回线/环境耦合。电源线各 30 pF、地线对仪器地 30 pF；几何未知，不做电磁提取。",
+      "waveform_effect": "输入电容负载或输出容性负载；避免把同一线间电容重复计算为对地电容。"
+    },
+    {
+      "ref": "C_out_remote",
+      "value": 1.5e-11,
+      "unit": "F",
+      "nodes": "scope 0",
+      "basis_category": "按实测平台条件设定的量级（未实测）",
+      "physical_basis": "信号及输出各用 π 型两端 15 pF，总计 30 pF；涵盖 DSUB、端子及线对回线/环境耦合。电源线各 30 pF、地线对仪器地 30 pF；几何未知，不做电磁提取。",
+      "waveform_effect": "输入电容负载或输出容性负载；避免把同一线间电容重复计算为对地电容。"
+    },
+    {
+      "ref": "C_out_board",
+      "value": 1.5e-11,
+      "unit": "F",
+      "nodes": "pa_link bg",
+      "basis_category": "按实测平台条件设定的量级（未实测）",
+      "physical_basis": "信号及输出各用 π 型两端 15 pF，总计 30 pF；涵盖 DSUB、端子及线对回线/环境耦合。电源线各 30 pF、地线对仪器地 30 pF；几何未知，不做电磁提取。",
+      "waveform_effect": "输入电容负载或输出容性负载；避免把同一线间电容重复计算为对地电容。"
+    },
+    {
+      "ref": "C_gnd_env",
+      "value": 3e-11,
+      "unit": "F",
+      "nodes": "gnd_mid 0",
+      "basis_category": "按实测平台条件设定的量级（未实测）",
+      "physical_basis": "信号及输出各用 π 型两端 15 pF，总计 30 pF；涵盖 DSUB、端子及线对回线/环境耦合。电源线各 30 pF、地线对仪器地 30 pF；几何未知，不做电磁提取。",
+      "waveform_effect": "输入电容负载或输出容性负载；避免把同一线间电容重复计算为对地电容。"
+    },
+    {
+      "ref": "C_pwr_p",
+      "value": 3e-11,
+      "unit": "F",
+      "nodes": "p15 bg",
+      "basis_category": "按实测平台条件设定的量级（未实测）",
+      "physical_basis": "信号及输出各用 π 型两端 15 pF，总计 30 pF；涵盖 DSUB、端子及线对回线/环境耦合。电源线各 30 pF、地线对仪器地 30 pF；几何未知，不做电磁提取。",
+      "waveform_effect": "输入电容负载或输出容性负载；避免把同一线间电容重复计算为对地电容。"
+    },
+    {
+      "ref": "C_pwr_n",
+      "value": 3e-11,
+      "unit": "F",
+      "nodes": "n15 bg",
+      "basis_category": "按实测平台条件设定的量级（未实测）",
+      "physical_basis": "信号及输出各用 π 型两端 15 pF，总计 30 pF；涵盖 DSUB、端子及线对回线/环境耦合。电源线各 30 pF、地线对仪器地 30 pF；几何未知，不做电磁提取。",
+      "waveform_effect": "输入电容负载或输出容性负载；避免把同一线间电容重复计算为对地电容。"
+    },
+    {
+      "ref": "Cpickup",
+      "value": 9e-15,
+      "unit": "F",
+      "nodes": "field INPUT",
+      "basis_category": "按实测平台条件设定的量级（未实测）",
+      "physical_basis": "220 Vrms/50 Hz 等效空间场源至裸露节点的有效耦合，取用户指定 0.007–0.010 pF 中的 0.009 pF。C≈ε0A/d，例如 A≈1 cm²、d≈10 cm 得 0.0089 pF；此式仅量级校验，不代表实际均匀平板几何。",
+      "waveform_effect": "约 0.88 nA 峰值工频位移电流，产生约 0.175 Vpp 基波纹波。"
+    },
+    {
+      "ref": "Vfield50",
+      "value": 220,
+      "unit": "Vrms",
+      "nodes": "field50 0",
+      "basis_category": "按实测平台条件设定的量级（未实测）",
+      "physical_basis": "主等效场源，峰值 220√2 V，50 Hz，相位 0°。 三个独立正弦电压源串联后仅经同一 Cpickup 耦合；不是 Python 叠加。谐波和相位是假设，未从照片识别。",
+      "waveform_effect": "50/100/150 Hz 连续波浪；谐波电流比为 1:0.20:0.15。"
+    },
+    {
+      "ref": "Vfield100",
+      "value": 22,
+      "unit": "Vrms",
+      "nodes": "field100 field50",
+      "basis_category": "按实测平台条件设定的量级（未实测）",
+      "physical_basis": "100 Hz 等效局部场分量，主场电压的 10%，相位 0°。 三个独立正弦电压源串联后仅经同一 Cpickup 耦合；不是 Python 叠加。谐波和相位是假设，未从照片识别。",
+      "waveform_effect": "50/100/150 Hz 连续波浪；谐波电流比为 1:0.20:0.15。"
+    },
+    {
+      "ref": "Vfield150",
+      "value": 11,
+      "unit": "Vrms",
+      "nodes": "field field100",
+      "basis_category": "按实测平台条件设定的量级（未实测）",
+      "physical_basis": "150 Hz 等效局部场分量，主场电压的 5%，相位 0°。 三个独立正弦电压源串联后仅经同一 Cpickup 耦合；不是 Python 叠加。谐波和相位是假设，未从照片识别。",
+      "waveform_effect": "50/100/150 Hz 连续波浪；谐波电流比为 1:0.20:0.15。"
+    },
+    {
+      "ref": "Rscope",
+      "value": 1000000.0,
+      "unit": "ohm",
+      "nodes": "scope 0",
+      "basis_category": "端口标称",
+      "physical_basis": "采用直连/1× 测量情景：仪器端口 1 MΩ // 13 pF，外接约 1 m 测量同轴另加 100 pF；照片未给出探头倍率。不是 10× 探头模型。",
+      "waveform_effect": "R2 后加载；测量参考地为仪器 0 节点。"
+    },
+    {
+      "ref": "Cscope",
+      "value": 1.3e-11,
+      "unit": "F",
+      "nodes": "scope 0",
+      "basis_category": "端口标称",
+      "physical_basis": "采用直连/1× 测量情景：仪器端口 1 MΩ // 13 pF，外接约 1 m 测量同轴另加 100 pF；照片未给出探头倍率。不是 10× 探头模型。",
+      "waveform_effect": "R2 后加载；测量参考地为仪器 0 节点。"
+    },
+    {
+      "ref": "Cprobe",
+      "value": 1e-10,
+      "unit": "F",
+      "nodes": "scope 0",
+      "basis_category": "按实测平台条件设定的量级（未实测）",
+      "physical_basis": "采用直连/1× 测量情景：仪器端口 1 MΩ // 13 pF，外接约 1 m 测量同轴另加 100 pF；照片未给出探头倍率。不是 10× 探头模型。",
+      "waveform_effect": "R2 后加载；测量参考地为仪器 0 节点。"
+    },
+    {
+      "ref": "C1",
+      "value": 1e-07,
+      "unit": "F",
+      "nodes": "C1_cap bg",
+      "basis_category": "原电路标称",
+      "physical_basis": "circuit_truth.json：100nF，保留 C1–C6 原有电容和电源/本地地连接。",
+      "waveform_effect": "本地去耦，瞬态回流经本地地与杜邦地线。"
+    },
+    {
+      "ref": "RESR_C1",
+      "value": 0.04,
+      "unit": "ohm",
+      "nodes": "p15 C1_esr",
+      "basis_category": "标准物理估计（非器件保证值）",
+      "physical_basis": "MLCC 的 ESR 量级估计；22 µF 未额外施加未知 DC 降额。",
+      "waveform_effect": "去耦非理想损耗。"
+    },
+    {
+      "ref": "LESL_C1",
+      "value": 8e-10,
+      "unit": "H",
+      "nodes": "C1_esr C1_cap",
+      "basis_category": "标准物理估计（非器件保证值）",
+      "physical_basis": "0603/0805 本体与短焊盘环路约 1 nH 的量级。",
+      "waveform_effect": "去耦高频串联电感。"
+    },
+    {
+      "ref": "C2",
+      "value": 2.2e-05,
+      "unit": "F",
+      "nodes": "C2_cap bg",
+      "basis_category": "原电路标称",
+      "physical_basis": "circuit_truth.json：22uF，保留 C1–C6 原有电容和电源/本地地连接。",
+      "waveform_effect": "本地去耦，瞬态回流经本地地与杜邦地线。"
+    },
+    {
+      "ref": "RESR_C2",
+      "value": 0.05,
+      "unit": "ohm",
+      "nodes": "p15 C2_esr",
+      "basis_category": "标准物理估计（非器件保证值）",
+      "physical_basis": "MLCC 的 ESR 量级估计；22 µF 未额外施加未知 DC 降额。",
+      "waveform_effect": "去耦非理想损耗。"
+    },
+    {
+      "ref": "LESL_C2",
+      "value": 1e-09,
+      "unit": "H",
+      "nodes": "C2_esr C2_cap",
+      "basis_category": "标准物理估计（非器件保证值）",
+      "physical_basis": "0603/0805 本体与短焊盘环路约 1 nH 的量级。",
+      "waveform_effect": "去耦高频串联电感。"
+    },
+    {
+      "ref": "C3",
+      "value": 1e-07,
+      "unit": "F",
+      "nodes": "C3_cap bg",
+      "basis_category": "原电路标称",
+      "physical_basis": "circuit_truth.json：100nF，保留 C1–C6 原有电容和电源/本地地连接。",
+      "waveform_effect": "本地去耦，瞬态回流经本地地与杜邦地线。"
+    },
+    {
+      "ref": "RESR_C3",
+      "value": 0.04,
+      "unit": "ohm",
+      "nodes": "p15 C3_esr",
+      "basis_category": "标准物理估计（非器件保证值）",
+      "physical_basis": "MLCC 的 ESR 量级估计；22 µF 未额外施加未知 DC 降额。",
+      "waveform_effect": "去耦非理想损耗。"
+    },
+    {
+      "ref": "LESL_C3",
+      "value": 8e-10,
+      "unit": "H",
+      "nodes": "C3_esr C3_cap",
+      "basis_category": "标准物理估计（非器件保证值）",
+      "physical_basis": "0603/0805 本体与短焊盘环路约 1 nH 的量级。",
+      "waveform_effect": "去耦高频串联电感。"
+    },
+    {
+      "ref": "C4",
+      "value": 1e-07,
+      "unit": "F",
+      "nodes": "C4_cap bg",
+      "basis_category": "原电路标称",
+      "physical_basis": "circuit_truth.json：100nF，保留 C1–C6 原有电容和电源/本地地连接。",
+      "waveform_effect": "本地去耦，瞬态回流经本地地与杜邦地线。"
+    },
+    {
+      "ref": "RESR_C4",
+      "value": 0.04,
+      "unit": "ohm",
+      "nodes": "n15 C4_esr",
+      "basis_category": "标准物理估计（非器件保证值）",
+      "physical_basis": "MLCC 的 ESR 量级估计；22 µF 未额外施加未知 DC 降额。",
+      "waveform_effect": "去耦非理想损耗。"
+    },
+    {
+      "ref": "LESL_C4",
+      "value": 8e-10,
+      "unit": "H",
+      "nodes": "C4_esr C4_cap",
+      "basis_category": "标准物理估计（非器件保证值）",
+      "physical_basis": "0603/0805 本体与短焊盘环路约 1 nH 的量级。",
+      "waveform_effect": "去耦高频串联电感。"
+    },
+    {
+      "ref": "C5",
+      "value": 2.2e-05,
+      "unit": "F",
+      "nodes": "C5_cap bg",
+      "basis_category": "原电路标称",
+      "physical_basis": "circuit_truth.json：22uF，保留 C1–C6 原有电容和电源/本地地连接。",
+      "waveform_effect": "本地去耦，瞬态回流经本地地与杜邦地线。"
+    },
+    {
+      "ref": "RESR_C5",
+      "value": 0.05,
+      "unit": "ohm",
+      "nodes": "n15 C5_esr",
+      "basis_category": "标准物理估计（非器件保证值）",
+      "physical_basis": "MLCC 的 ESR 量级估计；22 µF 未额外施加未知 DC 降额。",
+      "waveform_effect": "去耦非理想损耗。"
+    },
+    {
+      "ref": "LESL_C5",
+      "value": 1e-09,
+      "unit": "H",
+      "nodes": "C5_esr C5_cap",
+      "basis_category": "标准物理估计（非器件保证值）",
+      "physical_basis": "0603/0805 本体与短焊盘环路约 1 nH 的量级。",
+      "waveform_effect": "去耦高频串联电感。"
+    },
+    {
+      "ref": "C6",
+      "value": 1e-07,
+      "unit": "F",
+      "nodes": "C6_cap bg",
+      "basis_category": "原电路标称",
+      "physical_basis": "circuit_truth.json：100nF，保留 C1–C6 原有电容和电源/本地地连接。",
+      "waveform_effect": "本地去耦，瞬态回流经本地地与杜邦地线。"
+    },
+    {
+      "ref": "RESR_C6",
+      "value": 0.04,
+      "unit": "ohm",
+      "nodes": "n15 C6_esr",
+      "basis_category": "标准物理估计（非器件保证值）",
+      "physical_basis": "MLCC 的 ESR 量级估计；22 µF 未额外施加未知 DC 降额。",
+      "waveform_effect": "去耦非理想损耗。"
+    },
+    {
+      "ref": "LESL_C6",
+      "value": 8e-10,
+      "unit": "H",
+      "nodes": "C6_esr C6_cap",
+      "basis_category": "标准物理估计（非器件保证值）",
+      "physical_basis": "0603/0805 本体与短焊盘环路约 1 nH 的量级。",
+      "waveform_effect": "去耦高频串联电感。"
+    }
+  ],
+  "stimulus": {
+    "frequency_Hz": 5,
+    "minimum_V": 0,
+    "maximum_V": 3.3,
+    "rise_s": 0.19990000000000002,
+    "reset_s": 0.0001,
+    "transient_s": [
+      0,
+      0.6
+    ],
+    "steady_window_s": [
+      0.2,
+      0.6
+    ],
+    "plot_window_ms": [
+      0,
+      400
+    ]
+  },
+  "simulation_metrics": {
+    "Max_V": 0.29210362269416834,
+    "Min_V": -1.7594756984326696,
+    "Vpp_V": 2.051579321126838,
+    "Base_V": -1.6415743164965795,
+    "Avg_V": -0.8206547233726152,
+    "Vrms_V": 0.9497799142844557,
+    "ramp_slope_V_per_s": -8.2112406537847,
+    "ramp_end_minus_start_V": -1.6414270066915615,
+    "ripple_50Hz_Vpp": 0.17501728105715028,
+    "ripple_harmonics_Vpp": {
+      "50": 0.17501728105715028,
+      "100": 0.034999404631398695,
+      "150": 0.02624449557955068
+    },
+    "combined_field_delta_Vpp": 0.20126179182549753,
+    "tone_fit_residual_rms_V": 4.616871080333972e-08,
+    "ripple_method": "Subtract independent field-off ngspice transient; LS fit sin/cos at 50/100/150 Hz on ramp interiors. Used for metrics only; plot uses unmodified main vectors.",
+    "Base_definition": "Proxy only: field-off central ramp line extrapolated to 199.9 ms; not RIGOL Top/Base histogram algorithm, no flat base on sawtooth.",
+    "feedback_time_constant_us": 29.85074626865671,
+    "dc_output_with_rail_leak_V": 5.900943421554596e-05,
+    "dc_output_without_rail_leak_V": 0.00010850579438110895,
+    "dc_rail_leak_shift_mV": -0.04949636016556299,
+    "dc_INPUT_V": 3.9196782006195526e-05,
+    "dc_board_ground_V": -2.4946317999450645e-12,
+    "dc_supply_current_A": {
+      "positive": -0.0070238623561635904,
+      "negative": 0.00702386230078389
+    },
+    "ground_return_peak_to_peak_V": 8.641733792826639e-07,
+    "cycle_2_vs_3_max_difference_V": 3.8501154264736215e-07,
+    "edge_convergence": {
+      "origin_absolute_s": 0.398,
+      "steps_ns": [
+        50,
+        25
+      ],
+      "results": [
+        {
+          "Max_V": 0.29201717028837976,
+          "time_after_reset_us": 1.5154645936731048
+        },
+        {
+          "Max_V": 0.2920146877978523,
+          "time_after_reset_us": 1.5032644051977442
+        }
+      ],
+      "max_difference_uV": 2.482490527477843,
+      "full_run_vs_fine_peak_difference_mV": 0.08893489631606188
+    }
+  },
+  "photo_readings": {
+    "Max_V": 0.336,
+    "Min_V": -1.8,
+    "Vpp_V": 2.13,
+    "Base_V": -1.66,
+    "Avg_V": -0.852,
+    "Vrms_V": 0.986,
+    "ripple_50Hz_Vpp": null,
+    "Freq_Hz": 4.67
+  },
+  "comparison": [
+    {
+      "metric": "Max_V",
+      "simulation": 0.29210362269416834,
+      "photo_display": 0.336,
+      "difference": -0.04389637730583168,
+      "note": "照片显示舍入值；窗口不同"
+    },
+    {
+      "metric": "Min_V",
+      "simulation": -1.7594756984326696,
+      "photo_display": -1.8,
+      "difference": 0.040524301567330445,
+      "note": "照片显示舍入值；窗口不同"
+    },
+    {
+      "metric": "Vpp_V",
+      "simulation": 2.051579321126838,
+      "photo_display": 2.13,
+      "difference": -0.07842067887316206,
+      "note": "照片显示舍入值；窗口不同"
+    },
+    {
+      "metric": "Base_V",
+      "simulation": -1.6415743164965795,
+      "photo_display": -1.66,
+      "difference": 0.018425683503420442,
+      "note": "Base 代理，非仪器内部算法"
+    },
+    {
+      "metric": "Avg_V",
+      "simulation": -0.8206547233726152,
+      "photo_display": -0.852,
+      "difference": 0.03134527662738473,
+      "note": "照片显示舍入值；窗口不同"
+    },
+    {
+      "metric": "Vrms_V",
+      "simulation": 0.9497799142844557,
+      "photo_display": 0.986,
+      "difference": -0.03622008571554425,
+      "note": "照片显示舍入值；窗口不同"
+    },
+    {
+      "metric": "ripple_50Hz_Vpp",
+      "simulation": 0.17501728105715028,
+      "photo_display": null,
+      "difference": null,
+      "note": "照片无独立读数；视觉估计 0.08–0.20 Vpp 不能作精确值"
+    },
+    {
+      "metric": "Freq_Hz",
+      "simulation": 5.0,
+      "photo_display": 4.67,
+      "difference": 0.33000000000000007,
+      "note": "指定输入频率不同"
+    }
+  ],
+  "photo_notes": "Photo yellow CH1 is measured amplifier output; simulated CH2 is output. Photo values manually transcribed, not waveform CSV. 50 Hz not established by FFT of photo.",
+  "sources": {
+    "TI": "https://www.ti.com/lit/ds/symlink/opa627.pdf",
+    "leakage": "https://www.analog.com/en/resources/technical-articles/signal-conditioning-for-high-impedance-sensors.html",
+    "resistor_model": "https://www.vishay.com/docs/60107/freqresp.pdf",
+    "RIGOL": "https://www.rigol.com/dam/global/downloads/brochures/en/program-guide/oscilloscopes/DS1000Z_ProgrammingGuide_EN.pdf"
+  },
+  "validation": {
+    "axes_count": 2,
+    "layout": "2x1",
+    "shared_x": true,
+    "xlabel": "时间 (ms)",
+    "xlim_ms": [
+      0,
+      400
+    ],
+    "output_ylim_V": [
+      -1.9,
+      0.5
+    ],
+    "size_px": [
+      4200,
+      2520
+    ],
+    "dpi": [
+      299.9994,
+      299.9994
+    ],
+    "font": "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+    "warnings": [],
+    "missing_glyph_warnings": 0,
+    "plotted_data": "Unmodified ngspice vin and scope vectors; absolute 200–600 ms shifted to 0–400 ms",
+    "protected_file_count": 1905,
+    "protected_files_unchanged": true,
+    "markdown_verified": true,
+    "json_roundtrip_verified": true,
+    "png_sha256": "9b339d6ba01191e533b2d1172fa077a18bdb43a7dc3b5e0cd6b884d0cc837c32",
+    "main_deck_sha256": "12a10ce3930c05e5f3bda8219eab32cccabf8e000898cd292a926e039a46cef4",
+    "op_range_checks_verified": true,
+    "netlists_match_current_script": true,
+    "visual_inspection_passed": true,
+    "script_sha256": "5f58a3d6cd19075baeb741cb5d16e552490cb79c49557214e7e900a793b6f415"
+  },
+  "artifacts": {
+    "script": "/home/lhh/STM/sim_project/src/study_sawtooth_no_c8_realistic.py",
+    "figure": "/home/lhh/STM/sim_project/figures/fig11_sawtooth_5Hz_no_C8_realistic_scope.png",
+    "json": "/home/lhh/STM/sim_project/data/sawtooth_no_c8_realistic_metrics.json",
+    "markdown": "/home/lhh/STM/sim_project/docs/sawtooth_no_c8_realistic_model.md",
+    "netlists": "/home/lhh/STM/sim_project/netlists/sawtooth_no_c8_realistic",
+    "raw_vectors": "/home/lhh/STM/sim_project/validation/sawtooth_no_c8_realistic"
+  }
+}

@@ -1,0 +1,5 @@
+* Ideal 20 V batteries with midpoint at AGND. Pin order matches Controller.U14.
+.subckt DUAL_20V_BATTERY VMINUS AGND VPLUS params: VPOS=20 VNEG=20
+VBAT_POS VPLUS AGND {VPOS}
+VBAT_NEG AGND VMINUS {VNEG}
+.ends DUAL_20V_BATTERY

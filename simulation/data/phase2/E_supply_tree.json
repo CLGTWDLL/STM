@@ -1,0 +1,18 @@
+{
+  "method_type": "behavioral_spice",
+  "temperature_C_for_engine": 25,
+  "battery_open_circuit_sweep_V": [
+    17,
+    22,
+    0.025
+  ],
+  "battery_R_ohm_per_pack": [
+    0.05,
+    0.2,
+    0.5
+  ],
+  "behavior": "each regulator is an ideal-output voltage clamp with typical dropout and mirrored load current plus budgeted ground current",
+  "load": "Phase 1 conditional Controller budgets, plus 7.5 mA on each PreAmp supply; fixed loads; LED5/6 upper bound uses zero forward drop",
+  "capacitance": "Controller raw and regulated rail capacitors and PreAmp rail capacitors obtained from truth JSON; internal ADC REF capacitors are outside this supply-tree model",
+  "limits": "no startup, control loop, ESR, noise, current limit, reverse conduction, inter-rail sequencing or temperature dependence modeled"
+}

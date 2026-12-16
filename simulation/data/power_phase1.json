@@ -1,0 +1,47 @@
+{
+  "简化/行为级模型仿真": {
+    "case": "双 20 V 电池工况，仅验证理想端口极性，无负载",
+    "U14_pin_V_vs_AGND": {
+      "1": -20.0,
+      "2": 0,
+      "3": 20.0
+    },
+    "unknown_battery_impedance_ohm": null
+  },
+  "理论解析计算": {
+    "case": "沿用历史功耗报告的条件性负载和地电流预算",
+    "prior_load_source": "STM_功耗与母线电流核算.md，稳压器损耗示例",
+    "regulators": {
+      "U17 SL7815": {
+        "nominal_Vout_V": 15,
+        "drop_V": 5,
+        "conditional_Iout_mA": 91.941,
+        "conditional_Ignd_mA": 9.0,
+        "dissipation_W": 0.6397050000000001
+      },
+      "U18 L7915CV": {
+        "nominal_Vout_V": -15,
+        "drop_V": 5,
+        "conditional_Iout_mA": 77.333,
+        "conditional_Ignd_mA": 4.5,
+        "dissipation_W": 0.47666499999999995
+      },
+      "U22 MC7805CDTG": {
+        "nominal_Vout_V": 5,
+        "drop_V": 15,
+        "conditional_Iout_mA": 7.25,
+        "conditional_Ignd_mA": 7.5,
+        "dissipation_W": 0.25875
+      },
+      "U16 BD733L5FP-CE2": {
+        "nominal_Vout_V": 3.3,
+        "drop_V": 16.7,
+        "conditional_Iout_mA": 1.574,
+        "conditional_Ignd_mA": 0.015,
+        "dissipation_W": 0.0265858
+      }
+    },
+    "sum_W": 1.4017058,
+    "MC7805C_typical_3p2mA_example_W": 0.17275
+  }
+}
