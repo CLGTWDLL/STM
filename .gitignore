@@ -2,6 +2,16 @@ __pycache__/
 *.py[cod]
 .DS_Store
 
+# 上位机运行环境与本地数据/配置
+software/OpenSTM-H7/.venv/
+software/OpenSTM-H7/config.json
+software/OpenSTM-H7/data/
+software/OpenSTM-H7/logs/
+
+# 固件编译输出与烧录日志
+software/stm32h7_self_controller/build*/
+software/stm32h7_self_controller/logs/
+
 # 仿真运行产生的临时缓存、大体积原始向量与自动生成网表
 simulation/netlists/
 simulation/data/phase2/*.csv
