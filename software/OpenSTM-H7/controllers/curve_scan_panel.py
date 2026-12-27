@@ -59,10 +59,10 @@ class CurveScanPanel(QWidget):
         # ================= LEFT: Plots (Dimsmary graphWidget_4 & 5) =================
         plots_col = QVBoxLayout()
         plots_col.setSpacing(6)
-        self.plot_top = self._make_plot("I–Z / I–V 曲线", "nA", "Z (code) / Bias (mV)")
+        self.plot_top = self._make_plot("I–Z / I–V 电流 (nA)", "Z (code) / Bias (mV)")
         self.curve_main = self.plot_top.plot([], [], pen=pg.mkPen(color=(220, 38, 38), width=2))
 
-        self.plot_bot = self._make_plot("ln(|I|) / 微分电导 dI/dV", "ln / nS", "Z (code) / Bias (mV)")
+        self.plot_bot = self._make_plot("ln(|I|) / dI/dV (nS)", "Z (code) / Bias (mV)")
         self.curve_sub = self.plot_bot.plot([], [], pen=pg.mkPen(color=(37, 99, 235), width=2))
         self.curve_fit = self.plot_bot.plot(
             [], [], pen=pg.mkPen(color=(22, 163, 74), width=1.6, style=Qt.PenStyle.DashLine)
@@ -197,10 +197,12 @@ class CurveScanPanel(QWidget):
         self.apply_theme(dark=False)
 
     @staticmethod
-    def _make_plot(ylabel: str, unit: str, xlabel: str) -> pg.PlotWidget:
+    def _make_plot(ylabel: str, xlabel: str) -> pg.PlotWidget:
         pw = pg.PlotWidget()
         pw.showGrid(x=True, y=True, alpha=0.25)
-        pw.setLabel("left", ylabel, units=unit)
+        pw.getAxis("left").enableAutoSIPrefix(False)
+        pw.getAxis("bottom").enableAutoSIPrefix(False)
+        pw.setLabel("left", ylabel)
         pw.setLabel("bottom", xlabel)
         return pw
 
@@ -267,9 +269,9 @@ class CurveScanPanel(QWidget):
         self._iz_start_z = z0
         self._iz_z.clear()
         self._iz_i.clear()
-        self.plot_top.setLabel("left", "I–Z 电流", units="nA")
+        self.plot_top.setLabel("left", "I–Z 电流 (nA)")
         self.plot_top.setLabel("bottom", "Z (code)")
-        self.plot_bot.setLabel("left", "ln(|I| / 1 nA)", units="ln")
+        self.plot_bot.setLabel("left", "ln(|I| / 1 nA)")
         self.plot_bot.setLabel("bottom", "Z (code)")
         self.curve_main.setData([], [])
         self.curve_sub.setData([], [])
@@ -413,9 +415,9 @@ class CurveScanPanel(QWidget):
         vs = np.asarray(self._iv_bias_mv)[order]
         is_ = np.asarray(self._iv_i_na)[order]
 
-        self.plot_top.setLabel("left", "I–V 隧穿电流", units="nA")
+        self.plot_top.setLabel("left", "I–V 隧穿电流 (nA)")
         self.plot_top.setLabel("bottom", "样品偏压 (mV)")
-        self.plot_bot.setLabel("left", "微分电导 dI/dV", units="nS")
+        self.plot_bot.setLabel("left", "微分电导 dI/dV (nS)")
         self.plot_bot.setLabel("bottom", "样品偏压 (mV)")
         self.curve_main.setData(vs.tolist(), is_.tolist())
         self.curve_fit.setData([], [])

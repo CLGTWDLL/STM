@@ -45,10 +45,10 @@ class LineScanPanel(QWidget):
         # Left: Dual line plots (Current + Z Topography)
         plots = QVBoxLayout()
         plots.setSpacing(6)
-        self.plot_i = self._make_plot("线扫隧穿电流", "nA", "位置 (DAC code)")
+        self.plot_i = self._make_plot("线扫隧穿电流 (nA)", "位置 (DAC code)")
         self.curve_i = self.plot_i.plot([], [], pen=pg.mkPen(color=(220, 38, 38), width=2))
 
-        self.plot_z = self._make_plot("线扫 Z 形貌", "code", "位置 (DAC code)")
+        self.plot_z = self._make_plot("线扫 Z 形貌 (code)", "位置 (DAC code)")
         self.curve_z = self.plot_z.plot([], [], pen=pg.mkPen(color=(2, 132, 199), width=2))
 
         plots.addWidget(self.plot_i, 1)
@@ -136,10 +136,12 @@ class LineScanPanel(QWidget):
         self.apply_theme(dark=False)
 
     @staticmethod
-    def _make_plot(ylabel: str, unit: str, xlabel: str) -> pg.PlotWidget:
+    def _make_plot(ylabel: str, xlabel: str) -> pg.PlotWidget:
         pw = pg.PlotWidget()
         pw.showGrid(x=True, y=True, alpha=0.25)
-        pw.setLabel("left", ylabel, units=unit)
+        pw.getAxis("left").enableAutoSIPrefix(False)
+        pw.getAxis("bottom").enableAutoSIPrefix(False)
+        pw.setLabel("left", ylabel)
         pw.setLabel("bottom", xlabel)
         return pw
 

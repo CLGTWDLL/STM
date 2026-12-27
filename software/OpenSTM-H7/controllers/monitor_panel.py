@@ -125,6 +125,8 @@ class MonitorBand(QGroupBox):
         pw = pg.PlotWidget()
         pw.setTitle(title, size="10pt")
         pw.showGrid(x=True, y=True, alpha=0.25)
+        pw.getAxis("left").enableAutoSIPrefix(False)
+        pw.getAxis("bottom").enableAutoSIPrefix(False)
         pw.setMinimumHeight(145)
         return pw
 
