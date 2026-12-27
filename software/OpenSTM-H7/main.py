@@ -282,6 +282,9 @@ class MainWindow(QMainWindow):
         self.device = H7Device(self)
         self._frozen_raw: int | None = None
         self._frozen_count = 0
+        self._banner_state: tuple[str, str] = ("", "")  # (level, text) cache to avoid 50Hz setStyleSheet freeze!
+        self._last_fw_text = ""
+        self._last_stop_reason = ""
 
         central = QWidget()
         self.setCentralWidget(central)
@@ -289,15 +292,21 @@ class MainWindow(QMainWindow):
         outer.setContentsMargins(8, 6, 8, 6)
         outer.setSpacing(6)
 
-        # Prominent persistent Hardware / Power Fault Banner (hidden when healthy)
+        # Prominent persistent Hardware / Power Fault Banner with 1-click unlock button
+        self.fault_bar = QWidget()
+        self.fault_bar.setVisible(False)
+        fblay = QHBoxLayout(self.fault_bar)
+        fblay.setContentsMargins(10, 5, 10, 5)
+        fblay.setSpacing(8)
         self.fault_banner = QLabel("")
-        self.fault_banner.setVisible(False)
         self.fault_banner.setWordWrap(True)
-        self.fault_banner.setStyleSheet(
-            "background-color: #dc2626; color: #ffffff; font-weight: 700; "
-            "padding: 6px 10px; border-radius: 4px;"
+        self.btn_fault_unlock = QPushButton("ADC 自检解锁")
+        self.btn_fault_unlock.setStyleSheet(
+            "background-color: #ffffff; color: #b91c1c; font-weight: 700; border: none; padding: 3px 10px;"
         )
-        outer.addWidget(self.fault_banner)
+        fblay.addWidget(self.fault_banner, 1)
+        fblay.addWidget(self.btn_fault_unlock)
+        outer.addWidget(self.fault_bar)
 
         # ================= MIDDLE BAND (created first so Settings can bind to it) =================
         self.monitor_band = MonitorBand(self.device)
@@ -397,10 +406,12 @@ class MainWindow(QMainWindow):
         self.btn_connect.clicked.connect(self._toggle_connect)
         self.btn_mock.clicked.connect(self._toggle_mock)
         self.btn_adc_test.clicked.connect(self._quick_adc_test)
+        self.btn_fault_unlock.clicked.connect(self._quick_adc_test)
         self.combo_range.activated.connect(self._on_range_selected)
 
         self.device.connected_changed.connect(self._on_connected_changed)
         self.device.telemetry_received.connect(self._on_telemetry)
+        self.device.approach_progress.connect(self._on_approach_progress)
         self.device.log_message.connect(self.log_panel.append)
         self.device.error_banner.connect(self._show_error_alert)
 
@@ -475,16 +486,41 @@ class MainWindow(QMainWindow):
         if self.device.is_connected:
             self.device.set_adc_range(int(self.combo_range.itemData(idx)))
 
+    def _set_fault_banner(self, level: str, text: str) -> None:
+        state = (level, text)
+        if state == self._banner_state:
+            return
+        self._banner_state = state
+        if not level:
+            self.fault_bar.setVisible(False)
+            return
+        bg = "#dc2626" if level == "error" else "#d97706"
+        self.fault_bar.setStyleSheet(
+            f"background-color: {bg}; color: #ffffff; border-radius: 4px;"
+        )
+        self.fault_banner.setStyleSheet("background-color: transparent; color: #ffffff; font-weight: 700;")
+        self.fault_banner.setText(text)
+        self.btn_fault_unlock.setVisible(level == "error")
+        self.fault_bar.setVisible(True)
+
+    def _on_approach_progress(self, prog) -> None:
+        if prog.reason_text:
+            self._last_stop_reason = prog.reason_text
+
     def _on_connected_changed(self, connected: bool, info: str) -> None:
         self.btn_connect.setText("断开" if connected else "连接")
         self.btn_mock.setText("退出模拟" if (connected and self.device.demo_mode) else "模拟")
         self._frozen_raw = None
         self._frozen_count = 0
-        self.fault_banner.setVisible(False)
+        self._last_stop_reason = ""
+        self._last_fw_text = ""
+        self._set_fault_banner("", "")
         if connected:
             self.settings_panel.apply_ctrl_cfg(interactive=False)
             pol_tag = "Z+" if self.device.z_polarity > 0 else "Z-"
-            self.lbl_fw.setText(f"{info} · {pol_tag}")
+            fw_text = f"{info} · {pol_tag}"
+            self._last_fw_text = fw_text
+            self.lbl_fw.setText(fw_text)
             self.lbl_fw.setStyleSheet("color: #16a34a; font-weight: 600;")
         else:
             self.lbl_fw.setText(info)
@@ -497,13 +533,16 @@ class MainWindow(QMainWindow):
             self.combo_range.setCurrentIndex(sample.range_idx)
             self.combo_range.blockSignals(False)
 
-        # Update Z polarity tag passively
+        # Update Z polarity tag only when changed
         if self.device.is_connected and self.device.pong:
             mode_tag = " [模拟]" if self.device.demo_mode else ""
             pol_tag = "Z+" if self.device.z_polarity > 0 else "Z-"
-            self.lbl_fw.setText(f"{self.device.pong.version_text}{mode_tag} · {pol_tag}")
+            fw_text = f"{self.device.pong.version_text}{mode_tag} · {pol_tag}"
+            if fw_text != self._last_fw_text:
+                self._last_fw_text = fw_text
+                self.lbl_fw.setText(fw_text)
 
-        # Hardware / Power / Preamp anomaly detection
+        # Hardware / Power / Preamp anomaly detection (cached to avoid GUI repolish lag)
         if sample.raw == self._frozen_raw:
             self._frozen_count += 1
         else:
@@ -511,38 +550,28 @@ class MainWindow(QMainWindow):
             self._frozen_count = 0
 
         if not sample.valid:
-            self.fault_banner.setStyleSheet(
-                "background-color: #dc2626; color: #ffffff; font-weight: 700; "
-                "padding: 6px 10px; border-radius: 4px;"
+            reason_hint = f"（停止原因：{self._last_stop_reason}）" if self._last_stop_reason else ""
+            self._set_fault_banner(
+                "error",
+                f"硬件/控制故障：{sample.fault_summary or '控制器故障'}{reason_hint} — "
+                f"检查电源或针距后，点击右侧「ADC 自检解锁」恢复！",
             )
-            self.fault_banner.setText(
-                f"硬件/供电异常：{sample.fault_summary or 'ADC/控制器故障'} — 请立即检查 ±15 V / +5 V 电源与接线！"
-            )
-            self.fault_banner.setVisible(True)
             return
 
         volts = self.device.converter.adc_code_to_volts(sample.measured_code, sample.range_idx)
         fs_v = sample.range_spec.fs_v
         if abs(volts) >= 0.95 * fs_v:
-            self.fault_banner.setStyleSheet(
-                "background-color: #d97706; color: #ffffff; font-weight: 700; "
-                "padding: 6px 10px; border-radius: 4px;"
+            self._set_fault_banner(
+                "warn",
+                f"前放输出接近满量程 ({volts:+.2f} V / {sample.range_spec.label})：疑似 ±15 V 掉电、前放饱和或探针短路，请检查电源！",
             )
-            self.fault_banner.setText(
-                f"前放输出接近满量程 ({volts:+.2f} V / {sample.range_spec.label})：疑似 ±15 V 掉电、前放饱和或探针短路，请检查电源！"
-            )
-            self.fault_banner.setVisible(True)
         elif self._frozen_count >= 50:
-            self.fault_banner.setStyleSheet(
-                "background-color: #d97706; color: #ffffff; font-weight: 700; "
-                "padding: 6px 10px; border-radius: 4px;"
+            self._set_fault_banner(
+                "warn",
+                f"ADC 读数已连续卡死在 {sample.raw}（无本底噪声）：疑似模拟电源掉电或前放无输出，请检查 ±15 V 供电！",
             )
-            self.fault_banner.setText(
-                f"ADC 读数已连续 {self._frozen_count} 帧卡死在 {sample.raw}（无本底噪声）：疑似模拟电源掉电或前放无输出，请检查 ±15 V 供电！"
-            )
-            self.fault_banner.setVisible(True)
         else:
-            self.fault_banner.setVisible(False)
+            self._set_fault_banner("", "")
 
     def _load_config(self) -> None:
         if not self.config_path.exists():

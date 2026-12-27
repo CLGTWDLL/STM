@@ -173,7 +173,7 @@ class TestDimsmaryWorkflowGui(unittest.TestCase):
                 # 10. Verify hardware/power fault banner triggers on DAC_ALERT sample
                 bad_sample = TelemetrySample(999999, (32768, 32768, 32768, 32768), 32768, 0x81, 0, 7, 0, 0)
                 win._on_telemetry(bad_sample)
-                self.assertFalse(win.fault_banner.isHidden())
+                self.assertFalse(win.fault_bar.isHidden())
                 self.assertIn("DAC欠压", win.fault_banner.text())
 
                 # 11. Theme toggle & config save

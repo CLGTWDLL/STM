@@ -8,7 +8,7 @@ from datetime import datetime
 from pathlib import Path
 
 import pyqtgraph as pg
-from PySide6.QtCore import Qt
+from PySide6.QtCore import Qt, QTimer
 from PySide6.QtWidgets import (
     QCheckBox,
     QFileDialog,
@@ -41,6 +41,11 @@ class MonitorBand(QGroupBox):
         self._v_buf: deque[float] = deque(maxlen=self._max_points)
         self._csv_file = None
         self._csv_writer = None
+        self._plot_dirty = False
+        self._plot_timer = QTimer(self)
+        self._plot_timer.setInterval(50)  # Cap plot repaints to 20 Hz to prevent GUI stutter/freeze
+        self._plot_timer.timeout.connect(self._flush_plots)
+        self._plot_timer.start()
 
         root = QHBoxLayout(self)
         root.setContentsMargins(8, 10, 8, 8)
@@ -220,7 +225,13 @@ class MonitorBand(QGroupBox):
         self._v_buf.append(volts_mv)
 
         if self.auto_plot:
-            xs = list(self._x_buf)
-            self.curve_i.setData(xs, list(self._i_buf))
-            self.curve_z.setData(xs, list(self._z_buf))
-            self.curve_v.setData(xs, list(self._v_buf))
+            self._plot_dirty = True
+
+    def _flush_plots(self) -> None:
+        if not self._plot_dirty or not self.auto_plot:
+            return
+        self._plot_dirty = False
+        xs = list(self._x_buf)
+        self.curve_i.setData(xs, list(self._i_buf))
+        self.curve_z.setData(xs, list(self._z_buf))
+        self.curve_v.setData(xs, list(self._v_buf))
