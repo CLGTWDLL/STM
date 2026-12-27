@@ -61,6 +61,12 @@ class ManualPanel(QWidget):
         self._instant_timer.setInterval(35)
         self._instant_timer.timeout.connect(self._flush_instant)
 
+        # Keep-alive heartbeat (250 ms) for firmware's 600 ms stepper jog watchdog
+        self._jog_dir = 0
+        self._jog_timer = QTimer(self)
+        self._jog_timer.setInterval(250)
+        self._jog_timer.timeout.connect(self._jog_heartbeat)
+
         root = QHBoxLayout(self)
         root.setContentsMargins(8, 8, 8, 8)
         root.setSpacing(8)
@@ -179,6 +185,8 @@ class ManualPanel(QWidget):
         if not connected:
             self._synced_once = False
             self._pending_instant.clear()
+            self._jog_dir = 0
+            self._jog_timer.stop()
 
     def _code_to_display_mv(self, row: _DacRow, code: int) -> float:
         if row.is_sample_bias:
@@ -309,8 +317,21 @@ class ManualPanel(QWidget):
             self.device.motor_move(sign * self.spin_steps.value(), self.spin_delay_us.value())
 
     def _jog_motor(self, direction: int) -> None:
+        self._jog_dir = direction
+        if direction == 0:
+            self._jog_timer.stop()
+            if self.device.is_connected:
+                self.device.motor_jog(0, self.spin_delay_us.value())
+            return
         if self.device.is_connected:
             self.device.motor_jog(direction, self.spin_delay_us.value())
+            self._jog_timer.start()
+
+    def _jog_heartbeat(self) -> None:
+        if self._jog_dir != 0 and self.device.is_connected:
+            self.device.motor_jog(self._jog_dir, self.spin_delay_us.value())
+        else:
+            self._jog_timer.stop()
 
     def _motor_zero(self) -> None:
         if self.device.is_connected:

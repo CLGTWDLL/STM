@@ -23,6 +23,7 @@ class Cmd(IntEnum):
     SET_STREAM = 0x05
     SET_BOARD = 0x06
     SET_ADC_RANGE = 0x07
+    SET_CTRL_CFG = 0x08
     DAC_SET_ONE = 0x10
     DAC_SET_ALL = 0x11
     DAC_WAVE_CFG = 0x12
@@ -62,6 +63,13 @@ class WaveMode(IntEnum):
     SINE = 3
 
 
+class CtrlFlag(IntEnum):
+    BASELINE_CHECK = 1 << 0
+    POLARITY_CHECK = 1 << 1
+    LOSS_RETRACT = 1 << 2
+    DAC_ALERT = 1 << 3
+
+
 CMD_NAMES: dict[int, str] = {
     Cmd.PING: "握手",
     Cmd.STOP: "急停",
@@ -70,6 +78,7 @@ CMD_NAMES: dict[int, str] = {
     Cmd.SET_STREAM: "遥测流",
     Cmd.SET_BOARD: "板型切换",
     Cmd.SET_ADC_RANGE: "ADC量程",
+    Cmd.SET_CTRL_CFG: "控制配置",
     Cmd.DAC_SET_ONE: "单路DAC",
     Cmd.DAC_SET_ALL: "四路DAC",
     Cmd.DAC_WAVE_CFG: "测试波形",
@@ -111,6 +120,7 @@ APPROACH_REASONS = (
     "基线噪声超限",
     "回缩连续达标",
     "基线越界",
+    "DAC 欠压/供电异常 (DAC_ALERT)",
 )
 
 _TLM_STRUCT = struct.Struct("<I5HBiBBB")
@@ -186,21 +196,16 @@ class PongInfo:
     uptime_ms: int
 
     @property
-    def is_lab(self) -> bool:
-        return self.minor in (6, 8, 10)
-
-    @property
     def supports_extended_telemetry(self) -> bool:
         return self.minor >= 5
 
     @property
-    def z_limits(self) -> tuple[int, int]:
-        return (0, 65535) if self.is_lab else (10000, 50000)
+    def supports_ctrl_cfg(self) -> bool:
+        return self.minor >= 9
 
     @property
     def version_text(self) -> str:
-        tag = " LAB" if self.is_lab else ""
-        return f"H2 v{self.major}.{self.minor}{tag} (pin v{self.pinout})"
+        return f"H2 v{self.major}.{self.minor} (pin v{self.pinout})"
 
     @classmethod
     def parse(cls, payload: bytes) -> "PongInfo":
@@ -256,24 +261,28 @@ class TelemetrySample:
         return SYS_STATES[self.state] if 0 <= self.state < len(SYS_STATES) else f"未知({self.state})"
 
     @property
+    def dac_alert(self) -> bool:
+        return bool(self.flags & 0x80)
+
+    @property
     def fault_summary(self) -> str:
         if self.valid:
             return ""
         issues: list[str] = []
         if self.flags & 0x80:
-            issues.append("板型错误")
+            issues.append("DAC欠压/过温告警(请查±15V)")
         if self.flags & 0x40:
             issues.append("ADC自检失败")
         if self.flags & 0x20:
-            issues.append("量程异常")
+            issues.append("ADC量程异常(可能掉电复位)")
         if self.flags & 0x02:
-            issues.append("AVDD欠压")
+            issues.append("ADC AVDD欠压")
         if self.flags & 0x04:
-            issues.append("AVDD过压")
+            issues.append("ADC AVDD过压")
         if not (self.flags & 0x01):
             issues.append("RVS无效")
         if self.raw in (0, 65535):
-            issues.append("ADC饱和")
+            issues.append("ADC满量程饱和")
         if self.state >= 7:
             issues.append("控制器故障")
         return "、".join(issues)
@@ -483,3 +492,8 @@ def payload_scan(x0: int, x1: int, nx: int, y0: int, y1: int, ny: int, samples: 
 
 def payload_iv(start_code: int, end_code: int, step: int, samples: int) -> bytes:
     return struct.pack("<4H", start_code, end_code, step, samples)
+
+
+def payload_ctrl_cfg(z_polarity: int, z_min: int, z_max: int, flags: int) -> bytes:
+    pol = 1 if z_polarity >= 0 else -1
+    return struct.pack("<bHHB", pol, max(0, min(65534, int(z_min))), max(1, min(65535, int(z_max))), int(flags) & 0x0F)

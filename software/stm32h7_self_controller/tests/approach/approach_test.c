@@ -14,15 +14,13 @@
 #include "stm_engine.h"
 #include "usbd_cdc_if.h"
 
-#ifndef STM_LAB
-#define STM_LAB 0
-#endif
+static uint16_t expected_retract_z = 10000;
 
 void test_pa4_code(uint16_t code) { assert(!code); }
 uint32_t xtalk_test_frame(unsigned ch, unsigned i) { (void)ch; (void)i; assert(false); return 0; }
 GPIO_TypeDef mock_ports[7];
 static uint32_t now_us;
-static bool cs_high, rvs_low, rvs_high, wrong_range, ignore_range, bad_padding;
+static bool cs_high, rvs_low, rvs_high, wrong_range, ignore_range, bad_padding, dac_alert_low;
 
 static uint32_t reply;
 static uint16_t pattern[16], pixel[2], point[2];
@@ -74,6 +72,9 @@ void HAL_GPIO_WritePin(GPIO_TypeDef *port, uint16_t pin, GPIO_PinState state)
 
 GPIO_PinState HAL_GPIO_ReadPin(GPIO_TypeDef *port, uint16_t pin)
 {
+    if (port == DAC_ALERT_GPIO_Port && pin == DAC_ALERT_Pin) {
+        return dac_alert_low ? GPIO_PIN_RESET : GPIO_PIN_SET;
+    }
     assert(port == ADC_RVS_GPIO_Port && pin == ADC_RVS_Pin);
     return rvs_high || (cs_high && !rvs_low) ? GPIO_PIN_SET : GPIO_PIN_RESET;
 }
@@ -199,12 +200,23 @@ static void advance(uint32_t duration)
     while (now_us-start < duration) poll_after(10);
 }
 
+static void set_ctrl_cfg(int8_t z_pol, uint16_t z_min, uint16_t z_max, uint8_t flags, uint8_t expected)
+{
+    uint8_t cfg[6] = { (uint8_t)z_pol, 0, 0, 0, 0, flags };
+    write_le16(cfg + 1, z_min);
+    write_le16(cfg + 3, z_max);
+    command(CMD_SET_CTRL_CFG, cfg, 6, expected);
+    if (expected == ERR_OK) {
+        expected_retract_z = z_pol > 0 ? z_min : z_max;
+    }
+}
+
 static void expect_stop(unsigned reason, int pos)
 {
     advance(60000);
     if (telemetry[19]!=7) fprintf(stderr, "actual state=%d stage=%d Z=%u\n", telemetry[19], status[0], ad5761_code(DAC_Z));
     assert(telemetry[19] == 7 && status[0] == 9 && status[1] == reason);
-    assert(!stepper_running() && stepper_position() == pos && ad5761_code(DAC_Z) == (STM_LAB ? 0 : 10000));
+    assert(!stepper_running() && stepper_position() == pos && ad5761_code(DAC_Z) == expected_retract_z);
     assert(read_le32(status+2) == (unsigned)(pos<0 ? -pos : pos));
     assert(ad5761_code(DAC_BIAS)==0x7f5c);
 }
@@ -220,7 +232,7 @@ int main(int argc, char **argv)
     advance(50000);
     enqueue(CMD_PING,NULL,0);
     advance(1000);
-    assert(pong_minor==(STM_LAB ? 8 : 7));
+    assert(pong_minor==9);
     command(CMD_SET_STREAM,(uint8_t[]){1,50,0},3,ERR_OK);
     command(CMD_DAC_SET_ONE,(uint8_t[]){DAC_BIAS,0x5c,0x7f},3,ERR_OK);
     uint8_t p[25]={0xf5,0x7e,1,0,4,0,0,0};
@@ -241,10 +253,10 @@ int main(int argc, char **argv)
             /* stepper_poll runs at poll entry, before ADC reads advance the mock clock. */
             issued = now_us + 10;
             poll_after(10);
-            if (ad5761_code(DAC_Z) == (STM_LAB ? 65535 : 50000)) reached_end = true;
+            if (ad5761_code(DAC_Z) == 50000) reached_end = true;
         }
         assert(reached_end && stepper_running() && stepper_position() == -1);
-        assert(ad5761_code(DAC_Z) == (STM_LAB ? 0 : 10000));
+        assert(ad5761_code(DAC_Z) == 10000);
         uint32_t released = 0;
         while (stepper_running() && now_us-issued < 20000u) {
             released = now_us + 10;
@@ -254,7 +266,7 @@ int main(int argc, char **argv)
         assert(!stepper_running() && dwell >= 15000u && dwell < 15500u);
         advance(30000);
         assert(stepper_position() == -1 && read_le32(status+2) == 1 && read_le32(status+6) == 4);
-        printf("LAB=%d first step after %u us, dwell %u us, position -1, sent 1/4 ",STM_LAB,issued-start,dwell);
+        printf("v1.9 first step after %u us, dwell %u us, position -1, sent 1/4 ",issued-start,dwell);
         return 0;
     }
 
@@ -285,61 +297,130 @@ int main(int argc, char **argv)
         return 0;
     }
 
-#if STM_LAB
-    if (CASE("lab-rails")) {
-        command(CMD_DAC_SET_ONE,(uint8_t[]){DAC_X,0,0xc0},3,ERR_OK);
-        command(CMD_APPROACH_START,p,25,ERR_BAD_ARG);
-        assert(!stepper_running() && ad5761_code(DAC_Z)==32768);
+    if (CASE("cfg-validation")) {
+        set_ctrl_cfg(0, 10000, 50000, 7, ERR_BAD_ARG);
+        set_ctrl_cfg(2, 10000, 50000, 7, ERR_BAD_ARG);
+        set_ctrl_cfg(1, 50000, 50000, 7, ERR_BAD_ARG);
+        set_ctrl_cfg(1, 50001, 50000, 7, ERR_BAD_ARG);
+        set_ctrl_cfg(1, 10000, 50000, 16, ERR_BAD_ARG);
+        set_ctrl_cfg(-1, 5000, 60000, 15, ERR_OK);
         return 0;
     }
-    if (CASE("lab-pid")) {
-        uint8_t pid[17]={0};
-        memcpy(pid,gains,12);
-        write_le16(pid+12,32768-267);
-        pid[14]=1; write_le16(pid+15,3000);
-        command(CMD_DAC_SET_ONE,(uint8_t[]){DAC_Z,0,0xf0},3,ERR_OK);
-        raw=32768-267;
-        command(CMD_PID_CFG,pid,17,ERR_OK);
+
+    if (CASE("dac-alert")) {
+        /* Enable DAC_ALERT (bit 3) on PG1, start approach, then drop PG1 LOW -> immediate fault & retract! */
+        set_ctrl_cfg(1, 10000, 50000, 15, ERR_OK);
+        command(CMD_APPROACH_START, p, 25, ERR_OK);
+        advance(25000);
+        dac_alert_low = true;
+        expect_stop(14, 0);
+        assert((telemetry[14] & 0x80u) != 0);
+        return 0;
+    }
+
+    if (CASE("z-neg-approach")) {
+        /* Z decreases toward sample (-1): retract is 50000, extend is 10000. */
+        set_ctrl_cfg(-1, 10000, 50000, 7, ERR_OK);
+        command(CMD_APPROACH_START, p, 25, ERR_OK);
+        advance(20000);
+        assert(ad5761_code(DAC_Z) == 50000);
+        /* Wait for baseline (41 samples) to finish and coarse search to move downward */
+        advance(210000);
+        assert(telemetry[19] == 3 && ad5761_code(DAC_Z) < 50000 && ad5761_code(DAC_Z) > 10000);
+        /* Trigger hit -> confirm (12 samples * 2.5 ms) -> lock PID + telemetry */
+        raw = 33060;
+        advance(120000);
+        assert(telemetry[19] == 4 && status[0] == 8);
+        /* Overcurrent fault must retract safely to z_max (50000)! */
+        raw = 33600;
+        expect_stop(5, 0);
+        return 0;
+    }
+
+    if (CASE("z-neg-pid")) {
+        /* With z_polarity = -1, current < target must DECREASE Z; current > target must INCREASE Z. */
+        set_ctrl_cfg(-1, 10000, 50000, 0, ERR_OK);
+        uint8_t pid[17] = {0};
+        memcpy(pid, gains, 12);
+        write_le16(pid + 12, 33035);
+        pid[14] = 1; write_le16(pid + 15, 3000);
+        command(CMD_DAC_SET_ONE, (uint8_t[]){DAC_Z, 0, 128}, 3, ERR_OK);
+        raw = 33034;
+        command(CMD_PID_CFG, pid, 17, ERR_OK);
+        advance(20000);
+        assert(telemetry[19] == 4);
+        /* Drop current below target -> Z must decrease toward 10000 (approach sample) */
+        raw = 32820;
         advance(40000);
-        assert(telemetry[19]==4 && ad5761_code(DAC_Z)>50000);
+        uint16_t z_low_i = ad5761_code(DAC_Z);
+        assert(z_low_i < 32768);
+        /* Raise current above target -> Z must increase back toward 50000 (retract away) */
+        raw = 33400;
+        advance(80000);
+        assert(ad5761_code(DAC_Z) > z_low_i);
+        /* Trip overcurrent -> retract to z_max (50000) */
+        raw = 33600;
+        expect_stop(5, 0);
+        return 0;
+    }
+
+    if (!strncmp(test, "cfg-relaxed-", 12)) {
+        /* Runtime equivalent of former LAB mode: full Z 0..65535, optional checks off. */
+        set_ctrl_cfg(1, 0, 65535, 0, ERR_OK);
+        if (CASE("cfg-relaxed-rails")) {
+            command(CMD_DAC_SET_ONE,(uint8_t[]){DAC_X,0,0xc0},3,ERR_OK);
+            command(CMD_APPROACH_START,p,25,ERR_BAD_ARG);
+            assert(!stepper_running() && ad5761_code(DAC_Z)==32768);
+            return 0;
+        }
+        if (CASE("cfg-relaxed-pid")) {
+            uint8_t pid[17]={0};
+            memcpy(pid,gains,12);
+            write_le16(pid+12,32768-267);
+            pid[14]=1; write_le16(pid+15,3000);
+            command(CMD_DAC_SET_ONE,(uint8_t[]){DAC_Z,0,0xf0},3,ERR_OK);
+            raw=32768-267;
+            command(CMD_PID_CFG,pid,17,ERR_OK);
+            advance(40000);
+            assert(telemetry[19]==4 && ad5761_code(DAC_Z)>50000);
+            raw=32768;
+            advance(700000);
+            assert(telemetry[19]==4 && ad5761_code(DAC_Z)==65535);
+            raw=33600;
+            expect_stop(5,0);
+            return 0;
+        }
+        if (CASE("cfg-relaxed-offset")) raw = 32955;
+        command(CMD_APPROACH_START,p,25,ERR_OK);
+        advance(20000);
+        assert(ad5761_code(DAC_Z)==0);
+        if (CASE("cfg-relaxed-adc")) { raw=65535; expect_stop(3,0); return 0; }
+        if (CASE("cfg-relaxed-trip")) { raw=33600; expect_stop(5,0); return 0; }
+        if (CASE("cfg-relaxed-run")) { raw=33050; advance(40000); raw=32768; }
+        advance(210000);
+        assert(telemetry[19]==3 && status[22]==41 && !stepper_position());
+        assert(ad5761_code(DAC_Z)>0 && ad5761_code(DAC_Z)<10000);
+        if (CASE("cfg-relaxed-offset")) { assert(read_le16(status+10)==32955); return 0; }
+        if (CASE("cfg-relaxed-run")) return 0;
+        if (CASE("cfg-relaxed-range")) {
+            for (unsigned i=0; i<5000 && ad5761_code(DAC_Z)!=65535; ++i) advance(1000);
+            assert(ad5761_code(DAC_Z)==65535 && !stepper_position());
+            return 0;
+        }
+        assert(CASE("cfg-relaxed-flip"));
+        raw=33060;
+        for (unsigned i=0; i<5000 && status[0]!=4; ++i) poll_after(10);
+        assert(status[0]==4);
+        raw=32100;
+        advance(80000);
+        assert(telemetry[19]==4 && status[0]==8);
         raw=32768;
         advance(700000);
-        assert(telemetry[19]==4 && ad5761_code(DAC_Z)==65535);
+        assert(telemetry[19]==4 && !stepper_position());
         raw=33600;
         expect_stop(5,0);
         return 0;
     }
-    if (CASE("lab-offset")) raw = 32955;
-    command(CMD_APPROACH_START,p,25,ERR_OK);
-    advance(20000);
-    assert(ad5761_code(DAC_Z)==0);
-    if (CASE("lab-adc")) { raw=65535; expect_stop(3,0); return 0; }
-    if (CASE("lab-trip")) { raw=33600; expect_stop(5,0); return 0; }
-    if (CASE("lab-run")) { raw=33050; advance(40000); raw=32768; }
-    advance(210000);
-    assert(telemetry[19]==3 && status[22]==41 && !stepper_position());
-    assert(ad5761_code(DAC_Z)>0 && ad5761_code(DAC_Z)<10000);
-    if (CASE("lab-offset")) { assert(read_le16(status+10)==32955); return 0; }
-    if (CASE("lab-run")) return 0;
-    if (CASE("lab-range")) {
-        for (unsigned i=0; i<5000 && ad5761_code(DAC_Z)!=65535; ++i) advance(1000);
-        assert(ad5761_code(DAC_Z)==65535 && !stepper_position());
-        return 0;
-    }
-    assert(CASE("lab-flip"));
-    raw=33060;
-    for (unsigned i=0; i<5000 && status[0]!=4; ++i) poll_after(10);
-    assert(status[0]==4);
-    raw=32100;
-    advance(80000);
-    assert(telemetry[19]==4 && status[0]==8);
-    raw=32768;
-    advance(700000);
-    assert(telemetry[19]==4 && !stepper_position());
-    raw=33600;
-    expect_stop(5,0);
-    return 0;
-#endif
 
     if (CASE("xyz") || CASE("xyz-queue")) {
         enhanced = true;

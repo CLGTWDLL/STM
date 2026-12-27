@@ -5,8 +5,7 @@ param(
     [string]$Action = 'check',
     [string]$Port = 'auto',
     [string]$SerialNumber,
-    [string]$CubeRoot = 'D:\stm32cubeide',
-    [switch]$Lab
+    [string]$CubeRoot = 'D:\stm32cubeide'
 )
 $ErrorActionPreference = 'Stop'
 $oldPath = $env:Path
@@ -30,9 +29,8 @@ try {
         if ($LASTEXITCODE -ne 0) { throw 'Approach tests failed.' }
         if ($Action -eq 'test') { return }
     }
-    $build = if ($Lab) { 'build-lab' } else { 'build-win' }
-    if ($Lab) { Write-Warning 'H2 v1.8 LAB: full Z range, baseline, polarity and lock-loss stops disabled.' }
-    cmake -S . -B $build -G Ninja -DCMAKE_EXPORT_COMPILE_COMMANDS=ON "-DSTM_LAB=$($Lab.IsPresent)"
+    $build = 'build-win'
+    cmake -S . -B $build -G Ninja -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
     if ($LASTEXITCODE -ne 0) { throw 'CMake configure failed.' }
     cmake --build $build --parallel 8
     if ($LASTEXITCODE -ne 0) { throw 'Build failed.' }

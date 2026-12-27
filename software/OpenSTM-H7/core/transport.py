@@ -28,6 +28,7 @@ from core.protocol import (
     TelemetrySample,
     build_frame,
     payload_approach,
+    payload_ctrl_cfg,
     payload_dac_all,
     payload_dac_one,
     payload_iv,
@@ -77,6 +78,10 @@ class MockH7Link:
         self.approach_dir = 1
         self.approach_z = 10000
         self.approach_target = 640
+        self.z_polarity = 1
+        self.z_min = 10000
+        self.z_max = 50000
+        self.ctrl_flags = 7
         self._scan_job: dict | None = None
         self.rng = random.Random(42)
 
@@ -110,7 +115,8 @@ class MockH7Link:
         bias_v = -(bias_code - DAC_MID) * (10.0 / DAC_MID)
         if abs(bias_v) < 1e-4:
             return self.rng.gauss(0.0, 0.002)
-        z_eff = z_code + self.stepper_pos * 120
+        z_phys = z_code if self.z_polarity > 0 else (65535 - z_code)
+        z_eff = z_phys + self.stepper_pos * 120
         gap_nm = max(0.05, (48000 - z_eff) / 25000.0)
         cond_ns = 12.0 * math.exp(-8.5 * gap_nm)
         return max(-45.0, min(45.0, bias_v * cond_ns + self.rng.gauss(0.0, 0.003)))
@@ -156,7 +162,7 @@ class MockH7Link:
     def _handle(self, op: int, seq: int, p: bytes) -> None:
         if op == Cmd.PING:
             ms = int((time.monotonic() - self.t0) * 1000) & 0xFFFFFFFF
-            self._emit(Evt.PONG, seq, struct.pack("<BBBI", 1, 7, 2, ms))
+            self._emit(Evt.PONG, seq, struct.pack("<BBBI", 1, 9, 2, ms))
             return
         if op == Cmd.STOP:
             self.pid_on = False
@@ -185,6 +191,14 @@ class MockH7Link:
                 self._emit(Evt.ACK, seq, bytes((op, 2)))
                 return
             self.range_idx = p[0]
+            self._emit(Evt.ACK, seq, bytes((op, 0)))
+            return
+        if op == Cmd.SET_CTRL_CFG:
+            z_pol, z_min, z_max, flags = struct.unpack("<bHHB", p)
+            if z_pol not in (-1, 1) or z_min >= z_max or (flags & ~0x0F):
+                self._emit(Evt.ACK, seq, bytes((op, 2)))
+                return
+            self.z_polarity, self.z_min, self.z_max, self.ctrl_flags = z_pol, z_min, z_max, flags
             self._emit(Evt.ACK, seq, bytes((op, 0)))
             return
         if op == Cmd.SELF_TEST:
@@ -249,7 +263,7 @@ class MockH7Link:
             self.approach_step = 0
             self.approach_total = max_steps
             self.approach_dir = direction
-            self.approach_z = 10000
+            self.approach_z = self.z_min if self.z_polarity > 0 else self.z_max
             self.approach_target = abs(target - DAC_MID)
             self.state = 3
             self._emit(Evt.ACK, seq, bytes((op, 0)))
@@ -301,9 +315,16 @@ class MockH7Link:
                     self.state = 4 if self.pid_on else 0
                     break
         elif self.approach_active:
-            self.approach_z += 1600
-            if self.approach_z >= 45000:
-                self.approach_z = 42000
+            step_z = 1600 * self.z_polarity
+            self.approach_z = max(self.z_min, min(self.z_max, self.approach_z + step_z))
+            reached = (
+                self.approach_z >= min(self.z_max, 45000)
+                if self.z_polarity > 0
+                else self.approach_z <= max(self.z_min, 20000)
+            )
+            if reached:
+                self.approach_z = 42000 if self.z_polarity > 0 else 23000
+                self.approach_z = max(self.z_min, min(self.z_max, self.approach_z))
                 self.dac[2] = self.approach_z
                 self.approach_active = False
                 self.pid_on = True
@@ -321,7 +342,7 @@ class MockH7Link:
                 )
                 self._emit_async(Evt.APPROACH_STATUS, prog)
         elif self.pid_on:
-            self.dac[2] = max(10000, min(50000, self.dac[2] + round(self.rng.gauss(0, 6))))
+            self.dac[2] = max(self.z_min, min(self.z_max, self.dac[2] + round(self.rng.gauss(0, 6))))
 
         raw = self._sim_adc_code()
         ms = int((now - self.t0) * 1000) & 0xFFFFFFFF
@@ -373,6 +394,10 @@ class H7Device(QObject):
         self.demo_mode = False
         self.adc_tested_ok = False
         self.stream_hz = 50
+        self.z_polarity = 1
+        self.z_min = 10000
+        self.z_max = 50000
+        self.ctrl_flags = 7
         self._self_test_mask = 1
         self._scan_tx: ScanTransfer | None = None
         self._iv_tx: IvTransfer | None = None
@@ -386,7 +411,7 @@ class H7Device(QObject):
 
     @property
     def z_limits(self) -> tuple[int, int]:
-        return self.pong.z_limits if self.pong else (10000, 50000)
+        return (self.z_min, self.z_max)
 
     def connect_serial(self, port_name: str, baudrate: int = 115200) -> None:
         self.disconnect_device()
@@ -493,6 +518,22 @@ class H7Device(QObject):
 
     def set_adc_range(self, range_idx: int) -> None:
         self.send_command(Cmd.SET_ADC_RANGE, bytes((range_idx & 3,)))
+
+    def set_ctrl_cfg(self, z_polarity: int, z_min: int, z_max: int, flags: int) -> None:
+        pol = 1 if z_polarity >= 0 else -1
+        if z_min >= z_max:
+            raise ValueError("Z 下限必须小于 Z 上限")
+        self.z_polarity = pol
+        self.z_min = int(z_min)
+        self.z_max = int(z_max)
+        self.ctrl_flags = int(flags) & 0x0F
+        if self.pong and not self.pong.supports_ctrl_cfg:
+            self.log_message.emit(
+                "System",
+                f"提示：当前板端为旧固件 {self.pong.version_text}，请烧录统一固件 v1.9 以启用动态 Z 方向与保护配置",
+            )
+            return
+        self.send_command(Cmd.SET_CTRL_CFG, payload_ctrl_cfg(pol, z_min, z_max, flags))
 
     def set_dac_one(self, channel: DacChannel, code: int, *, coalesce: bool = False) -> None:
         cur = list(self.last_sample.dac) if self.last_sample else [DAC_MID] * 4

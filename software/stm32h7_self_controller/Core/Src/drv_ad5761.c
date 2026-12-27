@@ -49,11 +49,19 @@ void ad5761_init(void)
 {
     __HAL_RCC_GPIOB_CLK_ENABLE();
     __HAL_RCC_GPIOE_CLK_ENABLE();
+    __HAL_RCC_GPIOG_CLK_ENABLE();
     for (uint8_t ch = 0; ch < DAC_CHANNELS; ++ch) {
         output(sync_ports[ch], sync_pins[ch], GPIO_PIN_SET);
     }
     output(DAC_SCLK_GPIO_Port, DAC_SCLK_Pin, GPIO_PIN_RESET);
     output(DAC_SDI_GPIO_Port, DAC_SDI_Pin, GPIO_PIN_RESET);
+    GPIO_InitTypeDef alert_cfg = {
+        .Pin = DAC_ALERT_Pin,
+        .Mode = GPIO_MODE_INPUT,
+        .Pull = GPIO_PULLUP,
+        .Speed = GPIO_SPEED_FREQ_LOW,
+    };
+    HAL_GPIO_Init(DAC_ALERT_GPIO_Port, &alert_cfg);
 
     ad5761_reset_begin();
     while (!ad5761_reset_poll()) {}
@@ -136,4 +144,9 @@ uint16_t ad5761_from_mv(float mv)
         return UINT16_MAX;
     }
     return (uint16_t)(code + 0.5f);
+}
+
+bool ad5761_alert_active(void)
+{
+    return HAL_GPIO_ReadPin(DAC_ALERT_GPIO_Port, DAC_ALERT_Pin) == GPIO_PIN_RESET;
 }

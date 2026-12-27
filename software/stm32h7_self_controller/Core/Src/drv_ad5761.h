@@ -14,5 +14,6 @@ void ad5761_write(uint8_t channel, uint16_t code);
 void ad5761_write_all(const uint16_t codes[DAC_CHANNELS]);
 uint16_t ad5761_code(uint8_t channel);
 uint16_t ad5761_from_mv(float mv);
+bool ad5761_alert_active(void);
 
 #endif

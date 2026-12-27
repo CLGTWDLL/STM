@@ -58,6 +58,9 @@
 #define DAC_SDI_Pin GPIO_PIN_14
 #define DAC_SCLK_GPIO_Port GPIOE
 #define DAC_SCLK_Pin GPIO_PIN_15
+/* Optional 1-wire brownout/short-circuit fault input from AD5761R Pin 1 (ALERT, active low). */
+#define DAC_ALERT_GPIO_Port GPIOG
+#define DAC_ALERT_Pin GPIO_PIN_1
 
 /* ULN2003 Stepper (28BYJ-48 8-step half-stepping) */
 #define MOTOR_IN1_GPIO_Port GPIOD

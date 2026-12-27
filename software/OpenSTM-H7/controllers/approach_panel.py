@@ -222,8 +222,12 @@ class ApproachDock(QGroupBox):
         elif self.device.last_sample is not None:
             zmin, zmax = self.device.z_limits
             z = self.device.last_sample.dac[2]
-            pct = max(0, min(100, int((z - zmin) * 100 / max(1, zmax - zmin))))
-            self.progress.setValue(pct)
+            span = max(1, zmax - zmin)
+            if self.device.z_polarity > 0:
+                pct = int((z - zmin) * 100 / span)
+            else:
+                pct = int((zmax - z) * 100 / span)
+            self.progress.setValue(max(0, min(100, pct)))
 
     def on_telemetry(self, sample: TelemetrySample) -> None:
         approaching = sample.state == 3

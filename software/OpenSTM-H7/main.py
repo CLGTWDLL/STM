@@ -280,12 +280,24 @@ class MainWindow(QMainWindow):
         self.setMinimumSize(1100, 760)
 
         self.device = H7Device(self)
+        self._frozen_raw: int | None = None
+        self._frozen_count = 0
 
         central = QWidget()
         self.setCentralWidget(central)
         outer = QVBoxLayout(central)
         outer.setContentsMargins(8, 6, 8, 6)
         outer.setSpacing(6)
+
+        # Prominent persistent Hardware / Power Fault Banner (hidden when healthy)
+        self.fault_banner = QLabel("")
+        self.fault_banner.setVisible(False)
+        self.fault_banner.setWordWrap(True)
+        self.fault_banner.setStyleSheet(
+            "background-color: #dc2626; color: #ffffff; font-weight: 700; "
+            "padding: 6px 10px; border-radius: 4px;"
+        )
+        outer.addWidget(self.fault_banner)
 
         # ================= MIDDLE BAND (created first so Settings can bind to it) =================
         self.monitor_band = MonitorBand(self.device)
@@ -466,13 +478,16 @@ class MainWindow(QMainWindow):
     def _on_connected_changed(self, connected: bool, info: str) -> None:
         self.btn_connect.setText("断开" if connected else "连接")
         self.btn_mock.setText("退出模拟" if (connected and self.device.demo_mode) else "模拟")
-        self.lbl_fw.setText(info)
+        self._frozen_raw = None
+        self._frozen_count = 0
+        self.fault_banner.setVisible(False)
         if connected:
-            if self.device.pong and self.device.pong.is_lab:
-                self.lbl_fw.setStyleSheet("color: #dc2626; font-weight: 700;")
-            else:
-                self.lbl_fw.setStyleSheet("color: #16a34a; font-weight: 600;")
+            self.settings_panel.apply_ctrl_cfg(interactive=False)
+            pol_tag = "Z+" if self.device.z_polarity > 0 else "Z-"
+            self.lbl_fw.setText(f"{info} · {pol_tag}")
+            self.lbl_fw.setStyleSheet("color: #16a34a; font-weight: 600;")
         else:
+            self.lbl_fw.setText(info)
             self.lbl_fw.setStyleSheet("")
             self.monitor_band.stop_recording()
 
@@ -481,6 +496,53 @@ class MainWindow(QMainWindow):
             self.combo_range.blockSignals(True)
             self.combo_range.setCurrentIndex(sample.range_idx)
             self.combo_range.blockSignals(False)
+
+        # Update Z polarity tag passively
+        if self.device.is_connected and self.device.pong:
+            mode_tag = " [模拟]" if self.device.demo_mode else ""
+            pol_tag = "Z+" if self.device.z_polarity > 0 else "Z-"
+            self.lbl_fw.setText(f"{self.device.pong.version_text}{mode_tag} · {pol_tag}")
+
+        # Hardware / Power / Preamp anomaly detection
+        if sample.raw == self._frozen_raw:
+            self._frozen_count += 1
+        else:
+            self._frozen_raw = sample.raw
+            self._frozen_count = 0
+
+        if not sample.valid:
+            self.fault_banner.setStyleSheet(
+                "background-color: #dc2626; color: #ffffff; font-weight: 700; "
+                "padding: 6px 10px; border-radius: 4px;"
+            )
+            self.fault_banner.setText(
+                f"硬件/供电异常：{sample.fault_summary or 'ADC/控制器故障'} — 请立即检查 ±15 V / +5 V 电源与接线！"
+            )
+            self.fault_banner.setVisible(True)
+            return
+
+        volts = self.device.converter.adc_code_to_volts(sample.measured_code, sample.range_idx)
+        fs_v = sample.range_spec.fs_v
+        if abs(volts) >= 0.95 * fs_v:
+            self.fault_banner.setStyleSheet(
+                "background-color: #d97706; color: #ffffff; font-weight: 700; "
+                "padding: 6px 10px; border-radius: 4px;"
+            )
+            self.fault_banner.setText(
+                f"前放输出接近满量程 ({volts:+.2f} V / {sample.range_spec.label})：疑似 ±15 V 掉电、前放饱和或探针短路，请检查电源！"
+            )
+            self.fault_banner.setVisible(True)
+        elif self._frozen_count >= 50:
+            self.fault_banner.setStyleSheet(
+                "background-color: #d97706; color: #ffffff; font-weight: 700; "
+                "padding: 6px 10px; border-radius: 4px;"
+            )
+            self.fault_banner.setText(
+                f"ADC 读数已连续 {self._frozen_count} 帧卡死在 {sample.raw}（无本底噪声）：疑似模拟电源掉电或前放无输出，请检查 ±15 V 供电！"
+            )
+            self.fault_banner.setVisible(True)
+        else:
+            self.fault_banner.setVisible(False)
 
     def _load_config(self) -> None:
         if not self.config_path.exists():

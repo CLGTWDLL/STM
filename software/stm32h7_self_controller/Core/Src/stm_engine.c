@@ -16,13 +16,17 @@ enum {
 };
 enum { WAVE_OFF, WAVE_SAW, WAVE_TRIANGLE, WAVE_SINE };
 enum { TEST_ADC = 1, TEST_DAC = 2, TEST_MOTOR = 4, TEST_ALL = 7 };
-#ifndef STM_LAB
-#define STM_LAB 0
-#endif
+enum {
+    CTRL_FLAG_BASELINE_CHECK = 1u << 0,
+    CTRL_FLAG_POLARITY_CHECK = 1u << 1,
+    CTRL_FLAG_LOSS_RETRACT   = 1u << 2,
+    CTRL_FLAG_DAC_ALERT      = 1u << 3,
+    CTRL_FLAGS_ALL           = 0x0Fu,
+    ADC_DAC_ALERT_BIT        = 0x80u,
+};
 enum {
     SAMPLE_PERIOD_US = 1000, SETTLE_US = 100, APPROACH_STEP_US = 1500,
     ANALOG_SETTLE_US = 2500, /* initial 5 RC estimate, verify on bench */ APPROACH_MOTOR_SETTLE_US = 20000,
-    Z_MIN = STM_LAB ? 0 : 10000, Z_MAX = STM_LAB ? UINT16_MAX : 50000,
     Z_COARSE_STEP = 100, Z_FINE_STEP = 10,
     BASELINE_SAMPLES = 41, LOCK_SAMPLES = 12, FINE_SAMPLES = 3,
     MAX_LOCK_SAMPLES = 64, TARGET_CONFIRM = 5,
@@ -30,6 +34,42 @@ enum {
     SCAN_CHUNK_SIZE = 64, IV_CHUNK_SIZE = 32,
     ASYNC_TX_RESERVE = 8,
 };
+
+/* Unified runtime control config (replaces compile-time STM_LAB split). */
+static struct {
+    int8_t z_polarity; /* +1: Z increasing approaches sample; -1: Z decreasing approaches sample */
+    uint16_t z_min, z_max;
+    uint8_t flags;
+} ctrl = { 1, 10000, 50000, CTRL_FLAG_BASELINE_CHECK | CTRL_FLAG_POLARITY_CHECK | CTRL_FLAG_LOSS_RETRACT };
+
+static bool dac_power_alert(void)
+{
+    return (ctrl.flags & CTRL_FLAG_DAC_ALERT) && ad5761_alert_active();
+}
+
+static uint16_t z_retract_code(void)
+{
+    return ctrl.z_polarity > 0 ? ctrl.z_min : ctrl.z_max;
+}
+
+static uint16_t z_extend_code(void)
+{
+    return ctrl.z_polarity > 0 ? ctrl.z_max : ctrl.z_min;
+}
+
+static bool z_at_extend(uint16_t z)
+{
+    return z == z_extend_code();
+}
+
+static uint16_t z_step_toward_extend(uint16_t z, uint16_t step)
+{
+    if (ctrl.z_polarity > 0) {
+        uint32_t next = (uint32_t)z + step;
+        return (uint16_t)(next < ctrl.z_max ? next : ctrl.z_max);
+    }
+    return z > ctrl.z_min + step ? (uint16_t)(z - step) : ctrl.z_min;
+}
 
 static enum { OP_NONE, OP_APPROACH, OP_SCAN, OP_IV } operation;
 static bool adc_ok, operation_fault;
@@ -91,7 +131,7 @@ enum { TRACE_IDLE, TRACE_BASE, TRACE_COARSE, TRACE_FINE, TRACE_VERIFY,
        TRACE_RETRACT, TRACE_MOVE, TRACE_WAIT, TRACE_PID, TRACE_END };
 enum { RESULT_NONE, RESULT_STOP, RESULT_BUDGET, RESULT_ADC, RESULT_BASE,
        RESULT_LIMIT, RESULT_MOVE, RESULT_UNSTABLE, RESULT_PRESTEP, RESULT_LOST,
-       RESULT_OFFSET, RESULT_NOISE, RESULT_BASE_TARGET, RESULT_BURST };
+       RESULT_OFFSET, RESULT_NOISE, RESULT_BASE_TARGET, RESULT_BURST, RESULT_POWER };
 static struct {
     uint16_t limit, target;
     uint8_t reason;
@@ -252,7 +292,7 @@ static bool channel_inside_rails(uint8_t channel, uint16_t value)
 
 static bool feedback_inside_rails(void)
 {
-    return channel_inside_rails(DAC_Z, Z_MIN) && channel_inside_rails(DAC_Z, Z_MAX);
+    return channel_inside_rails(DAC_Z, ctrl.z_min) && channel_inside_rails(DAC_Z, ctrl.z_max);
 }
 
 /* The absolute trip runs before discarding filter extrema, independent of PID. */
@@ -313,7 +353,8 @@ static void control_fault(void)
     bool retract = operation == OP_APPROACH || pid.enabled;
     if (retract && !guard.reason) guard.reason = RESULT_ADC;
     stop_motion();
-    if (retract && channel_inside_rails(DAC_Z, Z_MIN)) ad5761_write(DAC_Z, Z_MIN);
+    uint16_t safe_z = z_retract_code();
+    if (retract && channel_inside_rails(DAC_Z, safe_z)) ad5761_write(DAC_Z, safe_z);
     operation_fault = true;
 }
 
@@ -337,16 +378,18 @@ static double clamp(double value, double low, double high)
 
 static void pid_update(uint32_t now)
 {
-    /* Integral clamping can stall below Z_MAX. Stop on sustained loss of current. */
+    /* Integral clamping can stall before the extend rail. Stop on sustained loss when enabled. */
     double magnitude = fabs(measured_delta());
-    bool low = !STM_LAB && 2.0 * fmin(magnitude, center_distance(adc.raw)) < guard.target;
+    bool low = (ctrl.flags & CTRL_FLAG_LOSS_RETRACT) &&
+               2.0 * fmin(magnitude, center_distance(adc.raw)) < guard.target;
     if (low && !guard.low) guard.low_since = now;
     guard.low = low;
     if (low && (uint32_t)(now - guard.low_since) >= 500000u) {
         approach_abort(RESULT_LOST);
         return;
     }
-    double error = pid.target_log - log_current(round(magnitude));
+    /* z_polarity = +1: current < target -> increase Z; z_polarity = -1: current < target -> decrease Z. */
+    double error = (double)ctrl.z_polarity * (pid.target_log - log_current(round(magnitude)));
     if (pid.hold_first_update) {
         /* Keep the approach Z on the first feedback update even with nonzero error. */
         pid.proportional_offset = pid.kp * error;
@@ -361,7 +404,7 @@ static void pid_update(uint32_t now)
             derivative = pid.kd * (error - pid.last_error) / periods;
             double i = clamp(pid.integral + pid.ki * error * periods, -32768, 32768);
             double trial = pid.base + proportional + i + derivative;
-            if ((trial >= Z_MIN || i > pid.integral) && (trial <= Z_MAX || i < pid.integral)) {
+            if ((trial >= ctrl.z_min || i > pid.integral) && (trial <= ctrl.z_max || i < pid.integral)) {
                 pid.integral = i;
             }
         }
@@ -369,7 +412,7 @@ static void pid_update(uint32_t now)
     pid.last_time = now;
     pid.last_error = error;
     pid.primed = true;
-    uint16_t z = (uint16_t)(clamp(pid.base + proportional + pid.integral + derivative, Z_MIN, Z_MAX) + 0.5);
+    uint16_t z = (uint16_t)(clamp(pid.base + proportional + pid.integral + derivative, ctrl.z_min, ctrl.z_max) + 0.5);
     if (z != ad5761_code(DAC_Z)) {
         ad5761_write(DAC_Z, z);
     }
@@ -524,8 +567,8 @@ static void begin_baseline(void)
     approach.search_groups = 1;
     approach.lock_samples = LOCK_SAMPLES;
     approach.fine_threshold = (uint16_t)((guard.target + 4u) / 5u);
-    approach.z = Z_MIN;
-    ad5761_write(DAC_Z, Z_MIN);
+    approach.z = z_retract_code();
+    ad5761_write(DAC_Z, approach.z);
     approach.at = micros_u32() + ANALOG_SETTLE_US;
 }
 
@@ -545,7 +588,7 @@ static void approach_poll(uint32_t now)
     uint16_t filtered;
     switch (approach.stage) {
     case APPROACH_RETRACT:
-        ad5761_write(DAC_Z, Z_MIN);
+        ad5761_write(DAC_Z, z_retract_code());
         approach.at = micros_u32() + ANALOG_SETTLE_US;
         approach.batch_remaining = approach.interval;
         approach.stage = APPROACH_MOVE;
@@ -588,16 +631,17 @@ static void approach_poll(uint32_t now)
         if (!sample_adc_filtered(&filtered)) { control_fault(); break; }
         baseline_add(filtered);
         approach.at = micros_u32() + ANALOG_SETTLE_US;
-        /* Keep noise statistics and adaptive averaging in both builds. */
-        if (!STM_LAB && approach_target_run(filtered)) {
+        /* Keep noise statistics and adaptive averaging regardless of check flags. */
+        if ((ctrl.flags & CTRL_FLAG_BASELINE_CHECK) && approach_target_run(filtered)) {
             approach_abort(RESULT_BASE_TARGET);
             break;
         }
         if (approach.baseline_count < BASELINE_SAMPLES) break;
-        if (!STM_LAB && (center_distance(approach.baseline) * 2u >= guard.target ||
-                         center_distance(approach.mean) * 2u >= guard.target ||
-                         fabs(adc_delta(approach.baseline)) * 2 >= guard.target ||
-                         fabs(adc_delta(approach.mean)) * 2 >= guard.target)) {
+        if ((ctrl.flags & CTRL_FLAG_BASELINE_CHECK) &&
+            (center_distance(approach.baseline) * 2u >= guard.target ||
+             center_distance(approach.mean) * 2u >= guard.target ||
+             fabs(adc_delta(approach.baseline)) * 2 >= guard.target ||
+             fabs(adc_delta(approach.mean)) * 2 >= guard.target)) {
             approach_abort(RESULT_OFFSET);
             break;
         }
@@ -609,7 +653,7 @@ static void approach_poll(uint32_t now)
     case APPROACH_QUIET:
         if (!sample_adc_filtered(&filtered)) { control_fault(); break; }
         approach.at = micros_u32() + ANALOG_SETTLE_US;
-        if (!STM_LAB && approach_target_run(filtered)) {
+        if ((ctrl.flags & CTRL_FLAG_BASELINE_CHECK) && approach_target_run(filtered)) {
             approach_abort(RESULT_BASE_TARGET);
             break;
         }
@@ -652,11 +696,10 @@ static void approach_poll(uint32_t now)
             approach.fine_count = 0;
         }
         approach.at = now;
-        if (approach.z == Z_MAX) {
+        if (z_at_extend(approach.z)) {
             approach.stage = APPROACH_RETRACT;
         } else {
-            uint32_t next = approach.z + (approach.fine ? Z_FINE_STEP : Z_COARSE_STEP);
-            approach.z = (uint16_t)(next < Z_MAX ? next : Z_MAX);
+            approach.z = z_step_toward_extend(approach.z, approach.fine ? Z_FINE_STEP : Z_COARSE_STEP);
             approach.stage = APPROACH_SET_Z;
         }
         break;
@@ -668,7 +711,7 @@ static void approach_poll(uint32_t now)
         ++approach.confirm_count;
         approach.at = micros_u32() + ANALOG_SETTLE_US;
         bool same = (value >= 0) == approach.positive;
-        if (!STM_LAB && !same && fabs(value) >= guard.target) {
+        if ((ctrl.flags & CTRL_FLAG_POLARITY_CHECK) && !same && fabs(value) >= guard.target) {
             unsigned flip_run = approach.lock_samples / 4u;
             if (flip_run < TARGET_CONFIRM) flip_run = TARGET_CONFIRM;
             if (++approach.opposite_run >= flip_run) {
@@ -681,7 +724,7 @@ static void approach_poll(uint32_t now)
         if (approach.confirm_count < approach.lock_samples) break;
         unsigned n = approach.confirm_count;
         double average = approach.confirm_sum / n;
-        bool stable = (STM_LAB || (average >= 0) == approach.positive) &&
+        bool stable = (!(ctrl.flags & CTRL_FLAG_POLARITY_CHECK) || (average >= 0) == approach.positive) &&
                       fabs(average) >= guard.target;
         if (stable) {
             approach_lock();
@@ -693,11 +736,10 @@ static void approach_poll(uint32_t now)
         approach.confirm_sum = 0;
         approach.opposite_run = 0;
         approach.fine_count = 0;
-        if (approach.z == Z_MAX) {
+        if (z_at_extend(approach.z)) {
             approach.stage = APPROACH_RETRACT;
         } else {
-            uint32_t next = approach.z + (approach.fine ? Z_FINE_STEP : Z_COARSE_STEP);
-            approach.z = (uint16_t)(next < Z_MAX ? next : Z_MAX);
+            approach.z = z_step_toward_extend(approach.z, approach.fine ? Z_FINE_STEP : Z_COARSE_STEP);
             approach.stage = APPROACH_SET_Z;
         }
         approach.at = now;
@@ -1034,7 +1076,7 @@ static proto_error_t config_pid(const uint8_t *p, bool extended)
     uint16_t z = ad5761_code(DAC_Z);
     if (target == 0 || target == 0x8000 || target == UINT16_MAX ||
         !decode_gains(p, gains) || ad5761_code(DAC_BIAS) == DAC_ZERO_CODE ||
-        z < Z_MIN || z > Z_MAX || !feedback_inside_rails()) return ERR_BAD_ARG;
+        z < ctrl.z_min || z > ctrl.z_max || !feedback_inside_rails()) return ERR_BAD_ARG;
     if (!adc_ok || operation_fault) return ERR_HW_FAULT;
     uint16_t limit = limit_codes(extended ? read_le16(p + 15) : MAX_LIMIT_PA);
     if (limit <= center_distance(target) || center_distance(target) < 3 * noise_counts()) return ERR_BAD_ARG;
@@ -1132,7 +1174,7 @@ static proto_error_t start_scan(const uint8_t *p)
     uint16_t y[3] = {ad5761_code(DAC_Y), read_le16(p + 6), read_le16(p + 8)};
     for (unsigned i = 0; i < 3; ++i) {
         if (!inside_rails(x[i], y[i], ad5761_code(DAC_Z)) ||
-            (pid.enabled && (!inside_rails(x[i], y[i], Z_MIN) || !inside_rails(x[i], y[i], Z_MAX)))) {
+            (pid.enabled && (!inside_rails(x[i], y[i], ctrl.z_min) || !inside_rails(x[i], y[i], ctrl.z_max)))) {
             return ERR_BAD_ARG;
         }
     }
@@ -1239,6 +1281,23 @@ static proto_error_t dispatch(uint8_t type, const uint8_t *p, uint8_t length)
             return ERR_HW_FAULT;
         return ERR_OK;
 #endif
+    case CMD_SET_CTRL_CFG: {
+        int8_t z_pol = (int8_t)p[0];
+        uint16_t z_min = read_le16(p + 1);
+        uint16_t z_max = read_le16(p + 3);
+        uint8_t flags = p[5];
+        if ((z_pol != 1 && z_pol != -1) || z_min >= z_max || (flags & ~CTRL_FLAGS_ALL)) {
+            return ERR_BAD_ARG;
+        }
+        if (exclusive_busy() || pid.enabled) {
+            return ERR_BUSY;
+        }
+        ctrl.z_polarity = z_pol;
+        ctrl.z_min = z_min;
+        ctrl.z_max = z_max;
+        ctrl.flags = flags;
+        return ERR_OK;
+    }
     case CMD_DAC_SET_ONE:
         if (p[0] >= DAC_CHANNELS) return ERR_BAD_ARG;
         if (motion_busy() || pid.enabled) return ERR_BUSY;
@@ -1313,7 +1372,7 @@ static int command_length(uint8_t type)
     case CMD_PING: case CMD_STOP: case CMD_RESET: case CMD_MOTOR_ZERO: return 0;
     case CMD_SELF_TEST: case CMD_SET_BOARD: case CMD_SET_ADC_RANGE: return 1;
     case CMD_SET_STREAM: case CMD_DAC_SET_ONE: case CMD_MOTOR_JOG: return 3;
-    case CMD_MOTOR_MOVE: return 6;
+    case CMD_MOTOR_MOVE: case CMD_SET_CTRL_CFG: return 6;
     case CMD_DAC_SET_ALL: case CMD_DAC_WAVE_CFG: case CMD_APPROACH_START: case CMD_IV_START: return 8;
     case CMD_SCAN_START: return 14;
     case CMD_PID_CFG: return 15;
@@ -1356,7 +1415,7 @@ static bool command_poll(void)
                !(frame.type == CMD_PID_CFG && frame.length == 17)) {
         send_ack(frame.type, frame.seq, ERR_BAD_LEN);
     } else if (frame.type == CMD_PING) {
-        uint8_t pong[7] = {1, STM_LAB ? 8 : 7, CONTROLLER_PINOUT};
+        uint8_t pong[7] = {1, 9, CONTROLLER_PINOUT};
         write_le32(pong + 3, HAL_GetTick());
         proto_send(EVT_PONG, frame.seq, pong, sizeof(pong));
     } else if (stop) {
@@ -1515,7 +1574,7 @@ static void telemetry_poll(uint32_t now)
         write_le16(p + 12, stream.extended ? last_conversion : adc.raw);
         if (stream.extended) write_le32(p + 22, measured_q16);
         monitor.invalid = false;
-        p[14] = adc.flags | (adc_ok ? 0 : ADC_TEST_FAILED);
+        p[14] = adc.flags | (adc_ok ? 0 : ADC_TEST_FAILED) | (dac_power_alert() ? ADC_DAC_ALERT_BIT : 0);
         write_le32(p + 15, (uint32_t)stepper_position());
         bool pa4 = pa4_saw_active();
         p[19] = pa4 ? STATE_WAVE : system_state();
@@ -1561,6 +1620,11 @@ void stm_engine_poll(void)
     }
 
     uint32_t now = micros_u32();
+    if (dac_power_alert()) {
+        if (!operation_fault || operation != OP_NONE || pid.enabled || stepper_running() || wave.mode != WAVE_OFF) {
+            approach_abort(RESULT_POWER);
+        }
+    }
     stepper_poll(now);
     maintenance_poll();
     wave_poll(now);
