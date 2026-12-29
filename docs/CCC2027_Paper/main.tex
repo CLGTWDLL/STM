@@ -1,0 +1,456 @@
+% Manuscript for the 46th Chinese Control Conference (CCC 2027)
+% Prepared using the official CCC LaTeX two-column template (cccconf.cls)
+% Updated with Dec 19-28, 2026 dual-board benchmarks, coupled TIA/crosstalk
+% characterization, HOPG I-u_Z exponential tunneling sweeps, and 128x128 raster diagnostics.
+
+\documentclass[english]{cccconf}
+\usepackage[comma,numbers,square,sort&compress]{natbib}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{array,multirow}
+\usepackage{algorithm,algorithmic}
+\usepackage{graphicx}
+\usepackage{url}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
+
+% Compact math/float/algorithm spacing tuned for 6-page CCC layout
+\setlength{\abovedisplayskip}{2.8pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{2.8pt plus 1pt minus 1pt}
+\setlength{\textfloatsep}{5.5pt plus 1.5pt minus 1.5pt}
+\setlength{\dbltextfloatsep}{5.5pt plus 1.5pt minus 1.5pt}
+\setlength{\intextsep}{5.5pt plus 1.5pt minus 1.5pt}
+\setlength{\bibsep}{1.2pt plus 0.3pt}
+\renewcommand{\algorithmicrequire}{\textbf{Input:}}
+\renewcommand{\algorithmicensure}{\textbf{Output:}}
+
+\begin{document}
+
+\title{A Dual-Board Compatible Hard-Real-Time Mechatronic Control Architecture and Acquisition Refactoring for Low-Cost Open-Source Scanning Tunneling Microscopy}
+
+% TODO: Verify institutional formatting and corresponding e-mail before submission.
+\author{Haohan Li,
+        Qichen Chen,
+        Jiahao Li,
+        Yang Ye}
+
+\affiliation{School of Excellence in Engineering, Chongqing University, Chongqing 400044, P.~R.~China
+        \email{author@cqu.edu.cn}}
+
+\maketitle
+
+\begin{abstract}
+Low-cost open-source scanning tunneling microscopes (STMs), such as the 3D-printed Red Panda STM, suffer from blocking unverified text serial links that lock out emergency stops, crash-prone unilateral approach routines lacking vibration damping or bumpless feedback handoff, and fixed-range external active-filter ADC chains with high static zero offset. This paper presents a dual-board hardware-and-control refactoring built on an STM32H723 (550~MHz) controller supporting both the original Red Panda board (\texttt{H1}) and a refactored acquisition board (\texttt{H2}), paired with macOS Swift and Windows PySide6 (\texttt{OpenSTM-H7}) consoles over a CRC-16 USB CDC binary protocol. Replacing the LTC2326-16 and LT1469 filter chain with an integrated-AFE ADS8685IPWR and unity-gain bipolar actuator stage reduces matched-range ($\pm 10.24\text{ V}$) static zero offset by $14.1\times$ ($-0.444$ vs.\ $+6.265\text{ mV}$, i.e., $+4.44$ vs.\ $-62.65\text{ pA}$ eq.\ at $100\text{ M}\Omega$). Confirmed four-range scaling on \texttt{H2} ($\pm 12.288\to\pm 5.12\text{ V}$, 36,000 samples) cuts grounded RMS noise by $52.1\%$ down to $96.77\,\mu\text{V}$ ($0.97\text{ pA}$ eq., $14.5\%$ below \texttt{H1}'s $113.24\,\mu\text{V}$), while synchronous 12~kS/s 160~Hz tests (72,000 samples) find no resolvable DAC-to-ADC crosstalk ($0.311$--$2.268\,\mu\text{V}$ RMS). Coupled to an adapted $100\text{ M}\Omega$ OPA627AU transimpedance amplifier (\texttt{Dimsmary/OpenSTM}), 5~Hz sawtooth injection trials (525 cycles) match an oscilloscope slope within $0.7\%$ ($-8.41$ vs.\ $-8.35$ to $-8.37\text{ V/s}$). On a tip-mounted highly oriented pyrolytic graphite (HOPG) junction at $+100\text{ mV}$ bias, four consecutive $I$--$u_Z$ sweeps verify approach polarity ($z_{\mathrm{pol}}=+1$), safe $2.0\text{ nA}$ software arrest, and exponential current growth ($4.39$--$10.02\text{ V}^{-1}$, $R^2=0.87$--$0.94$, Spearman $\rho=0.967$--$0.984$) with $-0.64\text{ V}$ Z-drift over $3.75\text{ min}$. Full $128\times 128$ raster scans in uncalibrated DAC voltage coordinates ($\pm 0.61\text{ V}$) confirm repeatable Y-axis gap modulation (Trace/Retrace profile correlation $r=+0.912$) and coherent inclined-plane tunneling (adjacent-row $\ln I$ correlation $+0.785$, $z=+13.37\sigma$), while histogram diagnostics isolate a $4.0\to 7.2\text{ nA}$ jump-to-contact transition across a $[4.2,6.2]\text{ nA}$ gap.
+\end{abstract}
+
+\keywords{Scanning Tunneling Microscopy, Hard-Real-Time Control, Hybrid Finite-State Machine, Bumpless PID Transfer, Acquisition Refactoring}
+
+% TODO: Update or remove grant footnote prior to camera-ready submission.
+\footnotetext{This work was supported by [Funding Agency / Grant Number Placeholder].}
+
+\section{Introduction}
+
+Since its invention by Binnig and Rohrer~\cite{binnig1982}, scanning tunneling microscopy (STM) has become a cornerstone of atomic-scale surface metrology~\cite{chen2021}. Because the quantum tunneling current decays exponentially with tip-sample separation (roughly one decade per \AA ngstr\"om), reliable STM operation couples sub-nanoampere analog acquisition, bipolar piezoelectric actuation, and deterministic real-time feedback~\cite{oliva1995,devasia2007,abramovitch2007,fleming2014}. Commercial STMs rely on costly FPGA/DSP controllers and adaptive feedback loops~\cite{tajaddodianfar2019}, limiting accessibility for teaching and rapid prototyping.
+
+Open-source desktop STMs---notably Dan Berard's home-built STM~\cite{berard}, Mechanical Panda's 3D-printed \emph{Red Panda STM}~\cite{redpanda}, and Weilin Ma's \emph{OpenSTM}~\cite{ma2024}---demonstrate ambient atomic resolution on highly oriented pyrolytic graphite (HOPG). However, engineering evaluation of the popular Red Panda STM exposes four systemic deficiencies:
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item \emph{Blocking, unverified serial link:} Its 115.2~kbps ASCII text link lacks frame headers and checksums, and executes scans/$I$--$V$ sweeps in blocking loops that prevent emergency-stop (`STOP') preemption.
+  \item \emph{Crash-prone approach and bumpy PID handoff:} Approach checks a unilateral positive threshold (failing under negative bias), waits only 2~ms after stepper motion before fixed 100-LSB piezo steps, exits without engaging PID, and resets Z to $32768$ upon enabling constant-current mode, causing violent first-cycle jumps.
+  \item \emph{Static front-end offset and fixed ADC range:} External LT1469 active filters feeding a fixed $\pm 10.24\text{ V}$ LTC2326-16 introduce $+6.265\text{ mV}$ ($-62.65\text{ pA}$) zero offset without runtime range scaling, and leaving its inverting input floating drives the reading to $-2.74\text{ V}$.
+  \item \emph{Abrupt raster flyback:} Snapping the fast axis directly to line start excites piezo hysteresis and tip-sample disturbance.
+\end{enumerate}
+
+To resolve both analog acquisition and real-time control limitations, we develop a dual-board compatible mechatronic control architecture and a refactored acquisition motherboard (\texttt{H2}), reusing Red Panda's 3D-printed coarse-approach stage~\cite{redpanda} and adapting the $100\text{ M}\Omega$ OPA627AU transimpedance amplifier (TIA) topology from \texttt{Dimsmary/OpenSTM}~\cite{ma2024} as a common controlled variable. Our three core contributions are:
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item \textbf{Acquisition Motherboard Refactoring with Low Offset and Verified Four-Range Noise Scaling:} Replacing the LTC2326-16 and LT1469 filter chain with an integrated-AFE ADS8685IPWR and unity-gain 4-channel actuator stage cuts matched-range static offset by $14.1\times$ ($-0.444$ vs.\ $+6.265\text{ mV}$), achieves sub-picoampere grounded noise ($96.77\,\mu\text{V}$ / $0.97\text{ pA}$ eq.\ at $\pm 5.12\text{ V}$, $-52.1\%$ vs.\ $\pm 12.288\text{ V}$), and exhibits zero resolvable DAC-to-ADC synchronous crosstalk at 12~kS/s.
+  \item \textbf{Dual-Board Hard-Real-Time Firmware and Cross-Platform Preemptive Binary Protocol:} Dedicated STM32H723 builds (\texttt{H1}/\texttt{H2}, byte-verified via USB DFU) share a 19-command/7-event CRC-16 USB CDC v1.1 protocol with macOS Swift and Windows PySide6 consoles, featuring look-ahead `STOP' preemption, hardware-confirmed ADC range switching, and self-test interlocks.
+  \item \textbf{Tip-Safe Hybrid Approach FSM, Bumpless 1~kHz Log-PID, and Monotonic Code-by-Code Flyback:} A non-blocking hybrid automaton combines bipolar trimmed-mean detection, $2.5\text{ ms}$/$20\text{ ms}$ analog-and-mechanical settling, adaptive $100\to 10\text{ LSB}$ stepping, dual confirmation, zero-jump bumpless handoff into a 1~kHz log-PID loop, and $1\text{ LSB}/100\,\mu\text{s}$ monotonic raster positioning/retrace under active feedback.
+\end{enumerate}
+
+\section{Dual-Board System Architecture and Acquisition Refactoring}
+
+\subsection{Hierarchical Mechatronic Architecture}
+
+\begin{figure*}[!t]
+\centering
+\resizebox{0.94\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\footnotesize,
+  block/.style={draw, rounded corners=2pt, align=center, minimum height=0.72cm, inner sep=3pt, fill=white},
+  arr/.style={-{Latex[length=2mm]}, semithick},
+  darr/.style={{Latex[length=2mm]}-{Latex[length=2mm]}, semithick}
+]
+  \node[block, minimum width=3.35cm] (gui) {\textbf{Cross-Platform Host Consoles}\\macOS Swift / Windows PySide6\\Self-Test \& Range-Confirm Gate\\50--100~Hz Scope, 2D Map, CSV/PNG};
+  \node[block, right=1.55cm of gui, minimum width=4.35cm] (mcu) {\textbf{STM32H723 Hard-Real-Time Engine}\\USB CDC v1.1 (19 Cmd / 7 Evt, CRC-16)\\Non-Blocking Hybrid Approach FSM\\Bumpless 1~kHz Log-PID \& 1-LSB Slew\\Shared Core + Dedicated \texttt{H1}/\texttt{H2} HAL};
+  \node[block, right=1.75cm of mcu, minimum width=3.65cm] (pandab) {\textbf{Red Panda Board (\texttt{H1})}\\LTC2326-16 + LT1469 ($\pm 10.24\text{ V}$)\\4$\times$AD5761R + 0.5$\times$ Diff.\ Stage};
+  \node[block, above=0.16cm of pandab, minimum width=3.65cm, fill=blue!5] (selfb) {\textbf{Refactored Board (\texttt{H2})}\\ADS8685IPWR (4 Prog.\ Ranges B--E)\\4$\times$AD5761R + 1:1 OPA2227P Stage};
+  \node[block, below=0.16cm of pandab, minimum width=3.65cm] (motor) {\textbf{Coarse Stage (Reused~\cite{redpanda})}\\28BYJ-48 + ULN2003 (8-Phase)\\4096 half-steps/rev, 7.3~rpm};
+  \node[block, right=0.80cm of pandab, yshift=0.52cm, minimum width=2.95cm, fill=orange!8] (tia) {\textbf{Common-Variable TIA}\\OPA627AU ($100\text{ M}\Omega$, \cite{ma2024})\\Shielded Box ($-100\text{ mV/nA}$)};
+  \node[block, below=0.18cm of tia, minimum width=2.95cm, fill=green!7] (piezo) {\textbf{4-Quad Unimorph Piezo}\\$v_{X\pm}, v_{Y\pm}$ via \texttt{U12.1--4}\\Brass Disk $\to$ \texttt{AGND}};
+
+  \draw[darr] (gui) -- node[above, font=\scriptsize]{USB CDC} node[below, font=\scriptsize]{0.15--0.26~ms} (mcu);
+  \draw[darr] (mcu.east) -- ++(0.24,0) |- node[pos=0.73, above, font=\scriptsize]{SPI (H2, 11p)} (selfb.west);
+  \draw[darr] (mcu.east) -- ++(0.24,0) |- node[pos=0.73, above, font=\scriptsize]{SPI (H1, 15p)} (pandab.west);
+  \draw[arr]  (mcu.east) -- ++(0.24,0) |- node[pos=0.73, below, font=\scriptsize]{4-wire Phase} (motor.west);
+  \draw[darr] (selfb.east) -- ++(0.24,0) |- (tia.west);
+  \draw[darr] (pandab.east) -- ++(0.24,0) |- (tia.west);
+  \draw[arr]  (selfb.east) -- ++(0.24,0) |- (piezo.west);
+\end{tikzpicture}%
+}
+\caption{Dual-board compatible hard-real-time STM architecture. Shared STM32H723 control logic deploys as dedicated \texttt{H1}/\texttt{H2} builds (plus a universal build) communicating with macOS Swift and Windows PySide6 consoles, driving a common-variable $100\text{ M}\Omega$ OPA627AU TIA~\cite{ma2024} and a 4-quadrant unimorph piezo scanner.}
+\label{fig:arch}
+\end{figure*}
+
+To isolate microsecond-scale feedback from host OS jitter, all real-time sensing, actuation, approach, 1~kHz PID, crosstalk capture, and emergency-stop tasks execute on an STM32H723ZGT6 (550~MHz Cortex-M7, 1024~KiB Flash, 320~KiB RAM\_D1), while cross-platform desktop consoles---a native macOS Swift GUI and a Windows PySide6 GUI (\texttt{OpenSTM-H7}, evolved from \texttt{PandaSTM-Windows})---provide live telemetry, $I$--$u_Z$/$I$--$V$ curve sweeps, line scans, dual-channel heatmaps, and CSV/PNG exports over full-speed USB CDC (Fig.~\ref{fig:arch}). Runtime command \texttt{0x08} (\texttt{CMD\_SET\_CTRL\_CFG}) further allows configurable Z-approach polarity $z_{\mathrm{pol}}\in\{+1,-1\}$, Z bounds $[z_{\min},z_{\max}]$, and safety flags without reflashing.
+
+Because \texttt{PB2} reads ADC \texttt{BUSY} on Red Panda (\texttt{H1}) but drives a DAC chip-select line on our refactored board (\texttt{H2}), the shared control core compiles into dedicated board builds returning distinct \texttt{PONG} signatures (\texttt{1.1/3} for \texttt{H1}, \texttt{1.1/2} for \texttt{H2}), alongside a universal build that switches ADC drivers. Dedicated firmware enforces hardware-harness consistency during power-off board swaps via USB DFU. Both ADC drivers expose a uniform 16-bit offset-binary code $D \in [0, 65535]$ centered at $D_0 = 32768$.
+
+The coarse-approach stage reuses Red Panda's 3D-printed flexure-lever mechanism~\cite{redpanda} driven by a 28BYJ-48 stepper and ULN2003 in 8-phase half-step mode ($4096\text{ half-steps/rev}$, $2.00\text{ ms}$ interval $\approx 7.3\text{ rpm}$), with automatic idle coil de-energization to curb thermal drift.
+
+\subsection{Acquisition Refactoring, Hardware Comparison, and Actuation Matrix}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.86\columnwidth, trim=60 155 40 190, clip]{figures/boards_compare.jpg}
+\caption{Fabricated analog motherboards: (left) refactored \texttt{H2} board (ADS8685IPWR AFE + five OPA2227P 1:1 stages); (right) Red Panda \texttt{H1} board (LTC2326-16 + dual LT1469 LPF).}
+\label{fig:boards}
+\end{figure}
+
+Fig.~\ref{fig:boards} contrasts both fabricated motherboards. Red Panda (\texttt{H1}) routes differential \texttt{PREAMP+}/\texttt{PREAMP-} (DB9 pins~3 and~2; top-layer traces $13.7\text{ mm}$ and $20.3\text{ mm}$) through dual LT1469 second-order active low-pass filters ($R=470\,\Omega$, $C=3.3\text{ nF}$, $H(s)=(1+sRC)^{-2}$, $f_{-3\mathrm{dB}}\approx 66\text{ kHz}$) into a fixed $\pm 10.24\text{ V}$ LTC2326-16 ($312.5\,\mu\text{V/LSB}$).
+
+Our refactored motherboard (\texttt{H2}) replaces both LT1469 filters and the LTC2326-16 with an ADS8685IPWR 16-bit SAR ADC~\cite{ti_ads8685} powered by linear $+5\text{ V}$ analog (MC7805CDTG), $+3.3\text{ V}$ digital (BD733L5FP-CE2), and $\pm 15\text{ V}$ actuator rails (SL7815/L7915CV; $4.10\text{ W}$ conservative budget at $\pm 20\text{ V}$, $120/85\text{ mA}$). The ADS8685 integrates a $1\text{ M}\Omega$ AFE, low-drift $4.096\text{ V}$ reference, $15\text{ kHz}$ small-signal filter, and four software-selectable bipolar ranges via command \texttt{0x07}: \textbf{B} ($\pm 12.288\text{ V}$), \textbf{C} ($\pm 10.24\text{ V}$), \textbf{D} ($\pm 6.144\text{ V}$), and \textbf{E} ($\pm 5.12\text{ V}$). Single-ended \texttt{PREAMP+} (\texttt{U13} pin~3; $31.6\text{ mm}$ trace with 1~via; pin~2 tied to \texttt{AGND}) feeds \texttt{AIN\_P} through $R_{23}=0.47\,\Omega$ and $C_{65}=330\text{ pF}$.
+
+For half-scale span $V_{\max}$ ($\Delta V_{\mathrm{FS}}=2V_{\max}$) and nominal TIA resistance $R_f = 100\text{ M}\Omega$, the input voltage and equivalent current noise obey
+\begin{equation}
+  V_{\mathrm{in}} = (D - 32768)\,\frac{V_{\max}}{32768}, \quad
+  \sigma_I = \frac{\sigma_V}{R_f} = \frac{\sigma_{\mathrm{LSB}}}{R_f}\,\frac{V_{\max}}{32768},
+  \label{eq:adc_noise}
+\end{equation}
+so narrowing the range from \textbf{B} ($375.0\,\mu\text{V/LSB}$) to \textbf{E} ($156.25\,\mu\text{V/LSB}$) shrinks quantization step size by $58.3\%$ whenever tunneling signals remain within $\pm 5\text{ V}$. To eliminate software-hardware mismatch, \texttt{0x07} writes and reads back both \texttt{RANGE\_SEL} and \texttt{DATAOUT\_CTL}, verifies range bits embedded in conversion frames, and reports confirmed telemetry status flags (\texttt{0x01/0x09/0x11/0x19} for B--E).
+
+Both boards employ four 16-bit bipolar AD5761RBRUZ DACs~\cite{adi_chips} referenced to an ADR421 $2.5\text{ V}$ reference ($\pm 10\text{ V}$, $305.2\,\mu\text{V/LSB}$). On \texttt{H2}, five OPA2227P op-amps with matched $3\text{ k}\Omega$ networks synthesize the four unimorph electrodes (\texttt{U12.1--4}, with \texttt{U12.5--9} grounding the piezo brass backplate to \texttt{AGND}) and inverted sample bias (\texttt{U13.1}):
+\begin{equation}
+  \begin{bmatrix} v_{X+} \\ v_{X-} \\ v_{Y+} \\ v_{Y-} \\ v_{\mathrm{bias}} \end{bmatrix}
+  =
+  \begin{bmatrix}
+    1 & 0 & -1 & 0 \\
+    -1 & 0 & -1 & 0 \\
+    0 & 1 & -1 & 0 \\
+    0 & -1 & -1 & 0 \\
+    0 & 0 & 0 & -1
+  \end{bmatrix}
+  \begin{bmatrix} u_X \\ u_Y \\ u_Z \\ u_S \end{bmatrix},
+  \label{eq:act_matrix}
+\end{equation}
+yielding differential lateral drives $v_{X+}-v_{X-}=2u_X$, $v_{Y+}-v_{Y-}=2u_Y$ and axial common mode $-u_Z$, doubling stroke per DAC volt relative to \texttt{H1}'s $0.5\times$ stage. Both firmware and GUIs enforce the supply-rail envelope $\max(|u_X|,|u_Y|)+|u_Z| < 15\text{ V}$ (including worst-case Z PID bounds $[10000,50000]$) to prevent $\pm 15\text{ V}$ op-amp saturation. Table~\ref{tab:arch_comp} contrasts both architectures.
+
+\begin{table*}[!t]
+\centering
+\caption{Architectural and Control Comparison Between Original Red Panda STM and the Proposed Dual-Board System}
+\label{tab:arch_comp}
+\scriptsize
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{p{2.2cm}|p{6.1cm}|p{7.3cm}}
+  \hhline
+  \textbf{Subsystem} & \textbf{Original Red Panda STM~\cite{redpanda}} & \textbf{Proposed Dual-Board Refactored System} \\ \hline
+  Acquisition AFE & LTC2326-16 ($\pm 10.24\text{ V}$ fixed) + dual LT1469 66~kHz active LPF & Shared HAL for \texttt{H1} and \texttt{H2} (ADS8685IPWR 15~kHz integrated AFE, confirmed 4 ranges: $\pm 12.288/\pm 10.24/\pm 6.144/\pm 5.12\text{ V}$) \\ \hline
+  Host Link \& Safety & 115.2~kbps ASCII text, no checksum; blocking scan/I--V blocks `STOP' & USB CDC v1.1 binary (19 cmds / 7 evts), 2-byte sync + CRC-16, resync, look-ahead `STOP' preemption (0.15--0.26~ms RTT) \\ \hline
+  Approach Detection & Unilateral positive threshold on single read (blind to negative bias) & Bipolar $|\Delta D|$ about $D_0=32768$; 4-sample trimmed-mean glitch filter + $2.5\text{ ms}$ dual confirmation at fixed Z \\ \hline
+  Damping \& Stepping & 2~ms post-motor wait; no retract settle; fixed 100-LSB coarse steps & $2.5\text{ ms}$ retract settle + $20\text{ ms}$ post-motor damping; adaptive $100\to 10\text{ LSB}$ at $20\%$ target \\ \hline
+  PID \& Flyback & Exits without PID; enabling PID resets Z to $32768$; abrupt flyback & Bumpless handoff anchored at $u_z(k_0^-)$ into 1~kHz log-PID; monotonic $1\text{ LSB}/100\,\mu\text{s}$ start slew \& Y-retrace under PID \\ \hline
+  Host Consoles & Single-board Python script; no self-test or rail interlock & macOS Swift \& Windows PySide6 GUIs; self-test/range-change/stop interlocks, rail checks, leveled logs, CSV/PNG export \\
+  \hhline
+\end{tabular}
+\end{table*}
+
+\subsection{Common-Variable Transimpedance Preamplifier Adaptation}
+
+Because Red Panda~\cite{redpanda} does not open-source its preamplifier schematic, we adapt the $100\text{ M}\Omega$ inverting TIA from \texttt{Dimsmary/OpenSTM}~\cite{ma2024} (OPA627AU, $R_f=100\text{ M}\Omega$, $G_{\mathrm{TIA}}=-100\text{ mV/nA}$, output resistor $R_2=220\,\Omega$ outside feedback, optional $5\text{ pF}$ pad $C_8$ removed for baseline tests) housed in a grounded metal shield box mating with \texttt{U13}.
+
+\section{Hard-Real-Time Control Architecture and Algorithms}
+
+\subsection{Preemptive Binary Protocol and Interlocked State Gating}
+
+Host and STM32H723 exchange little-endian binary frames:
+\begin{equation}
+  \mathcal{F} = \big[\underbrace{\texttt{0xAA},\,\texttt{0x55}}_{\text{Sync (2B)}},\,\underbrace{L}_{\text{Len}},\,\underbrace{\tau}_{\text{Type}},\,\underbrace{s}_{\text{Seq (1B)}},\,\underbrace{\mathbf{p}}_{\text{Payload}},\underbrace{c_{16}}_{\text{CRC-16}}\big],
+  \label{eq:frame}
+\end{equation}
+spanning 19 commands and 7 asynchronous events (50--100~Hz telemetry, self-test report, chunked scan/$I$--$V$, crosstalk burst, ACK, and PONG). On CRC-16 failure, a byte-wise sliding window resynchronizes to the next \texttt{0xAA55} header while counting CRC drops.
+
+All multi-step operations execute as non-blocking micro-steps in the main loop, while a look-ahead RX scan prioritizes $\tau=\texttt{CMD\_STOP}$ to halt stepping, waveforms, scans, and PID immediately with a reserved ACK buffer slot. Closed-loop commands (approach, PID, scan, $I$--$V$) unlock only after passing an ADC-inclusive self-test and automatically re-lock upon `STOP', reset, ADC fault, or range switching (\texttt{0x07}), while unit diagnostics (stepper jog, DAC waveforms/DC, ADC monitor) remain independently accessible.
+
+\subsection{Tunneling Plant Model and Tip-Safe Hybrid Approach FSM}
+
+Quantum tunneling current $I_t$ varies exponentially with gap $z$~\cite{chen2021,oliva1995}:
+\begin{equation}
+  I_t(z, V_b) = I_0 V_b \exp(-2\kappa z), \qquad \kappa = \frac{\sqrt{2 m_e \phi}}{\hbar},
+  \label{eq:tunnel}
+\end{equation}
+where $V_b$ is sample bias and $\phi$ is local work function ($\kappa \approx 1.0\text{ \AA}^{-1}$). Through the inverting TIA ($V_{\mathrm{TIA}}=-R_f I_t$), positive and negative $V_b$ map symmetrically about $D_0=32768$.
+
+To reject EMI impulses on the $100\text{ M}\Omega$ node, each approach check acquires four consecutive valid (non-rail) conversions $\{D_1,\dots,D_4\}$ and applies a trimmed-mean filter:
+\begin{equation}
+  D_{\mathrm{filt}}[k] = \frac{1}{2}\!\left(\sum_{j=1}^{4} D_j[k] - \max_{j} D_j[k] - \min_{j} D_j[k]\right),
+  \label{eq:trim}
+\end{equation}
+followed by polarity-invariant magnitude evaluation $\Delta D[k] = |D_{\mathrm{filt}}[k]-D_0|$ against $\Delta D_{\mathrm{ref}} = |D_{\mathrm{target}}-D_0|$.
+
+Non-blocking auto-approach is formulated as a hybrid finite-state machine $\mathcal{H}=(\mathcal{Q},\mathcal{X},\mathcal{E},\delta,\mathcal{G})$ (Fig.~\ref{fig:fsm}, Algorithm~\ref{alg:approach}) with state $\mathbf{x}=(u_z,n_s,t_w)^\top$, $u_z \in [10000,50000]$, and four safety layers:
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item \emph{Retract settle ($q_{\mathrm{RET}}$):} Retract Z to $u_{\min}=10000$ and dwell $T_{\mathrm{settle}}=2.5\text{ ms}$ (5-RC analog settle estimate) before stepping, rechecking $\Delta D$ between every half-step.
+  \item \emph{Step \& vibration damping ($q_{\mathrm{STEP}}\to q_{\mathrm{DAMP}}$):} Advance $\Delta n_s$ half-steps, de-energize coils, and dwell $T_{\mathrm{damp}}=20\text{ ms}$ ($10\times$ Red Panda's 2~ms) for gearhead ringing decay.
+  \item \emph{Adaptive two-stage piezo sweep ($q_{\mathrm{COARSE}}\to q_{\mathrm{FINE}}$):} Step $\Delta u_z = 100\text{ LSB}$ while $\Delta D < 0.20\,\Delta D_{\mathrm{ref}}$, switching latchingly to $10\text{ LSB}$ once $\Delta D \ge 0.20\,\Delta D_{\mathrm{ref}}$, with $2.5\text{ ms}$ analog settling per step.
+  \item \emph{Dual confirmation ($q_{\mathrm{CONF}}\to q_{\mathrm{LOCK}}$):} Upon $\Delta D \ge \Delta D_{\mathrm{ref}}$, hold $u_z$ fixed for $T_{\mathrm{settle}}=2.5\text{ ms}$ and verify $\Delta D' \ge \Delta D_{\mathrm{ref}}$ a second time before locking, rejecting transient glitches back to $q_{\mathrm{FINE}}$.
+\end{enumerate}
+
+\begin{figure}[!t]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[
+  font=\scriptsize,
+  st/.style={draw, rounded corners=3pt, align=center, minimum width=1.45cm, minimum height=0.60cm, inner sep=2.5pt, fill=white},
+  arr/.style={-{Latex[length=1.8mm]}, semithick}
+]
+  \node[st, fill=gray!12] (idle) {$q_{\mathrm{IDLE}}$};
+  \node[st, right=0.85cm of idle] (ret) {$q_{\mathrm{RET}}$\\$u_z\!\leftarrow\!u_{\min}$};
+  \node[st, right=0.95cm of ret] (step) {$q_{\mathrm{STEP}}$\\Stepper};
+  \node[st, right=0.85cm of step] (damp) {$q_{\mathrm{DAMP}}$\\20~ms};
+
+  \node[st, below=0.90cm of damp] (coarse) {$q_{\mathrm{COARSE}}$\\$\Delta u_z=100$};
+  \node[st, left=0.95cm of coarse] (fine) {$q_{\mathrm{FINE}}$\\$\Delta u_z=10$};
+  \node[st, left=0.95cm of fine] (conf) {$q_{\mathrm{CONF}}$\\$2.5\text{ ms}$};
+  \node[st, left=0.85cm of conf, fill=green!12] (lock) {$q_{\mathrm{LOCK}}$\\1~kHz PID};
+
+  \draw[arr] (idle) -- node[above, yshift=1pt, font=\tiny]{START} (ret);
+  \draw[arr] (ret) -- node[above, yshift=1pt, align=center, font=\tiny]{$t_w\ge$\\$2.5\text{ ms}$} (step);
+  \draw[arr] (step) -- node[above, yshift=1pt, font=\tiny]{coil off} (damp);
+  \draw[arr] (damp) -- node[right, font=\tiny]{$t_w\ge 20\text{ ms}$} (coarse);
+  \draw[arr] (coarse) -- node[above, yshift=1pt, align=center, font=\tiny]{$\Delta D\ge$\\$0.2\Delta D_{\mathrm{ref}}$} (fine);
+  \draw[arr] (fine) -- node[above, yshift=1pt, align=center, font=\tiny]{$\Delta D\ge$\\$\Delta D_{\mathrm{ref}}$} (conf);
+  \draw[arr] (conf) -- node[above, yshift=1pt, font=\tiny]{2nd OK} (lock);
+
+  \draw[arr] (conf.south) -- ++(0,-0.26) -| node[pos=0.25, below, font=\tiny]{spike reject} (fine.south);
+  \draw[arr] (coarse.south) -- ++(0,-0.52) -| node[pos=0.22, below, font=\tiny]{$u_z\ge u_{\max}\land n_s<N_{\max}$} ($(ret.south)+(0.22,0)$);
+  \draw[arr] (fine.north) -- ++(0,0.26) -| node[pos=0.22, above, font=\tiny]{$u_z\ge u_{\max}$} (ret.south);
+  \node[draw, dashed, red!70!black, rounded corners=2pt, inner sep=2.5pt, below=1.02cm of fine, xshift=-0.55cm, font=\tiny] (estop) {Global Preempt: \texttt{CMD\_STOP} from any $q \in \mathcal{Q} \Rightarrow$ coil off, $q_{\mathrm{IDLE}}$};
+\end{tikzpicture}%
+}
+\caption{Non-blocking tip-safe hybrid approach FSM $\mathcal{H}$ with $2.5\text{ ms}$ analog settling, $20\text{ ms}$ mechanical damping, adaptive stepping, dual confirmation, and global \texttt{CMD\_STOP} preemption.}
+\label{fig:fsm}
+\end{figure}
+
+\begin{algorithm}[!t]
+\caption{Non-Blocking Tip-Safe Approach \& Bumpless Handoff}
+\label{alg:approach}
+\scriptsize
+\begin{algorithmic}[1]
+\REQUIRE Target $\Delta D_{\mathrm{ref}}$, cap $N_{\max}$, batch $\Delta n_s$, bounds $[10000,50000]$, $(K_p, K_i, K_d)$.
+\ENSURE Locked constant-current mode $q_{\mathrm{LOCK}}$ or safe halt.
+\STATE \textbf{if} LookAheadRx(\texttt{CMD\_STOP}) \textbf{then} HaltAll(); CoilsOff(); \textbf{return} $q_{\mathrm{IDLE}}$
+\STATE \textbf{switch} mode $q$ \textbf{do}
+  \STATE \quad \textbf{case} $q_{\mathrm{RET}}$: SetDACZ($u_{\min}$); \textbf{if} elapsed $\ge 2.5\text{ ms}$ \textbf{then} $q \leftarrow q_{\mathrm{STEP}}$
+  \STATE \quad \textbf{case} $q_{\mathrm{STEP}}$: \textbf{if} $n_s \ge N_{\max}$ \textbf{or} $\Delta D \ge \Delta D_{\mathrm{ref}}$ \textbf{then} \textbf{return} $q_{\mathrm{FAULT}}$; StepMotor($1$); CoilsOff(); $n_s \mathrel{+}= 1$; \textbf{if} batch done \textbf{then} $q \leftarrow q_{\mathrm{DAMP}}$
+  \STATE \quad \textbf{case} $q_{\mathrm{DAMP}}$: \textbf{if} elapsed $\ge 20\text{ ms}$ \textbf{then} $q \leftarrow q_{\mathrm{COARSE}}$
+  \STATE \quad \textbf{case} $q_{\mathrm{COARSE}}, q_{\mathrm{FINE}}$:
+    \STATE \qquad $\Delta D \leftarrow |\text{TrimmedMean4}(\text{ReadADC}) - 32768|$ after $2.5\text{ ms}$ settle
+    \STATE \qquad \textbf{if} $\Delta D \ge \Delta D_{\mathrm{ref}}$ \textbf{then} $t_{\mathrm{conf}} \leftarrow \text{now}()$; $q \leftarrow q_{\mathrm{CONF}}$
+    \STATE \qquad \textbf{else} $\Delta u_z \leftarrow (\Delta D \ge 0.20\,\Delta D_{\mathrm{ref}}) \,?\, 10 : 100$; \textbf{if} $u_z+\Delta u_z > u_{\max}$ \textbf{then} $q \leftarrow q_{\mathrm{RET}}$ \textbf{else} $u_z \leftarrow u_z+\Delta u_z$; SetDACZ($u_z$)
+  \STATE \quad \textbf{case} $q_{\mathrm{CONF}}$:
+    \STATE \qquad \textbf{if} elapsed($t_{\mathrm{conf}}$) $\ge 2.5\text{ ms}$ \textbf{and} $|\text{TrimmedMean4}(\text{ReadADC}) - 32768| \ge \Delta D_{\mathrm{ref}}$ \textbf{then}
+      \STATE \qquad\quad $u_{z,\mathrm{lock}} \leftarrow u_z$; $I_{\mathrm{acc}} \leftarrow 0$; hold first tick; $q \leftarrow q_{\mathrm{LOCK}}$
+    \STATE \qquad \textbf{else} $q \leftarrow q_{\mathrm{FINE}}$
+\STATE \textbf{end switch}
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Bumpless 1~kHz Log-PID and Monotonic Code-by-Code Flyback}
+
+Taking the scaled logarithm linearizes the exponential plant~\eqref{eq:tunnel} across current decades~\cite{oliva1995,tajaddodianfar2019}:
+\begin{equation}
+  \begin{aligned}
+    y_{\log}[k] &= \mathrm{round}\!\left(\frac{524287}{\ln 32769}\ln\!\big(\max(\Delta D[k],1)+1\big)\right), \\
+    e[k] &= z_{\mathrm{pol}}\,\big(y_{\log,\mathrm{ref}} - y_{\log}[k]\big).
+  \end{aligned}
+  \label{eq:log_err}
+\end{equation}
+Upon entering $q_{\mathrm{LOCK}}$ at $k_0$, the controller runs at $T_s = 1\text{ ms}$ ($f_s = 1\text{ kHz}$), anchoring its baseline to $u_{z,\mathrm{lock}}=u_z(k_0^-)$ and canceling the initial proportional offset $p_0 = K_p e[k_0]$ with conditional anti-windup integration~\cite{astrom2006}:
+\begin{align}
+  I[k] &= \mathrm{sat}_{[-32768,32768]}\!\big(I[k-1] + K_i\,\Delta t_k\,e[k]\big), \label{eq:pid_i}\\
+  u_z[k] &= \mathrm{sat}_{[u_{\min},u_{\max}]}\!\Big(u_{z,\mathrm{lock}} + K_p e[k] - p_0 + I[k] \nonumber\\
+  &\qquad\qquad\qquad + K_d\frac{e[k]-e[k-1]}{\Delta t_k}\Big), \label{eq:pid_u}
+\end{align}
+where $\Delta t_k$ is elapsed time in nominal 1~ms periods. Initializing $I[k_0]=0$ and $p_0=K_p e[k_0]$ guarantees exact zero-transient bumpless handoff $\Delta u_z[k_0]=0$ even with nonzero initial error.
+
+To eliminate abrupt raster flyback excitation~\cite{devasia2007,fleming2014}, both start positioning (\texttt{SCAN\_POSITION}) and end-of-line Y retrace (\texttt{SCAN\_RETRACE}) slew monotonically by exactly $1\text{ LSB}$ per $100\,\mu\text{s}$ tick while keeping \texttt{pid\_poll()} continuously active and \texttt{CMD\_STOP} responsive.
+
+\section{Experimental Verification and Dual-Board Characterization}
+
+\begin{table*}[!t]
+\centering
+\caption{Quantitative Dual-Board Benchmarks (Dec 19--28, 2026), Coupled TIA Validation, and Full-Assembly HOPG Commissioning}
+\label{tab:bench}
+\scriptsize
+\renewcommand{\arraystretch}{1.04}
+\begin{tabular}{p{3.05cm}|p{3.65cm}|p{4.35cm}|p{4.55cm}}
+  \hhline
+  \textbf{Evaluation Metric} & \textbf{Red Panda Board (\texttt{H1})} & \textbf{Refactored Board (\texttt{H2})} & \textbf{Engineering Analysis / Status} \\ \hline
+  USB CDC Handshake \& DFU & $0.22\text{ ms}$ RTT; DFU BIN $40,912\text{ B}$ (verified) & $0.15$--$0.26\text{ ms}$ RTT; DFU BIN $41,464\text{ B}$ (verified) & $0$ CRC errors at 50--100~Hz; macOS Swift \& Windows PySide6 \\ \hline
+  ELF Footprint & $40,908\text{ B}$ Flash ($3.90\%$) / $312,080\text{ B}$ RAM\_D1 & $41,460\text{ B}$ Flash ($3.95\%$) / $312,080\text{ B}$ RAM\_D1 & Universal: $40,804\text{ B}$ ($3.89\%$) / $24,128\text{ B}$ ($7.36\%$); H1/H2 reserve $288\text{ KB}$ burst buffer \\ \hline
+  Matched $\pm 10.24\text{ V}$ Offset & $+6.265\text{ mV}$ ($-62.65\text{ pA}$, 2$\times$60~s) & \textbf{$-0.444\text{ mV}$} ($+4.44\text{ pA}$, 3$\times$60~s) & \textbf{$14.1\times$ offset reduction} on \texttt{H2} at $312.5\,\mu\text{V/LSB}$ \\ \hline
+  Matched $\pm 10.24\text{ V}$ AC RMS & \textbf{$113.24\,\mu\text{V}$} ($1.13\text{ pA}$, P-P $625\,\mu\text{V}$) & $176.21\,\mu\text{V}$ ($1.76\text{ pA}$, P-P $937.5\,\mu\text{V}$) & \texttt{H1} differential AFE is $35.7\%$ lower at $\pm 10.24\text{ V}$ (50~Hz telemetry) \\ \hline
+  \texttt{H2} 4-Range Noise Sweep & Fixed $\pm 10.24\text{ V}$ only (no scaling) & B: $202.06$, C: $176.21$, D: $116.69$, \textbf{E: $96.77\,\mu\text{V}$} & \textbf{$-52.1\%$ RMS} (B$\to$E, 36,000 pts); \texttt{E} ($0.97\text{ pA}$) beats \texttt{H1} by $14.5\%$ \\ \hline
+  160~Hz DAC$\to$ADC Crosstalk & Not measured & X: $2.27$, Y: $1.07$, Z: $1.12$, Bias: $0.31\,\mu\text{V}$ & 12~kS/s, 72,000 pts, 1~Vpp sine; all below midscale controls ($1.24$--$3.22\,\mu\text{V}$) \\ \hline
+  Loopbacks \& Actuation & Z--X $\pm 2.03\text{ V}$; Bias $-0.5062\text{ V/V}$; $64\times 64$ 0 drops & X--Z $\pm 4.03\text{ V}$; Bias $-1.0074\text{ V/V}$; 50~Hz Z piezo OK & Confirms $0.5\times$ (\texttt{H1}) vs.\ $1\times$ (\texttt{H2}) drive, polarity, and coarse stage ($7.3\text{ rpm}$) \\ \hline
+  Coupled $100\text{ M}\Omega$ TIA (5~Hz) & Stand-alone TIA validated & 525 cycles (3 rounds): $1.582$--$1.584\text{ Vpp}$, $-8.41\text{ V/s}$ & Matches DS1104Z CH1 slope ($-8.35$ to $-8.37\text{ V/s}$, $<0.7\%$); lid spike $-33.75\text{ mV}$ \\ \hline
+  HOPG $I$--$u_Z$ Tunneling & --- & 4 sweeps ($+100\text{ mV}$): $4.39$--$10.02\text{ V}^{-1}$, $R^2=0.87$--$0.94$ & Confirmed $z_{\mathrm{pol}}=+1$, $\rho=0.97$--$0.98$, $2.0\text{ nA}$ stop; $-0.64\text{ V}$ drift in $3.75\text{ min}$ \\ \hline
+  $128\times 128$ HOPG Raster & --- & Y Trace/Retrace $r=+0.912$; adj-row $\ln I$ $+0.785$ ($+13.4\sigma$) & Voltage coords ($\pm 0.61\text{ V}$, uncalibrated); $4.0\to 7.2\text{ nA}$ snap-in \& 50~Hz beat diagnosed \\
+  \hhline
+\end{tabular}
+\end{table*}
+
+\subsection{Software Verification, Footprint, and DFU Switching}
+
+In the December 19 offline validation suite, \texttt{H1} and \texttt{H2} each passed $12/12$ control-scenario tests (universal build: $10/10$), alongside $16/16$ protocol tests, $16/16$ acquisition/analysis script tests, and $24/24$ Swift tests across four suites. The Windows PySide6 console (\texttt{PandaSTM-Windows}) implements the identical v1.1 protocol, rail checks, and self-test interlocks.
+
+ELF footprints (Table~\ref{tab:bench}) remain compact in Flash ($3.89\%$--$3.95\%$ of 1024~KiB), while \texttt{H1}/\texttt{H2} reserve $288,064\text{ B}$ of RAM\_D1 for the 12~kS/s burst buffer ($312,080\text{ B}$ total, leaving $15.2\text{ KiB}$; universal build uses $24,128\text{ B}$ / $7.36\%$). USB DFU flashing verified byte-for-byte readback for both \texttt{H1} ($40,912\text{ B}$) and \texttt{H2} ($41,464\text{ B}$), followed by three consecutive valid \texttt{PONG} handshakes and clean ADC self-test on \texttt{H2} (\texttt{RVS} $0\to 1$, ID \texttt{0x000A}, zero alarm). Repeated 81-point bias sweeps streamed in $32+32+17$-point chunks within $583$--$584\text{ ms}$, and a $64\times 64$ open-loop scan on \texttt{H1} delivered all 64 lines with zero drops or CRC errors.
+
+\subsection{Four-Range Grounded Noise Sweep and Matched $\pm 10.24\text{ V}$ Benchmark}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.73\textwidth]{figures/h2_range_sweep.png}
+\caption{Three-round grounded noise characterization on \texttt{H2} across all four confirmed ADS8685 ranges (B: $\pm 12.288\text{ V}$, C: $\pm 10.24\text{ V}$, D: $\pm 6.144\text{ V}$, E: $\pm 5.12\text{ V}$; 60~s / 3,000 pts per range per round at 50~Hz, 36,000 pts total): (a) mean AC RMS ($-52.1\%$ B$\to$E); (b) 5~s window stability.}
+\label{fig:range_sweep}
+\end{figure*}
+
+To evaluate hardware range scaling without preamplifier influence, \texttt{PREAMP+} on \texttt{H2} was shorted directly to \texttt{AGND} with all four DACs at midscale ($32768$) and motor idle. Three randomized rounds (B--C--E--D, C--D--B--E, D--E--C--B; 60~s / 3,000 points per segment after a 2~s settle, 36,000 samples total at 50~Hz telemetry) yielded the results in Fig.~\ref{fig:range_sweep} and Table~\ref{tab:noise_ranges}. Demeaned AC RMS decreases monotonically from $202.06\,\mu\text{V}$ ($2.02\text{ pA}$ eq.) at Range~\textbf{B} to $96.77\,\mu\text{V}$ ($0.97\text{ pA}$ eq.) at Range~\textbf{E}---a \textbf{$52.1\%$ reduction}, achieving sub-picoampere resolution across all three rounds ($95.99$--$97.93\,\mu\text{V}$) while static zero offset drops from $-532.42\,\mu\text{V}$ to $-307.90\,\mu\text{V}$.
+
+\begin{table}[!t]
+\centering
+\caption{Grounded 60~s AC RMS and Static Offset (50~Hz; $100\,\mu\text{V}\equiv 1\text{ pA}$)}
+\label{tab:noise_ranges}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.04}
+\begin{tabular}{l|c|c|c|c}
+  \hhline
+  \textbf{Board / Range} & \textbf{Rnd} & \textbf{RMS ($\mu$V)} & \textbf{Eq.\ (pA)} & \textbf{Offset ($\mu$V)} \\ \hline
+  \texttt{H2} B ($\pm 12.288\text{ V}$) & 3 & $202.06$ & $2.02$ & $-532.42$ \\
+  \texttt{H2} C ($\pm 10.24\text{ V}$)  & 3 & $176.21$ & $1.76$ & $-443.92$ \\
+  \texttt{H2} D ($\pm 6.144\text{ V}$)  & 3 & $116.69$ & $1.17$ & $-406.15$ \\
+  \texttt{H2} E ($\pm 5.12\text{ V}$)   & 3 & \textbf{$96.77$} & \textbf{$0.97$} & \textbf{$-307.90$} \\ \hline
+  \texttt{H1} A ($\pm 10.24\text{ V}$)  & 2 & $113.24$ & $1.13$ & $+6265.0$ \\
+  \hhline
+\end{tabular}
+\end{table}
+
+For an apples-to-apples comparison at matched $\pm 10.24\text{ V}$ ($312.5\,\mu\text{V/LSB}$), \texttt{H1} was tested in two 60~s rounds (6,000 points) with both \texttt{PREAMP+} and \texttt{PREAMP-} grounded (\texttt{H1} pin~2 must be terminated; leaving \texttt{PREAMP-} floating pulled readings to $-2.739\text{ V}$, jumping immediately to $+6.250\text{ mV}$ upon grounding). Comparing \texttt{H1} Range~\textbf{A} against \texttt{H2} Range~\textbf{C} reveals a clear engineering trade-off: \texttt{H2} reduces static zero-offset magnitude by \textbf{$14.1\times$} ($0.444\text{ mV}$ vs.\ $6.265\text{ mV}$), whereas \texttt{H1}'s differential LT1469+LTC2326-16 path achieves \textbf{$35.74\%$ lower AC RMS} ($113.24\,\mu\text{V}$, 5~s median $114.18\,\mu\text{V}$, P-P $625.0\,\mu\text{V}$ across 3 codes vs.\ $176.21\,\mu\text{V}$, median $174.62\,\mu\text{V}$, P-P $937.5\,\mu\text{V}$ on \texttt{H2}). Crucially, programming \texttt{H2} to Range~\textbf{E} ($\pm 5.12\text{ V}$) brings its RMS floor down to $96.77\,\mu\text{V}$ ($14.5\%$ below \texttt{H1}) whenever preamp swings stay within $\pm 5\text{ V}$. Because 50~Hz is the telemetry decimation cadence rather than an anti-aliased $0$--$25\text{ Hz}$ bandwidth, these metrics reflect sampled broadband ADC noise.
+
+\subsection{Four-Channel DAC-to-ADC Synchronous Crosstalk}
+
+\begin{figure*}[!t]
+\centering
+\begin{minipage}[t]{0.485\textwidth}
+  \centering
+  \includegraphics[width=0.96\linewidth, trim=0 0 0 58, clip]{figures/h2_crosstalk.png}
+  \caption{160~Hz DAC-to-ADC synchronous crosstalk on \texttt{H2} (12~kS/s, Range~E, 1~Vpp, 72,000 pts). All responses ($0.311$--$2.268\,\mu\text{V}$) lie below midscale controls and adjacent bins.}
+  \label{fig:crosstalk}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\textwidth}
+  \centering
+  \includegraphics[width=0.96\linewidth, trim=0 18 0 68, clip]{figures/shield_lid_event.png}
+  \caption{Shield-lid perturbation on \texttt{H2} (Range~C, preamp grounded, scope ON): lid opening induces a $-33.75\text{ mV}$ spike ($4.77\text{ mV}$ RMS, $1.70\times$ baseline) before recovering to $2.57\text{ mV}$.}
+  \label{fig:shield}
+\end{minipage}
+\end{figure*}
+
+To test board-level coupling from the bipolar actuator stage into the single-ended ADS8685 input, \texttt{PREAMP+} was shorted to \texttt{AGND} with actuators disconnected and \texttt{H2} set to Range~\textbf{E} ($\pm 5.12\text{ V}$). Each DAC (\texttt{X}, \texttt{Y}, \texttt{Z}, \texttt{Bias}) was excited individually with a zero-offset, 1~Vpp, 160~Hz sine (avoiding 50~Hz harmonics and 1~kHz USB frames) while synchronizing DAC and ADC at 12~kS/s (75~pts/cycle) across four 375~ms segments (midscale, $+0^\circ$, $+180^\circ$, midscale; 72,000 samples total), analyzing 48 complete cycles (300~ms) per segment via complex phase-reversal demodulation. As shown in Fig.~\ref{fig:crosstalk}, the extracted 160~Hz synchronous amplitudes are $2.268\,\mu\text{V}$ (\texttt{X}), $1.065\,\mu\text{V}$ (\texttt{Y}), $1.121\,\mu\text{V}$ (\texttt{Z}), and $0.311\,\mu\text{V}$ (\texttt{Bias}) RMS---every channel falls below its own midscale drive-off control ($1.237$--$3.220\,\mu\text{V}$) and the maximum of eight adjacent frequency bins ($1.786$--$2.632\,\mu\text{V}$), with total broadband RMS shifting by only $-1.19$ to $+0.63\,\mu\text{V}$ around $95\,\mu\text{V}$. Thus, no synchronous DAC-to-ADC crosstalk is resolvable at 160~Hz down to the $\sim 2\,\mu\text{V}$ detection floor.
+
+\subsection{Coupled TIA Dynamics, Shielding, and Actuator Verification}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.92\columnwidth, trim=0 0 0 55, clip]{figures/pa4_preamp_coupled.png}
+\caption{Coupled $100\text{ M}\Omega$ OPA627AU TIA under 5~Hz PA4 sawtooth drive ($200\text{ M}\Omega$): (a) \texttt{H2} ADC Range~C ($100\text{ Hz}$, $-8.41\text{ V/s}$); (b) DS1104Z Plus CH1 at \texttt{R23.1}/\texttt{U6.7} ($-8.35$ to $-8.37\text{ V/s}$ plus $+0.98\text{ V}$, $\sim 20\,\mu\text{s}$ flyback spikes).}
+\label{fig:pa4_preamp}
+\end{figure}
+
+Connecting the shielded $100\text{ M}\Omega$ OPA627AU TIA to \texttt{H2} revealed two practical front-end findings. First, with the preamp enclosure grounded, input tied to \texttt{GND}, and oscilloscope powered on (24,000 samples across two rounds), AC RMS across Ranges B--E sits at $2.814$--$2.943\text{ mV}$ ($\sim 16.7\times$ bare-board Range~C $0.1765\text{ mV}$), showing that external wiring and front-end pickup dominate over ADC quantization once coupled. Leaving \texttt{PREAMP+} open inflated readings to $1.896$--$1.950\text{ V}$ RMS ($99.4\%$--$99.7\%$ low-frequency drift). Briefly opening and reclosing the metal shield lid during Round~2 Range~C (Fig.~\ref{fig:shield}) produced a $-33.750\text{ mV}$ negative transient at $31.52\text{ s}$, raising the 5~s window RMS to $4.770\text{ mV}$ ($1.70\times$ the clean Round~1 window $2.801\text{ mV}$; P-P $47.81\text{ mV}$) before immediately settling back to $2.567\text{ mV}$, directly confirming shield-enclosure disturbance rejection.
+
+Second, we validated the complete coupled TIA$\to$\texttt{H2} ADC sensing chain by injecting an internal STM32H7 DAC1 (\texttt{PA4}) $0$--$3.3\text{ V}$, 5~Hz rising sawtooth through $200\text{ M}\Omega$ ($0$--$16.5\text{ nA}$ ideal) across three rounds totaling 525 cycles (11,106 ADC samples at 100~Hz) while probing the ADC input node (\texttt{R23.1}/\texttt{U6.7}) with a Rigol DS1104Z Plus ($10\times$, DC coupled). Mean per-cycle peak-to-peak spans were $1.58183\text{ V}$ (Range~B, 150 cycles), $1.58345\text{ V}$ (Range~B, 75 cycles), and $1.58365\text{ V}$ (Range~C, 300 cycles, SD $3.94\text{ mV}$, agreeing with Range~B within $0.20\text{ mV}$). As shown in Fig.~\ref{fig:pa4_preamp}, linear ramp fits over $10$--$190\text{ ms}$ post-flyback yield $-8.41\text{ V/s}$ on the \texttt{H2} ADC versus $-8.37$ and $-8.35\text{ V/s}$ on CH1 ($<0.7\%$ discrepancy). High-speed captures ($100\,\mu\text{s/div}$) resolve the $200\text{ M}\Omega$ resistor's stray-capacitance flyback spike ($+0.98\text{ V}$ peak at $3$--$4\,\mu\text{s}$, decaying within $\sim 20\,\mu\text{s}$), explaining why the oscilloscope reads $2.62\text{ Vpp}$ while 100~Hz ADC telemetry captures the clean $1.58\text{ Vpp}$ ramp.
+
+On the actuation side, static multimeter checks on \texttt{H2} at $(u_X,u_Y,u_Z,u_S)=(+4,+2,+1,+5)\text{ V}$ verified Eq.~\eqref{eq:act_matrix} ($+3.02,-5.05,+1.00,-3.01,-5.04\text{ V}$), dynamic 0.5~Hz $\pm 4\text{ V}$ sine loopbacks yielded $<0.04\%$ RMS error on \texttt{H2} (\texttt{X-Z}) and $<0.3\%$ on \texttt{H1} (\texttt{Z-X}), and $\pm 2\text{ V}$ step loopbacks confirmed exact polarity across \texttt{BIAS}, \texttt{X-Z}, and \texttt{Y-Z} ($+2.0126$ to $-2.0157\text{ V}$). The coarse stepper stage passed $\pm 1/\pm 10/\pm 100$ half-step and continuous jog tests ($-103$ half-steps at $7.3\text{ rpm}$, automatic coil power-off). Finally, wiring a 4-quadrant unimorph piezo disk to \texttt{H2} (\texttt{U12.1--4} electrodes, brass backplate grounded to \texttt{U12} \texttt{AGND}) and driving a 50~Hz Z-axis sawtooth from \texttt{PandaSTM-Windows} (unloaded, no tip mounted) produced clear audible mechanical vibration, confirming end-to-end PC-to-piezo actuation.
+
+\subsection{Full-Assembly HOPG Tunnel-Junction and Raster Commissioning}
+
+Following tip installation on a freshly cleaved ambient HOPG sample, we evaluated the complete closed-assembly \texttt{H2} system across $I$--$u_Z$ spectroscopy, mains-EMI diagnostics, and $128\times 128$ raster scanning. Because no external displacement sensor was attached, all actuator excursions are reported strictly in calibrated DAC command codes and voltages rather than uncalibrated length units.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.66\textwidth]{figures/hopg_iz_curves.png}
+\caption{Ambient HOPG $I$--$u_Z$ spectroscopy on \texttt{H2} ($+100\text{ mV}$ bias, $30.52\text{ mV}$ step, $2.0\text{ nA}$ stop): (a) four sweeps over $3.75\text{ min}$ showing $-0.64\text{ V}$ Z-drift; (b) semi-log fits aligned at $1.0\text{ nA}$ ($z_{\mathrm{pol}}=+1$, $4.39$--$10.02\text{ V}^{-1}$, $R^2=0.87$--$0.94$, $\rho=0.97$--$0.98$).}
+\label{fig:hopg_iz}
+\end{figure*}
+
+\textbf{Exponential $I$--$u_Z$ Tunneling Verification:} Fig.~\ref{fig:hopg_iz} presents four consecutive $I$--$u_Z$ sweeps recorded over $3.75\text{ min}$ ($t=0, +22, +38, +225\text{ s}$) at $+100\text{ mV}$ sample bias ($100\text{ LSB}=30.52\text{ mV}$ per step, $50\text{ ms}$ dwell, $2.0\text{ nA}$ software stop threshold). Prior to junction onset, the open-gap background stays flat at $-37.1\pm 13.5$ to $-4.1\pm 40.8\text{ pA}$. As $u_Z$ increases, current rises monotonically by more than an order of magnitude above the noise floor ($I>0.08\text{ nA}$) until cleanly arrested at $2.06$--$3.34\text{ nA}$, directly confirming the physical approach polarity $z_{\mathrm{pol}}=+1$. Aligning all four sweeps at the $1.0\text{ nA}$ crossing (Fig.~\ref{fig:hopg_iz}b) yields semi-log slopes $\mathrm{d}(\ln I)/\mathrm{d}u_Z$ of $6.36\text{ V}^{-1}$ ($R^2=0.931$, $\rho=0.978$), $10.02\text{ V}^{-1}$ ($R^2=0.867$, $\rho=0.967$), $7.71\text{ V}^{-1}$ ($R^2=0.937$, $\rho=0.976$), and $4.39\text{ V}^{-1}$ ($R^2=0.885$, $\rho=0.984$; back-projected exponential $R^2=0.845$ vs.\ straight-line $0.624$). Tracking the $1.0\text{ nA}$ crossing across the four sweeps ($27500\to 26400\to 26000\to 25400\text{ LSB}$) directly quantifies an ambient thermal/piezo-creep Z-drift of $-2100\text{ LSB}$ ($-0.64\text{ V}$, avg.\ $-0.17\text{ V/min}$), explaining why multi-minute open-loop scans cannot remain within a narrow constant-height window.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.72\textwidth]{figures/hopg_raster_diag.png}
+\caption{$128\times 128$ HOPG raster diagnostics ($u_X,u_Y\in[-0.61,+0.61]\text{ V}$, $+100\text{ mV}$ bias): (a) constant-height $\ln I$ map ($Z=40000$, adj-row $r=+0.785$, $+13.37\sigma$); (b) Rows 31--127 histogram exposing a $[4.2,6.2]\text{ nA}$ snap-in gap; (c) Y-axis Trace/Retrace profile ($r=+0.912$).}
+\label{fig:hopg_raster}
+\end{figure*}
+
+\textbf{Mains-EMI Diagnosis and $128\times 128$ Raster Commissioning:} Open-loop 93~Hz telemetry under AC mains power identified a $95.57\text{ pA}$ sinusoidal pickup peak at $49.8$--$50.2\text{ Hz}$ ($9.47\text{ pA}$ RMS after idle trimmed-mean filtering), explaining the exact $4.92$-pixel ($20.1\text{ ms}$ at $4.1\text{ ms/pixel}$) diagonal beat stripes observed in early $64\times 64$ trials. After grounding refinement, full $128\times 128$ raster frames ($4000\text{ LSB}$, $u_X,u_Y\in[-0.61,+0.61]\text{ V}$, 16,384 pixels/frame) streamed with zero CRC drops under monotonic 1-LSB retrace. In a 74-row weak-feedback scan ($Z\in[43548,43551]$), $93.2\%$ of rows displayed a consistent positive Y-gradient ($0.868\to 0.937\text{ nA}$) with 32-bin Trace-vs-Retrace mean profile correlation $r=+0.912$ (Fig.~\ref{fig:hopg_raster}c), verifying repeatable lateral gap modulation. In a constant-height $128\times 128$ frame ($Z=40000$, Range~C, Fig.~\ref{fig:hopg_raster}a), $96.9\%$ of rows showed a monotonic $2.3\times$ fast-axis rise, lifting adjacent-row $\ln I$ correlation to $+0.785$ (median $+0.881$, $z=+13.37\sigma$ over row-permutation nulls). Crucially, inspecting the Rows 31--127 current histogram (Fig.~\ref{fig:hopg_raster}b) revealed a near-empty $[4.2,6.2]\text{ nA}$ forbidden gap ($64$ pixels in $[4.5,5.5)\text{ nA}$ vs.\ $\sim 900$ pixels on either side): every row crossing $\sim 4.0\text{ nA}$ ($\sim 25\text{ M}\Omega$) jumped discontinuously to $\sim 7.2\text{ nA}$, proving that the visually sharp diagonal boundary is an iso-current tip-sample jump-to-contact contour rather than a crystallographic step edge.
+
+\textbf{Current Boundaries:} While reliable exponential $I$--$u_Z$ tunneling and coherent 2D gap modulation are established, atomic-resolution HOPG imaging (6-fold FFT Bragg spots) has not yet been resolved. Quantitative diagnostics pinpoint three remaining bottlenecks: (i) the $4000\text{ LSB}$ scan span yields coarse spatial sampling relative to atomic spacing; (ii) $137$--$177\text{ s}$ frame durations accumulate substantial Z-drift ($-0.17\text{ V/min}$); and (iii) unisolated ambient $10$--$30\text{ Hz}$ vibration induces stationary current fluctuations exceeding atomic corrugation.
+
+\balance
+\section{Conclusion and Future Work}
+
+We presented a dual-board hard-real-time control architecture and acquisition refactoring addressing communication, safety, and front-end bottlenecks of low-cost open-source STMs. Integrating an ADS8685IPWR with a unity-gain bipolar actuator stage (\texttt{H2}) cuts matched-range ($\pm 10.24\text{ V}$) static offset by $14.1\times$ ($-0.444$ vs.\ $+6.265\text{ mV}$), lowers grounded noise by $52.1\%$ to $96.77\,\mu\text{V}$ ($0.97\text{ pA}$ eq.) at $\pm 5.12\text{ V}$ ($14.5\%$ below \texttt{H1}), exhibits zero resolvable 160~Hz DAC-to-ADC crosstalk at 12~kS/s, and tracks a coupled $100\text{ M}\Omega$ TIA ramp within $0.7\%$ of an oscilloscope. Full-assembly HOPG commissioning on \texttt{H2} confirms physical Z-polarity ($z_{\mathrm{pol}}=+1$), exponential $I$--$u_Z$ tunneling slopes of $4.39$--$10.02\text{ V}^{-1}$ ($R^2=0.87$--$0.94$, $\rho=0.967$--$0.984$) with safe $2.0\text{ nA}$ arrest, repeatable Y-axis Trace/Retrace gap modulation ($r=+0.912$), and $128\times 128$ inclined-plane coherence ($+13.37\sigma$) alongside quantitative jump-to-contact diagnostics. Future work will add multi-stage passive vibration isolation, execute fast reduced-span ($100$--$500\text{ LSB}$, $64\times 64$) PI-regulated scans to resolve HOPG atomic lattices for direct in-situ lateral calibration, measure hardware E-stop latency, and upgrade bit-banged SPI to DMA-driven $5$--$20\text{ kHz}$ feedback.
+
+\begin{thebibliography}{14}\scriptsize
+
+\bibitem{binnig1982}
+G.~Binnig and H.~Rohrer, Scanning tunneling microscopy, \emph{Helvetica Physica Acta}, 55(6): 726--735, 1982.
+
+\bibitem{chen2021}
+C.~J.~Chen, \emph{Introduction to Scanning Tunneling Microscopy}, 3rd ed. Oxford: Oxford University Press, 2021.
+
+\bibitem{oliva1995}
+A.~I.~Oliva, E.~Anguiano, N.~Denisenko, M.~Aguilar, and J.~L.~Pe\~na, Analysis of scanning tunneling microscopy feedback system, \emph{Review of Scientific Instruments}, 66(5): 3196--3203, 1995.
+
+\bibitem{devasia2007}
+S.~Devasia, E.~Eleftheriou, and S.~O.~R.~Moheimani, A survey of control issues in nanopositioning, \emph{IEEE Trans. Control Systems Technology}, 15(5): 802--823, 2007.
+
+\bibitem{abramovitch2007}
+D.~Y.~Abramovitch, S.~B.~Andersson, L.~Y.~Pao, and G.~Schitter, A tutorial on the mechanisms, dynamics, and control of atomic force microscopes, in \emph{Proceedings of the American Control Conference}, 2007: 3488--3502.
+
+\bibitem{fleming2014}
+A.~J.~Fleming and K.~K.~Leang, \emph{Design, Modeling and Control of Nanopositioning Systems}. Cham: Springer, 2014.
+
+\bibitem{tajaddodianfar2019}
+F.~Tajaddodianfar, S.~O.~R.~Moheimani, and J.~N.~Randall, Scanning tunneling microscope control: A self-tuning PI controller based on online local barrier height estimation, \emph{IEEE Trans. Control Systems Technology}, 27(5): 2004--2015, 2019.
+
+\bibitem{berard}
+D.~Berard, Home-built scanning tunneling microscope, Technical Design Documentation, \url{https://dberard.com/home-built-stm/}.
+
+\bibitem{redpanda}
+Mechanical Panda (MechRedPanda), Red Panda STM: 3D-printed atomic-resolution scanning tunneling microscope, Open-Source Repository, \url{https://github.com/MechRedPanda/red-panda-stm}.
+
+\bibitem{ma2024}
+W.~Ma, Open STM: A low-cost scanning tunneling microscope with a fast approach method, \emph{HardwareX}, 17: e00504, 2024 (Open-source TIA topology: \url{https://github.com/Dimsmary/OpenSTM}).
+
+\bibitem{ti_ads8685}
+Texas Instruments, \emph{ADS868x 16-Bit, High-Speed, Single-Supply, SAR ADC Data Acquisition System with Programmable, Bipolar Input Ranges}, Technical Datasheet, Dallas, TX, USA.
+
+\bibitem{adi_chips}
+Analog Devices, \emph{LTC2326-16 16-Bit Low-Noise Differential SAR ADC} and \emph{AD5761R 16-Bit Bipolar Voltage-Output DAC}, Technical Datasheets, Norwood, MA, USA.
+
+\bibitem{astrom2006}
+K.~J.~\AA str\"om and T.~H\"agglund, \emph{Advanced PID Control}. Research Triangle Park, NC: ISA, 2006.
+
+\end{thebibliography}
+
+\end{document}
