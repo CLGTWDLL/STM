@@ -281,6 +281,7 @@ def main() -> None:
     ap.add_argument("--cc-spans", default="512,1024")
     ap.add_argument("--qch-samples", type=int, default=1)
     ap.add_argument("--cc-samples", type=int, default=2)
+    ap.add_argument("--xy-range", type=int, default=10, choices=[10, 5, 3], help="AD5761R X/Y DAC bipolar range in V (10=±10V, 5=±5V 2x finer, 3=±3V 3.33x finer)")
     ap.add_argument("--skip-benchmarks", action="store_true")
     args = ap.parse_args()
     args.hold_ms = max(5, min(50, args.hold_ms))
@@ -310,6 +311,10 @@ def main() -> None:
         )
 
         stm.set_ctrl_cfg(1, args.z_min, args.z_max, int(CtrlFlag.BASELINE_CHECK | CtrlFlag.POLARITY_CHECK))
+        if args.xy_range != 10:
+            ra_map = {10: 0, 5: 2, 3: 5}
+            stm.send_cmd(Cmd.SET_XY_RANGE, bytes([ra_map[args.xy_range]]))
+            stm.log(f"AD5761R X/Y DAC range switched to ±{args.xy_range} V ({args.xy_range*2e6/65536:.1f} µV/LSB, {10.0/args.xy_range:.2f}x finer X/Y!)")
         stm.set_bias_mv(args.bias_mv)
         stm.set_dac(DacChannel.Z, args.z_min)
         time.sleep(0.05)
@@ -468,7 +473,7 @@ def main() -> None:
                 # Using soft_kp=4e-5 (Lp≈0.32), soft_ki=1e-5 (Li≈0.08) gives smooth ~1.9 codes/ms open-air glide
                 # and 100% discrete-time stable 1 kHz automatic soft-landing with ZERO host latency!
                 soft_kp = min(target_kp, 0.00008)
-                soft_ki = min(target_ki, 0.000008) if attempt < 2 else min(target_ki, 0.000005)
+                soft_ki = min(target_ki, 0.000008) if attempt < 2 else min(target_ki, 0.0000025)
                 z_start = max(args.z_min, min(z_lock_hint[0] - 12000, 28000))
                 if z_start > args.z_min:
                     stm.set_dac(DacChannel.Z, z_start)
@@ -692,7 +697,9 @@ def main() -> None:
                     summary["approach"] = {"locked": locked, "steps_done": steps_done, "turbo_hops": turbo_hops}
                     flush_state(run_dir, stm, summary)
 
-        while not locked and steps_done < args.max_steps:
+        round_idx = 0
+        while not locked and steps_done < args.max_steps and round_idx < 10:
+            round_idx += 1
             if fine_stage == 2:
                 cur_batch, cur_chunk, cur_sp, cur_hold = 1, min(15, args.max_steps - steps_done), args.setpoint_na, 15
                 mode_lbl = "ULTRA-FINE"

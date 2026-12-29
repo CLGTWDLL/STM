@@ -12,6 +12,7 @@ static GPIO_TypeDef *const sync_ports[] = {
 };
 static const uint16_t sync_pins[] = { DAC_SYNC1_Pin, DAC_SYNC2_Pin, DAC_SYNC3_Pin, DAC_SYNC4_Pin };
 static uint16_t codes[DAC_CHANNELS];
+static uint8_t ch_range_ra[DAC_CHANNELS] = { 0, 0, 0, 0 }; /* 0=±10V, 2=±5V, 5=±3V */
 static enum { RESET_IDLE, RESET_CONTROL, RESET_ZERO } reset_stage;
 static uint32_t reset_deadline;
 
@@ -86,7 +87,7 @@ bool ad5761_reset_poll(void)
     }
     if (reset_stage == RESET_CONTROL) {
         for (uint8_t ch = 0; ch < DAC_CHANNELS; ++ch) {
-            transfer(ch, WRITE_CTRL);
+            transfer(ch, WRITE_CTRL | (ch_range_ra[ch] & 0x07u));
         }
         reset_deadline = micros_u32() + 5000u;
         reset_stage = RESET_ZERO;
@@ -149,4 +150,29 @@ uint16_t ad5761_from_mv(float mv)
 bool ad5761_alert_active(void)
 {
     return HAL_GPIO_ReadPin(DAC_ALERT_GPIO_Port, DAC_ALERT_Pin) == GPIO_PIN_RESET;
+}
+
+bool ad5761_set_xy_range(uint8_t ra)
+{
+    /* Only bipolar zero-centered AD5761R ranges: 0=±10V (305.2uV/LSB), 2=±5V (152.6uV/LSB), 5=±3V (91.6uV/LSB).
+       Z and BIAS channels stay strictly at ±10 V (RA=0). Per AD5761R datasheet, issue SW_FULL_RESET before changing RA. */
+    if (ra != 0u && ra != 2u && ra != 5u) {
+        return false;
+    }
+    ch_range_ra[DAC_X] = ra;
+    ch_range_ra[DAC_Y] = ra;
+    transfer(DAC_X, SW_FULL_RESET);
+    transfer(DAC_Y, SW_FULL_RESET);
+    delay_us(5000u);
+    transfer(DAC_X, WRITE_CTRL | ra);
+    transfer(DAC_Y, WRITE_CTRL | ra);
+    delay_us(5000u);
+    ad5761_write(DAC_X, DAC_ZERO_CODE);
+    ad5761_write(DAC_Y, DAC_ZERO_CODE);
+    return true;
+}
+
+uint8_t ad5761_xy_range(void)
+{
+    return ch_range_ra[DAC_X];
 }

@@ -24,6 +24,7 @@ class Cmd(IntEnum):
     SET_BOARD = 0x06
     SET_ADC_RANGE = 0x07
     SET_CTRL_CFG = 0x08
+    SET_XY_RANGE = 0x09
     DAC_SET_ONE = 0x10
     DAC_SET_ALL = 0x11
     DAC_WAVE_CFG = 0x12
@@ -66,8 +67,12 @@ class WaveMode(IntEnum):
 class CtrlFlag(IntEnum):
     BASELINE_CHECK = 1 << 0
     POLARITY_CHECK = 1 << 1
-    LOSS_RETRACT = 1 << 2
+    # Bit 2 is retired. Never send it to v1.9 boards that still implement it.
     DAC_ALERT = 1 << 3
+
+
+DEFAULT_CTRL_FLAGS = CtrlFlag.BASELINE_CHECK | CtrlFlag.POLARITY_CHECK
+ACTIVE_CTRL_FLAGS = DEFAULT_CTRL_FLAGS | CtrlFlag.DAC_ALERT
 
 
 CMD_NAMES: dict[int, str] = {
@@ -115,7 +120,7 @@ APPROACH_REASONS = (
     "电机指令失败",
     "确认未达标或反号",
     "进给前电流偏高",
-    "恒流反馈失锁",
+    "旧固件低电流回撤",  # Legacy reason 9. Keep subsequent wire IDs unchanged.
     "基线均值/中位数超限",
     "基线噪声超限",
     "回缩连续达标",
@@ -496,4 +501,4 @@ def payload_iv(start_code: int, end_code: int, step: int, samples: int) -> bytes
 
 def payload_ctrl_cfg(z_polarity: int, z_min: int, z_max: int, flags: int) -> bytes:
     pol = 1 if z_polarity >= 0 else -1
-    return struct.pack("<bHHB", pol, max(0, min(65534, int(z_min))), max(1, min(65535, int(z_max))), int(flags) & 0x0F)
+    return struct.pack("<bHHB", pol, max(0, min(65534, int(z_min))), max(1, min(65535, int(z_max))), int(flags) & ACTIVE_CTRL_FLAGS)

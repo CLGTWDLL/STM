@@ -19,7 +19,7 @@ enum { TEST_ADC = 1, TEST_DAC = 2, TEST_MOTOR = 4, TEST_ALL = 7 };
 enum {
     CTRL_FLAG_BASELINE_CHECK = 1u << 0,
     CTRL_FLAG_POLARITY_CHECK = 1u << 1,
-    CTRL_FLAG_LOSS_RETRACT   = 1u << 2,
+    CTRL_FLAG_RESERVED_2     = 1u << 2, /* Accepted from legacy hosts, ignored. */
     CTRL_FLAG_DAC_ALERT      = 1u << 3,
     CTRL_FLAGS_ALL           = 0x0Fu,
     ADC_DAC_ALERT_BIT        = 0x80u,
@@ -40,7 +40,7 @@ static struct {
     int8_t z_polarity; /* +1: Z increasing approaches sample; -1: Z decreasing approaches sample */
     uint16_t z_min, z_max;
     uint8_t flags;
-} ctrl = { 1, 10000, 50000, CTRL_FLAG_BASELINE_CHECK | CTRL_FLAG_POLARITY_CHECK | CTRL_FLAG_LOSS_RETRACT };
+} ctrl = { 1, 10000, 50000, CTRL_FLAG_BASELINE_CHECK | CTRL_FLAG_POLARITY_CHECK };
 
 static bool dac_power_alert(void)
 {
@@ -130,13 +130,13 @@ static struct {
 enum { TRACE_IDLE, TRACE_BASE, TRACE_COARSE, TRACE_FINE, TRACE_VERIFY,
        TRACE_RETRACT, TRACE_MOVE, TRACE_WAIT, TRACE_PID, TRACE_END };
 enum { RESULT_NONE, RESULT_STOP, RESULT_BUDGET, RESULT_ADC, RESULT_BASE,
-       RESULT_LIMIT, RESULT_MOVE, RESULT_UNSTABLE, RESULT_PRESTEP, RESULT_LOST,
-       RESULT_OFFSET, RESULT_NOISE, RESULT_BASE_TARGET, RESULT_BURST, RESULT_POWER };
+       RESULT_LIMIT, RESULT_MOVE, RESULT_UNSTABLE, RESULT_PRESTEP,
+       /* Reason 9 is retired. Preserve the remaining protocol IDs. */
+       RESULT_OFFSET = 10, RESULT_NOISE, RESULT_BASE_TARGET, RESULT_BURST, RESULT_POWER };
 static struct {
     uint16_t limit, target;
     uint8_t reason;
-    bool low, report;
-    uint32_t low_since;
+    bool report;
 } guard;
 
 /* H2_AGND_20261219_R01-R03. Only the measured ADC path is corrected.
@@ -378,16 +378,7 @@ static double clamp(double value, double low, double high)
 
 static void pid_update(uint32_t now)
 {
-    /* Integral clamping can stall before the extend rail. Stop on sustained loss when enabled. */
     double magnitude = fabs(measured_delta());
-    bool low = (ctrl.flags & CTRL_FLAG_LOSS_RETRACT) &&
-               2.0 * fmin(magnitude, center_distance(adc.raw)) < guard.target;
-    if (low && !guard.low) guard.low_since = now;
-    guard.low = low;
-    if (low && (uint32_t)(now - guard.low_since) >= 500000u) {
-        approach_abort(RESULT_LOST);
-        return;
-    }
     /* z_polarity = +1: current < target -> increase Z; z_polarity = -1: current < target -> decrease Z. */
     double error = (double)ctrl.z_polarity * (pid.target_log - log_current(round(magnitude)));
     if (pid.hold_first_update) {
@@ -1295,9 +1286,14 @@ static proto_error_t dispatch(uint8_t type, const uint8_t *p, uint8_t length)
         ctrl.z_polarity = z_pol;
         ctrl.z_min = z_min;
         ctrl.z_max = z_max;
-        ctrl.flags = flags;
+        ctrl.flags = flags & ~CTRL_FLAG_RESERVED_2;
         return ERR_OK;
     }
+    case CMD_SET_XY_RANGE:
+        if (exclusive_busy() || pid.enabled) return ERR_BUSY;
+        if (!ad5761_set_xy_range(p[0])) return ERR_BAD_ARG;
+        stream.pending = false;
+        return ERR_OK;
     case CMD_DAC_SET_ONE:
         if (p[0] >= DAC_CHANNELS) return ERR_BAD_ARG;
         if (motion_busy() || pid.enabled) return ERR_BUSY;
@@ -1370,7 +1366,7 @@ static int command_length(uint8_t type)
     case CMD_PA4_SAW: return 8;
     case CMD_CROSSTALK: return 5;
     case CMD_PING: case CMD_STOP: case CMD_RESET: case CMD_MOTOR_ZERO: return 0;
-    case CMD_SELF_TEST: case CMD_SET_BOARD: case CMD_SET_ADC_RANGE: return 1;
+    case CMD_SELF_TEST: case CMD_SET_BOARD: case CMD_SET_ADC_RANGE: case CMD_SET_XY_RANGE: return 1;
     case CMD_SET_STREAM: case CMD_DAC_SET_ONE: case CMD_MOTOR_JOG: return 3;
     case CMD_MOTOR_MOVE: case CMD_SET_CTRL_CFG: return 6;
     case CMD_DAC_SET_ALL: case CMD_DAC_WAVE_CFG: case CMD_APPROACH_START: case CMD_IV_START: return 8;

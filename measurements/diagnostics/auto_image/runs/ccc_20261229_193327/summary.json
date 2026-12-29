@@ -1,0 +1,545 @@
+{
+  "run_dir": "E:\\STM\\STM_Soft\\diagnostics\\auto_image\\runs\\ccc_20261229_193327",
+  "args": {
+    "port": "",
+    "bias_mv": 60.0,
+    "setpoint_na": 1.5,
+    "limit_pa": 4500,
+    "coarse_sp_na": 0.45,
+    "lock_kp": 0.00018,
+    "lock_ki": 2.5e-05,
+    "slow_kp": 9e-05,
+    "slow_ki": 1.2e-05,
+    "settle_s": 3.0,
+    "z_min": 8000,
+    "z_max": 60000,
+    "cx": 32768,
+    "cy": 32768,
+    "hold_ms": 10,
+    "coarse_start_batch": 5,
+    "turbo_batch": 0,
+    "max_steps": 500,
+    "qch_spans": "32,64,128,256",
+    "cc_spans": "512,1024",
+    "qch_samples": 2,
+    "cc_samples": 2,
+    "xy_range": 3,
+    "skip_benchmarks": true
+  },
+  "results": {
+    "qch_span_0000_control": {
+      "tag": "CCC Control (span=0)",
+      "span": 0,
+      "shape": [
+        32,
+        32
+      ],
+      "elapsed_s": 1.025,
+      "i_med_na": 0.6657,
+      "i_std_na": 0.5157,
+      "i_flat_std_na": 0.2414,
+      "z_mean": 56944.9,
+      "z_flat_std": 1.54,
+      "adj_row_r_i": -0.0171,
+      "adj_row_r_z": -0.0174,
+      "fwd_rev_r_i": null,
+      "fwd_rev_xcorr_i": null,
+      "xcorr_shift_i": [
+        0,
+        0
+      ],
+      "fwd_rev_r_z": null,
+      "fwd_rev_xcorr_z": null,
+      "xcorr_shift_z": [
+        0,
+        0
+      ],
+      "top_peaks_i": [
+        {
+          "kx": 3,
+          "ky": -5,
+          "k_radius": 5.83,
+          "angle_deg": 121.0,
+          "snr": 3.47
+        },
+        {
+          "kx": 3,
+          "ky": -9,
+          "k_radius": 9.49,
+          "angle_deg": 108.4,
+          "snr": 2.52
+        },
+        {
+          "kx": 3,
+          "ky": 0,
+          "k_radius": 3.0,
+          "angle_deg": 0.0,
+          "snr": 2.37
+        },
+        {
+          "kx": -3,
+          "ky": -1,
+          "k_radius": 3.16,
+          "angle_deg": 18.4,
+          "snr": 2.36
+        }
+      ],
+      "hex_i": {
+        "hex_candidate": false,
+        "strong_peaks": 0,
+        "best_triplet": null
+      },
+      "hex_z": {
+        "hex_candidate": false,
+        "strong_peaks": 0,
+        "best_triplet": null
+      }
+    },
+    "qch_span_0032": {
+      "tag": "Quasi-CH qch_span_0032",
+      "span": 32,
+      "shape": [
+        64,
+        64
+      ],
+      "elapsed_s": 8.658,
+      "i_med_na": 0.7438,
+      "i_std_na": 0.3386,
+      "i_flat_std_na": 0.1662,
+      "z_mean": 51347.1,
+      "z_flat_std": 1.92,
+      "adj_row_r_i": 0.0061,
+      "adj_row_r_z": -0.0668,
+      "fwd_rev_r_i": -0.021,
+      "fwd_rev_xcorr_i": 0.0864,
+      "xcorr_shift_i": [
+        9,
+        6
+      ],
+      "fwd_rev_r_z": -0.1167,
+      "fwd_rev_xcorr_z": 0.1425,
+      "xcorr_shift_z": [
+        -7,
+        -8
+      ],
+      "top_peaks_i": [
+        {
+          "kx": -3,
+          "ky": -20,
+          "k_radius": 20.22,
+          "angle_deg": 81.5,
+          "snr": 5.64
+        },
+        {
+          "kx": 3,
+          "ky": -10,
+          "k_radius": 10.44,
+          "angle_deg": 106.7,
+          "snr": 4.8
+        },
+        {
+          "kx": 5,
+          "ky": -31,
+          "k_radius": 31.4,
+          "angle_deg": 99.2,
+          "snr": 4.12
+        },
+        {
+          "kx": 3,
+          "ky": -23,
+          "k_radius": 23.19,
+          "angle_deg": 97.4,
+          "snr": 4.09
+        }
+      ],
+      "hex_i": {
+        "hex_candidate": false,
+        "strong_peaks": 2,
+        "best_triplet": null
+      },
+      "hex_z": {
+        "hex_candidate": false,
+        "strong_peaks": 4,
+        "best_triplet": null
+      }
+    },
+    "qch_span_0064": {
+      "tag": "Quasi-CH qch_span_0064",
+      "span": 64,
+      "shape": [
+        64,
+        64
+      ],
+      "elapsed_s": 9.07,
+      "i_med_na": 0.4407,
+      "i_std_na": 0.2062,
+      "i_flat_std_na": 0.1289,
+      "z_mean": 59934.7,
+      "z_flat_std": 0.78,
+      "adj_row_r_i": -0.0354,
+      "adj_row_r_z": 0.4188,
+      "fwd_rev_r_i": null,
+      "fwd_rev_xcorr_i": null,
+      "xcorr_shift_i": [
+        0,
+        0
+      ],
+      "fwd_rev_r_z": null,
+      "fwd_rev_xcorr_z": null,
+      "xcorr_shift_z": [
+        0,
+        0
+      ],
+      "top_peaks_i": [
+        {
+          "kx": -3,
+          "ky": -26,
+          "k_radius": 26.17,
+          "angle_deg": 83.4,
+          "snr": 4.68
+        },
+        {
+          "kx": 9,
+          "ky": -12,
+          "k_radius": 15.0,
+          "angle_deg": 126.9,
+          "snr": 4.11
+        },
+        {
+          "kx": 3,
+          "ky": -6,
+          "k_radius": 6.71,
+          "angle_deg": 116.6,
+          "snr": 3.94
+        },
+        {
+          "kx": -5,
+          "ky": -32,
+          "k_radius": 32.39,
+          "angle_deg": 81.1,
+          "snr": 3.75
+        }
+      ],
+      "hex_i": {
+        "hex_candidate": false,
+        "strong_peaks": 1,
+        "best_triplet": null
+      },
+      "hex_z": {
+        "hex_candidate": false,
+        "strong_peaks": 5,
+        "best_triplet": null
+      }
+    },
+    "qch_span_0128": {
+      "tag": "Quasi-CH qch_span_0128",
+      "span": 128,
+      "shape": [
+        64,
+        64
+      ],
+      "elapsed_s": 10.045,
+      "i_med_na": 1.3438,
+      "i_std_na": 0.424,
+      "i_flat_std_na": 0.2354,
+      "z_mean": 48165.7,
+      "z_flat_std": 1.6,
+      "adj_row_r_i": 0.0342,
+      "adj_row_r_z": -0.0359,
+      "fwd_rev_r_i": 0.0473,
+      "fwd_rev_xcorr_i": 0.0884,
+      "xcorr_shift_i": [
+        -2,
+        6
+      ],
+      "fwd_rev_r_z": 0.0297,
+      "fwd_rev_xcorr_z": 0.166,
+      "xcorr_shift_z": [
+        -5,
+        6
+      ],
+      "top_peaks_i": [
+        {
+          "kx": 3,
+          "ky": -10,
+          "k_radius": 10.44,
+          "angle_deg": 106.7,
+          "snr": 5.88
+        },
+        {
+          "kx": -3,
+          "ky": -3,
+          "k_radius": 4.24,
+          "angle_deg": 45.0,
+          "snr": 5.57
+        },
+        {
+          "kx": 3,
+          "ky": -20,
+          "k_radius": 20.22,
+          "angle_deg": 98.5,
+          "snr": 4.62
+        },
+        {
+          "kx": -3,
+          "ky": -9,
+          "k_radius": 9.49,
+          "angle_deg": 71.6,
+          "snr": 4.25
+        }
+      ],
+      "hex_i": {
+        "hex_candidate": false,
+        "strong_peaks": 3,
+        "best_triplet": null
+      },
+      "hex_z": {
+        "hex_candidate": false,
+        "strong_peaks": 5,
+        "best_triplet": null
+      }
+    },
+    "qch_span_0256": {
+      "tag": "Quasi-CH qch_span_0256",
+      "span": 256,
+      "shape": [
+        64,
+        64
+      ],
+      "elapsed_s": 11.909,
+      "i_med_na": 1.4063,
+      "i_std_na": 0.3631,
+      "i_flat_std_na": 0.2121,
+      "z_mean": 50854.6,
+      "z_flat_std": 1.3,
+      "adj_row_r_i": 0.0103,
+      "adj_row_r_z": 0.0454,
+      "fwd_rev_r_i": -0.0293,
+      "fwd_rev_xcorr_i": 0.0783,
+      "xcorr_shift_i": [
+        6,
+        -10
+      ],
+      "fwd_rev_r_z": 0.0838,
+      "fwd_rev_xcorr_z": 0.142,
+      "xcorr_shift_z": [
+        6,
+        -10
+      ],
+      "top_peaks_i": [
+        {
+          "kx": -5,
+          "ky": -28,
+          "k_radius": 28.44,
+          "angle_deg": 79.9,
+          "snr": 5.42
+        },
+        {
+          "kx": 6,
+          "ky": -3,
+          "k_radius": 6.71,
+          "angle_deg": 153.4,
+          "snr": 5.15
+        },
+        {
+          "kx": 3,
+          "ky": -7,
+          "k_radius": 7.62,
+          "angle_deg": 113.2,
+          "snr": 4.85
+        },
+        {
+          "kx": -3,
+          "ky": -3,
+          "k_radius": 4.24,
+          "angle_deg": 45.0,
+          "snr": 4.82
+        }
+      ],
+      "hex_i": {
+        "hex_candidate": false,
+        "strong_peaks": 6,
+        "best_triplet": null
+      },
+      "hex_z": {
+        "hex_candidate": false,
+        "strong_peaks": 6,
+        "best_triplet": null
+      }
+    }
+  },
+  "pong": {
+    "version": "H2 v1.9 (pin v2)",
+    "uptime_ms": 47240
+  },
+  "preflight": {
+    "n": 95,
+    "state": 0,
+    "state_name": "空闲",
+    "dac": [
+      32768,
+      32768,
+      10000,
+      32276
+    ],
+    "stepper_pos": 0,
+    "range_idx": 3,
+    "bias_mv": 150.146,
+    "i_raw_med_na": -0.03433,
+    "i_raw_mean_na": -0.03203,
+    "i_raw_std_na": 0.04749,
+    "i_raw_min_na": -0.13902,
+    "i_raw_max_na": 0.07036,
+    "i_flt_med_na": -0.0345,
+    "i_flt_mean_na": -0.03498,
+    "i_flt_std_na": 0.01216,
+    "amp50_raw_na": 0.01134,
+    "z_mean": 10000.0,
+    "z_std": 0.0,
+    "z_min": 10000,
+    "z_max": 10000,
+    "all_valid": true
+  },
+  "baseline": {
+    "n": 396,
+    "state": 0,
+    "state_name": "空闲",
+    "dac": [
+      32768,
+      32768,
+      8000,
+      32571
+    ],
+    "stepper_pos": 0,
+    "range_idx": 3,
+    "bias_mv": 60.12,
+    "i_raw_med_na": -0.04527,
+    "i_raw_mean_na": -0.04393,
+    "i_raw_std_na": 0.05185,
+    "i_raw_min_na": -0.18902,
+    "i_raw_max_na": 0.1188,
+    "i_flt_med_na": -0.04679,
+    "i_flt_mean_na": -0.04642,
+    "i_flt_std_na": 0.01543,
+    "amp50_raw_na": 0.00295,
+    "z_mean": 8000.0,
+    "z_std": 0.0,
+    "z_min": 8000,
+    "z_max": 8000,
+    "all_valid": true
+  },
+  "baseline_psd": {
+    "fs_hz": 76.92,
+    "n_samples": 396,
+    "raw_std_pa": 51.85,
+    "flt_std_pa": 15.43,
+    "amp50_pa": 2.95,
+    "median_asd_pa_sqrthz": 6.58
+  },
+  "approach": {
+    "locked": true,
+    "steps_done": 110,
+    "rounds": [
+      {
+        "mode": "COARSE",
+        "batch": 5,
+        "sp": 0.45,
+        "t_s": 519994.6,
+        "status": "idle",
+        "reason_id": 2,
+        "reason": "步数用尽未达标",
+        "z": 8000,
+        "stepper_pos": 80,
+        "max_abs_i": 0.1367,
+        "z_sweep_hits": 0,
+        "done_steps": 20,
+        "prog": {
+          "stage": 9,
+          "stage_name": "已停止",
+          "reason": 2,
+          "reason_text": "步数用尽未达标",
+          "done_steps": 20,
+          "total_steps": 20,
+          "baseline": 32797,
+          "mean": 32797,
+          "span": 55,
+          "sigma": 13,
+          "peak": 57,
+          "target": 288,
+          "groups": 41,
+          "excursions": 0,
+          "core_span": 28
+        }
+      },
+      {
+        "mode": "COARSE",
+        "batch": 10,
+        "sp": 0.45,
+        "t_s": 520004.81,
+        "status": "idle",
+        "reason_id": 2,
+        "reason": "步数用尽未达标",
+        "z": 8000,
+        "stepper_pos": 120,
+        "max_abs_i": 0.1304,
+        "z_sweep_hits": 0,
+        "done_steps": 40,
+        "prog": {
+          "stage": 9,
+          "stage_name": "已停止",
+          "reason": 2,
+          "reason_text": "步数用尽未达标",
+          "done_steps": 40,
+          "total_steps": 40,
+          "baseline": 32802,
+          "mean": 32803,
+          "span": 86,
+          "sigma": 21,
+          "peak": 83,
+          "target": 288,
+          "groups": 41,
+          "excursions": 6,
+          "core_span": 48
+        }
+      },
+      {
+        "mode": "COARSE",
+        "batch": 25,
+        "sp": 0.45,
+        "t_s": 520011.65,
+        "status": "locked",
+        "z": 55403,
+        "stepper_pos": 170,
+        "max_abs_i": 0.7579,
+        "z_sweep_hits": 4,
+        "done_steps": 50,
+        "prog": {
+          "stage": 8,
+          "stage_name": "恒流反馈",
+          "reason": 0,
+          "reason_text": "",
+          "done_steps": 50,
+          "total_steps": 100,
+          "baseline": 32803,
+          "mean": 32803,
+          "span": 50,
+          "sigma": 12,
+          "peak": 65,
+          "target": 288,
+          "groups": 41,
+          "excursions": 2,
+          "core_span": 30
+        }
+      }
+    ]
+  },
+  "creep_settle": {
+    "duration_s": 3.0,
+    "z_start": 53519.0,
+    "z_end": 54975.0,
+    "z_drift_codes_per_s": 433.78,
+    "i_med_na": 1.059,
+    "i_std_na": 0.4509
+  },
+  "error": "RuntimeError('CMD PID_CFG failed: 4 (硬件故障)')"
+}
