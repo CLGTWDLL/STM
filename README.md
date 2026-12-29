@@ -7,13 +7,13 @@
 | 内容 | 路径 / 入口 |
 | --- | --- |
 | **STM 结项汇报全套定稿**（总报告、电路、软件、结构 PDF/DOCX、隔震架子报告） | [STM结项汇报/](STM结项汇报/) |
-| **STM 软硬件系统设计与测试报告**（含 LaTeX 源码与配图） | [docs/STM软硬件设计与测试报告/](docs/STM软硬件设计与测试报告/) |
+| **结项总报告 / 电路报告 / 软硬件报告 / CCC 论文 LaTeX 源码** | [docs/STM项目结项总报告/](docs/STM项目结项总报告/) · [docs/STM电路设计报告/](docs/STM电路设计报告/) · [docs/STM软硬件设计与测试报告/](docs/STM软硬件设计与测试报告/) · [docs/CCC2027_Paper/](docs/CCC2027_Paper/) |
 | **隔震与热漂移分析及弹簧减振参考** | [docs/STM隔振与热漂移分析与弹簧减振方案.md](docs/STM隔振与热漂移分析与弹簧减振方案.md) · [docs/reference/damping_system/](docs/reference/damping_system/) |
-| **控制板 `Analog` 与前放板 `PreAmp` PCB 工程**（嘉立创 EDA 专业版） | [pcb/STM_2026-12-08.epro2](pcb/STM_2026-12-08.epro2) |
-| **屏蔽盒及盒盖 3D 模型**（SolidWorks 源文件及 STL、STEP） | [shield_box/](shield_box/) · [hardware/shield_box/](hardware/shield_box/) |
+| **控制板 `Analog` 与前放板 `PreAmp` PCB 工程**（嘉立创 EDA 专业版） | [pcb/STM_2026-12-11.epro2](pcb/STM_2026-12-11.epro2) · [pcb/STM_2026-12-08.epro2](pcb/STM_2026-12-08.epro2) |
+| **屏蔽盒及盒盖 3D 模型**（SolidWorks 源文件及 STL、STEP） | [shield_box/](shield_box/) |
 | **电路 SPICE 仿真、TI 宏模型与实测对照** | [simulation/](simulation/) |
 | **电源母线功耗核算** | [docs/STM_功耗与母线电流核算.md](docs/STM_功耗与母线电流核算.md) |
-| **真机实测数据、300 DPI 论文汇总图与实物照片**（12 月 21–29 日） | [measurements/](measurements/) · [CCC 论文实验汇总](measurements/auto_image/paper_figures/CCC_论文实验汇总.md) |
+| **15 组精选真机实测数据、300 DPI 论文汇总图与实物照片** | [measurements/](measurements/) · [精选实验索引](measurements/diagnostics/auto_image/runs/README.md) · [CCC 论文实验汇总](measurements/diagnostics/auto_image/paper_figures/CCC_论文实验汇总.md) |
 | **OpenSTM-H7 桌面上位机**（PySide6 + pyqtgraph，一键启动） | [software/OpenSTM-H7/](software/OpenSTM-H7/) |
 | **STM32H723 自研控制板固件**（CMake + HAL + USB CDC，含 `±3 V` 精细 X/Y 命令 `0x09`） | [software/stm32h7_self_controller/](software/stm32h7_self_controller/) |
 

@@ -1,6 +1,0 @@
-[   0.11s] Connected COM4: H2 v1.9 (pin v2), uptime=759387 ms
-[   1.61s] Pre-flight: state=空闲 dac=[32768, 32768, 8000, 32375] mot=6000 I_med=+51.1969 nA 50Hz=0.0 pA
-[   1.62s] ADC self-test: passed=False raw=0 alarm=0x0821
-[   1.62s] ERROR: RuntimeError('ADC self-test failed: SelfTestReport(flags=3, rvs_low=0, rvs_high=1, id_readback=10, alarm=2081, raw=0, dac_ok=False, motor_ok=False, mask=1)')
-[   1.62s] Safe retract on close: Z -> 10000
-[   1.62s] Closed COM4

@@ -1,0 +1,732 @@
+﻿\documentclass[UTF8,10.5pt,a4paper]{ctexart}
+\usepackage[left=2.2cm,right=2.2cm,top=2.0cm,bottom=2.0cm]{geometry}
+\usepackage{graphicx,amsmath,amssymb,array,booktabs,tabularx,multirow}
+\usepackage{caption,xcolor,tikz,placeins,needspace}
+\usepackage[hidelinks]{hyperref}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.2em}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.14}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+\pagestyle{plain}
+
+\makeatletter
+\newcommand{\mysec}[1]{%
+  \needspace{5\baselineskip}\vspace{0.55em}\phantomsection\noindent{\zihao{4}\bfseries #1}\par\nopagebreak\vspace{0.25em}%
+  \addcontentsline{toc}{section}{#1}\@afterheading%
+}
+\newcommand{\mysubsec}[1]{%
+  \needspace{4\baselineskip}\vspace{0.40em}\phantomsection\noindent{\zihao{-4}\bfseries #1}\par\nopagebreak\vspace{0.18em}%
+  \addcontentsline{toc}{subsection}{#1}\@afterheading%
+}
+\makeatother
+
+\begin{document}
+
+% ==================== 封面页 ====================
+\begin{titlepage}\centering
+{\zihao{1}\bfseries STM 项目结项总报告\par}\vspace{1.1cm}
+\includegraphics[width=4.4cm]{figures/cover1.png}\par
+\includegraphics[width=3.8cm]{figures/cover2.png}\par\vspace{0.75cm}
+{\zihao{4}\renewcommand{\arraystretch}{1.55}\begin{tabular}{rl}
+科\quad 目： & \underline{\makebox[7.4cm]{信号与系统}}\\
+名\quad 称： & \underline{\makebox[7.4cm]{低成本桌面扫描隧道显微镜整机研制}}\\
+小组成员： & \underline{\makebox[7.4cm]{李浩涵\hspace{0.5em}李嘉浩\hspace{0.5em}陈祺琛\hspace{0.5em}叶洋}}\\
+姓名学号： & \underline{\makebox[7.4cm]{\small 20244783\hspace{0.5em}20243227\hspace{0.5em}20242861\hspace{0.5em}20242941}}\\
+专业班级： & \underline{\makebox[7.4cm]{24 级明月班 2 班}}\\
+任课教师： & \underline{\makebox[7.4cm]{王见，吴华}}\\
+\end{tabular}}\par\vfill
+阅卷教师（签名）\underline{\hspace{5cm}}\par\medskip
+日期：2026 至 2027 学年第 1 学期\par\medskip
+重庆大学卓越工程学院
+\end{titlepage}
+
+% ==================== 目录页 ====================
+\setcounter{page}{2}
+{\small\tableofcontents}
+\clearpage
+
+% ==================== 正文 ====================
+\begin{center}{\zihao{2}\bfseries 扫描隧道显微镜（STM）项目结项总报告}\end{center}
+\vspace{-0.2em}
+
+\mysec{一、项目概述与总体架构}
+
+扫描隧道显微镜（STM）利用量子隧穿效应探测导电样品表面形貌。当导电针尖与样品的间距进入亚纳米量级时，两者之间会产生微弱的隧穿电流，其大小满足 $I_t(z,V_b)=I_0 V_b\exp(-2\kappa z)$。间距每变化 $1\,\text{\AA}$，电流大约变化一个数量级。要做出一台能用的桌面 STM，机械粗逼近、隔振、微弱电流放大采集、压电驱动和实时闭环反馈必须一起配合，才能把厘米级的机械零件稳定控制到埃级间距。
+
+本项目参考了开源的 Red Panda STM 和 Dimsmary OpenSTM 方案。在复现与分析中，我们发现原方案存在四个主要问题：机械传动中普通联轴器会锁死螺丝的轴向自由度，导致“转得动、走不了”；串口通信采用阻塞文本协议，没有校验，扫描时无法及时急停；自动逼近容易撞针，切入恒流控制时冲击较大；原版模拟前端量程固定且零点偏移偏高。围绕这些问题，团队完成了整套系统的重新设计与研制，包括采用花键式滑移联轴器并迭代至 CNC 金属件的三代机械扫描头、电化学蚀刻钨探针、三吊点弹簧—涡流阻尼缓震架、$\pm 16\text{ V}$ 电池盒供电的自研模拟控制板与屏蔽前放板、STM32H723 实时控制固件，以及 Windows 上位机软件 \texttt{OpenSTM-H7}。系统总体架构见图~\ref{fig:sys_arch}，实验室整机联调台架与金属扫描头实物见图~\ref{fig:bench_setup}--\ref{fig:cnc_head}。
+
+\begin{figure}[!htbp]
+\centering
+\resizebox{0.98\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\footnotesize,
+  blk/.style={draw, rounded corners=2pt, align=center, minimum height=0.82cm, inner sep=4pt, fill=white},
+  arr/.style={-{Latex[length=2mm]}, semithick},
+  darr/.style={{Latex[length=2mm]}-{Latex[length=2mm]}, semithick}
+]
+  \node[blk, minimum width=3.55cm, fill=gray!6] (pc) {\textbf{上位机控制软件}\\Windows PySide6 (\texttt{OpenSTM-H7})\\实时波形监控、手动与逼近控制\\谱线测量、二维成像与数据导出};
+  \node[blk, right=1.85cm of pc, minimum width=4.15cm, fill=blue!5] (mcu) {\textbf{STM32H723 主控固件}\\USB CDC 二进制协议 (CRC-16)\\混合状态机自动逼近与急停优先\\无扰 1~kHz 对数 PID 与逐码回扫};
+  \node[blk, right=1.60cm of mcu, yshift=0.74cm, minimum width=3.45cm, fill=cyan!7] (h2) {\textbf{自研模拟主板 (\texttt{H2})}\\$\pm 16\text{ V}$ 电池盒供电，ADS8685 四档 ADC\\4$\times$AD5761R + 5$\times$OPA2227P (1:1)};
+  \node[blk, below=0.18cm of h2, minimum width=3.45cm] (h1) {\textbf{对照：小熊猫板 (\texttt{H1})}\\LTC2326-16 + LT1469 差分滤波\\4$\times$AD5761R + 0.5$\times$ 差分级};
+  \node[blk, below=0.18cm of h1, minimum width=3.45cm] (mot) {\textbf{机械扫描头与被动缓震架}\\28BYJ-48 + 花键滑移副 $\to$ CNC 金属件\\三吊点拉簧 + 铝板涡流阻尼};
+  \node[blk, right=0.85cm of h2, yshift=-0.22cm, minimum width=2.85cm, fill=orange!8] (tia) {\textbf{屏蔽跨阻前放}\\OPA627AU + 100~M$\Omega$\\$-100\text{ mV/nA}$，金属屏蔽盒};
+  \node[blk, below=0.22cm of tia, minimum width=2.85cm, fill=green!7] (pzt) {\textbf{压电扫描器与钨探针}\\四象限 20~mm 压电蜂鸣片\\电化学蚀刻钨针 + HOPG 样品};
+
+  \draw[darr] (pc) -- node[above, font=\scriptsize]{USB CDC} node[below, font=\scriptsize]{0.15--0.26~ms} (mcu);
+  \draw[darr] (mcu.east) -- ++(0.24,0) |- node[pos=0.74, above, font=\scriptsize]{SPI (H2)} (h2.west);
+  \draw[darr] (mcu.east) -- ++(0.24,0) |- node[pos=0.74, above, font=\scriptsize]{SPI (H1)} (h1.west);
+  \draw[arr]  (mcu.east) -- ++(0.24,0) |- node[pos=0.74, below, font=\scriptsize]{步进激励} (mot.west);
+  \draw[darr] (h2.east) -- ++(0.22,0) |- (tia.west);
+  \draw[darr] (h1.east) -- ++(0.22,0) |- (tia.west);
+  \draw[arr]  (h2.east) -- ++(0.22,0) |- (pzt.west);
+\end{tikzpicture}%
+}
+\caption{双板兼容 STM 整机总体架构。}
+\label{fig:sys_arch}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/bench_setup.jpg}
+\caption{实验室整机联调台架实拍（CNC 金属扫描头、自研主板、STM32H7 主控与屏蔽盒）。}
+\label{fig:bench_setup}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/cnc_head_new.jpg}
+\caption{CNC 金属扫描头装配局部实拍（机加工金属板、黄铜夹持件与精密调节螺钉）。}
+\label{fig:cnc_head}
+\end{figure}
+
+\FloatBarrier
+\mysec{二、机械结构三代迭代与探针电化学制备}
+
+\mysubsec{2.1　轴向自由度矛盾与花键滑移联轴器选型}
+
+扫描头采用“三支点直趋式粗逼近 + 四象限压电蜂鸣片精扫描”的结构。底座上方安装固定支架，三组 $\text{M6}\times 0.25$ 精密调节螺丝各配一个黄铜螺纹轴套，共同支撑活动板。其中一组螺丝由步进电机同轴驱动，负责 Z 向粗逼近；另外两组手动旋转，用来调平样品姿态。活动板上依次装有样品台、20~mm 压电蜂鸣片改制的扫描器、探针座和钨探针。
+
+在分析小熊猫原版结构时，我们发现了一个根本的运动学矛盾——“转得动，走不了”（图~\ref{fig:spline_problem}）。原版中，底座、步进电机和带内螺纹的黄铜轴套都固定在机架上，精密螺丝旋在铜套里。由于螺距 $P=0.25\text{ mm}$，螺纹副要求螺丝“边转边走”，每转一圈必须沿轴向移动 $0.25\text{ mm}$（$z=\theta P/(2\pi)$）。如果直接用普通联轴器将电机轴与螺丝两端抱死，螺丝的轴向位移就被约束为 0，不能前后伸缩，导致堵转、丢步或打滑。另一条看似可行的路是把铜套放到活动样品台上，但活动端绕其余两个支点做弧线摆动，会产生侧向位移并导致螺纹别劲。因此，问题的核心指向同一项结构需求：\textbf{联轴器必须“只传扭、不锁轴向”，在同轴 1:1 传扭的同时，允许螺丝沿轴向自由滑动约 10~mm 并保持导向防脱}。
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/spline_problem.jpg}
+\caption{小熊猫原版“固定链”轴向自由度矛盾分析：普通联轴器锁死轴向位移，必须采用“只传扭、不锁轴向”的连接方式。}
+\label{fig:spline_problem}
+\end{figure}
+
+围绕这一核心需求，团队对三种传动连接方案进行了系统对比与筛选（图~\ref{fig:spline_compare}），最终确立的\textbf{花键式滑移联轴器}成为本机机械结构的一项重大改进：
+\begin{enumerate}\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}
+  \item \textbf{普通联轴器（淘汰）}：虽能同轴传扭，但轴向仅能补偿极小的安装误差，远不够约 10~mm 的粗逼近行程。
+  \item \textbf{汽车式万向轴（淘汰）}：虽能转动并伸缩，但它擅长连接“不同轴”的传动轴；两轴一旦存在夹角，瞬时角速度和摩擦阻力都会随转角周期变化，破坏步进进给的线性度，使每一步不再对应固定位移。
+  \item \textbf{花键式滑移联轴器（最终选定）}：采用内外花键同轴套合，由周向齿面均匀传递转矩，同时允许沿齿槽方向自由轴向滑移。它不仅完全保留了 1:1 螺距关系、不需要两轴成夹角，而且联接可靠、承载强度高、孔—轴定心精度与导向精度都明显优于卡扣等简易结构。
+\end{enumerate}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/spline_compare.jpg}
+\caption{三种传动连接方案对比：淘汰普通联轴器与汽车式万向轴，选定兼具高定心精度与轴向自由滑移的花键式滑移方案。}
+\label{fig:spline_compare}
+\end{figure}
+
+在驱动电机与螺纹参数方面，早期曾对比过 NEMA 11 电机（200 整步/圈，理论位移 $1.25\,\mu\text{m}$/整步），实际 3D 打印样机实物铭牌（图~\ref{fig:gen2_photo}）和最新三维模型均确认装用的是 \textbf{\texttt{28BYJ-48 5V}} 步进电机。按 2048 整步/圈计算（固件采用八拍 4096 半步/圈驱动），理论单步位移约 \textbf{$0.122\,\mu\text{m}$/整步}，减速齿轮回差折算约 $0.69\text{--}2.08\,\mu\text{m}$。另外，$\text{M6}\times 0.25$ 螺纹导程角约 $0.78^\circ$，明显小于钢与黄铜之间的摩擦角（$2.86^\circ\text{--}5.71^\circ$，取 $\mu=0.05\text{--}0.10$），具备静态自锁能力，逼近到位后可直接给电机断电以减少发热。按 $F=5\text{ N}$ 估算，驱动这副螺纹所需转矩仅约 $0.93\text{--}1.66\text{ mN}\cdot\text{m}$。
+
+\mysubsec{2.2　三代机械结构演进与花键结构实现}
+
+围绕花键滑移改进与整机精度提升，团队完成了三代结构迭代（图~\ref{fig:struct_3gen}、表~\ref{tab:struct_3gen}）：
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/struct_3gen.png}
+\caption{机械结构三代演进总览（方案 I 初稿 $\to$ 方案 II 3D 打印版 $\to$ 方案 III CNC 金属版）。}
+\label{fig:struct_3gen}
+\end{figure}
+
+\begin{itemize}\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}
+  \item \textbf{方案 I（初稿）}：搭出了三支点直趋式的整机框架，并做了局部 3D 打印测试。试打发现 $\phi 4\text{ mm}$ 打印孔会收缩约 $0.2\text{ mm}$，据此确定了底孔放大、孔口倒角以及热熔埋入铜螺母的工艺。但这一版图纸仍用普通弹性联轴器，没有解决轴向滑移问题，随后推倒重画。
+  \item \textbf{方案 II（3D 打印样机与花键两轮迭代）}：重新建模并打印装配出整机样机（图~\ref{fig:gen2_photo}）。在落地方案时，第一轮试做了圆周四个卡扣抱合传扭的简易结构，试打后发现薄壁卡扣强度不够，而且 FDM 打印精度偏低，很快淘汰；第二轮正式改为\textbf{内外类齿轮啮合花键}，由整圈齿面分担转矩、沿齿槽轴向滑移。经过反复调整齿侧间隙并多次试打，在 3D 打印样机上实现了顺畅的传扭与轴向滑移。
+  \item \textbf{方案 III（CNC 金属件与最新三维模型）}：塑料打印件存在层纹、蠕变且不导电，为了提高机械精度、减小热漂移并增强电磁屏蔽，团队将主体结构件转为 CNC 金属加工并投入装配联调（图~\ref{fig:cnc_head}）。第三版最新 Fusion 整机模型共有 \textbf{39 个实例、21 种组件}（图~\ref{fig:spline_cad}--\ref{fig:v3_parts}），补齐了三处关键细节：（1）\textbf{花键联轴器 V2}，由 6~mm 六瓣外齿和 5~mm 内六槽套筒（端面 D 形孔、侧面横孔）组成，结构更紧凑；（2）新增 1 件带 3 个沉孔的 T 形\textbf{走线槽盖板}，装在固定支架一侧封闭走线槽；（3）新增 1 件带键槽缺口的同心阶梯套作为\textbf{探针座中心定位块}，保证探针座与压电片同轴。模型中同时配齐了 $\text{M4}\times 0.7\times 50$ 内六角螺钉、锁紧螺母和 \texttt{28BYJ-48 5V} 电机组件。
+\end{itemize}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/struct_gen2_photo.jpg}
+\caption{方案 II 3D 打印样机实拍（电机铭牌清晰可读 \texttt{28BYJ-48}）。}
+\label{fig:gen2_photo}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/spline_v2_fusion.jpg}
+\caption{花键联轴器 V2 三维模型（6~mm 六瓣外齿与 5~mm 内六槽套筒）。}
+\label{fig:spline_cad}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/struct_v3_fusion.jpg}
+\caption{第三版 STM 整机三维模型（39 实例/21 组件）。}
+\label{fig:asm_cad}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/struct_v3_parts.jpg}
+\caption{第三版模型新增零件：A 走线槽盖板（T 形薄板）；B 探针座中心定位块（同心阶梯套）。}
+\label{fig:v3_parts}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.68\textwidth,height=7.8cm,keepaspectratio]{figures/piezo_sec.jpg}
+\caption{四象限压电片与探针座装配剖视。}
+\label{fig:piezo_sec}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption{机械结构三代方案演进对照}
+\label{tab:struct_3gen}
+\begin{tabularx}{\textwidth}{lXXX}
+\toprule
+项目 & 结构方案 I（初稿） & 结构方案 II（3D 打印版） & 结构方案 III（CNC 金属版） \\
+\midrule
+设计目标 & 搭建三支点直趋式整机三维布局 & 制作可装配运行的样机，解决传扭与轴向滑移 & 提高机械精度、减小热漂移并增强电磁屏蔽 \\
+主要改进 & 完成初稿建模、标准件选型与局部打印试件 & 整机 3D 打印并装入 \texttt{28BYJ-48}；对比淘汰普通联轴器与万向轴，改用类齿轮花键 & 主体转为 CNC 金属加工；模型升级花键 V2，新增走线槽盖板与探针座定位块 \\
+当前进展 & 测得 4~mm 孔收缩约 0.2~mm，确立热熔螺母工艺 & 完成样机装配，顺畅实现 1:1 传扭与轴向滑移 & 金属件已投入装配联调，后续将补测回差、温漂与屏蔽效果 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\FloatBarrier
+\mysubsec{2.3　钨探针电化学制备工艺}
+
+为了得到比斜剪更尖锐的探针，我们采用直流电化学阳极溶解法制作钨针（图~\ref{fig:tip_setup}--\ref{fig:tip_macro}）。钨丝接电源正极，约 $0.9\times 6\text{ cm}$ 的铜片接负极，在 NaOH 溶液中让液面处的钨丝优先腐蚀变细直至拉断。
+
+早期实验浸入液面约 5~mm，反应电流偏大、冒泡剧烈，而且在电流还剩 6--7~mA 时提前取出，导致针尖圆钝。优化时重点把反应放慢、把浸入控制浅：浸入深度压到\textbf{约 1.5~mm（总深不超过 2~mm）}，从烧杯侧面观察凹液面控制位置；溶液按 \textbf{50~mL 纯水 + 4.7--4.9~g NaOH}（约 2.4~mol/L）配制；直流电源设 \textbf{7~V / 50~mA}，先以 47--49~mA 恒流蚀刻，电压升至 7~V 后转恒压，等电流降到 \textbf{0~mA 的瞬间立刻断电}，随后依次用蒸馏水和乙醇冲洗。调整参数后，尖锐探针的成型率由约 3/5 提高到约 4/5。
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.72\textwidth,height=8.2cm,keepaspectratio]{figures/tip_setup.jpg}
+\caption{电化学制针器材、NaOH 称量与烧杯电解装置实拍。}
+\label{fig:tip_setup}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/tip_macro.jpg}
+\caption{蚀刻钨探针外观微距照片（可见细长针身与收细尖端）。}
+\label{fig:tip_macro}
+\end{figure}
+
+\FloatBarrier
+\mysec{三、被动缓震架动力学设计、实验辨识与优化}
+
+\mysubsec{3.1　隔振需求与三吊点三角塔结构}
+
+桌面 STM 成像时，地面和楼板振动是最直接的干扰。普通实验桌有人走动时，加速度大约在 $0.1\text{--}10\text{ mg}$，能量主要集中在 $1\text{--}50\text{ Hz}$。按 $x=a/\omega^2$ 换算，同样是 $1\text{ mg}$ 加速度，在 $1\text{ Hz}$ 对应的位移高达 $248\,\mu\text{m}$，在 $10\text{ Hz}$ 为 $2.48\,\mu\text{m}$，到 $50\text{ Hz}$ 和 $100\text{ Hz}$ 则分别降到 $0.10\,\mu\text{m}$ 和 $0.025\,\mu\text{m}$。因此隔振必须优先压低 $1\text{--}10\text{ Hz}$ 低频段。除此之外，热漂移（100~mm 塑料件温升 $0.1^\circ\text{C}$ 就会伸长 $0.6\text{--}0.9\,\mu\text{m}$）靠对称结构和预热缓解，声学与气流干扰靠封闭箱体，电磁干扰靠屏蔽盒、单点接地和电池供电来抑制。
+
+参考机械小熊猫的悬吊思路，我们设计并制作了一套\textbf{三吊点弹簧悬吊 + 铝板涡流阻尼}被动缓震架（图~\ref{fig:iso_struct}--\ref{fig:iso_photo}）。设计指标定为：外形约 $250\times 260\times 620\text{ mm}$，悬挂质量约 $0.5\text{ kg}$，竖向固有频率 $\le 2.5\text{ Hz}$（3.5~Hz 以上开始隔振），侧向固有频率 $\le 1\text{ Hz}$，阻尼比 $0.1\text{--}0.2$，总成本控制在 500 元以内。
+
+架体采用三角塔结构。上下两块 $230\times 230\times 8\text{ mm}$ 的 PETG 打印板（15\% 填充）用 3 根 $\text{M8}\times 500$ 的 304 不锈钢螺杆连成刚性框架。上板 $120^\circ$ 均布 3 个带螺纹的调平旋钮（行程 $\pm 30\text{ mm}$），三点支撑不会过约束，质心与刚度中心重合，实测三个旋钮的高度差在 8~mm 以内。旋钮下挂 3 根 304 不锈钢密绕拉簧（线径 0.4~mm、外径 3~mm、内径 2.2~mm、自由长 410~mm，吊点半径 $r=82.5\text{ mm}$），用来悬吊圆形 PETG 平台板（$\phi 160\times 6\text{ mm}$，15\% 填充）。平台底面胶接一块 $\phi 150\times 8\text{ mm}$ 的 1060 铝板作为涡流阻尼导体；下底板布置 6 组、每组 6 块（共 36 块）$60\times 10\times 3\text{ mm}$ 钕铁硼 N42 磁铁阵列，铝板与磁铁间的静态气隙用塞尺调为 \textbf{5~mm}。实测悬挂总质量（平台、铝板加紧固件）为 \textbf{496.5~g}，放上 STM 扫描头后约 $0.56\text{ kg}$。
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.68\textwidth,height=8.4cm,keepaspectratio]{figures/iso_cad.jpg}
+\caption{三吊点弹簧—涡流阻尼缓震架结构三维图。}
+\label{fig:iso_struct}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.52\textwidth,height=9.2cm,keepaspectratio]{figures/iso_photo.jpg}
+\caption{缓震架实物装配（三角塔框架、拉簧、平台与磁铁阵列）。}
+\label{fig:iso_photo}
+\end{figure}
+
+\mysubsec{3.2　动力学微分方程、拉普拉斯变换与模态预测}
+
+小振幅下，缓震平台的竖向运动可建模为二阶单自由度质量—弹簧—阻尼系统。设地基竖向位移输入为 $z_0(t)$、平台竖向位移输出为 $z(t)$，其时域动力学微分方程为：
+\begin{equation}
+m\ddot{z}(t) + c\dot{z}(t) + k z(t) = k z_0(t)
+\label{eq:iso_ode}
+\end{equation}
+当无外部地基激励（$z_0(t)=0$）时，式~(\ref{eq:iso_ode}) 即退化为敲击自由衰减方程 $m\ddot{z}(t)+c\dot{z}(t)+k z(t)=0$。在零初始条件下对式~(\ref{eq:iso_ode}) 两边作拉普拉斯变换，将时域微分方程转化为复频域代数方程：
+\begin{equation}
+(ms^2 + cs + k)Z(s) = k Z_0(s)
+\label{eq:iso_laplace}
+\end{equation}
+由此得到缓震系统的位移传递函数 $H(s)$：
+\begin{equation}
+H(s) = \frac{Z(s)}{Z_0(s)} = \frac{k}{ms^2 + cs + k} = \frac{\omega_n^2}{s^2 + 2\zeta\omega_n s + \omega_n^2}
+\label{eq:iso_tf}
+\end{equation}
+式中，$\omega_n = \sqrt{k/m} = 2\pi f_n$ 为系统无阻尼固有角频率，$\zeta = c/(2\sqrt{km})$ 为阻尼比。令 $s = j\omega = j\,2\pi f$，可得稳态正弦激励下的幅值传递率：
+\begin{equation}
+T(f) = |H(j\,2\pi f)| = \frac{1}{\sqrt{\left[1 - (f/f_n)^2\right]^2 + \left(2\zeta f/f_n\right)^2}}
+\label{eq:iso_trans}
+\end{equation}
+
+按螺旋弹簧刚度公式 $k=Gd^4/(8D_m^3 n)$，取 304 不锈钢剪切模量 $G=69\text{ GPa}$，扣除两端拉直挂钩后有效圈数 $n=(410-54)/0.4\approx 890$，算得单根弹簧刚度 $14.1\text{ N/m}$，三根并联总刚度为 \textbf{$k=42.4\text{ N/m}$}。涡流阻尼按平板导体估算 $c\approx \sigma B^2 A t$（铝电导率 $\sigma=3.5\times 10^7\text{ S/m}$，$B=0.08\text{ T}$，$A=1.5\times 10^{-2}\text{ m}^2$，$t=8\text{ mm}$），理论上限约 $27\text{ N}\cdot\text{s/m}$。实际磁铁分组布置且平台以竖向运动为主，实测阻尼小于该上限。
+
+代入 $k=42.4\text{ N/m}$、$m=0.4965\text{ kg}$、$r=82.5\text{ mm}$ 和转动惯量 $J\approx 7.3\times 10^{-4}\text{ kg}\cdot\text{m}^2$，算得四个刚体模态频率：上下平动（heave）\textbf{1.47~Hz}、摇摆（rocking）\textbf{2.24~Hz}、绕竖轴扭转（yaw）\textbf{1.07~Hz}、水平摆动（sway）\textbf{0.69~Hz}，均满足设计目标。将 $f_n=1.47\text{ Hz}$、$\zeta=0.3$ 代入式~(\ref{eq:iso_trans})，刚体模型预测 1~Hz 时 $T=1.25$（$-2\text{ dB}$），3~Hz 时降至 $0.30$（10~dB），10~Hz 时为 $0.022$（33~dB），40~Hz 时为 \textbf{$0.0014$}（57~dB），100~Hz 时为 $0.0002$（74~dB）。
+
+\mysubsec{3.3　敲击与扫频实验验证及改进方向}
+
+实测采用 \textbf{NI cDAQ-9171 + NI 9234} 采集系统（采样率 10240~Hz，IEPE 2~mA，$\pm 5\text{ V}$）配合两支压电加速度计完成（图~\ref{fig:iso_bench}）。平台中心粘三轴加速度计 \texttt{PCB 356A15}（侧向 102~mV/g，竖向 100~mV/g），激振台面粘单轴参考传感器 \texttt{PCB 152A005}（900~mV/g）。测试前先更换了接触不良的 BNC 接头，排除了基线漂移。实验结果见表~\ref{tab:iso_cmp} 和图~\ref{fig:iso_decay}--\ref{fig:iso_bars}：
+
+\begin{itemize}\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}
+  \item \textbf{弹簧刚度校核}：装配后弹簧从 410~mm 伸长到 525~mm（静态伸长 $\Delta L=115\text{ mm}$），静载刚度 $mg/\Delta L=4.87/0.115=\mathbf{42.4\text{ N/m}}$，与理论公式吻合到 \textbf{0.02\%}。但用动态竖向频率反推的等效刚度 $m(2\pi f)^2$ 只有 \textbf{19.6~N/m}，约为静态值的一半。
+  \item \textbf{敲击自由衰减测试}：共做 4 组 31 次敲击，其中竖向有效辨识 21 次。实测竖向振荡频率 \textbf{$f_d\approx 1.0\text{ Hz}$}（0.90--1.10~Hz），阻尼比 \textbf{$\zeta\approx 0.32$}（0.30--0.45），衰减时间常数 $\tau=0.45\text{ s}$，品质因数 $Q=1.6$，等效阻尼 \textbf{$c=2.0\text{ N}\cdot\text{s/m}$}。侧向频率 \textbf{$f_d=3.03\text{ Hz}$}（2.88--3.19~Hz），\textbf{$\zeta\approx 0.11$}（0.08--0.14），$\tau=0.44\text{ s}$，$Q=4.5$，\textbf{$c=2.1\text{ N}\cdot\text{s/m}$}。两轴等效阻尼几乎相同，说明涡流阻尼近似各向同性。此外，大敲击（1.33~g 时 $\zeta\approx 0.65$）的阻尼比明显高于小敲击（0.1--0.3~g 时约 $0.3$），这是因为密绕弹簧在大振幅下存在圈间摩擦耗能。
+  \item \textbf{扫频传递率测试}：在 25--50~Hz 范围内每 5~Hz 一档稳态激振。25、30、35、40、45、50~Hz 六档的平台响应幅值依次为 9.9、21.0、18.4、\textbf{71.0}、58.3、24.0~mg，对应传递率 $T$ 为 1.48、2.97、2.37、\textbf{5.19}、3.88、1.57。在 \textbf{41.6~Hz} 处出现明显共振峰，传递率达到 \textbf{5.2}，远高于刚体预测的 0.0014；71~mg 折算位移约 $11\,\mu\text{m}$，足以严重干扰隧道电流。按 6~mm 厚、15\% 填充 PETG 板（等效模量 0.3--0.5~GPa、特征尺寸 200~mm）核算，其一阶弯曲模态落在 40--90~Hz，因此该峰是由\textbf{平台板弯曲共振}引起的。
+\end{itemize}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/iso_test_bench.jpg}
+\caption{缓震架 NI cDAQ-9171 测试现场与手持激振器。}
+\label{fig:iso_bench}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/iso_decay_sweep.jpg}
+\caption{缓震架实验结果：左为敲击后竖向自由衰减拟合；右为 25--50~Hz 扫频响应（40~Hz 附近共振峰达 71~mg）。}
+\label{fig:iso_decay}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/iso_sweep_bars.jpg}
+\caption{各扫频档位台面输入与平台响应对比（40~Hz 处放大 5.2 倍）。}
+\label{fig:iso_bars}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption{被动缓震架动力学预测与实测结果对比}
+\label{tab:iso_cmp}
+\begin{tabularx}{\textwidth}{lcccX}
+\toprule
+关键参数 & 设计目标 & 刚体预测 & 实验实测 & 原因分析 \\
+\midrule
+弹簧总刚度 & — & 42.4~N/m & \textbf{42.4~N/m}（静态） & 几何与静态伸长吻合到 0.02\%；动态反推为 19.6~N/m \\
+竖向固有频率 & $\le 2.5\text{ Hz}$ & 1.47~Hz & \textbf{$\approx 1.0\text{ Hz}$} & 低于预测，来自弹簧挂钩、胶层与打印件的串联柔度 \\
+侧向固有频率 & $\le 1\text{ Hz}$ & 0.69~Hz & \textbf{3.03~Hz} & 偏高（等效刚度约 184~N/m vs 弹簧预张力约 10~N/m），受线缆或框架约束 \\
+阻尼比 $\zeta$ & 0.1--0.2 & — & \textbf{0.32（竖）/ 0.11（侧）} & 满足要求；两轴等效阻尼 $c\approx 2.0/2.1\text{ N}\cdot\text{s/m}$ \\
+40~Hz 传递率 $T$ & — & 0.0014 & \textbf{5.19（41.6~Hz 峰）} & 15\% 填充 PETG 平台板弯曲共振，放大了该频段振动 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+测试找出了三个需要解决的问题：挂钩与打印件串联柔度让竖向动态刚度减半、侧向附加刚度偏高、平台板在 41.6~Hz 发生弯曲共振。后续改进按优先级分三步推进：（1）\textbf{刚性连接}，用带螺纹吊环螺钉替换弯钩，或对弹簧两端灌胶固定，消除串联柔度，使竖向频率回到约 1.4~Hz；（2）\textbf{加强平台板刚度}，给平台加筋、把填充率提高到 40\% 以上或直接改用铝板，把一阶弯曲模态推到 \textbf{80~Hz 以上}，将 40~Hz 传递率压到 0.01 以下；（3）\textbf{线缆减约束与细节微调}，把传感器和 STM 线缆先固定在框架上再留出松弛弯，必要时将磁铁气隙从 5~mm 收紧到 3~mm（可提高阻尼比 10--20\%），并记录三个旋钮高度以改善预紧对称性（实测三根弹簧松开后长度分别为 23、38、56~mm）。改动前拟补做加质量法（加 500~g 砝码核查串联柔度）和上板贴片敲击（定位 3~Hz 侧向刚度来源），改进后再重新扫频验收并装上 STM 扫描头做成像联调。
+
+\FloatBarrier
+\mysec{四、模拟前端、控制主板与屏蔽硬件设计}
+
+\mysubsec{4.1　自研控制主板（\texttt{H2}）与双板硬件对比}
+
+电路系统分为“模拟控制主板 + 独立屏蔽前放板”两部分。团队设计了自研主板 \texttt{H2}（图~\ref{fig:boards_pcb}--\ref{fig:pcb_layout}），并在同一主控平台上与开源小熊猫主板 \texttt{H1} 进行了对比测试（表~\ref{tab:hw_cmp}）。\texttt{H2} 用一颗集成 1~M$\Omega$ 模拟前端、4.096~V 基准、15~kHz 滤波器和四档可编程量程的 \textbf{ADS8685IPWR}，替换了 \texttt{H1} 的双路 LT1469（66~kHz）滤波器和固定 $\pm 10.24\text{ V}$ 量程的 LTC2326-16。同时，五颗 \textbf{OPA2227P} 构成的压电合成电路增益由 $0.5\times$ 提升到 $1\times$，相同 DAC 输出下横向扫描范围扩大一倍。
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/boards_compare.jpg}
+\caption{自研 \texttt{H2} 主板（左）与小熊猫 \texttt{H1} 主板（右）实物对比。}
+\label{fig:boards_pcb}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/pcb_layout.png}
+\caption{自研模拟主板 PCB 顶视图与关键测点标注。}
+\label{fig:pcb_layout}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption{小熊猫板（\texttt{H1}）与自研主板（\texttt{H2}）主要硬件差异}
+\label{tab:hw_cmp}
+\begin{tabularx}{\textwidth}{lXX}
+\toprule
+电路模块 & 小熊猫主板（\texttt{H1}） & 自研模拟主板（\texttt{H2}） \\
+\midrule
+16 位 ADC 前端 & LTC2326-16（固定 $\pm 10.24\text{ V}$）+ 双路 LT1469 66~kHz 差分滤波 & ADS8685IPWR（集成 1~M$\Omega$ 前端与 15~kHz 滤波），支持 B/C/D/E 四档量程 \\
+模拟输入走线 & 差分 \texttt{PREAMP+}/\texttt{PREAMP-}（DB9 3/2 脚，顶层 13.7/20.3~mm） & 单端 \texttt{PREAMP+}（\texttt{U13.3}，31.6~mm 含 1 过孔），\texttt{U13.2} 接 \texttt{AGND} \\
+DAC 与运放矩阵 & 4$\times$AD5761R（$\pm 10\text{ V}$）+ $0.5\times$ 差分合成级 & 4$\times$AD5761R（$\pm 10\text{ V}$）+ 5$\times$OPA2227P 单位增益矩阵（行程翻倍） \\
+主控引脚分工 & \texttt{PB2} 读 ADC \texttt{BUSY} & \texttt{PB2} 作 DAC 片选（通过独立固件与线束区分） \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\mysubsec{4.2　$\pm 16\text{ V}$ 电池盒供电、功耗核算与模拟信号链}
+
+主板采用 \textbf{$\pm 16\text{ V}$ 电池盒供电}，通过三针端子引入正负母线与 \texttt{AGND}。相比台式交流电源，电池盒供电体积小、使用灵活，且能从源头隔断 50~Hz 市电工频耦合与开关纹波。板内经四颗线性稳压芯片分路供电（图~\ref{fig:rails_sch}）：\texttt{U17}（SL7815）与 \texttt{U18}（L7915CV）分别产生正负模拟供电轨，\texttt{U22}（MC7805CDTG）输出 $+5\text{ V}$ 供 ADC 模拟端，\texttt{U16}（BD733L5FP-CE2）输出 $+3.3\text{ V}$ 供数字端，\texttt{U5}（ADR421）提供 2.5~V 基准电压给四路 DAC。计入各芯片静态电流（正 95.95~mA / 负 60.50~mA）以及 $3\text{ k}\Omega$ 运放电阻网的最坏负载（$\le 23.33\text{ mA}$），正负母线电流预算分别为\textbf{正 120~mA、负 85~mA}，在 $\pm 16\text{ V}$ 电池盒供电下整板总输入功率预算约 \textbf{3.28~W}。
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/rails_sch.png}
+\caption{四路线性稳压供电支路原理图。}
+\label{fig:rails_sch}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/preamp_sch.png}
+\caption{OPA627AU 100~M$\Omega$ 跨阻前放原理图（$C_8$ 拆除）。}
+\label{fig:preamp_sch}
+\end{figure}
+
+采集支路中，\texttt{U6}（ADS8685，图~\ref{fig:adc_op_sch}）经 $R_{23}=0.47\,\Omega$ 和 $C_{65}=330\text{ pF}$ 采样，16 位偏移二进制码 $D$ 对应的输入电压与等效电流分别为 $V_{\mathrm{in}}=(D-32768)V_{\max}/32768$ 和 $I_{\mathrm{eq}}=-V_{\mathrm{in}}/R_f$。通过读写 \texttt{0x07} 寄存器，ADC 可在 B（$\pm 12.288\text{ V}$）、C（$\pm 10.24\text{ V}$）、D（$\pm 6.144\text{ V}$）和 E（$\pm 5.12\text{ V}$，156.25~$\mu$V/码，等效 1.56~pA/码）四个量程间切换。驱动支路中，四路 AD5761R（$\pm 10\text{ V}$，305.2~$\mu$V/码，图~\ref{fig:dac_sch}）经五颗 OPA2227P（图~\ref{fig:op_sch}）合成四象限电极电压 $v_{X\pm}=\pm u_X-u_Z$、$v_{Y\pm}=\pm u_Y-u_Z$（差分 $2u_X,2u_Y$、共模 $-u_Z$）以及反相偏压 $v_{\mathrm{bias}}=-u_S$，固件同时限制 $\max(|u_X|,|u_Y|)+|u_Z|$ 留足裕量防止运放饱和。前放板采用 OPA627AU 配 $R_3=100\text{ M}\Omega$ 反馈电阻（增益 $-100\text{ mV/nA}$，图~\ref{fig:preamp_sch}），装入接地金属屏蔽盒（\texttt{shield\_box}）。
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/adc_sch.png}
+\caption{ADS8685 采集与 SPI 电路。}
+\label{fig:adc_op_sch}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/dac_sch.png}
+\caption{AD5761R 基准与输出电路。}
+\label{fig:dac_sch}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.62\textwidth,height=7.2cm,keepaspectratio]{figures/op_sch.png}
+\caption{X 轴运放合成级原理图。}
+\label{fig:op_sch}
+\end{figure}
+
+\FloatBarrier
+\mysec{五、嵌入式实时固件与上位机控制软件}
+
+\mysubsec{5.1　STM32H723 控制固件与二进制通信协议}
+
+开源 Red Panda 使用 115.2~kbps 文本串口，扫描和谱线测量采用阻塞循环，一旦开始就无法响应急停。为此，我们改用主频 550~MHz 的 STM32H723ZGT6 作为主控，通过全速 USB CDC 与上位机收发小端二进制帧 $[\texttt{0xAA},\texttt{0x55},L,\tau,s,\mathbf{p},c_{16}]$。协议包含 19 条指令和 7 类事件，实测往返延迟仅 0.15--0.26~ms，带 CRC-16 校验和错帧重同步。所有耗时操作都拆成非阻塞小步执行，接收缓冲优先识别 \texttt{CMD\_STOP}，随时可中断当前动作。
+
+固件支持 \texttt{H1}/\texttt{H2} 双板独立编译（\texttt{H1} 占 Flash 40,908~B / 3.90\%，\texttt{H2} 占 41,460~B / 3.95\%，并预留 288~KB RAM\_D1 用于 12~kS/s 串扰采样），现已统一整合为 \textbf{\texttt{H2 v1.9}} 版本。新固件支持用 \texttt{CMD\_SET\_CTRL\_CFG (0x08)} 在线配置 Z 轴极性 $z_{\mathrm{pol}}\in\{+1,-1\}$、安全行程 $[z_{\min},z_{\max}]$ 和硬件保护位（将 AD5761R 的 \texttt{ALERT} 脚接入 \texttt{PG1}，欠压 1~ms 内自动退针），同时扩展了 26 字节遥测帧（含板端 Q16.16 滤波码）并内置了 \texttt{H2} 四档接地零偏标定值。
+
+\mysubsec{5.2　混合逼近状态机、无扰对数 PID 与逐码平滑回扫}
+
+每次采点先排空首帧 SPI 流水线，再连续采 4 次取去极值平均 $D_{\mathrm{filt}}[k]=\frac{1}{2}(\sum D_j-\max D_j-\min D_j)$。扣除对应量程的零偏后取绝对值 $\Delta D[k]=|D_{\mathrm{filt}}[k]-32768|$，这样既能兼容正负偏压，也能滤掉单点毛刺。自动逼近用非阻塞状态机实现（图~\ref{fig:fsm}）：先把压电 Z 缩回到 $u_{\min}$ 并稳定 2.5~ms，采样 41 组评估当前噪声基线；接着驱动步进电机前进一小批半步，立即断电并静置 20~ms 等待机械振动衰减；然后压电先以 100~LSB 步长粗搜，接近阈值后切到 10~LSB 精搜；首次越限时停在当前 $u_z$ 做 12--64 组定点确认，排除尖峰误触发；确认进隧道后，锁定当前 $u_{z,\mathrm{lock}}=u_z(k_0^-)$、清零积分项并用 $p_0=K_p e[k_0]$ 抵消初始比例跳变，\textbf{无冲击切入 1~kHz 对数 PID 恒流控制}：
+\begin{align*}
+y_{\log}[k] &= \mathrm{round}\!\left(\frac{524287}{\ln 32769}\ln\!\big(\max(\Delta D[k],1)+1\big)\right),\qquad e[k] = z_{\mathrm{pol}}\big(y_{\log,\mathrm{ref}}-y_{\log}[k]\big),\\
+I[k] &= \mathrm{sat}_{[-32768,32768]}\!\big(I[k-1] + K_i\,\Delta t_k\,e[k]\big),\\
+u_z[k] &= \mathrm{sat}_{[u_{\min},u_{\max}]}\!\left(u_{z,\mathrm{lock}} + K_p e[k] - p_0 + I[k] + K_d\frac{e[k]-e[k-1]}{\Delta t_k}\right).
+\end{align*}
+二维扫描定位和换行时，X/Y 轴按 \texttt{1 LSB / 100 $\mu$s} 逐码斜坡移动，同时保持 PID 持续工作，避免了换行阶跃引起的压电振荡和撞针。
+
+\begin{figure}[!htbp]
+\centering
+\resizebox{0.98\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\footnotesize,
+  st/.style={draw, rounded corners=3pt, align=center, minimum width=2.25cm, minimum height=0.82cm, inner sep=3.5pt, fill=white},
+  arr/.style={-{Latex[length=2mm]}, semithick}
+]
+  \node[st, fill=gray!12] (idle) {空闲态 $q_{\mathrm{IDLE}}$};
+  \node[st, right=1.35cm of idle] (ret) {回缩与基线\\$u_z\to u_{\min}$ / 41 组};
+  \node[st, right=1.55cm of ret] (step) {步进进给\\$\Delta n_s$ 半步并断电};
+  \node[st, right=1.45cm of step] (damp) {机械阻尼\\静置 20~ms};
+
+  \node[st, below=1.05cm of damp] (coarse) {压电粗搜\\$\Delta u_z=100\text{ LSB}$};
+  \node[st, left=1.45cm of coarse] (fine) {压电精搜\\$\Delta u_z=10\text{ LSB}$};
+  \node[st, left=1.55cm of fine] (conf) {定点整窗确认\\12--64 组校验};
+  \node[st, left=1.35cm of conf, fill=green!12] (lock) {无扰切入恒流\\1~kHz 对数 PID};
+
+  \draw[arr] (idle) -- node[above, font=\scriptsize]{启动} (ret);
+  \draw[arr] (ret) -- node[above, align=center, font=\scriptsize]{2.5~ms\\稳定} (step);
+  \draw[arr] (step) -- node[above, font=\scriptsize]{批次完} (damp);
+  \draw[arr] (damp) -- node[right, font=\scriptsize]{20~ms} (coarse);
+  \draw[arr] (coarse) -- node[above, align=center, font=\scriptsize]{达精搜\\门槛} (fine);
+  \draw[arr] (fine) -- node[above, align=center, font=\scriptsize]{$\Delta D\ge$\\$\Delta D_{\mathrm{ref}}$} (conf);
+  \draw[arr] (conf) -- node[above, align=center, font=\scriptsize]{幅值极性\\通过} (lock);
+
+  \draw[arr] (conf.south) -- ++(0,-0.32) -| node[pos=0.25, below, font=\scriptsize]{尖峰驳回，推进 1 码} (fine.south);
+  \coordinate (midgap) at ($(fine.west)!0.5!(conf.east)$);
+  \draw[arr] (coarse.south) -- ++(0,-0.78) -- node[below, font=\scriptsize]{达 $u_{\max}$ 且未超步数上限} (midgap |- {$(coarse.south)+(0,-0.78)$}) |- ($(ret.south)+(0,-0.34)$) -- (ret.south);
+  \draw[arr] (fine.north) -- ++(0,0.34) -| node[pos=0.22, above, font=\scriptsize]{达 $u_{\max}$} ($(ret.south)+(0.38,0)$);
+  \node[draw, dashed, red!75!black, rounded corners=2pt, inner sep=3.5pt, below=1.32cm of fine, xshift=-0.85cm, font=\scriptsize] {最高优先级急停：任意状态收到 \texttt{CMD\_STOP} 或过流/轨限异常 $\Rightarrow$ 线圈断电，立即停止};
+\end{tikzpicture}%
+}
+\caption{非阻塞混合自动逼近状态机与无扰恒流切入流程。}
+\label{fig:fsm}
+\end{figure}
+
+\mysubsec{5.3　Windows 上位机软件（\texttt{OpenSTM-H7}）与回归测试}
+
+上位机软件 \textbf{\texttt{OpenSTM-H7}} 基于 Windows PySide6 与 pyqtgraph 开发（图~\ref{fig:gui_selftest}），界面采用上中下三段常驻布局。顶部标签页包含五个功能区：\texttt{Curve Test} 支持 $I$--$Z$ 指数拟合与硬件 $I$--$V$/$\mathrm{d}I/\mathrm{d}V$ 谱线测量；\texttt{Line Scan} 用于单线调试；\texttt{Image Scan} 提供逐行热图显示、去斜展平以及 CSV 与 PNG 一键导出；\texttt{Manual Control} 集成四路 DAC 滑块（35~ms 合并发送）、五路运放理论电压预览和步进电机点动；\texttt{Settings} 负责量程切换、控制参数配置与硬件自检。中部常驻隧道电流、Z/PID 输出和前放电压三路实时曲线。底部集中了串口连接、离线模拟器（\texttt{MockH7Link}）、逼近与恒流控制面板以及分级调试日志，并绑定全局 \texttt{Esc} 键一键急停。软件与固件均已通过全套协议解析、控制脚本与 \texttt{v1.9} C/Python 回归测试。
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/openstm_h7_gui.png}
+\caption{Windows PySide6 上位机（\texttt{OpenSTM-H7}）三段式主界面。}
+\label{fig:gui_selftest}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/sine_loopback.png}
+\caption{双板 0.5~Hz 正弦回环对比（\texttt{H1} $0.5\times$ vs \texttt{H2} $1\times$）。}
+\label{fig:sine_lb}
+\end{figure}
+
+\FloatBarrier
+\mysec{六、实验室系统测试与 HOPG 联调结果}
+
+\mysubsec{6.1　板级基础验证、四档接地底噪与 160~Hz 同步串扰}
+
+板级静态测试中，更换正常芯片后 ADS8685 四组测试码与寄存器回读全部通过。四路 DAC 分别输出 $+4/+2/+1/+5\text{ V}$ 时，五路运放输出静态误差均不超过 20~mV。动态 0.5~Hz $\pm 4\text{ V}$ 正弦回环（图~\ref{fig:sine_lb}）和 $\pm 2\text{ V}$ 阶跃回环测得 \texttt{H2} 与 \texttt{H1} 的斜率分别为 $-1.0074$ 和 $-0.5062\text{ V/V}$，与 $1\times$ 和 $0.5\times$ 设计一致。81 点偏压扫描耗时 583~ms，$64\times 64$ 开环扫描零丢包；接上四象限压电片后，50~Hz Z 轴锯齿波能稳定激励出清晰蜂鸣声。
+
+在裸板直接接地底噪测试中，每档连续采集三轮、随机切换顺序，共采集 36,000 个样点（50~Hz，表~\ref{tab:noise}、图~\ref{fig:noise_pair}--\ref{fig:h1_h2}）。\texttt{H2} 量程从 B 档切到 E 档（$\pm 5.12\text{ V}$）时，去均值 AC RMS 单调降到 \textbf{96.77~$\mu$V}（等效 \textbf{0.97~pA}），降噪 \textbf{52.1\%}。同在 $\pm 10.24\text{ V}$ 量程下，\texttt{H2} C 档的静态零偏（$-0.444\text{ mV}$）比 \texttt{H1} A 档（$+6.265\text{ mV}$）缩小了 \textbf{14.1 倍}；\texttt{H1} 差分输入在同量程下 RMS 低 35.74\%（113.24 vs 176.21~$\mu$V），而 \texttt{H2} 切到 E 档后噪声反而比 \texttt{H1} 低 14.5\%。此外，在 12~kS/s 采样率下对四路 DAC 施加 160~Hz 激励测串扰（共 72,000 点，图~\ref{fig:xtalk_shield}），提取到 X、Y、Z、Bias 的同步分量只有 \textbf{2.268、1.065、1.121、0.311~$\mu$V RMS}，均低于无激励对照组（1.237--3.220~$\mu$V），板级未检出 DAC 对 ADC 的串扰。
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption{双板直接接地 60~s 去均值底噪与静态零偏对比（50~Hz；按 100~M$\Omega$ 折算 $100\,\mu\text{V}\equiv 1\text{ pA}$）}
+\label{tab:noise}
+\begin{tabularx}{\textwidth}{Xcccccc}
+\toprule
+主板与量程档位 & 量化步长 & 轮数（点数） & 平均 RMS & 等效电流 & 静态零偏 & 60~s 峰峰值 \\
+\midrule
+\texttt{H2} B（$\pm 12.288\text{ V}$） & 375.00~$\mu$V & 3 轮（9,000） & 202.06~$\mu$V & 2.02~pA & $-532.42\,\mu$V & 1125.0~$\mu$V \\
+\texttt{H2} C（$\pm 10.240\text{ V}$） & 312.50~$\mu$V & 3 轮（9,000） & 176.21~$\mu$V & 1.76~pA & \textbf{$-443.92\,\mu$V} & 937.5~$\mu$V \\
+\texttt{H2} D（$\pm 6.144\text{ V}$）  & 187.50~$\mu$V & 3 轮（9,000） & 116.69~$\mu$V & 1.17~pA & $-406.15\,\mu$V & 562.5~$\mu$V \\
+\texttt{H2} E（$\pm 5.120\text{ V}$）  & 156.25~$\mu$V & 3 轮（9,000） & \textbf{96.77~$\mu$V} & \textbf{0.97~pA} & \textbf{$-307.90\,\mu$V} & 468.8~$\mu$V \\
+\midrule
+\texttt{H1} A（$\pm 10.240\text{ V}$） & 312.50~$\mu$V & 2 轮（6,000） & 113.24~$\mu$V & 1.13~pA & $+6265.0\,\mu$V & 625.0~$\mu$V \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/h2_range_sweep.png}
+\caption{\texttt{H2} 四档接地噪声缩放（B$\to$E 降幅 52.1\%）。}
+\label{fig:noise_pair}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/h1_vs_h2_noise.png}
+\caption{同量程（$\pm 10.24\text{ V}$）\texttt{H1} A 档与 \texttt{H2} C 档对比。}
+\label{fig:h1_h2}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/h2_crosstalk.png}
+\caption{12~kS/s 160~Hz 四路 DAC$\to$ADC 同步串扰测试。}
+\label{fig:xtalk_shield}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/shield_lid_event.png}
+\caption{前放屏蔽盒短暂开合引起的瞬态扰动（$-33.75\text{ mV}$）。}
+\label{fig:shield_ev}
+\end{figure}
+
+\FloatBarrier
+\mysubsec{6.2　前放动态响应、屏蔽效果与电池供电降噪}
+
+为了验证 100~M$\Omega$ 前放的动态线性度，我们用 STM32H7 片内 \texttt{PA4} 输出 0--3.3~V、5~Hz 锯齿波，串联 200~M$\Omega$ 电阻注入屏蔽前放，连续同步采集三轮共 525 个周期（图~\ref{fig:pa4_pair}）。C 档 ADC 测得平均峰峰值为 1.58365~V，与 B 档仅差 0.20~mV；线性段斜率 \textbf{$-8.41\text{ V/s}$}，与 Rigol DS1104Z 示波器读数（\textbf{$-8.35\sim -8.37\text{ V/s}$}）偏差小于 \textbf{0.7\%}。示波器在 100~$\mu$s/格下还清晰捕到了 200~M$\Omega$ 寄生电容在锯齿回扫瞬间的 \textbf{+0.98~V / $\sim 20\,\mu\text{s}$} 尖峰（图~\ref{fig:ch1_edge}），与 ngspice 电路仿真吻合。
+
+屏蔽与供电实验说明了接地环境对微弱信号的影响：短暂打开前放屏蔽盒盖会产生 $-33.75\text{ mV}$ 的负向瞬态，5~s 窗内噪声 RMS 升至基线的 1.70 倍，合盖后迅速恢复（图~\ref{fig:shield_ev}）。拔掉笔记本市电适配器、配合电池供电后，50~Hz 工频耦合从 120.07~pA 大幅降到 2.74--7.91~pA。在 E 档电池供电退针状态下（图~\ref{fig:psd_1548}），原始电流标准差为 \textbf{57.32~pA}，经板端滤波后降至 \textbf{14.09~pA}，中位噪声谱密度低至 \textbf{7.04~pA/$\sqrt{\text{Hz}}$}，50~Hz 分量最低仅 3.02~pA。
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/pa4_preamp.png}
+\caption{PA4 5~Hz 耦合前放响应（ADC 与示波器斜率差 $<0.7\%$）。}
+\label{fig:pa4_pair}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/ch1_edge_100us.png}
+\caption{示波器 100~$\mu$s/格捕获回扫尖峰（+0.98~V）。}
+\label{fig:ch1_edge}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/baseline_psd.png}
+\caption{电池供电退针态基线与电流噪声谱密度（原始 57.3~pA，板端滤波 14.1~pA，中位 ASD 7.04~pA/$\sqrt{\text{Hz}}$）。}
+\label{fig:psd_1548}
+\end{figure}
+
+\FloatBarrier
+\mysubsec{6.3　HOPG 隧道结谱学验证：$I$--$u_Z$ 与 $I$--$V$ 曲线}
+
+我们在大气环境下用新解理的高定向热解石墨（HOPG）开展了隧道结谱学测试（图~\ref{fig:iz_iv}--\ref{fig:iv_1548}）。第一项是连续 4 轮 $I$--$u_Z$ 指数隧穿测试，条件为 $+100\text{ mV}$ 偏压、30.52~mV/步、2.0~nA 停测。退针时开路背景低于 41~pA；随着 $u_Z$ 增大，电流呈指数上升超过一个数量级，在 2.06--3.34~nA 自动停测，直接确认了物理进针极性为 $z_{\mathrm{pol}}=+1$。四条曲线的半对数斜率为 \textbf{4.39--10.02~V$^{-1}$}（$R^2=0.867\text{--}0.937$，Spearman $\rho=0.967\text{--}0.984$）。同时，根据 1.0~nA 对应码位的偏移，测得 3.75~min 内 Z 向漂移为 \textbf{$-0.64\text{ V}$（$-0.17\text{ V/min}$}）。
+
+第二项是单极性 $I$--$V$ 谱线测试（$+15\sim +160\text{ mV}$）。低偏压区的隧道结呈现良好的线性欧姆特性，拟合电导为 \textbf{13.14~pA/mV}，对应隧道结电阻约 \textbf{$76\text{ M}\Omega$}，线性相关系数达到 \textbf{$r=0.9954$}。同步记录的 2~s 预稳定段（图~\ref{fig:creep_1548}）显示，闭环将电流维持在 $0.627\pm 0.121\text{ nA}$，而压电刚启动时的初期蠕变速率高达 $+1348.8\text{ 码/s}$。
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/hopg_iz_curves.png}
+\caption{HOPG 连续 4 轮 $I$--$u_Z$ 指数隧穿与热漂移实测。}
+\label{fig:iz_iv}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.82\textwidth,height=7.6cm,keepaspectratio]{figures/iv_154841.png}
+\caption{HOPG 单极性 $I$--$V$ 谱线（$R_t\approx 76\text{ M}\Omega, r=0.9954$）。}
+\label{fig:iv_1548}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/creep_154841.png}
+\caption{闭环预稳定期压电 Z 蠕变跟踪与隧穿电流保持曲线。}
+\label{fig:creep_1548}
+\end{figure}
+
+\FloatBarrier
+\mysubsec{6.4　光栅扫描、伪影排查与恒流闭环成像}
+
+二维扫描图像采用 DAC 码值与电压坐标。在 $128\times 128$ 恒高与弱反馈扫描中（$\pm 0.61\text{ V}$，16,384 点零丢包，图~\ref{fig:hopg_raster}），弱反馈 74 行的 Y 轴正反扫相关性达到 \textbf{$r=+0.912$}，恒高帧相邻行 $\ln I$ 相关性为 \textbf{$+0.785$（$+13.37\sigma$}），说明二维间隙调制可重复。电流直方图在 $[4.2,6.2]\text{ nA}$ 区间出现空缺，并伴随 $4.0\to 7.2\text{ nA}$ 跳变，据此判断图中的斜向边界是针尖与样品发生“跳触（jump-to-contact）”形成的。为了防止把周期干扰或图像滤波圆斑误认为原子像，我们专门做了两组对照实验（图~\ref{fig:artifact_pair}--\ref{fig:row_shuf}）：一是 0 码零跨度定点扫描，在 4 组采样下同样出现 5.68 点周期（50.04~Hz 拍频），解释了早期图像中 77.4\%--82.7\% 的行内波动；二是随机打乱行序后再做局域增强，依然会生成规则圆斑，从而排除了滤波伪影。
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/hopg_raster_diag.png}
+\caption{$128\times 128$ HOPG 光栅扫描诊断：（a）恒高 $\ln I$（$+13.37\sigma$）；（b）跳触 $[4.2,6.2]\text{ nA}$ 空缺带；（c）Y 正反扫 $r=+0.912$。}
+\label{fig:hopg_raster}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/atomic_cmp.png}
+\caption{有跨度与 0 码零跨度定点对照（定位 50.04~Hz 拍频）。}
+\label{fig:artifact_pair}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/row_shuffle.png}
+\caption{随机错行局域增强对照（排除滤波圆斑伪影）。}
+\label{fig:row_shuf}
+\end{figure}
+
+随后我们开展了多轮自动逼近与\textbf{恒流（PI 闭环）多跨度扫描}，代表性批次汇总于表~\ref{tab:cc_all} 和图~\ref{fig:cc_005540}--\ref{fig:fwd_rev_1548}。第一组小跨度批次（$+150\text{ mV}$、0.80~nA、跨度 128/256 码）中，4 帧电流中位数稳定在 0.798--0.806~nA，最优帧标准差仅 \textbf{0.0635~nA}（84.3\% 的点落在目标值 $\pm 10\%$ 以内）；15,872 个采样点与 1~ms 理论 PI 控制律的拟合精度达到 \textbf{RMSE = 0.437 码、$R^2=0.9989$}（99.08\% 在 $\pm 1$ 码内）。第二组 1024 码批次（$+200\text{ mV}$、0.85~nA）完整采得 $64\times 64$ 二维与三维 Z 形貌（图~\ref{fig:showcase_3d}）。第三组综合批次在完成 0 码对照后，1024 码 $64\times 64$ 恒流帧的相邻行 Z 相关性达到 \textbf{$+0.8297$}，逐行去斜后的正反扫轮廓相关性达 \textbf{$r=+0.693$}（图~\ref{fig:fwd_rev_1548}）；同时跑通了 $96\times 96$ 高分辨恒流帧，耗时 41.49~s，全程无丢包。目前尚未得到清晰的 HOPG 原子晶格像，主要受限于桌面低频振动与压电/热漂移。
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption{恒流（PI 闭环）多跨度扫描代表批次汇总}
+\label{tab:cc_all}
+\begin{tabularx}{\textwidth}{lcccccX}
+\toprule
+代表扫描帧 & 模式与尺寸 & 跨度 & 电流中位数 & 标准差 & 一致性指标 & 说明 \\
+\midrule
+批次 1（256 反扫） & 恒流 $64\times 64$ & 256 & \textbf{0.806~nA} & \textbf{0.0635~nA} & 84.3\% 在 $\pm 10\%$ 内 & 4 帧 15,872 点 PI 拟合 $R^2=\textbf{0.9989}$ \\
+批次 2（1024 正扫） & 恒流 $64\times 64$ & 1024 & 0.856~nA & 0.0811~nA & 24.53~s 完整 Z 形貌 & 反扫局部中断，正扫全程无越界 \\
+批次 3（1024 正反） & 恒流 $64\times 64$ & 1024 & 0.806~nA & 0.1812~nA & 邻行 Z $+0.830$，正反 \textbf{$r=+0.693$} & 同期完成 0 码对照与 $r=0.9954$ $I$--$V$ \\
+批次 3（高分辨） & 恒流 $96\times 96$ & 1024 & 1.044~nA & 0.1078~nA & 41.49~s 稳定采集 & 9,216 点无丢包，Z 噪声 3.61 码 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/cc_005540.png}
+\caption{小跨度恒流 PI 闭环复核（15,872 点 $R^2=0.9989$）。}
+\label{fig:cc_005540}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/showcase_2d_3d.png}
+\caption{1024 码恒流 $64\times 64$ 二维与三维 Z 形貌。}
+\label{fig:showcase_3d}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/fwd_rev_154841.png}
+\caption{1024 码 $64\times 64$ 恒流 Z 形貌正反扫一致性检验（逐行去斜正反相关 $r=+0.693$，相邻行 Z 相关 $+0.830$）。}
+\label{fig:fwd_rev_1548}
+\end{figure}
+
+\FloatBarrier
+\mysec{七、工程问题总结与后续改进计划}
+
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{花键滑移改进与机械精度测试}：针对原版固定链“转得动、走不了”的轴向卡死问题，团队对比淘汰普通联轴器与汽车式万向轴，引入同轴花键式滑移联轴器，在不改变螺距、不引入轴间夹角的前提下实现了 1:1 传扭与轴向自由滑动，并将扫描头推进到 CNC 金属加工件与第三版三维模型（含花键 V2、走线槽盖板和探针座中心定位块）。下一步将用千分表实测花键回差、重复定位精度、温漂以及金属壳体的屏蔽效果。
+  \item \textbf{缓震架共振与串联柔度改进}：三吊点弹簧—涡流阻尼缓震架实测验证了 42.4~N/m 弹簧刚度和约 2.0~N$\cdot$s/m 的涡流阻尼，同时也暴露出挂钩/打印件串联柔度（动态刚度降到 19.6~N/m）、侧向 3.03~Hz 偏高以及 41.6~Hz 平台板弯曲共振（$T=5.2$）。接下来优先改用刚性吊环螺钉、加筋或更换铝板平台（把弯曲频率推到 80~Hz 以上）并释放线缆约束，完成加质量法、上板敲击与二次扫频验收，把 40~Hz 传递率降到 0.01 以下。
+  \item \textbf{弱信号排障与伪影排除}：联调过程中依次解决了旧 ADC 芯片损坏、\texttt{H1} 差分负端悬空偏置（$-2.739\text{ V}$）、200~M$\Omega$ 寄生电容回扫尖峰（+0.98~V）、市电工频干扰（120.07 降至 2.74~pA）以及 50~Hz 拍频与滤波圆斑假象，形成了“零跨度对照 + 错行对照”的常规排查流程。
+  \item \textbf{推进 HOPG 原子分辨率成像}：目前板端滤波底噪（14.09~pA）和 1~ms 恒流 PI 闭环（$R^2=0.9989$）已满足分辨 HOPG 原子起伏的电学条件，主要瓶颈在于桌面振动、漂移以及缺少外部横向标定。下一步将把金属扫描头正式装到改进后的缓震架上，补充标准光栅横向标定、把反馈速率提升到 5--20~kHz（DMA 触发）并加装独立硬件限位，争取稳定拍出 HOPG 原子像。目前，双板硬件、实时控制与 HOPG 实验结果已整理成 6 页英文论文初稿，准备投稿第 46 届中国控制会议（CCC 2027）。
+\end{enumerate}
+
+\clearpage
+\mysec{八、系统指标汇总、核心物料清单与成员分工}
+
+{\renewcommand{\arraystretch}{1.04}
+\begin{center}
+\begin{minipage}{\textwidth}
+\captionof{table}{STM 整机各分系统核心实测指标汇总}\label{tab:final_sum}
+\footnotesize
+\begin{tabularx}{\textwidth}{llX}
+\toprule
+分系统 & 主要结果 & 测试条件与说明 \\
+\midrule
+机械与探针 & 花键滑移副 + CNC 金属头 + 蚀刻钨针 & 解决原版轴向锁死；实装 \texttt{28BYJ-48}；花键 V2、走线槽盖板、定位块；NaOH 浅浸成型率约 4/5 \\
+被动缓震架 & 竖向 \textbf{1.0~Hz}/$\zeta=0.32$，侧向 \textbf{3.03~Hz}/$\zeta=0.11$ & 弹簧 42.4~N/m（0.02\% 吻合），$c\approx 2.0\text{ N}\cdot\text{s/m}$；41.6~Hz 弯曲共振（$T=5.2$）待改进 \\
+供电与运放 & $\pm 16\text{ V}$ 电池盒（120/85~mA，3.28~W）；误差 $\le 20\text{ mV}$ & \texttt{H2} 1:1 五路 OPA2227P 矩阵实测通过；电池供电兼顾低纹波与工频隔离 \\
+ADC 底噪与零偏 & E 档 \textbf{96.77~$\mu$V}（0.97~pA），零偏 \textbf{$-0.308\text{ mV}$} & 36,000 点均值；C 档零偏比 \texttt{H1} 小 \textbf{14.1$\times$}；E 档噪声比 \texttt{H1} 低 14.5\% \\
+串扰与前放响应 & 160~Hz 串扰 0.31--2.27~$\mu$V；斜率差 $<0.7\%$ & 12~kS/s 72,000 点未检出串扰；525 周期 ADC $-8.41$ vs 示波器 $-8.36\text{ V/s}$ \\
+屏蔽与电池基线 & 电池退针滤波 \textbf{14.09~pA}，中位 ASD \textbf{7.04~pA/$\sqrt{\text{Hz}}$} & 电池供电将 50~Hz 耦合由 120.07~pA 压至 2.74--7.91~pA \\
+固件与上位机 & USB 0.15--0.26~ms，0 CRC 错；Flash 3.95\% & STM32H723 \texttt{H2 v1.9} + Windows \texttt{OpenSTM-H7}；协议与回归测试全部通过 \\
+HOPG 隧道谱学 & $I$--$u_Z$ 斜率 4.39--10.02~V$^{-1}$；$I$--$V$ \textbf{$r=0.9954$} & 确认 $z_{\mathrm{pol}}=+1$、2.0~nA 停测、结阻 $R_t\approx 76\text{ M}\Omega$；Z 漂移 $-0.17\text{ V/min}$ \\
+二维与恒流成像 & PI 拟合 \textbf{$R^2=0.9989$}；恒流正反 \textbf{$r=+0.693$} & 完成 $128\times 128$ 跳触诊断与 $96\times 96$ 恒流扫描；下一步装入改进缓震架冲击原子像 \\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+\end{center}
+\vspace{-0.3em}
+\begin{center}
+\begin{minipage}{\textwidth}
+\captionof{table}{整机核心机械件、缓震件、电子元器件与软件模块清单}\label{tab:final_bom}
+\footnotesize
+\begin{tabularx}{\textwidth}{llXl}
+\toprule
+分系统 & 主要位号／名称 & 型号、关键参数或主要职责 & 数量／形式 \\
+\midrule
+机械与扫描头 & 精密丝杠 / 轴套 / 结构件 & $\text{M6}\times 0.25$ 精密螺丝与黄铜轴套、花键联轴器 V2、CNC 金属件、走线槽盖板与定位块 & 3 套 / 1 套 \\
+被动缓震架 & 塔架 / 拉簧 / 铝板 / 磁铁 & $\text{M8}\times 500$ 螺杆$\times 3$、0.4/3/410~mm 304 拉簧$\times 3$、$\phi 150\times 8\text{ mm}$ 1060 铝板、36 块 N42 磁铁 & 1 套 \\
+执行与制针 & 步进电机 / 压电片 / 探针 & \texttt{28BYJ-48 5V} + ULN2003；20~mm 四象限压电片；NaOH 直流蚀刻钨探针 & 1 套 \\
+电源与主控 & 电池盒 / \texttt{U16--18,U22} / MCU & $\pm 16\text{ V}$ 电池盒；BD733L5FP、SL7815、L7915CV、MC7805CDTG；STM32H723ZGT6 (550~MHz) & 各 1 \\
+采集与驱动 & \texttt{U6} / \texttt{U1--5} / \texttt{U7--11} & ADS8685IPWR；4$\times$AD5761R + ADR421 (2.5~V)；5$\times$OPA2227P 1:1 矩阵 & 1 / 5 / 5 \\
+前放与屏蔽 & 前放 \texttt{U2}/$R_3$/$R_2$/盒 & OPA627AU、100~M$\Omega$ 反馈电阻、220~$\Omega$ 输出电阻、金属屏蔽盒（\texttt{shield\_box}） & 1 套 \\
+软件与文档 & 固件 / 上位机 / 论文 & \texttt{stm32h7\_self\_controller} (\texttt{v1.9})、\texttt{OpenSTM-H7} (Windows PySide6)、CCC 2027 论文稿 & C / Python \\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+\end{center}
+\vspace{-0.3em}
+\begin{center}
+\begin{minipage}{\textwidth}
+\captionof{table}{小组成员分工与贡献百分比}\label{tab:team}
+\footnotesize
+\begin{tabular}{p{2.6cm}p{2.2cm}p{7.6cm}p{2.2cm}}
+\toprule
+小组成员 & 学号 & 主要承担工作 & 贡献百分比 \\
+\midrule
+李浩涵 & 20244783 & 原理图与 PCB 设计、模拟前端测试与系统联调 & 25\% \\
+李嘉浩 & 20243227 & 机械结构三代迭代设计、BOM 采购与物料统筹 & 25\% \\
+陈祺琛 & 20242861 & 嵌入式固件、上位机软件与自动化测试程序编写 & 25\% \\
+叶洋 & 20242941 & 被动缓震架设计测试、装调焊接、电化学制针与整机实验 & 25\% \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\end{center}
+}
+
+\end{document}

@@ -1,0 +1,253 @@
+\documentclass[UTF8,12pt,a4paper]{ctexart}
+\usepackage[left=3.175cm,right=3.175cm,top=2.54cm,bottom=2.54cm]{geometry}
+\usepackage{graphicx,amsmath,array}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.3em}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.24}
+\pagestyle{plain}
+\begin{document}
+\begin{titlepage}\centering
+{\zihao{1}\bfseries STM 电路设计报告\par}\vspace{1.4cm}
+\includegraphics[width=4.6cm]{figures/cover1.png}\par
+\includegraphics[width=4cm]{figures/cover2.png}\par\vspace{0.8cm}
+{\zihao{4}\renewcommand{\arraystretch}{1.6}\begin{tabular}{rl}
+科\quad 目： & \underline{\makebox[7cm]{信号与系统}}\\
+名\quad 称： & \underline{\makebox[7cm]{STM 电路设计}}\\
+小组成员： & \underline{\makebox[7cm]{李浩涵\hspace{0.5em}陈祺琛\hspace{0.5em}叶洋\hspace{0.5em}李嘉浩}}\\
+姓名学号： & \underline{\makebox[7cm]{\small 20244783\hspace{0.5em}20242861\hspace{0.5em}20242941\hspace{0.5em}20243227}}\\
+专业班级： & \underline{\makebox[7cm]{24 级明月班 2 班}}\\
+任课教师： & \underline{\makebox[7cm]{王见，吴华}}\\
+\end{tabular}}\par\vfill
+阅卷教师（签名）\underline{\hspace{5cm}}\par\medskip
+2026 至 2027 学年第 1 学期\par\medskip 重庆大学卓越工程学院
+\end{titlepage}
+\setcounter{page}{2}
+\tableofcontents\clearpage
+\begin{center}{\zihao{1}\bfseries STM 电路设计报告}\end{center}
+
+\section*{一、概述}
+\addcontentsline{toc}{section}{一、概述}
+
+扫描隧道显微镜（STM）的控制电路同时处理两种量：扫描器和样品需要电压驱动，针尖返回的隧穿电流则需要先转换成电压才能采集。本设计将这两条通路分置于 Analog 控制板和 PreAmp 前放板。控制板输出四路扫描电极电压及一路样品偏压，前放板靠近电流输入端完成跨阻变换，再将电压送回控制板。
+
+\begin{center}\includegraphics[width=12.4cm]{figures/board.jpg}\\[3pt]{\small 图 1　Analog 控制板实物与测试接线}\end{center}
+
+本次测试按信号流向设置测点。驱动侧先在 DAC 输出端测量 X、Y、Z，再在连接器测量组合后的电极电压。采集侧用锯齿激励和串联电阻建立纳安级输入，在前放输出端观察电流到电压的转换。
+
+\newpage
+
+\section*{二、总体方案}
+\addcontentsline{toc}{section}{二、总体方案}
+
+驱动方向上，主控通过 H2 分别选通四颗 DAC，写入 X、Y、Z 和 SAMPLE 的目标值；后级运放将它们转换为扫描电极与样品所需的电压。采集方向上，前放输出从 U13 的 PREAMP+ 进入 ADC，转换结果经 SPI 返回主控。
+
+\begin{center}\includegraphics[width=14.4cm]{figures/controller-layout-1211.png}\\[3pt]{\small 图 2　Analog 控制板顶视图与主要测点（2026-12-11 版 PCB）}\end{center}
+
+图 2 中，H2 接收主控的时钟、数据和片选信号。U1–U4 位于板的左侧中部，对应 X、Y、Z 和样品偏置四个设定量。下方一排 U7–U11 完成求和、相减或反相，四路扫描电压从左下方 U12 引出，样品偏压从右下方 U13.1 引出。
+
+采集信号沿相反方向传输。前放板将针尖电流转换为电压，由 U4.3 输出，经控制板 U13.3（PREAMP+）进入 U6，转换结果再经 H2 送回主控。U14 为控制板电源入口，U13.4、U13.5 分别向前放板引出 $-$15 V 和 +15 V。
+
+\newpage
+
+\subsection*{2.1　电源}
+\addcontentsline{toc}{subsection}{2.1　电源}
+
+控制板通过三针接口 U14 引入正、负母线和公共地。U14 的 1、2、3 脚分别接 V$-$$-$、AGND、V++。正母线分三支稳压，分别产生 +15 V、+5 V 和 +3.3 V；负母线单独稳压为 $-$15 V。外接前放的两条模拟电源经 U13 引出。
+
+\begin{center}\includegraphics[width=14.4cm]{figures/rails-sch.png}\\[3pt]{\small 图 3　控制板四路稳压支路（Connectors 原理图局部）}\end{center}
+
+\begin{center}{\small 表 1　各电源支路的标称输出与主要负载}\\[4pt]
+\small\begin{tabular}{p{4.31cm}p{1.75cm}p{7.0cm}}\hline
+器件 & 输出 & 主要负载或接口 \\ \hline
+U17　SL7815 & +15 V & DAC 正模拟电源、运放、U5 基准源、U13.5 \\
+U18　L7915CV & $-$15 V & DAC 负模拟电源、运放、U13.4 \\
+U22　MC7805CDTG & +5 V & U6 模拟电源 AVDD \\
+U16　BD733L5FP-CE2 & +3.3 V & ADC、DAC 数字电源及板上逻辑电路 \\ \hline
+\end{tabular}\end{center}
+
+$\pm$15 V 给运放和 DAC 提供双极性输出所需的电压余量。U5 由 +15 V 供电，输出的 2.5 V 基准 VREF1 单独送至各 DAC 的参考输入。ADC 的模拟电源使用 +5 V，数字接口使用 +3.3 V，与主控逻辑电平相配。
+
+图 3 中，U16 输入侧 C60 为 4.7 $\mu$F，输出侧 C52 为 10 $\mu$F；U17 输入侧 C56 为 330 nF，输出侧 C31 为 100 nF。
+
+\newpage
+
+\subsection*{2.2　ADC}
+\addcontentsline{toc}{subsection}{2.2　ADC}
+
+U6 采用 16 位 ADS8685IPWR。前放信号从 U13.3 进入 PREAMP+，经 R23（0.47 $\Omega$）送至 U6 的 AIN\_P（7 脚），AIN\_GND 接模拟地。输入节点的 C65 为 330 pF。该通道用来读取前放输出。
+
+\begin{center}\includegraphics[width=10.3cm]{figures/adc-sch.png}\\[3pt]{\small 图 4　ADS8685 输入、参考端及 SPI 接口}\end{center}
+
+主控以 SPI 模式 0、1 MHz、最高位先行传输 32 位帧，并检测 RVS 就绪信号。程序将量程寄存器 0x14 写为 0x0000，选用 $\pm$12.288 V 量程；取返回帧高 16 位为原始码 D。零电压对应 32768，每码为 0.375 mV。
+
+\[V_{\mathrm{in}}=(D-32768)\times 0.375\,\mathrm{mV}\]
+
+\begin{center}{\small 表 2　更换 U6 后的 ADC 自检结果}\\[4pt]
+\small\begin{tabular}{p{3.03cm}p{10.41cm}}\hline
+检查项 & 实测结果 \\ \hline
+就绪时序 & CS 拉低时 RVS 为 0，CS 拉高后 1 $\mu$s 内恢复就绪 \\
+寄存器回读 & 0x02：0x0000 $\rightarrow$ 0x000A $\rightarrow$ 0x0000；0x14：0x0000 $\rightarrow$ 0x000B $\rightarrow$ 0x0000 \\
+固定测试码 & 依次读回 0x00000000、0xFFFF0000、0x55550000、0x33330000 \\
+静态输入 & 0x8243 = 33347，对应 +0.2171 V，RVS 就绪 \\ \hline
+\end{tabular}\end{center}
+
+四组固定测试码均按预期位序返回。静态采样码 33347 比零点高 579 码，按每码 0.375 mV 换算，输入电压为 +0.2171 V。
+
+按前放标称跨阻 100 M$\Omega$ 折算，ADC 输入变化 0.375 mV 对应前放输入电流变化 3.75 pA，这是电流读数的量化步长。本次锯齿激励产生 0～16.5 nA 电流，理想前放输出从 0 降至 $-$1.65 V，ADC 原始码相应下降约 4400 码。
+
+\newpage
+
+\subsection*{2.3　DAC}
+\addcontentsline{toc}{subsection}{2.3　DAC}
+
+U1–U4 均为 AD5761RBRUZ，各自的 7 脚依次输出 XOUT、YOUT、ZOUT 和 SAMPLE。四颗器件共用 SCLK、SDI 与 U5 提供的 2.5 V 基准，分别由 SYNC1–SYNC4 选通，因此可以独立更新某一轴或样品偏压。
+
+\begin{center}\includegraphics[width=10.2cm]{figures/dac-sch.png}\\[3pt]{\small 图 5　U1 的参考输入、串行接口与 XOUT 输出}\end{center}
+
+测试程序先发送软件复位字 0x0F0000，再写控制字 0x040208，选择外部参考、$\pm$10 V 量程和直接二进制编码。每帧发送 24 位，更新命令的低 16 位为目标码。四路依次设为 +4、+2、+1 和 +5 V，供后级运放极性测试使用。 16 位编码覆盖 20 V，步长约为 0.305 mV。
+
+\begin{center}{\small 表 3　三路扫描 DAC 的设定电压与实测电压}\\[4pt]
+\small\begin{tabular}{p{3.74cm}p{2.46cm}p{2.89cm}p{3.6cm}}\hline
+位号／网络 & 设定（V） & 实测（V） & 实测$-$设定（V） \\ \hline
+U1／XOUT & +4.00 & +4.03 & +0.03 \\
+U2／YOUT & +2.00 & +2.01 & +0.01 \\
+U3／ZOUT & +1.00 & +1.00 & 0.00 \\ \hline
+\end{tabular}\end{center}
+
+\begin{center}\includegraphics[width=14.4cm]{figures/dac-tests.jpg}\\[3pt]{\small 图 6　XOUT、YOUT、ZOUT 的直流测量（从左至右）}\end{center}
+
+三路扫描输出中，XOUT 的偏差最大，比设定值高 30 mV。样品偏压在反相后的 U13.1 测量，读数为 $-$5.04 V（图 9）。
+
+\newpage
+
+\subsection*{2.4　运放}
+\addcontentsline{toc}{subsection}{2.4　运放}
+
+控制板用五颗 OPA2227P 将 DAC 电压组合为四路扫描驱动和一路样品偏压。以 X 轴为例，U8 的反相端通过相等的 3 k$\Omega$ 电阻分别接 X、Z，反馈电阻同为 3 k$\Omega$，故输出 $-$X$-$Z。U11 同相端取得 X/2，反相端接 Z，闭环关系为 2$\times$(X/2)$-$Z，即 X$-$Z。Y 轴采用相同的两种接法。
+
+\begin{center}\includegraphics[width=6.9cm]{figures/op-sch.png}\\[3pt]{\small 图 7　X 轴求和与差动支路（上为 U8，下为 U11）}\end{center}
+
+同一轴的两路输出相减时，Z 项抵消，X 轴电极间电压为 2X，Y 轴为 2Y；每对电极的平均电压均为 $-$Z。U10 对 SAMPLE 作单位增益反相得到 BIAS。五路输出各串 220 $\Omega$ 后送至接口，静态测试以 AGND 为参考。
+
+\begin{center}{\small 表 4　运放输出与接口逐点核对}\\[4pt]
+\small\begin{tabular}{p{3.17cm}p{2.6cm}p{2.18cm}p{2.18cm}p{2.18cm}}\hline
+器件／接口 & 输出关系 & 预期（V） & 实测（V） & 偏差（V） \\ \hline
+U8／U12.4 & $-$X$-$Z & $-$5.00 & $-$5.05 & $-$0.05 \\
+U9／U12.2 & Y$-$Z & +1.00 & +1.00 & 0.00 \\
+U11／U12.3 & X$-$Z & +3.00 & +3.02 & +0.02 \\
+U7／U12.1 & $-$Y$-$Z & $-$3.00 & $-$3.01 & $-$0.01 \\
+U10／U13.1 & $-$SAMPLE & $-$5.00 & $-$5.04 & $-$0.04 \\ \hline
+\end{tabular}\end{center}
+
+\newpage
+
+\noindent\textbf{扫描端与样品端实测}
+
+\begin{center}\includegraphics[width=11.8cm]{figures/op-tests.jpg}\\[3pt]{\small 图 8　四路扫描输出。上排为 $-$X$-$Z、Y$-$Z，下排为 X$-$Z、$-$Y$-$Z}\end{center}
+
+\begin{center}\includegraphics[width=8cm]{figures/bias.jpg}\\[3pt]{\small 图 9　样品偏压输出 BIAS，万用表读数为 $-$5.04 V}\end{center}
+
+X、Y 两对电极的实测差分电压分别为 8.07 V 和 4.01 V，共模电压分别为 $-$1.015 V 和 $-$1.005 V，与 Z = +1 V 时的设计关系相符。
+
+\begin{center}{\small 表 5　按 DAC 端实测电压计算扫描端输出}\\[4pt]
+\small\begin{tabular}{p{3.03cm}p{4.31cm}p{2.32cm}p{3.03cm}}\hline
+接口／关系 & 按实测输入计算（V） & 接口实测（V） & 实测$-$计算（mV） \\ \hline
+U12.3／X$-$Z & 4.03$-$1.00 = +3.03 & +3.02 & $-$10 \\
+U12.4／$-$X$-$Z & $-$4.03$-$1.00 = $-$5.03 & $-$5.05 & $-$20 \\
+U12.2／Y$-$Z & 2.01$-$1.00 = +1.01 & +1.00 & $-$10 \\
+U12.1／$-$Y$-$Z & $-$2.01$-$1.00 = $-$3.01 & $-$3.01 & 0 \\ \hline
+\end{tabular}\end{center}
+
+以 U12.4 为例，程序设定对应 $-$5.00 V，代入 DAC 端读数后为 $-$5.03 V，接口读数为 $-$5.05 V。
+
+\newpage
+
+\subsection*{2.5　前级放大电路}
+\addcontentsline{toc}{subsection}{2.5　前级放大电路}
+
+PreAmp 板 U3 为电流输入焊盘。OPA627AU（U2）同相端接地，反相端接 INPUT，反馈电阻 R3 为 100 M$\Omega$。正向注入电流时，运放需拉低输出电压以维持输入端接近虚地。标称跨阻为 $-$100 mV/nA，电压经 R2（220 $\Omega$）送至连接器 U4.3。反馈取自 R2 之前。
+
+\begin{center}\includegraphics[width=11.2cm]{figures/preamp-sch.png}\\[3pt]{\small 图 10　前放跨阻反馈与电源去耦。C8 为工程预留的 5 pF 反馈电容}\end{center}
+
+为了给前放提供已知量级的输入，STM32H7 测试程序由 TIM6 每 100 $\mu$s 更新一次片内 DAC1，PA4 每 2 000 步完成一次从 0 至 3.3 V 的锯齿上升。信号串入 200 M$\Omega$ 后，理想输入为 0～16.5 nA，对应输出从 0 下降到 $-$1.65 V，周期均值约 $-$0.825 V。
+
+\noindent\textbf{仿真设置与输出}
+
+在 ngspice 中使用 TI OPA627 宏模型，按 C8 拆除、R3 = 100 M$\Omega$ 的工况，经 200 M$\Omega$ 输入 0～3.3 V、5 Hz 锯齿波。模型计入反馈寄生电容（0.3 pF）、连线和示波器负载，并以微小耦合电容引入工频及其谐波，取 200～600 ms 的两个稳态周期作图。
+
+\begin{center}\includegraphics[width=10.1cm]{figures/simulation.png}\\[3pt]{\small 图 11　ngspice 瞬态结果。上图为激励，下图为前放输出}\end{center}
+
+\newpage
+
+\noindent\textbf{仿真与实测对照}
+
+\begin{center}\includegraphics[width=13.2cm]{figures/scope.jpg}\\[3pt]{\small 图 12　前放输出实测，黄色 CH1 对应图 11 下图；水平时基 100 ms/div}\end{center}
+
+\begin{center}{\small 表 6　前放输出同类指标对照（差值为仿真减实测）}\\[4pt]
+\small\begin{tabular}{p{4.02cm}p{2.74cm}p{3.17cm}p{2.74cm}}\hline
+指标 & 仿真 & 示波器实测 & 差值 \\ \hline
+最大值（V） & +0.2921 & +0.336 & $-$0.0439 \\
+最小值（V） & $-$1.7595 & $-$1.80 & +0.0405 \\
+峰峰值（V） & 2.0516 & 2.13 & $-$0.0784 \\
+均值（V） & $-$0.8207 & $-$0.852 & +0.0313 \\
+有效值（V） & 0.9498 & 0.986 & $-$0.0362 \\
+频率（Hz） & 5.00 & 4.67 & +0.33 \\ \hline
+\end{tabular}\end{center}
+
+两幅图都可见向下的斜坡、斜坡上的周期性起伏以及回扫后的正尖峰。示波器实测峰峰值为 2.13 V，比仿真高 78.4 mV，约占实测值的 3.7\%；实测均值比仿真负 31.3 mV。与理想锯齿相比，实测均值比 $-$0.825 V 低 27 mV，实测峰峰值比 1.65 V 的理想斜坡跨度大 0.48 V。
+
+示波器测得的频率为 4.67 Hz，对应周期约 214 ms，比仿真设定的 200 ms 长约 14 ms。
+
+\newpage
+
+\section*{三、遇到的问题和分析}
+\addcontentsline{toc}{section}{三、遇到的问题和分析}
+
+\subsection*{3.1　ADC 全高读数的定位}
+\addcontentsline{toc}{subsection}{3.1　ADC 全高读数的定位}
+
+旧 ADC 首次上电时，CS 拉低后 RVS 仍为高，回读帧一直为 0xFFFFFFFF。更换 U6 后，RVS 随 CS 改变，寄存器回读与四组固定码均符合预期，随后才用 0x8243 检查电压换算。
+
+\subsection*{3.2　前放斜坡上的起伏与回扫尖峰}
+\addcontentsline{toc}{subsection}{3.2　前放斜坡上的起伏与回扫尖峰}
+
+实测波形在下降斜坡上叠加了周期性起伏，每次回扫后出现正尖峰。仿真中，工频电场经耦合电容向高阻输入端注入交流电流，跨阻放大器将其转换为斜坡上的电压起伏。回扫时激励电压迅速下降，输入电阻的寄生电容产生反向瞬态电流，前放输出出现正尖峰。
+
+\section*{四、测试结论}
+\addcontentsline{toc}{section}{四、测试结论}
+
+在 X、Y、Z、SAMPLE 分别设为 +4、+2、+1、+5 V 的工况下，五路运放输出均具有预期的符号和幅值。采集侧完成了 ADC 数字自检和单点电压换算。前放在模拟电流激励下给出了反相锯齿，实测均值 $-$0.852 V、峰峰值 2.13 V。
+
+\newpage
+
+\section*{五、部件清单}
+\addcontentsline{toc}{section}{五、部件清单}
+
+\begin{center}{\small 表 7　主要功能器件与测试工况用件}\\[4pt]
+\small\begin{tabular}{p{1.89cm}p{3.17cm}p{6.01cm}p{1.61cm}}\hline
+模块 & 位号或位置 & 型号／标称值 & 数量 \\ \hline
+电源 & U16、U17 & BD733L5FP-CE2、SL7815 & 各 1 \\
+电源 & U18、U22 & L7915CV、MC7805CDTG & 各 1 \\
+ADC & U6 & ADS8685IPWR & 1 \\
+DAC & U1–U4 & AD5761RBRUZ & 4 \\
+基准 & U5 & ADR421BRZ-REEL & 1 \\
+运放 & U7–U11 & OPA2227P & 5 \\
+前放 & 前放板 U2 & OPA627AU/2K5 & 1 \\
+前放 & 前放板 R3、R2 & 100 M$\Omega$、220 $\Omega$ & 各 1 \\
+前放 & 前放板 C8 & 5 pF 设计位，本次拆除 & 1 位 \\
+激励 & 外接串联电阻 & 200 M$\Omega$ & 1 \\ \hline
+\end{tabular}\end{center}
+
+\section*{六、小组成员及贡献百分比}
+\addcontentsline{toc}{section}{六、小组成员及贡献百分比}
+
+\begin{center}
+\small\begin{tabular}{p{3.31cm}p{6.58cm}p{3.17cm}}\hline
+小组成员 & 承担工作 & 贡献百分比 \\ \hline
+李浩涵 & 原理图与 PCB 设计及测试 & 25\% \\
+陈祺琛 & 测试程序编写 & 25\% \\
+叶洋 & 协助焊接与测试 & 25\% \\
+李嘉浩 & BOM 采购 & 25\% \\ \hline
+\end{tabular}\end{center}
+\end{document}

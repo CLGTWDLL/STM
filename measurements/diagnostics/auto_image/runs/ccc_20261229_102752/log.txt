@@ -1,8 +1,0 @@
-[   0.11s] Connected COM4: H2 v1.9 (pin v2), uptime=237740 ms
-[   0.11s] === STAGE 1: PRE-FLIGHT & 5s BASELINE PSD ===
-[   1.31s] Pre-flight: state=空闲 dac=[32768, 32768, 10000, 32375] mot=0 range=3 I_med=-0.0218 nA 50Hz=18.0 pA
-[   1.31s] CTRL_CFG applied: z_pol=+1, z=[8000, 60000], flags=0x03
-[   1.31s] Bias set to +120.0 mV (DAC_BIAS=32375)
-[   7.69s] ERROR: AttributeError("'TelemetrySample' object has no attribute 't_host'")
-[   7.69s] Safe retract on close: Z -> 8000
-[   7.69s] Closed COM4
