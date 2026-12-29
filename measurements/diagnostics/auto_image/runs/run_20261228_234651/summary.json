@@ -1,0 +1,263 @@
+{
+  "run_dir": "E:\\STM\\STM_Soft\\diagnostics\\auto_image\\runs\\run_20261228_234651",
+  "args": {
+    "port": "",
+    "mode": "full",
+    "bias_mv": 100.0,
+    "setpoint_na": 0.8,
+    "limit_pa": 5000,
+    "kp": 0.002,
+    "ki": 0.004,
+    "kd": 0.0,
+    "z_pol": 1,
+    "z_min": 8000,
+    "z_max": 60000,
+    "direction": 1,
+    "batch": 1,
+    "round_steps": 10,
+    "max_steps": 40,
+    "adaptive": false,
+    "try_z_first": true,
+    "coarse_sp_na": 0.35,
+    "hold_ms": 15,
+    "cx": 32768,
+    "cy": 32768,
+    "span": 2048,
+    "nx": 64,
+    "ny": 64,
+    "samples": 4,
+    "zoom_span": 512,
+    "zoom_n": 64,
+    "auto_tune": true,
+    "skip_iv": false,
+    "single_scan": false,
+    "no_retract": false
+  },
+  "stages": {
+    "preflight": {
+      "n": 119,
+      "state": 7,
+      "state_name": "故障",
+      "dac": [
+        32768,
+        32768,
+        8000,
+        32440
+      ],
+      "stepper_pos": 26253,
+      "range_idx": 3,
+      "bias_mv": 100.098,
+      "i_raw_med_na": -0.04527,
+      "i_raw_mean_na": -0.04642,
+      "i_raw_std_na": 0.06826,
+      "i_raw_min_na": -0.21558,
+      "i_raw_max_na": 0.16567,
+      "i_flt_med_na": -0.04527,
+      "i_flt_mean_na": -0.04642,
+      "i_flt_std_na": 0.06826,
+      "amp50_raw_na": 0.0148,
+      "z_mean": 8000.0,
+      "z_std": 0.0,
+      "z_min": 8000,
+      "z_max": 8000,
+      "all_valid": false
+    },
+    "retracted_baseline": {
+      "n": 130,
+      "state": 0,
+      "state_name": "空闲",
+      "dac": [
+        32768,
+        32768,
+        8000,
+        32440
+      ],
+      "stepper_pos": 26253,
+      "range_idx": 3,
+      "bias_mv": 100.098,
+      "i_raw_med_na": -0.0437,
+      "i_raw_mean_na": -0.03387,
+      "i_raw_std_na": 0.07308,
+      "i_raw_min_na": -0.1812,
+      "i_raw_max_na": 0.15786,
+      "i_flt_med_na": -0.0365,
+      "i_flt_mean_na": -0.0351,
+      "i_flt_std_na": 0.0204,
+      "amp50_raw_na": 0.00866,
+      "z_mean": 8000.0,
+      "z_std": 0.0,
+      "z_min": 8000,
+      "z_max": 8000,
+      "all_valid": true
+    },
+    "approach": {
+      "locked": true,
+      "total_steps": 0,
+      "rounds": [
+        {
+          "mode": "gentle_z_first",
+          "status": "locked",
+          "z": 50347
+        }
+      ]
+    },
+    "pid_tune": {
+      "selected": [
+        0.008,
+        0.01,
+        0.0
+      ],
+      "trials": [
+        {
+          "kp": 0.002,
+          "ki": 0.004,
+          "kd": 0.0,
+          "stats": {
+            "n": 198,
+            "state": 4,
+            "state_name": "恒流",
+            "dac": [
+              32768,
+              32768,
+              44763,
+              32440
+            ],
+            "stepper_pos": 26253,
+            "range_idx": 3,
+            "bias_mv": 100.098,
+            "i_raw_med_na": 0.8188,
+            "i_raw_mean_na": 0.82745,
+            "i_raw_std_na": 0.14312,
+            "i_raw_min_na": 0.52973,
+            "i_raw_max_na": 1.55473,
+            "i_flt_med_na": 0.81489,
+            "i_flt_mean_na": 0.81638,
+            "i_flt_std_na": 0.11206,
+            "amp50_raw_na": 0.03178,
+            "z_mean": 46567.1,
+            "z_std": 1773.64,
+            "z_min": 44518,
+            "z_max": 50387,
+            "all_valid": true
+          }
+        },
+        {
+          "kp": 0.002,
+          "ki": 0.002,
+          "kd": 0.0,
+          "stats": {
+            "n": 158,
+            "state": 4,
+            "state_name": "恒流",
+            "dac": [
+              32768,
+              32768,
+              44614,
+              32440
+            ],
+            "stepper_pos": 26253,
+            "range_idx": 3,
+            "bias_mv": 100.098,
+            "i_raw_med_na": 0.83598,
+            "i_raw_mean_na": 0.8945,
+            "i_raw_std_na": 0.28865,
+            "i_raw_min_na": 0.20473,
+            "i_raw_max_na": 2.15473,
+            "i_flt_med_na": 0.8102,
+            "i_flt_mean_na": 0.87155,
+            "i_flt_std_na": 0.2504,
+            "amp50_raw_na": 0.0141,
+            "z_mean": 44733.8,
+            "z_std": 620.02,
+            "z_min": 43385,
+            "z_max": 47078,
+            "all_valid": true
+          },
+          "score": 0.706
+        },
+        {
+          "kp": 0.004,
+          "ki": 0.005,
+          "kd": 0.0,
+          "stats": {
+            "n": 158,
+            "state": 4,
+            "state_name": "恒流",
+            "dac": [
+              32768,
+              32768,
+              42196,
+              32440
+            ],
+            "stepper_pos": 26253,
+            "range_idx": 3,
+            "bias_mv": 100.098,
+            "i_raw_med_na": 0.82505,
+            "i_raw_mean_na": 0.84275,
+            "i_raw_std_na": 0.21303,
+            "i_raw_min_na": 0.14067,
+            "i_raw_max_na": 2.18598,
+            "i_flt_med_na": 0.81841,
+            "i_flt_mean_na": 0.84303,
+            "i_flt_std_na": 0.20538,
+            "amp50_raw_na": 0.04566,
+            "z_mean": 43031.9,
+            "z_std": 1130.79,
+            "z_min": 41539,
+            "z_max": 45630,
+            "all_valid": true
+          },
+          "score": 0.9103
+        },
+        {
+          "kp": 0.008,
+          "ki": 0.01,
+          "kd": 0.0,
+          "stats": {
+            "n": 158,
+            "state": 4,
+            "state_name": "恒流",
+            "dac": [
+              32768,
+              32768,
+              43630,
+              32440
+            ],
+            "stepper_pos": 26253,
+            "range_idx": 3,
+            "bias_mv": 100.098,
+            "i_raw_med_na": 0.79926,
+            "i_raw_mean_na": 0.81379,
+            "i_raw_std_na": 0.1279,
+            "i_raw_min_na": 0.29536,
+            "i_raw_max_na": 1.37661,
+            "i_flt_med_na": 0.802,
+            "i_flt_mean_na": 0.80451,
+            "i_flt_std_na": 0.10774,
+            "amp50_raw_na": 0.02083,
+            "z_mean": 43210.7,
+            "z_std": 518.88,
+            "z_min": 41941,
+            "z_max": 45658,
+            "all_valid": true
+          },
+          "score": 0.4251
+        }
+      ]
+    },
+    "iv_check": {
+      "slope_na_per_mv": 0.008185779614052608,
+      "r": 0.9815131945548801
+    },
+    "line_verify": {
+      "r_raw": 0.0144,
+      "r_detrended": 0.0233,
+      "z_span": 2922.0
+    }
+  },
+  "pong": {
+    "version": "H2 v1.9 (pin v2)",
+    "uptime_ms": 7371027
+  },
+  "error": "RuntimeError('Scan aborted with hardware fault: 控制器故障')"
+}

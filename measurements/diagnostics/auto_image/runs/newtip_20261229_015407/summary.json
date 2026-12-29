@@ -1,0 +1,57 @@
+{
+  "run_dir": "E:\\STM\\STM_Soft\\diagnostics\\auto_image\\runs\\newtip_20261229_015407",
+  "args": {
+    "port": "",
+    "bias_mv": 120.0,
+    "setpoint_na": 0.7,
+    "limit_pa": 4000,
+    "coarse_sp_na": 0.3,
+    "lock_kp": 0.004,
+    "lock_ki": 0.0035,
+    "slow_kp": 0.0012,
+    "slow_ki": 0.001,
+    "settle_s": 10.0,
+    "z_min": 8000,
+    "z_max": 60000,
+    "cx": 32768,
+    "cy": 32768,
+    "n": 64,
+    "samples": 1,
+    "max_steps": 6000,
+    "spans": "64,128,256,512,1024"
+  },
+  "results": {},
+  "pong": {
+    "version": "H2 v1.9 (pin v2)",
+    "uptime_ms": 759387
+  },
+  "preflight": {
+    "n": 119,
+    "state": 0,
+    "state_name": "空闲",
+    "dac": [
+      32768,
+      32768,
+      8000,
+      32375
+    ],
+    "stepper_pos": 6000,
+    "range_idx": 3,
+    "bias_mv": 119.934,
+    "i_raw_med_na": 51.19692,
+    "i_raw_mean_na": 51.19692,
+    "i_raw_std_na": 0.0,
+    "i_raw_min_na": 51.19692,
+    "i_raw_max_na": 51.19692,
+    "i_flt_med_na": 51.19692,
+    "i_flt_mean_na": 51.19692,
+    "i_flt_std_na": 0.0,
+    "amp50_raw_na": 0.0,
+    "z_mean": 8000.0,
+    "z_std": 0.0,
+    "z_min": 8000,
+    "z_max": 8000,
+    "all_valid": false
+  },
+  "error": "RuntimeError('ADC self-test failed: SelfTestReport(flags=3, rvs_low=0, rvs_high=1, id_readback=10, alarm=2081, raw=0, dac_ok=False, motor_ok=False, mask=1)')"
+}

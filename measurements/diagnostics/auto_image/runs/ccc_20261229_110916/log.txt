@@ -1,0 +1,455 @@
+[   0.11s] Connected COM4: H2 v1.9 (pin v2), uptime=2721460 ms
+[   0.11s] === STAGE 1: PRE-FLIGHT & 5s BASELINE PSD ===
+[   1.31s] Pre-flight: state=空闲 dac=[32768, 32768, 8000, 32375] mot=41940 range=3 I_med=-0.0168 nA 50Hz=10.9 pA
+[   1.31s] CTRL_CFG applied: z_pol=+1, z=[8000, 60000], flags=0x03
+[   1.31s] Bias set to +120.0 mV (DAC_BIAS=32375)
+[   8.09s] Clean 5s baseline @ Z=8000: I_med=-0.0167 nA, raw_std=63.4 pA, flt_std=15.5 pA, 50Hz=5.6 pA
+[   8.10s] === STAGE 2: ADAPTIVE COARSE-TO-FINE APPROACH ===
+[   8.38s] Bias set to +120.0 mV (DAC_BIAS=32375)
+[   8.53s] Firmware 1kHz lock (try 1/3) at (32768, 32768) Kp=0.0045 Ki=0.0038 sp=0.75 nA...
+[   8.53s] APPROACH_START: sp=0.750 nA (target_code=33248), limit=4000 pA, PID=(0.0045,0.0038,0.0), dir=+1, batch=1, max_steps=5, hold=15 ms
+[   8.54s]   [Approach] stage=基线测量 steps=0/5 Z=8000 mot=41940 I=-0.0218 nA (zmax=0.000) base=0 sig=0 peak=0 reason=-
+[  10.04s]   [Approach] stage=Z 粗搜 steps=0/5 Z=51500 mot=41940 I=+0.0141 nA (zmax=0.072) base=32778 sig=12 peak=40 reason=-
+[  10.23s] Approach FAULT (reason=5): 超过保护电流 | fault=控制器故障 | Z=8000 mot=41940
+[  10.23s]   Firmware lock event (reason=5: 超过保护电流) -> backing off -3 steps...
+[  10.23s] ADC self-test: passed=True raw=32738 alarm=0x0000
+[  10.33s] MOTOR_MOVE: -3 steps (delay=3000 us)
+[  10.85s] Bias set to +120.0 mV (DAC_BIAS=32375)
+[  11.00s] Firmware 1kHz lock (try 2/3) at (32768, 32768) Kp=0.0045 Ki=0.0038 sp=0.75 nA...
+[  11.00s] APPROACH_START: sp=0.750 nA (target_code=33248), limit=4000 pA, PID=(0.0045,0.0038,0.0), dir=+1, batch=1, max_steps=5, hold=15 ms
+[  11.01s]   [Approach] stage=基线测量 steps=0/5 Z=8000 mot=41937 I=-0.0117 nA (zmax=0.000) base=0 sig=0 peak=0 reason=-
+[  12.51s]   [Approach] stage=Z 粗搜 steps=0/5 Z=51500 mot=41937 I=-0.0046 nA (zmax=0.076) base=32779 sig=10 peak=50 reason=-
+[  12.68s] Approach FAULT (reason=5): 超过保护电流 | fault=控制器故障 | Z=8000 mot=41937
+[  12.68s]   Firmware lock event (reason=5: 超过保护电流) -> backing off -3 steps...
+[  12.68s] ADC self-test: passed=True raw=32811 alarm=0x0000
+[  12.78s] MOTOR_MOVE: -3 steps (delay=3000 us)
+[  13.29s] Bias set to +120.0 mV (DAC_BIAS=32375)
+[  13.44s] Firmware 1kHz lock (try 3/3) at (32768, 32768) Kp=0.0045 Ki=0.0038 sp=0.75 nA...
+[  13.44s] APPROACH_START: sp=0.750 nA (target_code=33248), limit=4000 pA, PID=(0.0045,0.0038,0.0), dir=+1, batch=1, max_steps=5, hold=15 ms
+[  13.45s]   [Approach] stage=基线测量 steps=0/5 Z=8000 mot=41934 I=-0.0390 nA (zmax=0.000) base=0 sig=0 peak=0 reason=-
+[  14.95s]   [Approach] stage=Z 粗搜 steps=0/5 Z=51500 mot=41934 I=-0.0179 nA (zmax=0.083) base=32773 sig=16 peak=50 reason=-
+[  15.11s] Approach FAULT (reason=5): 超过保护电流 | fault=控制器故障 | Z=8000 mot=41934
+[  15.11s]   Firmware lock event (reason=5: 超过保护电流) -> backing off -3 steps...
+[  15.11s] ADC self-test: passed=True raw=32849 alarm=0x0000
+[  15.21s] MOTOR_MOVE: -3 steps (delay=3000 us)
+[  15.69s] --- Approach (COARSE): batch=5, chunk=20, hold=10ms, sp=0.35 nA, done=0/500 (mot=41931) ---
+[  15.69s] APPROACH_START: sp=0.350 nA (target_code=32992), limit=4000 pA, PID=(0.0045,0.0038,0.0), dir=+1, batch=5, max_steps=20, hold=10 ms
+[  15.70s]   [Approach] stage=基线测量 steps=0/20 Z=8000 mot=41931 I=+0.0000 nA (zmax=0.000) base=32774 sig=4 peak=11 reason=-
+[  17.21s]   [Approach] stage=Z 粗搜 steps=0/20 Z=51800 mot=41931 I=-0.0078 nA (zmax=0.102) base=32772 sig=15 peak=42 reason=-
+[  17.33s] Approach FAULT (reason=3): ADC 采样无效 | fault=控制器故障 | Z=8000 mot=41931
+[  17.33s] Approach event (reason=3: ADC 采样无效) -> clearing fault & checking...
+[  17.34s] ADC self-test: passed=True raw=32764 alarm=0x0000
+[  17.61s] --- Approach (COARSE): batch=5, chunk=20, hold=10ms, sp=0.35 nA, done=0/500 (mot=41931) ---
+[  17.61s] APPROACH_START: sp=0.350 nA (target_code=32992), limit=4000 pA, PID=(0.0045,0.0038,0.0), dir=+1, batch=5, max_steps=20, hold=10 ms
+[  17.63s]   [Approach] stage=基线测量 steps=0/20 Z=8000 mot=41931 I=-0.0039 nA (zmax=0.000) base=32769 sig=18 peak=31 reason=-
+[  19.06s]   [Approach] stage=Z 精搜 steps=0/20 Z=49350 mot=41931 I=-0.0296 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.07s]   [Approach] stage=Z 精搜 steps=0/20 Z=49350 mot=41931 I=-0.0296 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.07s]   [Approach] stage=Z 精搜 steps=0/20 Z=49390 mot=41931 I=+0.0000 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.08s]   [Approach] stage=Z 精搜 steps=0/20 Z=49390 mot=41931 I=+0.0000 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.08s]   [Approach] stage=Z 精搜 steps=0/20 Z=49430 mot=41931 I=-0.0078 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.08s]   [Approach] stage=Z 精搜 steps=0/20 Z=49430 mot=41931 I=-0.0078 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.09s]   [Approach] stage=Z 精搜 steps=0/20 Z=49430 mot=41931 I=-0.0078 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.09s]   [Approach] stage=Z 精搜 steps=0/20 Z=49470 mot=41931 I=-0.0484 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.11s]   [Approach] stage=Z 精搜 steps=0/20 Z=49470 mot=41931 I=-0.0484 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.11s]   [Approach] stage=Z 精搜 steps=0/20 Z=49510 mot=41931 I=-0.0609 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.11s]   [Approach] stage=Z 精搜 steps=0/20 Z=49510 mot=41931 I=-0.0609 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.12s]   [Approach] stage=Z 精搜 steps=0/20 Z=49510 mot=41931 I=-0.0609 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.12s]   [Approach] stage=Z 精搜 steps=0/20 Z=49550 mot=41931 I=-0.0335 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.12s]   [Approach] stage=Z 精搜 steps=0/20 Z=49550 mot=41931 I=-0.0335 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.13s]   [Approach] stage=Z 精搜 steps=0/20 Z=49550 mot=41931 I=-0.0335 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.13s]   [Approach] stage=Z 精搜 steps=0/20 Z=49590 mot=41931 I=-0.0304 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.14s]   [Approach] stage=Z 精搜 steps=0/20 Z=49590 mot=41931 I=-0.0304 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.14s]   [Approach] stage=Z 精搜 steps=0/20 Z=49630 mot=41931 I=-0.0359 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.16s]   [Approach] stage=Z 精搜 steps=0/20 Z=49630 mot=41931 I=-0.0359 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.16s]   [Approach] stage=Z 精搜 steps=0/20 Z=49670 mot=41931 I=-0.0195 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.16s]   [Approach] stage=Z 精搜 steps=0/20 Z=49670 mot=41931 I=-0.0195 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.17s]   [Approach] stage=Z 精搜 steps=0/20 Z=49670 mot=41931 I=-0.0195 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.17s]   [Approach] stage=Z 精搜 steps=0/20 Z=49710 mot=41931 I=-0.0414 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.17s]   [Approach] stage=Z 精搜 steps=0/20 Z=49710 mot=41931 I=-0.0414 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.18s]   [Approach] stage=Z 精搜 steps=0/20 Z=49710 mot=41931 I=-0.0414 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.18s]   [Approach] stage=Z 精搜 steps=0/20 Z=49750 mot=41931 I=-0.0203 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.18s]   [Approach] stage=Z 精搜 steps=0/20 Z=49750 mot=41931 I=-0.0203 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.19s]   [Approach] stage=Z 精搜 steps=0/20 Z=49750 mot=41931 I=-0.0203 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.19s]   [Approach] stage=Z 精搜 steps=0/20 Z=49790 mot=41931 I=-0.0007 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.19s]   [Approach] stage=Z 精搜 steps=0/20 Z=49790 mot=41931 I=-0.0007 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.21s]   [Approach] stage=Z 精搜 steps=0/20 Z=49790 mot=41931 I=-0.0007 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.21s]   [Approach] stage=Z 精搜 steps=0/20 Z=49830 mot=41931 I=-0.0539 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.22s]   [Approach] stage=Z 精搜 steps=0/20 Z=49830 mot=41931 I=-0.0539 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.22s]   [Approach] stage=Z 精搜 steps=0/20 Z=49870 mot=41931 I=-0.0304 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.22s]   [Approach] stage=Z 精搜 steps=0/20 Z=49870 mot=41931 I=-0.0304 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.23s]   [Approach] stage=Z 精搜 steps=0/20 Z=49870 mot=41931 I=-0.0304 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.23s]   [Approach] stage=Z 精搜 steps=0/20 Z=49910 mot=41931 I=+0.0172 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.23s]   [Approach] stage=Z 精搜 steps=0/20 Z=49910 mot=41931 I=+0.0172 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.25s]   [Approach] stage=Z 精搜 steps=0/20 Z=49910 mot=41931 I=+0.0172 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.25s]   [Approach] stage=Z 精搜 steps=0/20 Z=49950 mot=41931 I=+0.0211 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.25s]   [Approach] stage=Z 精搜 steps=0/20 Z=49950 mot=41931 I=+0.0211 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.26s]   [Approach] stage=Z 精搜 steps=0/20 Z=49950 mot=41931 I=+0.0211 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.26s]   [Approach] stage=Z 精搜 steps=0/20 Z=49990 mot=41931 I=-0.0335 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.26s]   [Approach] stage=Z 精搜 steps=0/20 Z=49990 mot=41931 I=-0.0335 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.27s]   [Approach] stage=Z 精搜 steps=0/20 Z=49990 mot=41931 I=-0.0335 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.27s]   [Approach] stage=Z 精搜 steps=0/20 Z=50030 mot=41931 I=+0.0133 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.27s]   [Approach] stage=Z 精搜 steps=0/20 Z=50030 mot=41931 I=+0.0133 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.28s]   [Approach] stage=Z 精搜 steps=0/20 Z=50030 mot=41931 I=+0.0133 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.28s]   [Approach] stage=Z 精搜 steps=0/20 Z=50070 mot=41931 I=+0.0180 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.28s]   [Approach] stage=Z 精搜 steps=0/20 Z=50070 mot=41931 I=+0.0180 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.30s]   [Approach] stage=Z 精搜 steps=0/20 Z=50070 mot=41931 I=+0.0180 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.30s]   [Approach] stage=Z 精搜 steps=0/20 Z=50110 mot=41931 I=+0.0188 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.31s]   [Approach] stage=Z 精搜 steps=0/20 Z=50110 mot=41931 I=+0.0188 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.31s]   [Approach] stage=Z 精搜 steps=0/20 Z=50150 mot=41931 I=+0.0211 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.32s]   [Approach] stage=Z 精搜 steps=0/20 Z=50150 mot=41931 I=+0.0211 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.32s]   [Approach] stage=Z 精搜 steps=0/20 Z=50190 mot=41931 I=-0.0039 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.32s]   [Approach] stage=Z 精搜 steps=0/20 Z=50190 mot=41931 I=-0.0039 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.33s]   [Approach] stage=Z 精搜 steps=0/20 Z=50190 mot=41931 I=-0.0039 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.33s]   [Approach] stage=Z 精搜 steps=0/20 Z=50230 mot=41931 I=+0.0188 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.35s]   [Approach] stage=Z 精搜 steps=0/20 Z=50230 mot=41931 I=+0.0188 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.35s]   [Approach] stage=Z 精搜 steps=0/20 Z=50270 mot=41931 I=-0.0039 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.35s]   [Approach] stage=Z 精搜 steps=0/20 Z=50270 mot=41931 I=-0.0039 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.36s]   [Approach] stage=Z 精搜 steps=0/20 Z=50270 mot=41931 I=-0.0039 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.36s]   [Approach] stage=Z 精搜 steps=0/20 Z=50310 mot=41931 I=-0.0562 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.37s]   [Approach] stage=Z 精搜 steps=0/20 Z=50310 mot=41931 I=-0.0562 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.37s]   [Approach] stage=Z 精搜 steps=0/20 Z=50350 mot=41931 I=-0.0031 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.38s]   [Approach] stage=Z 精搜 steps=0/20 Z=50350 mot=41931 I=-0.0031 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.38s]   [Approach] stage=Z 精搜 steps=0/20 Z=50390 mot=41931 I=-0.0304 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.40s]   [Approach] stage=Z 精搜 steps=0/20 Z=50390 mot=41931 I=-0.0304 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.40s]   [Approach] stage=Z 精搜 steps=0/20 Z=50440 mot=41931 I=-0.0015 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.40s]   [Approach] stage=Z 精搜 steps=0/20 Z=50440 mot=41931 I=-0.0015 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.41s]   [Approach] stage=Z 精搜 steps=0/20 Z=50440 mot=41931 I=-0.0015 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.41s]   [Approach] stage=Z 精搜 steps=0/20 Z=50480 mot=41931 I=-0.0312 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.42s]   [Approach] stage=Z 精搜 steps=0/20 Z=50480 mot=41931 I=-0.0312 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.42s]   [Approach] stage=Z 精搜 steps=0/20 Z=50520 mot=41931 I=+0.0110 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.42s]   [Approach] stage=Z 精搜 steps=0/20 Z=50520 mot=41931 I=+0.0110 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.44s]   [Approach] stage=Z 精搜 steps=0/20 Z=50520 mot=41931 I=+0.0110 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.44s]   [Approach] stage=Z 精搜 steps=0/20 Z=50560 mot=41931 I=-0.0203 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.44s]   [Approach] stage=Z 精搜 steps=0/20 Z=50560 mot=41931 I=-0.0203 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.45s]   [Approach] stage=Z 精搜 steps=0/20 Z=50560 mot=41931 I=-0.0203 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.45s]   [Approach] stage=Z 精搜 steps=0/20 Z=50600 mot=41931 I=-0.0257 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.45s]   [Approach] stage=Z 精搜 steps=0/20 Z=50600 mot=41931 I=-0.0257 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.46s]   [Approach] stage=Z 精搜 steps=0/20 Z=50600 mot=41931 I=-0.0257 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.46s]   [Approach] stage=Z 精搜 steps=0/20 Z=50640 mot=41931 I=-0.0101 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.46s]   [Approach] stage=Z 精搜 steps=0/20 Z=50640 mot=41931 I=-0.0101 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.47s]   [Approach] stage=Z 精搜 steps=0/20 Z=50640 mot=41931 I=-0.0101 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.47s]   [Approach] stage=Z 精搜 steps=0/20 Z=50680 mot=41931 I=-0.0093 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.47s]   [Approach] stage=Z 精搜 steps=0/20 Z=50680 mot=41931 I=-0.0093 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.49s]   [Approach] stage=Z 精搜 steps=0/20 Z=50680 mot=41931 I=-0.0093 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.49s]   [Approach] stage=Z 精搜 steps=0/20 Z=50720 mot=41931 I=-0.0218 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.49s]   [Approach] stage=Z 精搜 steps=0/20 Z=50720 mot=41931 I=-0.0218 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.50s]   [Approach] stage=Z 精搜 steps=0/20 Z=50720 mot=41931 I=-0.0218 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.50s]   [Approach] stage=Z 精搜 steps=0/20 Z=50760 mot=41931 I=-0.0328 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.50s]   [Approach] stage=Z 精搜 steps=0/20 Z=50760 mot=41931 I=-0.0328 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.51s]   [Approach] stage=Z 精搜 steps=0/20 Z=50760 mot=41931 I=-0.0328 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.51s]   [Approach] stage=Z 精搜 steps=0/20 Z=50800 mot=41931 I=+0.0149 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.52s]   [Approach] stage=Z 精搜 steps=0/20 Z=50800 mot=41931 I=+0.0149 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.52s]   [Approach] stage=Z 精搜 steps=0/20 Z=50840 mot=41931 I=-0.0343 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.54s]   [Approach] stage=Z 精搜 steps=0/20 Z=50840 mot=41931 I=-0.0343 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.54s]   [Approach] stage=Z 精搜 steps=0/20 Z=50880 mot=41931 I=-0.0437 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.54s]   [Approach] stage=Z 精搜 steps=0/20 Z=50880 mot=41931 I=-0.0437 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.55s]   [Approach] stage=Z 精搜 steps=0/20 Z=50880 mot=41931 I=-0.0437 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.55s]   [Approach] stage=Z 精搜 steps=0/20 Z=50920 mot=41931 I=+0.0016 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.55s]   [Approach] stage=Z 精搜 steps=0/20 Z=50920 mot=41931 I=+0.0016 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.56s]   [Approach] stage=Z 精搜 steps=0/20 Z=50920 mot=41931 I=+0.0016 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.56s]   [Approach] stage=Z 精搜 steps=0/20 Z=50960 mot=41931 I=-0.0070 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.57s]   [Approach] stage=Z 精搜 steps=0/20 Z=50960 mot=41931 I=-0.0070 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.57s]   [Approach] stage=Z 精搜 steps=0/20 Z=51000 mot=41931 I=-0.0492 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.57s]   [Approach] stage=Z 精搜 steps=0/20 Z=51000 mot=41931 I=-0.0492 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.59s]   [Approach] stage=Z 精搜 steps=0/20 Z=51000 mot=41931 I=-0.0492 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.59s]   [Approach] stage=Z 精搜 steps=0/20 Z=51040 mot=41931 I=-0.0140 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.60s]   [Approach] stage=Z 精搜 steps=0/20 Z=51040 mot=41931 I=-0.0140 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.60s]   [Approach] stage=Z 精搜 steps=0/20 Z=51080 mot=41931 I=-0.0406 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.60s]   [Approach] stage=Z 精搜 steps=0/20 Z=51080 mot=41931 I=-0.0406 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.61s]   [Approach] stage=Z 精搜 steps=0/20 Z=51080 mot=41931 I=-0.0406 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.61s]   [Approach] stage=Z 精搜 steps=0/20 Z=51120 mot=41931 I=+0.0047 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.62s]   [Approach] stage=Z 精搜 steps=0/20 Z=51120 mot=41931 I=+0.0047 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.63s]   [Approach] stage=Z 精搜 steps=0/20 Z=51160 mot=41931 I=-0.0625 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.63s]   [Approach] stage=Z 精搜 steps=0/20 Z=51160 mot=41931 I=-0.0625 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.64s]   [Approach] stage=Z 精搜 steps=0/20 Z=51160 mot=41931 I=-0.0625 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.64s]   [Approach] stage=Z 精搜 steps=0/20 Z=51200 mot=41931 I=-0.0101 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.64s]   [Approach] stage=Z 精搜 steps=0/20 Z=51200 mot=41931 I=-0.0101 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.65s]   [Approach] stage=Z 精搜 steps=0/20 Z=51200 mot=41931 I=-0.0101 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.65s]   [Approach] stage=Z 精搜 steps=0/20 Z=51240 mot=41931 I=-0.0179 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.65s]   [Approach] stage=Z 精搜 steps=0/20 Z=51240 mot=41931 I=-0.0179 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.66s]   [Approach] stage=Z 精搜 steps=0/20 Z=51240 mot=41931 I=-0.0179 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.66s]   [Approach] stage=Z 精搜 steps=0/20 Z=51280 mot=41931 I=-0.0054 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.68s]   [Approach] stage=Z 精搜 steps=0/20 Z=51280 mot=41931 I=-0.0054 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.68s]   [Approach] stage=Z 精搜 steps=0/20 Z=51320 mot=41931 I=-0.0085 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.68s]   [Approach] stage=Z 精搜 steps=0/20 Z=51320 mot=41931 I=-0.0085 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.69s]   [Approach] stage=Z 精搜 steps=0/20 Z=51320 mot=41931 I=-0.0085 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.69s]   [Approach] stage=Z 精搜 steps=0/20 Z=51360 mot=41931 I=-0.0726 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.69s]   [Approach] stage=Z 精搜 steps=0/20 Z=51360 mot=41931 I=-0.0726 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.70s]   [Approach] stage=Z 精搜 steps=0/20 Z=51360 mot=41931 I=-0.0726 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.70s]   [Approach] stage=Z 精搜 steps=0/20 Z=51400 mot=41931 I=+0.0227 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.71s]   [Approach] stage=Z 精搜 steps=0/20 Z=51400 mot=41931 I=+0.0227 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.71s]   [Approach] stage=Z 精搜 steps=0/20 Z=51440 mot=41931 I=+0.0211 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.71s]   [Approach] stage=Z 精搜 steps=0/20 Z=51440 mot=41931 I=+0.0211 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.73s]   [Approach] stage=Z 精搜 steps=0/20 Z=51440 mot=41931 I=+0.0211 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.73s]   [Approach] stage=Z 精搜 steps=0/20 Z=51480 mot=41931 I=-0.0164 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.74s]   [Approach] stage=Z 精搜 steps=0/20 Z=51480 mot=41931 I=-0.0164 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.74s]   [Approach] stage=Z 精搜 steps=0/20 Z=51530 mot=41931 I=-0.0304 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.74s]   [Approach] stage=Z 精搜 steps=0/20 Z=51530 mot=41931 I=-0.0304 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.75s]   [Approach] stage=Z 精搜 steps=0/20 Z=51530 mot=41931 I=-0.0304 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.75s]   [Approach] stage=Z 精搜 steps=0/20 Z=51570 mot=41931 I=+0.0125 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.75s]   [Approach] stage=Z 精搜 steps=0/20 Z=51570 mot=41931 I=+0.0125 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.76s]   [Approach] stage=Z 精搜 steps=0/20 Z=51570 mot=41931 I=+0.0125 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.76s]   [Approach] stage=Z 精搜 steps=0/20 Z=51610 mot=41931 I=-0.0312 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.76s]   [Approach] stage=Z 精搜 steps=0/20 Z=51610 mot=41931 I=-0.0312 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.78s]   [Approach] stage=Z 精搜 steps=0/20 Z=51610 mot=41931 I=-0.0312 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.78s]   [Approach] stage=Z 精搜 steps=0/20 Z=51650 mot=41931 I=+0.0118 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.78s]   [Approach] stage=Z 精搜 steps=0/20 Z=51650 mot=41931 I=+0.0118 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.79s]   [Approach] stage=Z 精搜 steps=0/20 Z=51650 mot=41931 I=+0.0118 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.79s]   [Approach] stage=Z 精搜 steps=0/20 Z=51690 mot=41931 I=-0.0046 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.79s]   [Approach] stage=Z 精搜 steps=0/20 Z=51690 mot=41931 I=-0.0046 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.80s]   [Approach] stage=Z 精搜 steps=0/20 Z=51690 mot=41931 I=-0.0046 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.80s]   [Approach] stage=Z 精搜 steps=0/20 Z=51730 mot=41931 I=+0.0243 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.80s]   [Approach] stage=Z 精搜 steps=0/20 Z=51730 mot=41931 I=+0.0243 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.81s]   [Approach] stage=Z 精搜 steps=0/20 Z=51730 mot=41931 I=+0.0243 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.81s]   [Approach] stage=Z 精搜 steps=0/20 Z=51770 mot=41931 I=-0.0070 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.81s]   [Approach] stage=Z 精搜 steps=0/20 Z=51770 mot=41931 I=-0.0070 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.83s]   [Approach] stage=Z 精搜 steps=0/20 Z=51770 mot=41931 I=-0.0070 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.83s]   [Approach] stage=Z 精搜 steps=0/20 Z=51810 mot=41931 I=-0.0062 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.83s]   [Approach] stage=Z 精搜 steps=0/20 Z=51810 mot=41931 I=-0.0062 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.84s]   [Approach] stage=Z 精搜 steps=0/20 Z=51810 mot=41931 I=-0.0062 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.84s]   [Approach] stage=Z 精搜 steps=0/20 Z=51850 mot=41931 I=+0.0688 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.84s]   [Approach] stage=Z 精搜 steps=0/20 Z=51850 mot=41931 I=+0.0688 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.85s]   [Approach] stage=Z 精搜 steps=0/20 Z=51850 mot=41931 I=+0.0688 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.85s]   [Approach] stage=Z 精搜 steps=0/20 Z=51890 mot=41931 I=-0.0218 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.85s]   [Approach] stage=Z 精搜 steps=0/20 Z=51890 mot=41931 I=-0.0218 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.87s]   [Approach] stage=Z 精搜 steps=0/20 Z=51890 mot=41931 I=-0.0218 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.87s]   [Approach] stage=Z 精搜 steps=0/20 Z=51930 mot=41931 I=-0.0289 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.88s]   [Approach] stage=Z 精搜 steps=0/20 Z=51930 mot=41931 I=-0.0289 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.88s]   [Approach] stage=Z 精搜 steps=0/20 Z=51970 mot=41931 I=-0.0445 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.88s]   [Approach] stage=Z 精搜 steps=0/20 Z=51970 mot=41931 I=-0.0445 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.89s]   [Approach] stage=Z 精搜 steps=0/20 Z=51970 mot=41931 I=-0.0445 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.89s]   [Approach] stage=Z 精搜 steps=0/20 Z=52010 mot=41931 I=+0.0266 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.89s]   [Approach] stage=Z 精搜 steps=0/20 Z=52010 mot=41931 I=+0.0266 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.90s]   [Approach] stage=Z 精搜 steps=0/20 Z=52010 mot=41931 I=+0.0266 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.90s]   [Approach] stage=Z 精搜 steps=0/20 Z=52050 mot=41931 I=+0.0344 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.90s]   [Approach] stage=Z 精搜 steps=0/20 Z=52050 mot=41931 I=+0.0344 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.92s]   [Approach] stage=Z 精搜 steps=0/20 Z=52050 mot=41931 I=+0.0344 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.92s]   [Approach] stage=Z 精搜 steps=0/20 Z=52090 mot=41931 I=-0.0320 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.93s]   [Approach] stage=Z 精搜 steps=0/20 Z=52090 mot=41931 I=-0.0320 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.93s]   [Approach] stage=Z 精搜 steps=0/20 Z=52130 mot=41931 I=-0.0031 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.93s]   [Approach] stage=Z 精搜 steps=0/20 Z=52130 mot=41931 I=-0.0031 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.94s]   [Approach] stage=Z 精搜 steps=0/20 Z=52130 mot=41931 I=-0.0031 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.94s]   [Approach] stage=Z 精搜 steps=0/20 Z=52170 mot=41931 I=-0.0242 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.95s]   [Approach] stage=Z 精搜 steps=0/20 Z=52170 mot=41931 I=-0.0242 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.95s]   [Approach] stage=Z 精搜 steps=0/20 Z=52210 mot=41931 I=-0.0281 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.95s]   [Approach] stage=Z 精搜 steps=0/20 Z=52210 mot=41931 I=-0.0281 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.97s]   [Approach] stage=Z 精搜 steps=0/20 Z=52210 mot=41931 I=-0.0281 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.97s]   [Approach] stage=Z 精搜 steps=0/20 Z=52250 mot=41931 I=+0.0047 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.98s]   [Approach] stage=Z 精搜 steps=0/20 Z=52250 mot=41931 I=+0.0047 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.98s]   [Approach] stage=Z 精搜 steps=0/20 Z=52290 mot=41931 I=-0.0500 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.99s]   [Approach] stage=Z 精搜 steps=0/20 Z=52290 mot=41931 I=-0.0500 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.99s]   [Approach] stage=Z 精搜 steps=0/20 Z=52330 mot=41931 I=-0.0226 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  19.99s]   [Approach] stage=Z 精搜 steps=0/20 Z=52330 mot=41931 I=-0.0226 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  20.00s]   [Approach] stage=Z 精搜 steps=0/20 Z=52330 mot=41931 I=-0.0226 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  20.00s]   [Approach] stage=Z 精搜 steps=0/20 Z=52370 mot=41931 I=-0.0039 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  20.00s]   [Approach] stage=Z 精搜 steps=0/20 Z=52370 mot=41931 I=-0.0039 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  20.02s]   [Approach] stage=Z 精搜 steps=0/20 Z=52370 mot=41931 I=-0.0039 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  20.02s]   [Approach] stage=Z 精搜 steps=0/20 Z=52410 mot=41931 I=-0.0242 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  20.03s]   [Approach] stage=Z 精搜 steps=0/20 Z=52410 mot=41931 I=-0.0242 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  20.03s]   [Approach] stage=Z 精搜 steps=0/20 Z=52450 mot=41931 I=-0.0210 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  20.03s]   [Approach] stage=Z 精搜 steps=0/20 Z=52450 mot=41931 I=-0.0210 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  20.04s]   [Approach] stage=Z 精搜 steps=0/20 Z=52450 mot=41931 I=-0.0210 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  20.04s]   [Approach] stage=Z 精搜 steps=0/20 Z=52490 mot=41931 I=+0.0250 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  20.04s]   [Approach] stage=Z 精搜 steps=0/20 Z=52490 mot=41931 I=+0.0250 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  20.06s]   [Approach] stage=Z 精搜 steps=0/20 Z=52490 mot=41931 I=+0.0250 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  20.06s]   [Approach] stage=Z 精搜 steps=0/20 Z=52530 mot=41931 I=+0.0141 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  20.07s]   [Approach] stage=Z 精搜 steps=0/20 Z=52530 mot=41931 I=+0.0141 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  20.07s]   [Approach] stage=Z 精搜 steps=0/20 Z=52570 mot=41931 I=-0.0234 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  20.08s]   [Approach] stage=Z 精搜 steps=0/20 Z=52570 mot=41931 I=-0.0234 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  20.08s]   [Approach] stage=Z 精搜 steps=0/20 Z=52620 mot=41931 I=-0.0156 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  20.08s]   [Approach] stage=Z 精搜 steps=0/20 Z=52620 mot=41931 I=-0.0156 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  20.09s]   [Approach] stage=Z 精搜 steps=0/20 Z=52620 mot=41931 I=-0.0156 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  20.09s]   [Approach] stage=Z 精搜 steps=0/20 Z=52660 mot=41931 I=-0.0039 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  20.09s]   [Approach] stage=Z 精搜 steps=0/20 Z=52660 mot=41931 I=-0.0039 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  20.11s]   [Approach] stage=Z 精搜 steps=0/20 Z=52660 mot=41931 I=-0.0039 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  20.11s]   [Approach] stage=Z 精搜 steps=0/20 Z=52700 mot=41931 I=+0.0336 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  20.11s]   [Approach] stage=Z 精搜 steps=0/20 Z=52700 mot=41931 I=+0.0336 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  20.12s]   [Approach] stage=Z 精搜 steps=0/20 Z=52700 mot=41931 I=+0.0336 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  20.12s]   [Approach] stage=Z 精搜 steps=0/20 Z=52740 mot=41931 I=-0.0414 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  20.13s]   [Approach] stage=Z 精搜 steps=0/20 Z=52740 mot=41931 I=-0.0414 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  20.13s]   [Approach] stage=Z 精搜 steps=0/20 Z=52780 mot=41931 I=-0.0320 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  20.14s]   [Approach] stage=Z 精搜 steps=0/20 Z=52780 mot=41931 I=-0.0320 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  20.14s]   [Approach] stage=Z 精搜 steps=0/20 Z=52820 mot=41931 I=-0.0492 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  20.16s]   [Approach] stage=Z 精搜 steps=0/20 Z=52820 mot=41931 I=-0.0492 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  20.16s]   [Approach] stage=Z 精搜 steps=0/20 Z=52860 mot=41931 I=-0.0031 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  20.16s]   [Approach] stage=Z 精搜 steps=0/20 Z=52860 mot=41931 I=-0.0031 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  20.17s]   [Approach] stage=Z 精搜 steps=0/20 Z=52860 mot=41931 I=-0.0031 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  20.17s]   [Approach] stage=Z 精搜 steps=0/20 Z=8000 mot=41931 I=-2.4046 nA (zmax=0.084) base=32779 sig=10 peak=55 reason=-
+[  20.17s] Approach FAULT (reason=5): 超过保护电流 | fault=控制器故障 | Z=8000 mot=41931
+[  20.17s] Approach event (reason=5: 超过保护电流) -> clearing fault & checking...
+[  20.17s] ADC self-test: passed=True raw=32927 alarm=0x0000
+[  20.86s] Bias set to +120.0 mV (DAC_BIAS=32375)
+[  21.01s] Firmware 1kHz lock (try 1/3) at (32768, 32768) Kp=0.0045 Ki=0.0038 sp=0.75 nA...
+[  21.01s] APPROACH_START: sp=0.750 nA (target_code=33248), limit=4000 pA, PID=(0.0045,0.0038,0.0), dir=+1, batch=1, max_steps=1, hold=15 ms
+[  21.02s]   [Approach] stage=基线测量 steps=0/1 Z=8000 mot=41931 I=+0.0008 nA (zmax=0.000) base=0 sig=0 peak=0 reason=-
+[  22.52s]   [Approach] stage=Z 粗搜 steps=0/1 Z=51500 mot=41931 I=-0.0179 nA (zmax=0.091) base=32773 sig=15 peak=54 reason=-
+[  22.61s] Approach FAULT (reason=5): 超过保护电流 | fault=控制器故障 | Z=8000 mot=41931
+[  22.61s]   Firmware lock event (reason=5: 超过保护电流) -> backing off -3 steps...
+[  22.61s] ADC self-test: passed=True raw=32881 alarm=0x0000
+[  22.71s] MOTOR_MOVE: -3 steps (delay=3000 us)
+[  23.23s] Bias set to +120.0 mV (DAC_BIAS=32375)
+[  23.38s] Firmware 1kHz lock (try 2/3) at (32768, 32768) Kp=0.0045 Ki=0.0038 sp=0.75 nA...
+[  23.38s] APPROACH_START: sp=0.750 nA (target_code=33248), limit=4000 pA, PID=(0.0045,0.0038,0.0), dir=+1, batch=1, max_steps=1, hold=15 ms
+[  23.39s]   [Approach] stage=基线测量 steps=0/1 Z=8000 mot=41928 I=+0.0133 nA (zmax=0.000) base=0 sig=0 peak=0 reason=-
+[  24.89s]   [Approach] stage=Z 粗搜 steps=0/1 Z=51500 mot=41928 I=-0.0406 nA (zmax=0.079) base=32776 sig=16 peak=50 reason=-
+[  24.99s] Approach FAULT (reason=3): ADC 采样无效 | fault=控制器故障 | Z=8000 mot=41928
+[  25.10s] ADC self-test: passed=True raw=32773 alarm=0x0000
+[  25.16s] Bias set to +120.0 mV (DAC_BIAS=32375)
+[  25.31s] Firmware 1kHz lock (try 3/3) at (32768, 32768) Kp=0.0045 Ki=0.0038 sp=0.75 nA...
+[  25.31s] APPROACH_START: sp=0.750 nA (target_code=33248), limit=4000 pA, PID=(0.0045,0.0038,0.0), dir=+1, batch=1, max_steps=1, hold=15 ms
+[  25.31s]   [Approach] stage=基线测量 steps=0/1 Z=8000 mot=41928 I=-0.0093 nA (zmax=0.000) base=0 sig=0 peak=0 reason=-
+[  26.81s]   [Approach] stage=Z 粗搜 steps=0/1 Z=51400 mot=41928 I=-0.0500 nA (zmax=0.103) base=32786 sig=16 peak=41 reason=-
+[  26.90s] Approach FAULT (reason=5): 超过保护电流 | fault=控制器故障 | Z=8000 mot=41928
+[  26.90s]   Firmware lock event (reason=5: 超过保护电流) -> backing off -3 steps...
+[  26.91s] ADC self-test: passed=True raw=32776 alarm=0x0000
+[  27.01s] MOTOR_MOVE: -3 steps (delay=3000 us)
+[  27.36s] Mid-air motor EMI spike (backed=0 & Z sweep clean) -> staying in current mode.
+[  27.49s] --- Approach (COARSE): batch=5, chunk=20, hold=10ms, sp=0.35 nA, done=0/500 (mot=41925) ---
+[  27.49s] APPROACH_START: sp=0.350 nA (target_code=32992), limit=4000 pA, PID=(0.0045,0.0038,0.0), dir=+1, batch=5, max_steps=20, hold=10 ms
+[  27.50s]   [Approach] stage=基线测量 steps=0/20 Z=8000 mot=41925 I=-0.0148 nA (zmax=0.000) base=32785 sig=13 peak=28 reason=-
+[  29.00s]   [Approach] stage=Z 粗搜 steps=0/20 Z=51800 mot=41925 I=-0.0351 nA (zmax=0.083) base=32776 sig=13 peak=46 reason=-
+[  29.08s] Approach FAULT (reason=3): ADC 采样无效 | fault=控制器故障 | Z=8000 mot=41925
+[  29.08s] Approach event (reason=3: ADC 采样无效) -> clearing fault & checking...
+[  29.08s] ADC self-test: passed=True raw=32779 alarm=0x0000
+[  29.36s] --- Approach (COARSE): batch=5, chunk=20, hold=10ms, sp=0.35 nA, done=0/500 (mot=41925) ---
+[  29.36s] APPROACH_START: sp=0.350 nA (target_code=32992), limit=4000 pA, PID=(0.0045,0.0038,0.0), dir=+1, batch=5, max_steps=20, hold=10 ms
+[  29.37s]   [Approach] stage=基线测量 steps=0/20 Z=8000 mot=41925 I=-0.0554 nA (zmax=0.000) base=32795 sig=12 peak=36 reason=-
+[  30.88s]   [Approach] stage=Z 粗搜 steps=0/20 Z=51800 mot=41925 I=+0.0110 nA (zmax=0.085) base=32778 sig=15 peak=39 reason=-
+[  30.94s] Approach FAULT (reason=5): 超过保护电流 | fault=控制器故障 | Z=8000 mot=41925
+[  30.94s] Approach event (reason=5: 超过保护电流) -> clearing fault & checking...
+[  30.94s] ADC self-test: passed=True raw=32718 alarm=0x0000
+[  31.64s] Bias set to +120.0 mV (DAC_BIAS=32375)
+[  31.79s] Firmware 1kHz lock (try 1/3) at (32768, 32768) Kp=0.0045 Ki=0.0038 sp=0.75 nA...
+[  31.79s] APPROACH_START: sp=0.750 nA (target_code=33248), limit=4000 pA, PID=(0.0045,0.0038,0.0), dir=+1, batch=1, max_steps=1, hold=15 ms
+[  31.79s]   [Approach] stage=基线测量 steps=0/1 Z=8000 mot=41925 I=-0.0234 nA (zmax=0.000) base=0 sig=0 peak=0 reason=-
+[  33.30s]   [Approach] stage=Z 粗搜 steps=0/1 Z=51500 mot=41925 I=+0.0071 nA (zmax=0.086) base=32778 sig=18 peak=52 reason=-
+[  33.37s] Approach FAULT (reason=5): 超过保护电流 | fault=控制器故障 | Z=8000 mot=41925
+[  33.37s]   Firmware lock event (reason=5: 超过保护电流) -> backing off -3 steps...
+[  33.37s] ADC self-test: passed=True raw=32735 alarm=0x0000
+[  33.47s] MOTOR_MOVE: -3 steps (delay=3000 us)
+[  33.99s] Bias set to +120.0 mV (DAC_BIAS=32375)
+[  34.14s] Firmware 1kHz lock (try 2/3) at (32768, 32768) Kp=0.0045 Ki=0.0038 sp=0.75 nA...
+[  34.14s] APPROACH_START: sp=0.750 nA (target_code=33248), limit=4000 pA, PID=(0.0045,0.0038,0.0), dir=+1, batch=1, max_steps=1, hold=15 ms
+[  34.14s]   [Approach] stage=基线测量 steps=0/1 Z=8000 mot=41922 I=-0.0164 nA (zmax=0.000) base=0 sig=0 peak=0 reason=-
+[  35.65s]   [Approach] stage=Z 粗搜 steps=0/1 Z=51500 mot=41922 I=+0.0055 nA (zmax=0.064) base=32767 sig=9 peak=31 reason=-
+[  35.73s] Approach FAULT (reason=5): 超过保护电流 | fault=控制器故障 | Z=8000 mot=41922
+[  35.73s]   Firmware lock event (reason=5: 超过保护电流) -> backing off -3 steps...
+[  35.73s] ADC self-test: passed=True raw=32708 alarm=0x0000
+[  35.83s] MOTOR_MOVE: -3 steps (delay=3000 us)
+[  36.34s] Bias set to +120.0 mV (DAC_BIAS=32375)
+[  36.50s] Firmware 1kHz lock (try 3/3) at (32768, 32768) Kp=0.0045 Ki=0.0038 sp=0.75 nA...
+[  36.50s] APPROACH_START: sp=0.750 nA (target_code=33248), limit=4000 pA, PID=(0.0045,0.0038,0.0), dir=+1, batch=1, max_steps=1, hold=15 ms
+[  36.50s]   [Approach] stage=基线测量 steps=0/1 Z=8000 mot=41919 I=-0.0148 nA (zmax=0.000) base=0 sig=0 peak=0 reason=-
+[  38.01s]   [Approach] stage=Z 粗搜 steps=0/1 Z=51500 mot=41919 I=-0.0070 nA (zmax=0.083) base=32774 sig=9 peak=39 reason=-
+[  38.08s] Approach FAULT (reason=5): 超过保护电流 | fault=控制器故障 | Z=8000 mot=41919
+[  38.08s]   Firmware lock event (reason=5: 超过保护电流) -> backing off -3 steps...
+[  38.08s] ADC self-test: passed=True raw=32808 alarm=0x0000
+[  38.18s] MOTOR_MOVE: -3 steps (delay=3000 us)
+[  38.54s] Mid-air motor EMI spike (backed=0 & Z sweep clean) -> staying in current mode.
+[  38.66s] --- Approach (COARSE): batch=5, chunk=20, hold=10ms, sp=0.35 nA, done=0/500 (mot=41916) ---
+[  38.66s] APPROACH_START: sp=0.350 nA (target_code=32992), limit=4000 pA, PID=(0.0045,0.0038,0.0), dir=+1, batch=5, max_steps=20, hold=10 ms
+[  38.68s]   [Approach] stage=基线测量 steps=0/20 Z=8000 mot=41916 I=-0.0320 nA (zmax=0.000) base=32786 sig=0 peak=21 reason=-
+[  40.18s]   [Approach] stage=Z 粗搜 steps=0/20 Z=51800 mot=41916 I=-0.0125 nA (zmax=0.075) base=32777 sig=13 peak=37 reason=-
+[  40.25s] Approach FAULT (reason=5): 超过保护电流 | fault=控制器故障 | Z=8000 mot=41916
+[  40.25s] Approach event (reason=5: 超过保护电流) -> clearing fault & checking...
+[  40.25s] ADC self-test: passed=True raw=32799 alarm=0x0000
+[  40.94s] Bias set to +120.0 mV (DAC_BIAS=32375)
+[  41.09s] Firmware 1kHz lock (try 1/3) at (32768, 32768) Kp=0.0045 Ki=0.0038 sp=0.75 nA...
+[  41.09s] APPROACH_START: sp=0.750 nA (target_code=33248), limit=4000 pA, PID=(0.0045,0.0038,0.0), dir=+1, batch=1, max_steps=1, hold=15 ms
+[  41.09s]   [Approach] stage=基线测量 steps=0/1 Z=8000 mot=41916 I=-0.0085 nA (zmax=0.000) base=0 sig=0 peak=0 reason=-
+[  42.60s]   [Approach] stage=Z 粗搜 steps=0/1 Z=51500 mot=41916 I=-0.0101 nA (zmax=0.082) base=32776 sig=13 peak=39 reason=-
+[  42.68s] Approach FAULT (reason=5): 超过保护电流 | fault=控制器故障 | Z=8000 mot=41916
+[  42.68s]   Firmware lock event (reason=5: 超过保护电流) -> backing off -3 steps...
+[  42.68s] ADC self-test: passed=True raw=32690 alarm=0x0000
+[  42.78s] MOTOR_MOVE: -3 steps (delay=3000 us)
+[  43.29s] Bias set to +120.0 mV (DAC_BIAS=32375)
+[  43.45s] Firmware 1kHz lock (try 2/3) at (32768, 32768) Kp=0.0045 Ki=0.0038 sp=0.75 nA...
+[  43.45s] APPROACH_START: sp=0.750 nA (target_code=33248), limit=4000 pA, PID=(0.0045,0.0038,0.0), dir=+1, batch=1, max_steps=1, hold=15 ms
+[  43.45s]   [Approach] stage=基线测量 steps=0/1 Z=8000 mot=41913 I=-0.0406 nA (zmax=0.000) base=0 sig=0 peak=0 reason=-
+[  44.95s]   [Approach] stage=Z 粗搜 steps=0/1 Z=51500 mot=41913 I=-0.0109 nA (zmax=0.084) base=32774 sig=15 peak=49 reason=-
+[  45.02s] Approach FAULT (reason=5): 超过保护电流 | fault=控制器故障 | Z=8000 mot=41913
+[  45.02s]   Firmware lock event (reason=5: 超过保护电流) -> backing off -3 steps...
+[  45.02s] ADC self-test: passed=True raw=32853 alarm=0x0000
+[  45.12s] MOTOR_MOVE: -3 steps (delay=3000 us)
+[  45.64s] Bias set to +120.0 mV (DAC_BIAS=32375)
+[  45.79s] Firmware 1kHz lock (try 3/3) at (32768, 32768) Kp=0.0045 Ki=0.0038 sp=0.75 nA...
+[  45.79s] APPROACH_START: sp=0.750 nA (target_code=33248), limit=4000 pA, PID=(0.0045,0.0038,0.0), dir=+1, batch=1, max_steps=1, hold=15 ms
+[  45.79s]   [Approach] stage=基线测量 steps=0/1 Z=8000 mot=41910 I=-0.0070 nA (zmax=0.000) base=0 sig=0 peak=0 reason=-
+[  47.30s]   [Approach] stage=Z 粗搜 steps=0/1 Z=51500 mot=41910 I=+0.0180 nA (zmax=0.084) base=32775 sig=16 peak=50 reason=-
+[  47.36s] Approach FAULT (reason=5): 超过保护电流 | fault=控制器故障 | Z=8000 mot=41910
+[  47.36s]   Firmware lock event (reason=5: 超过保护电流) -> backing off -3 steps...
+[  47.36s] ADC self-test: passed=True raw=32762 alarm=0x0000
+[  47.46s] MOTOR_MOVE: -3 steps (delay=3000 us)
+[  47.81s] Mid-air motor EMI spike (backed=0 & Z sweep clean) -> staying in current mode.
+[  47.94s] --- Approach (COARSE): batch=5, chunk=20, hold=10ms, sp=0.35 nA, done=0/500 (mot=41907) ---
+[  47.94s] APPROACH_START: sp=0.350 nA (target_code=32992), limit=4000 pA, PID=(0.0045,0.0038,0.0), dir=+1, batch=5, max_steps=20, hold=10 ms
+[  47.95s]   [Approach] stage=基线测量 steps=0/20 Z=8000 mot=41907 I=-0.0109 nA (zmax=0.000) base=32779 sig=9 peak=18 reason=-
+[  49.46s]   [Approach] stage=Z 粗搜 steps=0/20 Z=51800 mot=41907 I=-0.0156 nA (zmax=0.064) base=32774 sig=9 peak=41 reason=-
+[  49.51s] Approach FAULT (reason=5): 超过保护电流 | fault=控制器故障 | Z=8000 mot=41907
+[  49.51s] Approach event (reason=5: 超过保护电流) -> clearing fault & checking...
+[  49.51s] ADC self-test: passed=True raw=32848 alarm=0x0000
+[  50.21s] Bias set to +120.0 mV (DAC_BIAS=32375)
+[  50.36s] Firmware 1kHz lock (try 1/3) at (32768, 32768) Kp=0.0045 Ki=0.0038 sp=0.75 nA...
+[  50.36s] APPROACH_START: sp=0.750 nA (target_code=33248), limit=4000 pA, PID=(0.0045,0.0038,0.0), dir=+1, batch=1, max_steps=1, hold=15 ms
+[  50.36s]   [Approach] stage=基线测量 steps=0/1 Z=8000 mot=41907 I=-0.0140 nA (zmax=0.000) base=0 sig=0 peak=0 reason=-
+[  51.87s]   [Approach] stage=Z 粗搜 steps=0/1 Z=51500 mot=41907 I=+0.0227 nA (zmax=0.073) base=32774 sig=10 peak=31 reason=-
+[  51.93s] Approach FAULT (reason=5): 超过保护电流 | fault=控制器故障 | Z=8000 mot=41907
+[  51.93s]   Firmware lock event (reason=5: 超过保护电流) -> backing off -3 steps...
+[  51.93s] ADC self-test: passed=True raw=32738 alarm=0x0000
+[  52.03s] MOTOR_MOVE: -3 steps (delay=3000 us)
+[  52.55s] Bias set to +120.0 mV (DAC_BIAS=32375)
+[  52.70s] Firmware 1kHz lock (try 2/3) at (32768, 32768) Kp=0.0045 Ki=0.0038 sp=0.75 nA...
+[  52.70s] APPROACH_START: sp=0.750 nA (target_code=33248), limit=4000 pA, PID=(0.0045,0.0038,0.0), dir=+1, batch=1, max_steps=1, hold=15 ms
+[  52.70s]   [Approach] stage=基线测量 steps=0/1 Z=8000 mot=41904 I=-0.0234 nA (zmax=0.000) base=0 sig=0 peak=0 reason=-
+[  54.21s]   [Approach] stage=Z 粗搜 steps=0/1 Z=51500 mot=41904 I=-0.0335 nA (zmax=0.064) base=32774 sig=16 peak=50 reason=-
+[  54.27s] Approach FAULT (reason=3): ADC 采样无效 | fault=控制器故障 | Z=8000 mot=41904
+[  54.37s] ADC self-test: passed=True raw=32742 alarm=0x0000
+[  54.44s] Bias set to +120.0 mV (DAC_BIAS=32375)
+[  54.59s] Firmware 1kHz lock (try 3/3) at (32768, 32768) Kp=0.0045 Ki=0.0038 sp=0.75 nA...
+[  54.59s] APPROACH_START: sp=0.750 nA (target_code=33248), limit=4000 pA, PID=(0.0045,0.0038,0.0), dir=+1, batch=1, max_steps=1, hold=15 ms
+[  54.59s]   [Approach] stage=基线测量 steps=0/1 Z=8000 mot=41904 I=-0.0140 nA (zmax=0.000) base=0 sig=0 peak=0 reason=-
+[  56.09s]   [Approach] stage=Z 粗搜 steps=0/1 Z=51400 mot=41904 I=-0.0218 nA (zmax=0.087) base=32773 sig=10 peak=34 reason=-
+[  56.16s] Approach FAULT (reason=5): 超过保护电流 | fault=控制器故障 | Z=8000 mot=41904
+[  56.16s]   Firmware lock event (reason=5: 超过保护电流) -> backing off -3 steps...
+[  56.16s] ADC self-test: passed=True raw=32789 alarm=0x0000
+[  56.26s] MOTOR_MOVE: -3 steps (delay=3000 us)
+[  56.61s] Mid-air motor EMI spike (backed=0 & Z sweep clean) -> staying in current mode.
+[  56.74s] --- Approach (COARSE): batch=5, chunk=20, hold=10ms, sp=0.35 nA, done=0/500 (mot=41901) ---
+[  56.74s] APPROACH_START: sp=0.350 nA (target_code=32992), limit=4000 pA, PID=(0.0045,0.0038,0.0), dir=+1, batch=5, max_steps=20, hold=10 ms
+[  56.75s]   [Approach] stage=基线测量 steps=0/20 Z=8000 mot=41901 I=-0.0070 nA (zmax=0.000) base=32777 sig=4 peak=14 reason=-
+[  58.26s]   [Approach] stage=Z 粗搜 steps=0/20 Z=51800 mot=41901 I=+0.0258 nA (zmax=0.077) base=32775 sig=10 peak=35 reason=-
+[  58.31s] Approach FAULT (reason=5): 超过保护电流 | fault=控制器故障 | Z=8000 mot=41901
+[  58.31s] Approach event (reason=5: 超过保护电流) -> clearing fault & checking...
+[  58.31s] ADC self-test: passed=True raw=32794 alarm=0x0000
+[  59.00s] Bias set to +120.0 mV (DAC_BIAS=32375)
+[  59.15s] Firmware 1kHz lock (try 1/3) at (32768, 32768) Kp=0.0045 Ki=0.0038 sp=0.75 nA...
+[  59.15s] APPROACH_START: sp=0.750 nA (target_code=33248), limit=4000 pA, PID=(0.0045,0.0038,0.0), dir=+1, batch=1, max_steps=1, hold=15 ms
+[  59.16s]   [Approach] stage=基线测量 steps=0/1 Z=8000 mot=41901 I=-0.0484 nA (zmax=0.000) base=0 sig=0 peak=0 reason=-
+[  60.66s]   [Approach] stage=Z 粗搜 steps=0/1 Z=51500 mot=41901 I=-0.0484 nA (zmax=0.093) base=32774 sig=19 peak=47 reason=-
+[  60.73s] Approach FAULT (reason=5): 超过保护电流 | fault=控制器故障 | Z=8000 mot=41901
+[  60.73s]   Firmware lock event (reason=5: 超过保护电流) -> backing off -3 steps...
+[  60.73s] ADC self-test: passed=True raw=32840 alarm=0x0000
+[  60.83s] MOTOR_MOVE: -3 steps (delay=3000 us)
+[  61.35s] Bias set to +120.0 mV (DAC_BIAS=32375)
+[  61.50s] Firmware 1kHz lock (try 2/3) at (32768, 32768) Kp=0.0045 Ki=0.0038 sp=0.75 nA...
+[  61.50s] APPROACH_START: sp=0.750 nA (target_code=33248), limit=4000 pA, PID=(0.0045,0.0038,0.0), dir=+1, batch=1, max_steps=1, hold=15 ms
+[  61.50s]   [Approach] stage=基线测量 steps=0/1 Z=8000 mot=41898 I=-0.0664 nA (zmax=0.000) base=0 sig=0 peak=0 reason=-
+[  63.01s]   [Approach] stage=Z 粗搜 steps=0/1 Z=51500 mot=41898 I=-0.0132 nA (zmax=0.066) base=32769 sig=18 peak=37 reason=-
+[  63.07s] Approach FAULT (reason=5): 超过保护电流 | fault=控制器故障 | Z=8000 mot=41898
+[  63.07s]   Firmware lock event (reason=5: 超过保护电流) -> backing off -3 steps...
+[  63.07s] ADC self-test: passed=True raw=32798 alarm=0x0000
+[  63.17s] MOTOR_MOVE: -3 steps (delay=3000 us)
+[  63.69s] Bias set to +120.0 mV (DAC_BIAS=32375)
+[  63.84s] Firmware 1kHz lock (try 3/3) at (32768, 32768) Kp=0.0045 Ki=0.0038 sp=0.75 nA...
+[  63.84s] APPROACH_START: sp=0.750 nA (target_code=33248), limit=4000 pA, PID=(0.0045,0.0038,0.0), dir=+1, batch=1, max_steps=1, hold=15 ms
+[  63.84s]   [Approach] stage=基线测量 steps=0/1 Z=8000 mot=41895 I=-0.0257 nA (zmax=0.000) base=0 sig=0 peak=0 reason=-
+[  65.35s]   [Approach] stage=Z 粗搜 steps=0/1 Z=51500 mot=41895 I=+0.0133 nA (zmax=0.087) base=32769 sig=13 peak=48 reason=-
+[  65.40s] Approach FAULT (reason=3): ADC 采样无效 | fault=控制器故障 | Z=8000 mot=41895
+[  65.40s] Mid-air motor EMI spike (backed=0 & Z sweep clean) -> staying in current mode.
+[  65.53s] ADC self-test: passed=True raw=32735 alarm=0x0000
+[  65.53s] --- Approach (COARSE): batch=5, chunk=20, hold=10ms, sp=0.35 nA, done=0/500 (mot=41895) ---
+[  65.53s] APPROACH_START: sp=0.350 nA (target_code=32992), limit=4000 pA, PID=(0.0045,0.0038,0.0), dir=+1, batch=5, max_steps=20, hold=10 ms
+[  65.69s] Approach FAULT (reason=0):  | fault=控制器故障 | Z=8000 mot=41895
+[  65.69s] ERROR: RuntimeError("Approach stopped abnormally: {'status': 'fault', 'reason_id': 0, 'reason': '', 'z': 8000, 'stepper_pos': 41895, 'max_abs_i': 0.0, 'z_sweep_hits': 0, 'done_steps': 0, 'prog': {'stage': 2, 'stage_name': 'Z 粗搜', 'reason': 0, 'reason_text': '', 'done_steps': 0, 'total_steps': 20, 'baseline': 32769, 'mean': 32769, 'span': 49, 'sigma': 15, 'peak': 29, 'target': 224, 'groups': 41, 'excursions': 0, 'core_span': 29}}")
+[  65.69s] Safe retract on close: Z -> 8000
+[  65.69s] Closed COM4

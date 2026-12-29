@@ -1,0 +1,6 @@
+ADC ±5.12 V
+X rows 64, Y columns 64
+Raw command: 147eec814000147eec8140000a00
+E:\STM\扫描数据\scan_20261225_223235
+来源 本次采集
+预览 原始图

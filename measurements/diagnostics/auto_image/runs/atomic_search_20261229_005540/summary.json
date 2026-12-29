@@ -1,0 +1,204 @@
+{
+  "run_dir": "E:\\STM\\STM_Soft\\diagnostics\\auto_image\\runs\\atomic_search_20261229_005540",
+  "args": {
+    "port": "",
+    "bias_mv": 150.0,
+    "setpoint_na": 0.8,
+    "limit_pa": 4500,
+    "lock_kp": 0.004,
+    "lock_ki": 0.004,
+    "slow_kp": 0.0012,
+    "slow_ki": 0.001,
+    "settle_s": 5.0,
+    "z_min": 8000,
+    "z_max": 60000,
+    "cx": 32768,
+    "cy": 32768,
+    "n": 64,
+    "samples": 1,
+    "spans": "64,128,256",
+    "max_steps": 20,
+    "approach_batch": 2
+  },
+  "results": {
+    "span_064": {
+      "error": "fwd failed"
+    },
+    "span_128": {
+      "tag": "Quasi-CH span_128",
+      "span": 128,
+      "shape": [
+        64,
+        64
+      ],
+      "elapsed_s": 6.114,
+      "i_med_na": 0.7985,
+      "i_std_na": 0.103,
+      "i_flat_std_na": 0.0883,
+      "z_mean": 49192.1,
+      "z_flat_std": 25.33,
+      "adj_row_r_i": 0.0369,
+      "adj_row_r_z": -0.0654,
+      "fwd_rev_r_i": -0.0212,
+      "fwd_rev_r_z": -0.0501,
+      "top_peaks_i": [
+        {
+          "kx": 3,
+          "ky": -14,
+          "k_radius": 14.32,
+          "angle_deg": 102.1,
+          "snr": 4.52
+        },
+        {
+          "kx": 3,
+          "ky": -30,
+          "k_radius": 30.15,
+          "angle_deg": 95.7,
+          "snr": 4.37
+        },
+        {
+          "kx": -3,
+          "ky": -31,
+          "k_radius": 31.14,
+          "angle_deg": 84.5,
+          "snr": 4.21
+        },
+        {
+          "kx": 7,
+          "ky": -29,
+          "k_radius": 29.83,
+          "angle_deg": 103.6,
+          "snr": 3.78
+        }
+      ],
+      "hex_i": {
+        "hex_candidate": false,
+        "strong_peaks": 1,
+        "best_triplet": null
+      },
+      "hex_z": {
+        "hex_candidate": false,
+        "strong_peaks": 6,
+        "best_triplet": null
+      }
+    },
+    "span_256": {
+      "tag": "Quasi-CH span_256",
+      "span": 256,
+      "shape": [
+        64,
+        64
+      ],
+      "elapsed_s": 8.157,
+      "i_med_na": 0.8063,
+      "i_std_na": 0.1457,
+      "i_flat_std_na": 0.1229,
+      "z_mean": 47907.3,
+      "z_flat_std": 34.11,
+      "adj_row_r_i": 0.0239,
+      "adj_row_r_z": 0.0496,
+      "fwd_rev_r_i": -0.0002,
+      "fwd_rev_r_z": -0.0251,
+      "top_peaks_i": [
+        {
+          "kx": -3,
+          "ky": -8,
+          "k_radius": 8.54,
+          "angle_deg": 69.4,
+          "snr": 5.01
+        },
+        {
+          "kx": -4,
+          "ky": -28,
+          "k_radius": 28.28,
+          "angle_deg": 81.9,
+          "snr": 4.36
+        },
+        {
+          "kx": 3,
+          "ky": -31,
+          "k_radius": 31.14,
+          "angle_deg": 95.5,
+          "snr": 4.36
+        },
+        {
+          "kx": -3,
+          "ky": -22,
+          "k_radius": 22.2,
+          "angle_deg": 82.2,
+          "snr": 4.31
+        }
+      ],
+      "hex_i": {
+        "hex_candidate": false,
+        "strong_peaks": 1,
+        "best_triplet": null
+      },
+      "hex_z": {
+        "hex_candidate": false,
+        "strong_peaks": 6,
+        "best_triplet": null
+      }
+    }
+  },
+  "pong": {
+    "version": "H2 v1.9 (pin v2)",
+    "uptime_ms": 11499575
+  },
+  "preflight": {
+    "n": 118,
+    "state": 0,
+    "state_name": "空闲",
+    "dac": [
+      32512,
+      32512,
+      8000,
+      32276
+    ],
+    "stepper_pos": 26884,
+    "range_idx": 3,
+    "bias_mv": 150.146,
+    "i_raw_med_na": -0.0148,
+    "i_raw_mean_na": -0.01555,
+    "i_raw_std_na": 0.06373,
+    "i_raw_min_na": -0.15777,
+    "i_raw_max_na": 0.15005,
+    "i_flt_med_na": -0.03285,
+    "i_flt_mean_na": -0.03123,
+    "i_flt_std_na": 0.01849,
+    "amp50_raw_na": 0.01998,
+    "z_mean": 8000.0,
+    "z_std": 0.0,
+    "z_min": 8000,
+    "z_max": 8000,
+    "all_valid": true
+  },
+  "baseline": {
+    "n": 106,
+    "state": 0,
+    "state_name": "空闲",
+    "dac": [
+      32768,
+      32768,
+      8000,
+      32276
+    ],
+    "stepper_pos": 26884,
+    "range_idx": 3,
+    "bias_mv": 150.146,
+    "i_raw_med_na": -0.03433,
+    "i_raw_mean_na": -0.04042,
+    "i_raw_std_na": 0.07037,
+    "i_raw_min_na": -0.22808,
+    "i_raw_max_na": 0.1313,
+    "i_flt_med_na": -0.03042,
+    "i_flt_mean_na": -0.03245,
+    "i_flt_std_na": 0.01995,
+    "amp50_raw_na": 0.0288,
+    "z_mean": 8000.0,
+    "z_std": 0.0,
+    "z_min": 8000,
+    "z_max": 8000,
+    "all_valid": true
+  }
+}

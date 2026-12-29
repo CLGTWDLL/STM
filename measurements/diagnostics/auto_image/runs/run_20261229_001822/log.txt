@@ -1,0 +1,474 @@
+[   0.11s] Connected COM4: H2 v1.9 (pin v2), uptime=9262043 ms
+[   0.11s] === STAGE 1: PRE-FLIGHT & BASELINE ===
+[   1.61s] Pre-flight: {"n": 119, "state": 0, "state_name": "空闲", "dac": [31744, 31744, 8000, 32113], "stepper_pos": 26253, "range_idx": 3, "bias_mv": 199.89, "i_raw_med_na": -0.03589, "i_raw_mean_na": -0.02937, "i_raw_std_na": 0.07084, "i_raw_min_na": -0.23745, "i_raw_max_na": 0.17036, "i_flt_med_na": -0.02747, "i_flt_mean_na": -0.02921, "i_flt_std_na": 0.01709, "amp50_raw_na": 0.00848, "z_mean": 8000.0, "z_std": 0.0, "z_min": 8000, "z_max": 8000, "all_valid": true}
+[   1.62s] CTRL_CFG applied: z_pol=+1, z=[8000, 60000], flags=0x03
+[   1.62s] Bias set to +200.0 mV (DAC_BIAS=32113)
+[   3.32s] Retracted baseline @ Z=8000, X=31744, Y=33792: I_med=-0.0306 nA, I_raw_std=0.0738 nA, 50Hz=0.0198 nA
+[   3.32s] === STAGE 2a: DIRECT GENTLE Z-CODE LOCK (NO MOTOR MOVE) ===
+[   3.32s] GENTLE_Z_LOCK (attempt 1/3): sweeping Z 8000 -> 60000 (target=1.00 nA)
+[   3.78s]   [GentleZ] Z=10100 step=300 I_med=-0.0140 nA I_raw_max=0.067 nA
+[   4.42s]   [GentleZ] Z=15200 step=300 I_med=+0.0032 nA I_raw_max=0.034 nA
+[   5.02s]   [GentleZ] Z=20000 step=300 I_med=-0.0199 nA I_raw_max=0.072 nA
+[   5.65s]   [GentleZ] Z=25100 step=300 I_med=-0.0595 nA I_raw_max=0.120 nA
+[   6.28s]   [GentleZ] Z=30200 step=300 I_med=-0.0474 nA I_raw_max=0.153 nA
+[   6.51s]   [GentleZ] Pre-soaking piezo at Z=32000 for 2.0s to dissipate creep...
+[   8.94s]   [GentleZ] Z=35000 step=300 I_med=-0.0072 nA I_raw_max=0.106 nA
+[  12.93s]   [GentleZ] Z=40000 step=50 I_med=-0.0327 nA I_raw_max=0.172 nA
+[  17.99s]   [GentleZ] Z=45000 step=50 I_med=-0.0219 nA I_raw_max=0.058 nA
+[  23.06s]   [GentleZ] Z=50000 step=50 I_med=-0.0401 nA I_raw_max=0.098 nA
+[  28.12s]   [GentleZ] Z=55000 step=50 I_med=-0.0185 nA I_raw_max=0.113 nA
+[  31.31s]   [GentleZ] Z=58150 step=10 I_med=+0.1657 nA I_raw_max=0.345 nA
+[  31.36s]   [GentleZ] Z=58160 step=2 I_med=+0.4532 nA I_raw_max=0.653 nA
+[  31.42s]   [GentleZ] Z=58162 step=10 I_med=+0.1438 nA I_raw_max=0.159 nA
+[  31.58s]   [GentleZ] Z=58272 step=10 I_med=+0.1681 nA I_raw_max=0.175 nA
+[  31.63s]   [GentleZ] Z=58282 step=2 I_med=+0.2841 nA I_raw_max=0.503 nA
+[  31.69s]   [GentleZ] Z=58284 step=2 I_med=+0.3754 nA I_raw_max=0.541 nA
+[  31.75s] GENTLE_Z_LOCK reached I=+0.503 nA at Z=58286 -> engaging firmware PID (Kp=0.004, Ki=0.003)!
+[  31.75s] PID enabled: Kp=0.004, Ki=0.003, Kd=0.0, sp=1.000 nA, limit=5000 pA
+[  32.77s] GENTLE_Z_LOCK PID did not hold (state=故障) trace=[(58957, 0.79, 4), (58309, 0.97, 4), (57680, 1.39, 4), (57362, 1.1, 4), (57072, 1.15, 4), (57107, 0.87, 4), (57242, 0.88, 4), (57280, 1.01, 4), (57288, 0.92, 4), (57383, 0.91, 4)]
+[  32.77s] ADC self-test: passed=True raw=32790 alarm=0x0000
+[  33.27s] GENTLE_Z_LOCK (attempt 2/3): sweeping Z 8000 -> 60000 (target=1.00 nA)
+[  33.70s]   [GentleZ] Z=10100 step=300 I_med=-0.0404 nA I_raw_max=0.022 nA
+[  34.31s]   [GentleZ] Z=15200 step=300 I_med=-0.0115 nA I_raw_max=0.095 nA
+[  34.92s]   [GentleZ] Z=20000 step=300 I_med=-0.0406 nA I_raw_max=0.055 nA
+[  35.54s]   [GentleZ] Z=25100 step=300 I_med=-0.0043 nA I_raw_max=0.044 nA
+[  36.18s]   [GentleZ] Z=30200 step=300 I_med=-0.0413 nA I_raw_max=0.161 nA
+[  36.41s]   [GentleZ] Pre-soaking piezo at Z=32000 for 2.0s to dissipate creep...
+[  38.85s]   [GentleZ] Z=35000 step=300 I_med=-0.0139 nA I_raw_max=0.020 nA
+[  42.84s]   [GentleZ] Z=40000 step=50 I_med=-0.0224 nA I_raw_max=0.095 nA
+[  47.89s]   [GentleZ] Z=45000 step=50 I_med=-0.0119 nA I_raw_max=0.203 nA
+[  52.94s]   [GentleZ] Z=50000 step=50 I_med=-0.0171 nA I_raw_max=0.147 nA
+[  56.64s]   [GentleZ] Z=53650 step=10 I_med=+0.1302 nA I_raw_max=0.241 nA
+[  56.79s]   [GentleZ] Z=53760 step=10 I_med=+0.1439 nA I_raw_max=0.234 nA
+[  56.84s]   [GentleZ] Z=53770 step=10 I_med=+0.1651 nA I_raw_max=0.283 nA
+[  56.89s]   [GentleZ] Z=53780 step=10 I_med=+0.1365 nA I_raw_max=0.231 nA
+[  56.99s]   [GentleZ] Z=53840 step=10 I_med=+0.1434 nA I_raw_max=0.223 nA
+[  57.04s]   [GentleZ] Z=53850 step=10 I_med=+0.1445 nA I_raw_max=0.178 nA
+[  57.10s]   [GentleZ] Z=53860 step=10 I_med=+0.1610 nA I_raw_max=0.253 nA
+[  57.15s]   [GentleZ] Z=53870 step=10 I_med=+0.1533 nA I_raw_max=0.272 nA
+[  57.20s]   [GentleZ] Z=53880 step=10 I_med=+0.1397 nA I_raw_max=0.173 nA
+[  57.25s]   [GentleZ] Z=53890 step=10 I_med=+0.1780 nA I_raw_max=0.463 nA
+[  57.30s]   [GentleZ] Z=53900 step=10 I_med=+0.1513 nA I_raw_max=0.280 nA
+[  57.35s]   [GentleZ] Z=53910 step=10 I_med=+0.1735 nA I_raw_max=0.198 nA
+[  57.40s]   [GentleZ] Z=53920 step=10 I_med=+0.1432 nA I_raw_max=0.197 nA
+[  57.45s]   [GentleZ] Z=53930 step=10 I_med=+0.1788 nA I_raw_max=0.283 nA
+[  57.50s]   [GentleZ] Z=53940 step=10 I_med=+0.2104 nA I_raw_max=0.400 nA
+[  57.55s]   [GentleZ] Z=53950 step=2 I_med=+0.3752 nA I_raw_max=0.441 nA
+[  57.61s]   [GentleZ] Z=53952 step=2 I_med=+0.3597 nA I_raw_max=0.469 nA
+[  57.68s]   [GentleZ] Z=53954 step=2 I_med=+0.3677 nA I_raw_max=0.455 nA
+[  57.74s]   [GentleZ] Z=53956 step=2 I_med=+0.4288 nA I_raw_max=0.545 nA
+[  57.80s]   [GentleZ] Z=53958 step=2 I_med=+0.3931 nA I_raw_max=0.508 nA
+[  57.87s]   [GentleZ] Z=53960 step=2 I_med=+0.3637 nA I_raw_max=0.839 nA
+[  57.93s]   [GentleZ] Z=53962 step=10 I_med=+0.1704 nA I_raw_max=0.378 nA
+[  57.98s]   [GentleZ] Z=53972 step=10 I_med=+0.2019 nA I_raw_max=0.225 nA
+[  58.03s]   [GentleZ] Z=53982 step=10 I_med=+0.2140 nA I_raw_max=0.245 nA
+[  58.08s]   [GentleZ] Z=53992 step=10 I_med=+0.2161 nA I_raw_max=0.314 nA
+[  58.13s]   [GentleZ] Z=54002 step=10 I_med=+0.2034 nA I_raw_max=0.275 nA
+[  58.18s]   [GentleZ] Z=54012 step=10 I_med=+0.1981 nA I_raw_max=0.369 nA
+[  58.23s]   [GentleZ] Z=54022 step=10 I_med=+0.2180 nA I_raw_max=0.373 nA
+[  58.28s]   [GentleZ] Z=54032 step=10 I_med=+0.2103 nA I_raw_max=0.255 nA
+[  58.34s]   [GentleZ] Z=54042 step=10 I_med=+0.1682 nA I_raw_max=0.308 nA
+[  58.39s]   [GentleZ] Z=54052 step=2 I_med=+0.3172 nA I_raw_max=0.533 nA
+[  58.45s]   [GentleZ] Z=54054 step=2 I_med=+0.4014 nA I_raw_max=0.481 nA
+[  58.51s] GENTLE_Z_LOCK reached I=+0.540 nA at Z=54056 -> engaging firmware PID (Kp=0.004, Ki=0.003)!
+[  58.51s] PID enabled: Kp=0.004, Ki=0.003, Kd=0.0, sp=1.000 nA, limit=5000 pA
+[  59.53s] GENTLE_Z_LOCK PID did not hold (state=故障) trace=[(54719, 0.83, 4), (8000, -5.13, 7), (8000, -0.05, 7), (8000, -0.02, 7), (8000, -0.09, 7), (8000, -0.06, 7), (8000, 0.0, 7), (8000, -0.07, 7), (8000, 0.02, 7), (8000, -0.04, 7)]
+[  59.53s] ADC self-test: passed=True raw=32770 alarm=0x0000
+[  60.03s] GENTLE_Z_LOCK (attempt 3/3): sweeping Z 8000 -> 60000 (target=1.00 nA)
+[  60.45s]   [GentleZ] Z=10100 step=300 I_med=-0.0088 nA I_raw_max=0.111 nA
+[  61.10s]   [GentleZ] Z=15200 step=300 I_med=-0.0491 nA I_raw_max=0.086 nA
+[  61.68s]   [GentleZ] Z=20000 step=300 I_med=-0.0342 nA I_raw_max=0.020 nA
+[  62.32s]   [GentleZ] Z=25100 step=300 I_med=+0.0028 nA I_raw_max=0.052 nA
+[  62.97s]   [GentleZ] Z=30200 step=300 I_med=-0.0196 nA I_raw_max=0.073 nA
+[  63.20s]   [GentleZ] Pre-soaking piezo at Z=32000 for 2.0s to dissipate creep...
+[  65.65s]   [GentleZ] Z=35000 step=300 I_med=-0.0157 nA I_raw_max=0.053 nA
+[  69.64s]   [GentleZ] Z=40000 step=50 I_med=-0.0164 nA I_raw_max=0.059 nA
+[  74.70s]   [GentleZ] Z=45000 step=50 I_med=-0.0326 nA I_raw_max=0.142 nA
+[  79.75s]   [GentleZ] Z=50000 step=50 I_med=-0.0194 nA I_raw_max=0.102 nA
+[  82.49s]   [GentleZ] Z=52700 step=10 I_med=+0.1577 nA I_raw_max=0.284 nA
+[  82.54s]   [GentleZ] Z=52710 step=10 I_med=+0.1916 nA I_raw_max=0.258 nA
+[  82.59s]   [GentleZ] Z=52720 step=2 I_med=+0.3191 nA I_raw_max=0.472 nA
+[  82.65s]   [GentleZ] Z=52722 step=2 I_med=+0.2856 nA I_raw_max=0.536 nA
+[  82.72s]   [GentleZ] Z=52724 step=10 I_med=+0.1409 nA I_raw_max=0.256 nA
+[  82.82s]   [GentleZ] Z=52784 step=10 I_med=+0.1500 nA I_raw_max=0.323 nA
+[  82.87s]   [GentleZ] Z=52794 step=2 I_med=+0.2974 nA I_raw_max=0.511 nA
+[  82.93s]   [GentleZ] Z=52796 step=10 I_med=+0.1658 nA I_raw_max=0.159 nA
+[  82.98s]   [GentleZ] Z=52806 step=2 I_med=+0.3296 nA I_raw_max=0.527 nA
+[  83.70s]   [GentleZ] Z=53458 step=10 I_med=+0.1230 nA I_raw_max=0.170 nA
+[  83.80s]   [GentleZ] Z=53518 step=10 I_med=+0.1366 nA I_raw_max=0.202 nA
+[  83.86s]   [GentleZ] Z=53528 step=10 I_med=+0.1630 nA I_raw_max=0.177 nA
+[  83.91s]   [GentleZ] Z=53538 step=10 I_med=+0.2151 nA I_raw_max=0.508 nA
+[  83.96s]   [GentleZ] Z=53548 step=2 I_med=+0.3946 nA I_raw_max=0.302 nA
+[  84.22s]   [GentleZ] Z=53750 step=2 I_med=+0.2672 nA I_raw_max=0.355 nA
+[  84.34s] GENTLE_Z_LOCK reached I=+0.623 nA at Z=53802 -> engaging firmware PID (Kp=0.004, Ki=0.003)!
+[  84.34s] PID enabled: Kp=0.004, Ki=0.003, Kd=0.0, sp=1.000 nA, limit=5000 pA
+[  85.35s] GENTLE_Z_LOCK PID did not hold (state=故障) trace=[(54557, 0.48, 4), (55466, 0.64, 4), (57095, 0.6, 4), (57663, 0.79, 4), (57339, 1.46, 4), (57977, 0.51, 4), (58259, 1.23, 4), (59894, 0.21, 4), (57817, 1.88, 4), (57500, 0.88, 4)]
+[  85.35s] ADC self-test: passed=True raw=32831 alarm=0x0000
+[  85.85s] === STAGE 2: ADAPTIVE COARSE-TO-FINE AUTO-APPROACH ===
+[  85.85s] --- Approach round (FINE): batch=1, chunk=10, sp=1.00 nA, total_done=0/20 ---
+[  85.85s] APPROACH_START: sp=1.000 nA (target_code=33408), limit=5000 pA, PID=(0.004,0.003,0.0), dir=+1, batch=1, max_steps=10, hold=15 ms
+[  85.86s]   [Approach] stage=基线测量 steps=0/10 Z=8000 mot=26253 I=+0.0196 nA (zmax=0.000) base=0 sig=0 peak=0 reason=-
+[  87.36s]   [Approach] stage=Z 粗搜 steps=0/10 Z=51500 mot=26253 I=-0.0312 nA (zmax=0.123) base=32784 sig=25 peak=58 reason=-
+[  87.63s]   [Approach] stage=电机进给 steps=1/10 Z=8000 mot=26254 I=-0.1671 nA (zmax=0.227) base=32784 sig=25 peak=58 reason=-
+[  89.13s]   [Approach] stage=Z 粗搜 steps=1/10 Z=50600 mot=26254 I=+0.0305 nA (zmax=0.227) base=32783 sig=16 peak=42 reason=-
+[  89.32s]   [Approach] stage=Z 精搜 steps=1/10 Z=56820 mot=26254 I=+0.2875 nA (zmax=0.288) base=32783 sig=16 peak=42 reason=-
+[  89.34s]   [Approach] stage=Z 精搜 steps=1/10 Z=56820 mot=26254 I=+0.2875 nA (zmax=0.288) base=32783 sig=16 peak=42 reason=-
+[  89.34s]   [Approach] stage=Z 精搜 steps=1/10 Z=56860 mot=26254 I=+0.3204 nA (zmax=0.320) base=32783 sig=16 peak=42 reason=-
+[  89.35s]   [Approach] stage=Z 精搜 steps=1/10 Z=56860 mot=26254 I=+0.3204 nA (zmax=0.320) base=32783 sig=16 peak=42 reason=-
+[  89.35s]   [Approach] stage=Z 精搜 steps=1/10 Z=56900 mot=26254 I=+0.3063 nA (zmax=0.320) base=32783 sig=16 peak=42 reason=-
+[  89.36s]   [Approach] stage=Z 精搜 steps=1/10 Z=56900 mot=26254 I=+0.3063 nA (zmax=0.320) base=32783 sig=16 peak=42 reason=-
+[  89.36s]   [Approach] stage=Z 精搜 steps=1/10 Z=56940 mot=26254 I=+0.3672 nA (zmax=0.367) base=32783 sig=16 peak=42 reason=-
+[  89.37s]   [Approach] stage=Z 精搜 steps=1/10 Z=56940 mot=26254 I=+0.3672 nA (zmax=0.367) base=32783 sig=16 peak=42 reason=-
+[  89.37s]   [Approach] stage=Z 精搜 steps=1/10 Z=56980 mot=26254 I=+0.4383 nA (zmax=0.438) base=32783 sig=16 peak=42 reason=-
+[  89.39s]   [Approach] stage=Z 精搜 steps=1/10 Z=56980 mot=26254 I=+0.4383 nA (zmax=0.438) base=32783 sig=16 peak=42 reason=-
+[  89.39s]   [Approach] stage=Z 精搜 steps=1/10 Z=57020 mot=26254 I=+0.2352 nA (zmax=0.438) base=32783 sig=16 peak=42 reason=-
+[  89.40s]   [Approach] stage=Z 精搜 steps=1/10 Z=57020 mot=26254 I=+0.2352 nA (zmax=0.438) base=32783 sig=16 peak=42 reason=-
+[  89.40s]   [Approach] stage=Z 精搜 steps=1/10 Z=57060 mot=26254 I=+0.3243 nA (zmax=0.438) base=32783 sig=16 peak=42 reason=-
+[  89.41s]   [Approach] stage=Z 精搜 steps=1/10 Z=57060 mot=26254 I=+0.3243 nA (zmax=0.438) base=32783 sig=16 peak=42 reason=-
+[  89.41s]   [Approach] stage=Z 精搜 steps=1/10 Z=57110 mot=26254 I=+0.2852 nA (zmax=0.438) base=32783 sig=16 peak=42 reason=-
+[  89.43s]   [Approach] stage=Z 精搜 steps=1/10 Z=57110 mot=26254 I=+0.2852 nA (zmax=0.438) base=32783 sig=16 peak=42 reason=-
+[  89.43s]   [Approach] stage=Z 精搜 steps=1/10 Z=57150 mot=26254 I=+0.3063 nA (zmax=0.438) base=32783 sig=16 peak=42 reason=-
+[  89.44s]   [Approach] stage=Z 精搜 steps=1/10 Z=57150 mot=26254 I=+0.3063 nA (zmax=0.438) base=32783 sig=16 peak=42 reason=-
+[  89.44s]   [Approach] stage=Z 精搜 steps=1/10 Z=57190 mot=26254 I=+0.3352 nA (zmax=0.438) base=32783 sig=16 peak=42 reason=-
+[  89.45s]   [Approach] stage=Z 精搜 steps=1/10 Z=57190 mot=26254 I=+0.3352 nA (zmax=0.438) base=32783 sig=16 peak=42 reason=-
+[  89.45s]   [Approach] stage=Z 精搜 steps=1/10 Z=57230 mot=26254 I=+0.3836 nA (zmax=0.438) base=32783 sig=16 peak=42 reason=-
+[  89.46s]   [Approach] stage=Z 精搜 steps=1/10 Z=57230 mot=26254 I=+0.3836 nA (zmax=0.438) base=32783 sig=16 peak=42 reason=-
+[  89.46s]   [Approach] stage=Z 精搜 steps=1/10 Z=57270 mot=26254 I=+0.3633 nA (zmax=0.438) base=32783 sig=16 peak=42 reason=-
+[  89.48s]   [Approach] stage=Z 精搜 steps=1/10 Z=57270 mot=26254 I=+0.3633 nA (zmax=0.438) base=32783 sig=16 peak=42 reason=-
+[  89.48s]   [Approach] stage=Z 精搜 steps=1/10 Z=57310 mot=26254 I=+0.4547 nA (zmax=0.455) base=32783 sig=16 peak=42 reason=-
+[  89.49s]   [Approach] stage=Z 精搜 steps=1/10 Z=57310 mot=26254 I=+0.4547 nA (zmax=0.455) base=32783 sig=16 peak=42 reason=-
+[  89.49s]   [Approach] stage=Z 精搜 steps=1/10 Z=57350 mot=26254 I=+0.3297 nA (zmax=0.455) base=32783 sig=16 peak=42 reason=-
+[  89.50s]   [Approach] stage=Z 精搜 steps=1/10 Z=57350 mot=26254 I=+0.3297 nA (zmax=0.455) base=32783 sig=16 peak=42 reason=-
+[  89.50s]   [Approach] stage=Z 精搜 steps=1/10 Z=57390 mot=26254 I=+0.3540 nA (zmax=0.455) base=32783 sig=16 peak=42 reason=-
+[  89.51s]   [Approach] stage=Z 精搜 steps=1/10 Z=57390 mot=26254 I=+0.3540 nA (zmax=0.455) base=32783 sig=16 peak=42 reason=-
+[  89.51s]   [Approach] stage=Z 精搜 steps=1/10 Z=57430 mot=26254 I=+0.4375 nA (zmax=0.455) base=32783 sig=16 peak=42 reason=-
+[  89.53s]   [Approach] stage=Z 精搜 steps=1/10 Z=57430 mot=26254 I=+0.4375 nA (zmax=0.455) base=32783 sig=16 peak=42 reason=-
+[  89.53s]   [Approach] stage=Z 精搜 steps=1/10 Z=57470 mot=26254 I=+0.3040 nA (zmax=0.455) base=32783 sig=16 peak=42 reason=-
+[  89.54s]   [Approach] stage=Z 精搜 steps=1/10 Z=57470 mot=26254 I=+0.3040 nA (zmax=0.455) base=32783 sig=16 peak=42 reason=-
+[  89.54s]   [Approach] stage=Z 精搜 steps=1/10 Z=57510 mot=26254 I=+0.3977 nA (zmax=0.455) base=32783 sig=16 peak=42 reason=-
+[  89.55s]   [Approach] stage=Z 精搜 steps=1/10 Z=57510 mot=26254 I=+0.3977 nA (zmax=0.455) base=32783 sig=16 peak=42 reason=-
+[  89.55s]   [Approach] stage=Z 精搜 steps=1/10 Z=57550 mot=26254 I=+0.4430 nA (zmax=0.455) base=32783 sig=16 peak=42 reason=-
+[  89.56s]   [Approach] stage=Z 精搜 steps=1/10 Z=57550 mot=26254 I=+0.4430 nA (zmax=0.455) base=32783 sig=16 peak=42 reason=-
+[  89.56s]   [Approach] stage=Z 精搜 steps=1/10 Z=57590 mot=26254 I=+0.2922 nA (zmax=0.455) base=32783 sig=16 peak=42 reason=-
+[  89.58s]   [Approach] stage=Z 精搜 steps=1/10 Z=57590 mot=26254 I=+0.2922 nA (zmax=0.455) base=32783 sig=16 peak=42 reason=-
+[  89.58s]   [Approach] stage=Z 精搜 steps=1/10 Z=57630 mot=26254 I=+0.2766 nA (zmax=0.455) base=32783 sig=16 peak=42 reason=-
+[  89.59s]   [Approach] stage=Z 精搜 steps=1/10 Z=57630 mot=26254 I=+0.2766 nA (zmax=0.455) base=32783 sig=16 peak=42 reason=-
+[  89.59s]   [Approach] stage=Z 精搜 steps=1/10 Z=57670 mot=26254 I=+0.3946 nA (zmax=0.455) base=32783 sig=16 peak=42 reason=-
+[  89.60s]   [Approach] stage=Z 精搜 steps=1/10 Z=57670 mot=26254 I=+0.3946 nA (zmax=0.455) base=32783 sig=16 peak=42 reason=-
+[  89.60s]   [Approach] stage=Z 精搜 steps=1/10 Z=57710 mot=26254 I=+0.3969 nA (zmax=0.455) base=32783 sig=16 peak=42 reason=-
+[  89.61s]   [Approach] stage=Z 精搜 steps=1/10 Z=57710 mot=26254 I=+0.3969 nA (zmax=0.455) base=32783 sig=16 peak=42 reason=-
+[  89.61s]   [Approach] stage=Z 精搜 steps=1/10 Z=57750 mot=26254 I=+0.3665 nA (zmax=0.455) base=32783 sig=16 peak=42 reason=-
+[  89.63s]   [Approach] stage=Z 精搜 steps=1/10 Z=57750 mot=26254 I=+0.3665 nA (zmax=0.455) base=32783 sig=16 peak=42 reason=-
+[  89.63s]   [Approach] stage=Z 精搜 steps=1/10 Z=57790 mot=26254 I=+0.3790 nA (zmax=0.455) base=32783 sig=16 peak=42 reason=-
+[  89.64s]   [Approach] stage=Z 精搜 steps=1/10 Z=57790 mot=26254 I=+0.3790 nA (zmax=0.455) base=32783 sig=16 peak=42 reason=-
+[  89.64s]   [Approach] stage=Z 精搜 steps=1/10 Z=57830 mot=26254 I=+0.5165 nA (zmax=0.516) base=32783 sig=16 peak=42 reason=-
+[  89.65s]   [Approach] stage=Z 精搜 steps=1/10 Z=57830 mot=26254 I=+0.5165 nA (zmax=0.516) base=32783 sig=16 peak=42 reason=-
+[  89.65s]   [Approach] stage=Z 精搜 steps=1/10 Z=57870 mot=26254 I=+0.4586 nA (zmax=0.516) base=32783 sig=16 peak=42 reason=-
+[  89.67s]   [Approach] stage=Z 精搜 steps=1/10 Z=57870 mot=26254 I=+0.4586 nA (zmax=0.516) base=32783 sig=16 peak=42 reason=-
+[  89.67s]   [Approach] stage=Z 精搜 steps=1/10 Z=57910 mot=26254 I=+0.6157 nA (zmax=0.616) base=32783 sig=16 peak=42 reason=-
+[  89.68s]   [Approach] stage=Z 精搜 steps=1/10 Z=57910 mot=26254 I=+0.6157 nA (zmax=0.616) base=32783 sig=16 peak=42 reason=-
+[  89.68s]   [Approach] stage=Z 精搜 steps=1/10 Z=57950 mot=26254 I=+0.4993 nA (zmax=0.616) base=32783 sig=16 peak=42 reason=-
+[  89.69s]   [Approach] stage=Z 精搜 steps=1/10 Z=57950 mot=26254 I=+0.4993 nA (zmax=0.616) base=32783 sig=16 peak=42 reason=-
+[  89.69s]   [Approach] stage=Z 精搜 steps=1/10 Z=57990 mot=26254 I=+0.6282 nA (zmax=0.628) base=32783 sig=16 peak=42 reason=-
+[  89.70s]   [Approach] stage=Z 精搜 steps=1/10 Z=57990 mot=26254 I=+0.6282 nA (zmax=0.628) base=32783 sig=16 peak=42 reason=-
+[  89.70s]   [Approach] stage=Z 精搜 steps=1/10 Z=58030 mot=26254 I=+0.5313 nA (zmax=0.628) base=32783 sig=16 peak=42 reason=-
+[  89.72s]   [Approach] stage=Z 精搜 steps=1/10 Z=58030 mot=26254 I=+0.5313 nA (zmax=0.628) base=32783 sig=16 peak=42 reason=-
+[  89.72s]   [Approach] stage=Z 精搜 steps=1/10 Z=58070 mot=26254 I=+0.2977 nA (zmax=0.628) base=32783 sig=16 peak=42 reason=-
+[  89.73s]   [Approach] stage=Z 精搜 steps=1/10 Z=58070 mot=26254 I=+0.2977 nA (zmax=0.628) base=32783 sig=16 peak=42 reason=-
+[  89.73s]   [Approach] stage=Z 精搜 steps=1/10 Z=58110 mot=26254 I=+0.2930 nA (zmax=0.628) base=32783 sig=16 peak=42 reason=-
+[  89.74s]   [Approach] stage=Z 精搜 steps=1/10 Z=58110 mot=26254 I=+0.2930 nA (zmax=0.628) base=32783 sig=16 peak=42 reason=-
+[  89.74s]   [Approach] stage=Z 精搜 steps=1/10 Z=58150 mot=26254 I=+0.3250 nA (zmax=0.628) base=32783 sig=16 peak=42 reason=-
+[  89.75s]   [Approach] stage=Z 精搜 steps=1/10 Z=58150 mot=26254 I=+0.3250 nA (zmax=0.628) base=32783 sig=16 peak=42 reason=-
+[  89.75s]   [Approach] stage=Z 精搜 steps=1/10 Z=58200 mot=26254 I=+0.2797 nA (zmax=0.628) base=32783 sig=16 peak=42 reason=-
+[  89.77s]   [Approach] stage=Z 精搜 steps=1/10 Z=58200 mot=26254 I=+0.2797 nA (zmax=0.628) base=32783 sig=16 peak=42 reason=-
+[  89.77s]   [Approach] stage=Z 精搜 steps=1/10 Z=58240 mot=26254 I=+0.2172 nA (zmax=0.628) base=32783 sig=16 peak=42 reason=-
+[  89.78s]   [Approach] stage=Z 精搜 steps=1/10 Z=58240 mot=26254 I=+0.2172 nA (zmax=0.628) base=32783 sig=16 peak=42 reason=-
+[  89.78s]   [Approach] stage=Z 精搜 steps=1/10 Z=58280 mot=26254 I=+0.4547 nA (zmax=0.628) base=32783 sig=16 peak=42 reason=-
+[  89.79s]   [Approach] stage=Z 精搜 steps=1/10 Z=58280 mot=26254 I=+0.4547 nA (zmax=0.628) base=32783 sig=16 peak=42 reason=-
+[  89.79s]   [Approach] stage=Z 精搜 steps=1/10 Z=58320 mot=26254 I=+0.1516 nA (zmax=0.628) base=32783 sig=16 peak=42 reason=-
+[  89.80s]   [Approach] stage=Z 精搜 steps=1/10 Z=58320 mot=26254 I=+0.1516 nA (zmax=0.628) base=32783 sig=16 peak=42 reason=-
+[  89.80s]   [Approach] stage=Z 精搜 steps=1/10 Z=58360 mot=26254 I=+0.1758 nA (zmax=0.628) base=32783 sig=16 peak=42 reason=-
+[  89.82s]   [Approach] stage=Z 精搜 steps=1/10 Z=58360 mot=26254 I=+0.1758 nA (zmax=0.628) base=32783 sig=16 peak=42 reason=-
+[  89.82s]   [Approach] stage=Z 精搜 steps=1/10 Z=58400 mot=26254 I=+0.1610 nA (zmax=0.628) base=32783 sig=16 peak=42 reason=-
+[  89.83s]   [Approach] stage=Z 精搜 steps=1/10 Z=58400 mot=26254 I=+0.1610 nA (zmax=0.628) base=32783 sig=16 peak=42 reason=-
+[  89.83s]   [Approach] stage=Z 精搜 steps=1/10 Z=58440 mot=26254 I=+0.1008 nA (zmax=0.628) base=32783 sig=16 peak=42 reason=-
+[  89.83s]   [Approach] stage=Z 精搜 steps=1/10 Z=58440 mot=26254 I=+0.1008 nA (zmax=0.628) base=32783 sig=16 peak=42 reason=-
+[  89.84s]   [Approach] stage=Z 精搜 steps=1/10 Z=58440 mot=26254 I=+0.1008 nA (zmax=0.628) base=32783 sig=16 peak=42 reason=-
+[  89.84s]   [Approach] stage=Z 精搜 steps=1/10 Z=58480 mot=26254 I=+0.1336 nA (zmax=0.628) base=32783 sig=16 peak=42 reason=-
+[  89.86s]   [Approach] stage=Z 精搜 steps=1/10 Z=58480 mot=26254 I=+0.1336 nA (zmax=0.628) base=32783 sig=16 peak=42 reason=-
+[  89.86s]   [Approach] stage=Z 精搜 steps=1/10 Z=58520 mot=26254 I=+0.0727 nA (zmax=0.628) base=32783 sig=16 peak=42 reason=-
+[  89.87s]   [Approach] stage=Z 精搜 steps=1/10 Z=58520 mot=26254 I=+0.0727 nA (zmax=0.628) base=32783 sig=16 peak=42 reason=-
+[  89.87s]   [Approach] stage=Z 精搜 steps=1/10 Z=58560 mot=26254 I=+0.1165 nA (zmax=0.628) base=32783 sig=16 peak=42 reason=-
+[  89.88s]   [Approach] stage=Z 精搜 steps=1/10 Z=58560 mot=26254 I=+0.1165 nA (zmax=0.628) base=32783 sig=16 peak=42 reason=-
+[  89.88s]   [Approach] stage=Z 精搜 steps=1/10 Z=58600 mot=26254 I=+0.1000 nA (zmax=0.628) base=32783 sig=16 peak=42 reason=-
+[  89.89s]   [Approach] stage=Z 精搜 steps=1/10 Z=58600 mot=26254 I=+0.1000 nA (zmax=0.628) base=32783 sig=16 peak=42 reason=-
+[  89.89s]   [Approach] stage=Z 精搜 steps=1/10 Z=58640 mot=26254 I=+0.1290 nA (zmax=0.628) base=32783 sig=16 peak=42 reason=-
+[  89.91s]   [Approach] stage=Z 精搜 steps=1/10 Z=58640 mot=26254 I=+0.1290 nA (zmax=0.628) base=32783 sig=16 peak=42 reason=-
+[  89.91s]   [Approach] stage=Z 精搜 steps=1/10 Z=58680 mot=26254 I=+0.6204 nA (zmax=0.628) base=32783 sig=16 peak=42 reason=-
+[  89.92s]   [Approach] stage=Z 精搜 steps=1/10 Z=58680 mot=26254 I=+0.6204 nA (zmax=0.628) base=32783 sig=16 peak=42 reason=-
+[  89.92s]   [Approach] stage=Z 精搜 steps=1/10 Z=58720 mot=26254 I=+0.4493 nA (zmax=0.628) base=32783 sig=16 peak=42 reason=-
+[  89.92s]   [Approach] stage=Z 精搜 steps=1/10 Z=58720 mot=26254 I=+0.4493 nA (zmax=0.628) base=32783 sig=16 peak=42 reason=-
+[  89.93s]   [Approach] stage=Z 精搜 steps=1/10 Z=58720 mot=26254 I=+0.4493 nA (zmax=0.628) base=32783 sig=16 peak=42 reason=-
+[  89.93s]   [Approach] stage=Z 精搜 steps=1/10 Z=58760 mot=26254 I=+0.3985 nA (zmax=0.628) base=32783 sig=16 peak=42 reason=-
+[  89.94s]   [Approach] stage=Z 精搜 steps=1/10 Z=58760 mot=26254 I=+0.3985 nA (zmax=0.628) base=32783 sig=16 peak=42 reason=-
+[  89.94s]   [Approach] stage=Z 精搜 steps=1/10 Z=58800 mot=26254 I=+0.0461 nA (zmax=0.628) base=32783 sig=16 peak=42 reason=-
+[  89.96s]   [Approach] stage=Z 精搜 steps=1/10 Z=58800 mot=26254 I=+0.0461 nA (zmax=0.628) base=32783 sig=16 peak=42 reason=-
+[  89.96s]   [Approach] stage=Z 精搜 steps=1/10 Z=58840 mot=26254 I=+0.0641 nA (zmax=0.628) base=32783 sig=16 peak=42 reason=-
+[  89.96s]   [Approach] stage=Z 精搜 steps=1/10 Z=58840 mot=26254 I=+0.0641 nA (zmax=0.628) base=32783 sig=16 peak=42 reason=-
+[  89.97s]   [Approach] stage=Z 精搜 steps=1/10 Z=58840 mot=26254 I=+0.0641 nA (zmax=0.628) base=32783 sig=16 peak=42 reason=-
+[  89.97s]   [Approach] stage=Z 精搜 steps=1/10 Z=58880 mot=26254 I=+0.2047 nA (zmax=0.628) base=32783 sig=16 peak=42 reason=-
+[  89.98s]   [Approach] stage=Z 精搜 steps=1/10 Z=58880 mot=26254 I=+0.2047 nA (zmax=0.628) base=32783 sig=16 peak=42 reason=-
+[  89.98s]   [Approach] stage=Z 精搜 steps=1/10 Z=58920 mot=26254 I=+0.3305 nA (zmax=0.628) base=32783 sig=16 peak=42 reason=-
+[  89.99s]   [Approach] stage=Z 精搜 steps=1/10 Z=58920 mot=26254 I=+0.3305 nA (zmax=0.628) base=32783 sig=16 peak=42 reason=-
+[  89.99s]   [Approach] stage=Z 精搜 steps=1/10 Z=58960 mot=26254 I=+0.7727 nA (zmax=0.773) base=32783 sig=16 peak=42 reason=-
+[  90.01s]   [Approach] stage=Z 精搜 steps=1/10 Z=58960 mot=26254 I=+0.7727 nA (zmax=0.773) base=32783 sig=16 peak=42 reason=-
+[  90.01s]   [Approach] stage=Z 精搜 steps=1/10 Z=59000 mot=26254 I=+0.1735 nA (zmax=0.773) base=32783 sig=16 peak=42 reason=-
+[  90.02s]   [Approach] stage=Z 精搜 steps=1/10 Z=59000 mot=26254 I=+0.1735 nA (zmax=0.773) base=32783 sig=16 peak=42 reason=-
+[  90.02s]   [Approach] stage=Z 精搜 steps=1/10 Z=59040 mot=26254 I=+0.4571 nA (zmax=0.773) base=32783 sig=16 peak=42 reason=-
+[  90.03s]   [Approach] stage=Z 精搜 steps=1/10 Z=59040 mot=26254 I=+0.4571 nA (zmax=0.773) base=32783 sig=16 peak=42 reason=-
+[  90.03s]   [Approach] stage=Z 精搜 steps=1/10 Z=59080 mot=26254 I=+0.6360 nA (zmax=0.773) base=32783 sig=16 peak=42 reason=-
+[  90.05s]   [Approach] stage=Z 精搜 steps=1/10 Z=59080 mot=26254 I=+0.6360 nA (zmax=0.773) base=32783 sig=16 peak=42 reason=-
+[  90.05s]   [Approach] stage=Z 精搜 steps=1/10 Z=59120 mot=26254 I=+0.6196 nA (zmax=0.773) base=32783 sig=16 peak=42 reason=-
+[  90.06s]   [Approach] stage=Z 精搜 steps=1/10 Z=59120 mot=26254 I=+0.6196 nA (zmax=0.773) base=32783 sig=16 peak=42 reason=-
+[  90.06s]   [Approach] stage=定点确认 steps=1/10 Z=59140 mot=26254 I=+1.1243 nA (zmax=1.124) base=32783 sig=16 peak=42 reason=-
+[  90.07s]   [Approach] stage=定点确认 steps=1/10 Z=59140 mot=26254 I=+1.1243 nA (zmax=1.124) base=32783 sig=16 peak=42 reason=-
+[  90.07s]   [Approach] stage=定点确认 steps=1/10 Z=59140 mot=26254 I=+0.5196 nA (zmax=1.124) base=32783 sig=16 peak=42 reason=-
+[  90.08s]   [Approach] stage=定点确认 steps=1/10 Z=59140 mot=26254 I=+0.5196 nA (zmax=1.124) base=32783 sig=16 peak=42 reason=-
+[  90.08s]   [Approach] stage=定点确认 steps=1/10 Z=59140 mot=26254 I=+1.9446 nA (zmax=1.945) base=32783 sig=16 peak=42 reason=-
+[  90.08s]   [Approach] stage=定点确认 steps=1/10 Z=59140 mot=26254 I=+1.9446 nA (zmax=1.945) base=32783 sig=16 peak=42 reason=-
+[  90.10s]   [Approach] stage=定点确认 steps=1/10 Z=59140 mot=26254 I=+1.9446 nA (zmax=1.945) base=32783 sig=16 peak=42 reason=-
+[  90.10s]   [Approach] stage=Z 精搜 steps=1/10 Z=59170 mot=26254 I=+0.3063 nA (zmax=1.945) base=32783 sig=16 peak=42 reason=-
+[  90.11s]   [Approach] stage=Z 精搜 steps=1/10 Z=59170 mot=26254 I=+0.3063 nA (zmax=1.945) base=32783 sig=16 peak=42 reason=-
+[  90.11s]   [Approach] stage=Z 精搜 steps=1/10 Z=59210 mot=26254 I=+0.5063 nA (zmax=1.945) base=32783 sig=16 peak=42 reason=-
+[  90.12s]   [Approach] stage=Z 精搜 steps=1/10 Z=59210 mot=26254 I=+0.5063 nA (zmax=1.945) base=32783 sig=16 peak=42 reason=-
+[  90.12s]   [Approach] stage=Z 精搜 steps=1/10 Z=59250 mot=26254 I=+0.3922 nA (zmax=1.945) base=32783 sig=16 peak=42 reason=-
+[  90.13s]   [Approach] stage=Z 精搜 steps=1/10 Z=59250 mot=26254 I=+0.3922 nA (zmax=1.945) base=32783 sig=16 peak=42 reason=-
+[  90.13s]   [Approach] stage=定点确认 steps=1/10 Z=59280 mot=26254 I=+1.0938 nA (zmax=1.945) base=32783 sig=16 peak=42 reason=-
+[  90.15s]   [Approach] stage=定点确认 steps=1/10 Z=59280 mot=26254 I=+1.0938 nA (zmax=1.945) base=32783 sig=16 peak=42 reason=-
+[  90.15s]   [Approach] stage=定点确认 steps=1/10 Z=59280 mot=26254 I=+0.9125 nA (zmax=1.945) base=32783 sig=16 peak=42 reason=-
+[  90.16s]   [Approach] stage=定点确认 steps=1/10 Z=59280 mot=26254 I=+0.9125 nA (zmax=1.945) base=32783 sig=16 peak=42 reason=-
+[  90.16s]   [Approach] stage=定点确认 steps=1/10 Z=59280 mot=26254 I=+0.8930 nA (zmax=1.945) base=32783 sig=16 peak=42 reason=-
+[  90.17s]   [Approach] stage=定点确认 steps=1/10 Z=59280 mot=26254 I=+0.8930 nA (zmax=1.945) base=32783 sig=16 peak=42 reason=-
+[  90.17s]   [Approach] stage=Z 精搜 steps=1/10 Z=59290 mot=26254 I=+1.2375 nA (zmax=1.945) base=32783 sig=16 peak=42 reason=-
+[  90.18s]   [Approach] stage=Z 精搜 steps=1/10 Z=59290 mot=26254 I=+1.2375 nA (zmax=1.945) base=32783 sig=16 peak=42 reason=-
+[  90.18s]   [Approach] stage=定点确认 steps=1/10 Z=59290 mot=26254 I=+1.3711 nA (zmax=1.945) base=32783 sig=16 peak=42 reason=-
+[  90.20s]   [Approach] stage=定点确认 steps=1/10 Z=59290 mot=26254 I=+1.3711 nA (zmax=1.945) base=32783 sig=16 peak=42 reason=-
+[  90.20s]   [Approach] stage=定点确认 steps=1/10 Z=59290 mot=26254 I=+0.3813 nA (zmax=1.945) base=32783 sig=16 peak=42 reason=-
+[  90.21s]   [Approach] stage=定点确认 steps=1/10 Z=59290 mot=26254 I=+0.3813 nA (zmax=1.945) base=32783 sig=16 peak=42 reason=-
+[  90.21s]   [Approach] stage=定点确认 steps=1/10 Z=59290 mot=26254 I=+1.4196 nA (zmax=1.945) base=32783 sig=16 peak=42 reason=-
+[  90.22s]   [Approach] stage=定点确认 steps=1/10 Z=59290 mot=26254 I=+1.4196 nA (zmax=1.945) base=32783 sig=16 peak=42 reason=-
+[  90.22s]   [Approach] stage=恒流反馈 steps=1/10 Z=58890 mot=26254 I=+1.2813 nA (zmax=1.945) base=32783 sig=16 peak=42 reason=-
+[  90.22s] TUNNELING LOCKED! Z=58890, mot=26254, I=+1.2813 nA
+[  90.22s] === STAGE 3: PIEZO CREEP SETTLE (3s) & PID AUTO-TUNING ===
+[  92.24s]   [Settle] state=恒流 Z=56122±1820.5 I_med=+1.0274 nA (std=0.2517)
+[  93.22s]   [Settle] state=恒流 Z=56770±562.4 I_med=+1.0391 nA (std=0.2991)
+[  95.24s] Post-settle lock (Kp=0.004, Ki=0.003): I_med=+1.0286 nA (std=0.2315), Z=53925±2715.0 [49358..57982]
+[  95.24s] === STAGE 5: 2D CONSTANT-CURRENT STM IMAGING ===
+[  95.39s] SCAN_START: 64x64 X[31744..33792] Y[33792..31744] samples=2 (state=恒流)
+[  99.35s]   [Scan]  10% (448/4096) Z=49309 I=+1.203 nA
+[ 100.73s] scan1_fwd attempt 1 interrupted: Scan aborted at 576/4096 (9/64 rows) with hardware fault: 控制器故障
+[ 101.56s]   Saved partial scan (9x64)!
+[ 101.72s] Re-locking PID before next scan (retry 1/2, cur state=故障)...
+[ 101.72s] ADC self-test: passed=True raw=32784 alarm=0x0000
+[ 101.87s] GENTLE_Z_LOCK (attempt 1/3): sweeping Z 8000 -> 60000 (target=1.00 nA)
+[ 102.34s]   [GentleZ] Z=10100 step=300 I_med=-0.0464 nA I_raw_max=0.208 nA
+[ 102.97s]   [GentleZ] Z=15200 step=300 I_med=-0.0121 nA I_raw_max=0.006 nA
+[ 103.58s]   [GentleZ] Z=20000 step=300 I_med=-0.0197 nA I_raw_max=0.042 nA
+[ 104.22s]   [GentleZ] Z=25100 step=300 I_med=-0.0366 nA I_raw_max=0.044 nA
+[ 104.83s]   [GentleZ] Z=30200 step=300 I_med=-0.0275 nA I_raw_max=0.100 nA
+[ 105.06s]   [GentleZ] Pre-soaking piezo at Z=32000 for 2.0s to dissipate creep...
+[ 107.52s]   [GentleZ] Z=35000 step=300 I_med=-0.0405 nA I_raw_max=0.117 nA
+[ 111.51s]   [GentleZ] Z=40000 step=50 I_med=-0.0311 nA I_raw_max=0.147 nA
+[ 116.58s]   [GentleZ] Z=45000 step=50 I_med=-0.0336 nA I_raw_max=0.177 nA
+[ 121.64s]   [GentleZ] Z=50000 step=50 I_med=-0.0298 nA I_raw_max=0.078 nA
+[ 122.94s]   [GentleZ] Z=51300 step=10 I_med=+0.1355 nA I_raw_max=0.189 nA
+[ 123.00s]   [GentleZ] Z=51310 step=10 I_med=+0.1821 nA I_raw_max=0.333 nA
+[ 123.05s]   [GentleZ] Z=51320 step=2 I_med=+0.2690 nA I_raw_max=0.595 nA
+[ 123.11s]   [GentleZ] Z=51322 step=2 I_med=+0.2611 nA I_raw_max=0.370 nA
+[ 123.17s] GENTLE_Z_LOCK reached I=+0.592 nA at Z=51324 -> engaging firmware PID (Kp=0.004, Ki=0.003)!
+[ 123.17s] PID enabled: Kp=0.004, Ki=0.003, Kd=0.0, sp=1.000 nA, limit=5000 pA
+[ 124.19s] GENTLE_Z_LOCK PID did not hold (state=故障) trace=[(52777, 0.34, 4), (54247, 1.39, 4), (53551, 1.44, 4), (52889, 1.31, 4), (52466, 1.17, 4), (52219, 0.96, 4), (52209, 0.61, 4), (52121, 1.37, 4), (52389, 0.36, 4), (53344, 0.48, 4)]
+[ 124.19s] ADC self-test: passed=True raw=32812 alarm=0x0000
+[ 124.69s] GENTLE_Z_LOCK (attempt 2/3): sweeping Z 8000 -> 60000 (target=1.00 nA)
+[ 125.13s]   [GentleZ] Z=10100 step=300 I_med=+0.0060 nA I_raw_max=0.061 nA
+[ 125.78s]   [GentleZ] Z=15200 step=300 I_med=-0.0323 nA I_raw_max=0.041 nA
+[ 126.39s]   [GentleZ] Z=20000 step=300 I_med=-0.0267 nA I_raw_max=0.097 nA
+[ 127.03s]   [GentleZ] Z=25100 step=300 I_med=-0.0077 nA I_raw_max=0.055 nA
+[ 127.67s]   [GentleZ] Z=30200 step=300 I_med=-0.0230 nA I_raw_max=0.127 nA
+[ 127.89s]   [GentleZ] Pre-soaking piezo at Z=32000 for 2.0s to dissipate creep...
+[ 130.35s]   [GentleZ] Z=35000 step=300 I_med=-0.0368 nA I_raw_max=0.055 nA
+[ 134.35s]   [GentleZ] Z=40000 step=50 I_med=-0.0359 nA I_raw_max=0.111 nA
+[ 139.41s]   [GentleZ] Z=45000 step=50 I_med=-0.0212 nA I_raw_max=0.178 nA
+[ 144.12s]   [GentleZ] Z=49650 step=10 I_med=+0.1886 nA I_raw_max=0.219 nA
+[ 144.17s]   [GentleZ] Z=49660 step=10 I_med=+0.1895 nA I_raw_max=0.253 nA
+[ 144.22s]   [GentleZ] Z=49670 step=10 I_med=+0.2145 nA I_raw_max=0.230 nA
+[ 144.27s]   [GentleZ] Z=49680 step=2 I_med=+0.2425 nA I_raw_max=0.252 nA
+[ 144.69s]   [GentleZ] Z=50032 step=10 I_med=+0.1539 nA I_raw_max=0.216 nA
+[ 144.74s]   [GentleZ] Z=50042 step=10 I_med=+0.1682 nA I_raw_max=0.189 nA
+[ 144.95s]   [GentleZ] Z=50202 step=10 I_med=+0.1902 nA I_raw_max=0.227 nA
+[ 145.00s]   [GentleZ] Z=50212 step=10 I_med=+0.1672 nA I_raw_max=0.234 nA
+[ 145.05s]   [GentleZ] Z=50222 step=10 I_med=+0.1981 nA I_raw_max=0.230 nA
+[ 145.10s]   [GentleZ] Z=50232 step=10 I_med=+0.1655 nA I_raw_max=0.228 nA
+[ 145.15s]   [GentleZ] Z=50242 step=10 I_med=+0.1389 nA I_raw_max=0.208 nA
+[ 145.35s]   [GentleZ] Z=50402 step=10 I_med=+0.1240 nA I_raw_max=0.109 nA
+[ 145.40s]   [GentleZ] Z=50412 step=2 I_med=+0.3436 nA I_raw_max=0.353 nA
+[ 145.46s]   [GentleZ] Z=50414 step=10 I_med=+0.1210 nA I_raw_max=0.166 nA
+[ 145.52s]   [GentleZ] Z=50424 step=10 I_med=+0.1498 nA I_raw_max=0.152 nA
+[ 145.57s]   [GentleZ] Z=50434 step=2 I_med=+0.2207 nA I_raw_max=0.297 nA
+[ 145.63s]   [GentleZ] Z=50436 step=2 I_med=+0.2415 nA I_raw_max=0.353 nA
+[ 145.69s]   [GentleZ] Z=50438 step=2 I_med=+0.2539 nA I_raw_max=0.416 nA
+[ 145.76s]   [GentleZ] Z=50440 step=2 I_med=+0.3168 nA I_raw_max=0.370 nA
+[ 145.82s]   [GentleZ] Z=50442 step=2 I_med=+0.3443 nA I_raw_max=0.573 nA
+[ 145.88s] GENTLE_Z_LOCK reached I=+0.612 nA at Z=50444 -> engaging firmware PID (Kp=0.004, Ki=0.003)!
+[ 145.88s] PID enabled: Kp=0.004, Ki=0.003, Kd=0.0, sp=1.000 nA, limit=5000 pA
+[ 146.90s] GENTLE_Z_LOCK PID LOCKED! Z=52666±3165.8 I_med=+1.0110 nA
+[ 148.40s]   Post-lock settle lost lock (state=故障), retrying...
+[ 148.40s] Re-locking PID before next scan (retry 2/2, cur state=故障)...
+[ 148.40s] ADC self-test: passed=True raw=32775 alarm=0x0000
+[ 148.56s] GENTLE_Z_LOCK (attempt 1/3): sweeping Z 8000 -> 60000 (target=1.00 nA)
+[ 149.00s]   [GentleZ] Z=10100 step=300 I_med=-0.0184 nA I_raw_max=0.102 nA
+[ 149.64s]   [GentleZ] Z=15200 step=300 I_med=-0.0182 nA I_raw_max=0.077 nA
+[ 150.25s]   [GentleZ] Z=20000 step=300 I_med=-0.0191 nA I_raw_max=0.102 nA
+[ 150.87s]   [GentleZ] Z=25100 step=300 I_med=-0.0358 nA I_raw_max=0.089 nA
+[ 151.49s]   [GentleZ] Z=30200 step=300 I_med=-0.0332 nA I_raw_max=0.020 nA
+[ 151.72s]   [GentleZ] Pre-soaking piezo at Z=32000 for 2.0s to dissipate creep...
+[ 154.17s]   [GentleZ] Z=35000 step=300 I_med=-0.0311 nA I_raw_max=0.072 nA
+[ 158.16s]   [GentleZ] Z=40000 step=50 I_med=-0.0305 nA I_raw_max=0.102 nA
+[ 163.22s]   [GentleZ] Z=45000 step=50 I_med=-0.0126 nA I_raw_max=0.041 nA
+[ 168.29s]   [GentleZ] Z=50000 step=50 I_med=-0.0563 nA I_raw_max=0.050 nA
+[ 168.64s]   [GentleZ] Z=50350 step=10 I_med=+0.1366 nA I_raw_max=0.183 nA
+[ 168.69s]   [GentleZ] Z=50360 step=10 I_med=+0.1376 nA I_raw_max=0.244 nA
+[ 168.74s]   [GentleZ] Z=50370 step=10 I_med=+0.1538 nA I_raw_max=0.163 nA
+[ 168.79s]   [GentleZ] Z=50380 step=10 I_med=+0.1692 nA I_raw_max=0.244 nA
+[ 168.84s]   [GentleZ] Z=50390 step=10 I_med=+0.1662 nA I_raw_max=0.288 nA
+[ 168.90s]   [GentleZ] Z=50400 step=10 I_med=+0.1723 nA I_raw_max=0.252 nA
+[ 168.95s]   [GentleZ] Z=50410 step=10 I_med=+0.2054 nA I_raw_max=0.234 nA
+[ 169.00s]   [GentleZ] Z=50420 step=10 I_med=+0.1810 nA I_raw_max=0.217 nA
+[ 169.05s]   [GentleZ] Z=50430 step=10 I_med=+0.2165 nA I_raw_max=0.280 nA
+[ 169.10s]   [GentleZ] Z=50440 step=2 I_med=+0.2308 nA I_raw_max=0.256 nA
+[ 169.16s]   [GentleZ] Z=50442 step=10 I_med=+0.2171 nA I_raw_max=0.238 nA
+[ 169.21s]   [GentleZ] Z=50452 step=2 I_med=+0.2605 nA I_raw_max=0.284 nA
+[ 169.27s]   [GentleZ] Z=50454 step=2 I_med=+0.2281 nA I_raw_max=0.420 nA
+[ 169.34s]   [GentleZ] Z=50456 step=2 I_med=+0.2343 nA I_raw_max=0.352 nA
+[ 169.40s]   [GentleZ] Z=50458 step=2 I_med=+0.2530 nA I_raw_max=0.253 nA
+[ 169.46s]   [GentleZ] Z=50460 step=2 I_med=+0.2468 nA I_raw_max=0.333 nA
+[ 169.53s]   [GentleZ] Z=50462 step=10 I_med=+0.2106 nA I_raw_max=0.338 nA
+[ 169.58s]   [GentleZ] Z=50472 step=2 I_med=+0.2355 nA I_raw_max=0.175 nA
+[ 169.64s]   [GentleZ] Z=50474 step=10 I_med=+0.1421 nA I_raw_max=0.434 nA
+[ 169.69s]   [GentleZ] Z=50484 step=2 I_med=+0.2263 nA I_raw_max=0.258 nA
+[ 169.76s]   [GentleZ] Z=50486 step=2 I_med=+0.2363 nA I_raw_max=0.459 nA
+[ 169.97s]   [GentleZ] Z=50638 step=10 I_med=+0.1384 nA I_raw_max=0.263 nA
+[ 170.02s]   [GentleZ] Z=50648 step=2 I_med=+0.3487 nA I_raw_max=0.416 nA
+[ 170.09s]   [GentleZ] Z=50650 step=2 I_med=+0.4529 nA I_raw_max=0.558 nA
+[ 170.15s] GENTLE_Z_LOCK reached I=+0.589 nA at Z=50652 -> engaging firmware PID (Kp=0.004, Ki=0.003)!
+[ 170.15s] PID enabled: Kp=0.004, Ki=0.003, Kd=0.0, sp=1.000 nA, limit=5000 pA
+[ 171.16s] GENTLE_Z_LOCK PID did not hold (state=故障) trace=[(51566, 0.88, 4), (52216, 0.15, 4), (52026, 2.37, 4), (51530, 1.06, 4), (51155, 1.01, 4), (51072, 1.02, 4), (50877, 1.59, 4), (50578, 0.88, 4), (50750, 1.13, 4), (50536, 1.38, 4)]
+[ 171.16s] ADC self-test: passed=True raw=32798 alarm=0x0000
+[ 171.66s] GENTLE_Z_LOCK (attempt 2/3): sweeping Z 8000 -> 60000 (target=1.00 nA)
+[ 172.10s]   [GentleZ] Z=10100 step=300 I_med=-0.0206 nA I_raw_max=0.047 nA
+[ 172.73s]   [GentleZ] Z=15200 step=300 I_med=-0.0465 nA I_raw_max=0.138 nA
+[ 173.34s]   [GentleZ] Z=20000 step=300 I_med=-0.0480 nA I_raw_max=0.183 nA
+[ 173.98s]   [GentleZ] Z=25100 step=300 I_med=-0.0247 nA I_raw_max=0.050 nA
+[ 174.60s]   [GentleZ] Z=30200 step=300 I_med=-0.0377 nA I_raw_max=0.097 nA
+[ 174.82s]   [GentleZ] Pre-soaking piezo at Z=32000 for 2.0s to dissipate creep...
+[ 177.26s]   [GentleZ] Z=35000 step=300 I_med=-0.0345 nA I_raw_max=0.134 nA
+[ 181.25s]   [GentleZ] Z=40000 step=50 I_med=-0.0547 nA I_raw_max=0.216 nA
+[ 186.31s]   [GentleZ] Z=45000 step=50 I_med=-0.0248 nA I_raw_max=0.195 nA
+[ 191.38s]   [GentleZ] Z=50000 step=50 I_med=-0.0315 nA I_raw_max=0.136 nA
+[ 191.53s]   [GentleZ] Z=50150 step=2 I_med=+0.2514 nA I_raw_max=0.352 nA
+[ 191.59s]   [GentleZ] Z=50152 step=2 I_med=+0.2936 nA I_raw_max=0.400 nA
+[ 191.66s]   [GentleZ] Z=50154 step=2 I_med=+0.3056 nA I_raw_max=0.402 nA
+[ 191.72s]   [GentleZ] Z=50156 step=2 I_med=+0.3403 nA I_raw_max=0.438 nA
+[ 191.78s]   [GentleZ] Z=50158 step=2 I_med=+0.3852 nA I_raw_max=0.441 nA
+[ 191.84s]   [GentleZ] Z=50160 step=2 I_med=+0.3602 nA I_raw_max=0.370 nA
+[ 191.91s]   [GentleZ] Z=50162 step=2 I_med=+0.3900 nA I_raw_max=0.403 nA
+[ 191.97s]   [GentleZ] Z=50164 step=2 I_med=+0.3999 nA I_raw_max=0.508 nA
+[ 192.03s]   [GentleZ] Z=50166 step=2 I_med=+0.4168 nA I_raw_max=0.433 nA
+[ 192.10s]   [GentleZ] Z=50168 step=2 I_med=+0.4353 nA I_raw_max=0.516 nA
+[ 192.16s]   [GentleZ] Z=50170 step=2 I_med=+0.4897 nA I_raw_max=0.655 nA
+[ 192.22s] GENTLE_Z_LOCK reached I=+0.544 nA at Z=50172 -> engaging firmware PID (Kp=0.004, Ki=0.003)!
+[ 192.23s] PID enabled: Kp=0.004, Ki=0.003, Kd=0.0, sp=1.000 nA, limit=5000 pA
+[ 193.24s] GENTLE_Z_LOCK PID did not hold (state=故障) trace=[(50531, 0.93, 4), (51927, 0.07, 4), (54043, 0.2, 4), (53479, 3.61, 4), (53505, 0.77, 4), (53698, 0.69, 4), (53942, 0.98, 4), (53763, 0.92, 4), (53693, 0.7, 4), (54735, 0.5, 4)]
+[ 193.24s] ADC self-test: passed=True raw=32806 alarm=0x0000
+[ 193.74s] GENTLE_Z_LOCK (attempt 3/3): sweeping Z 8000 -> 60000 (target=1.00 nA)
+[ 194.20s]   [GentleZ] Z=10100 step=300 I_med=-0.0596 nA I_raw_max=0.055 nA
+[ 194.85s]   [GentleZ] Z=15200 step=300 I_med=-0.0468 nA I_raw_max=0.109 nA
+[ 195.45s]   [GentleZ] Z=20000 step=300 I_med=-0.0189 nA I_raw_max=0.072 nA
+[ 196.10s]   [GentleZ] Z=25100 step=300 I_med=-0.0235 nA I_raw_max=0.033 nA
+[ 196.73s]   [GentleZ] Z=30200 step=300 I_med=-0.0161 nA I_raw_max=0.067 nA
+[ 196.96s]   [GentleZ] Pre-soaking piezo at Z=32000 for 2.0s to dissipate creep...
+[ 199.41s]   [GentleZ] Z=35000 step=300 I_med=-0.0356 nA I_raw_max=0.045 nA
+[ 203.41s]   [GentleZ] Z=40000 step=50 I_med=-0.0311 nA I_raw_max=0.034 nA
+[ 208.47s]   [GentleZ] Z=45000 step=50 I_med=-0.0289 nA I_raw_max=0.078 nA
+[ 213.53s]   [GentleZ] Z=50000 step=50 I_med=-0.0129 nA I_raw_max=0.227 nA
+[ 213.73s]   [GentleZ] Z=50200 step=2 I_med=+0.3236 nA I_raw_max=0.717 nA
+[ 213.79s] GENTLE_Z_LOCK reached I=+0.575 nA at Z=50202 -> engaging firmware PID (Kp=0.004, Ki=0.003)!
+[ 213.80s] PID enabled: Kp=0.004, Ki=0.003, Kd=0.0, sp=1.000 nA, limit=5000 pA
+[ 214.81s] GENTLE_Z_LOCK PID LOCKED! Z=51423±738.0 I_med=+1.0258 nA
+[ 216.31s]   Post-lock settle lost lock (state=故障), retrying...
+[ 216.31s] scan1_fwd: failed to lock PID
+[ 216.69s] Re-locking PID before next scan (retry 1/2, cur state=故障)...
+[ 216.70s] ADC self-test: passed=True raw=32770 alarm=0x0000
+[ 216.85s] GENTLE_Z_LOCK (attempt 1/3): sweeping Z 8000 -> 60000 (target=1.00 nA)
+[ 217.30s]   [GentleZ] Z=10100 step=300 I_med=+0.0133 nA I_raw_max=0.061 nA
+[ 217.93s]   [GentleZ] Z=15200 step=300 I_med=-0.0283 nA I_raw_max=0.058 nA
+[ 218.54s]   [GentleZ] Z=20000 step=300 I_med=-0.0227 nA I_raw_max=0.028 nA
+[ 219.19s]   [GentleZ] Z=25100 step=300 I_med=-0.0084 nA I_raw_max=0.091 nA
+[ 219.83s]   [GentleZ] Z=30200 step=300 I_med=-0.0173 nA I_raw_max=0.106 nA
+[ 220.06s]   [GentleZ] Pre-soaking piezo at Z=32000 for 2.0s to dissipate creep...
+[ 222.52s]   [GentleZ] Z=35000 step=300 I_med=-0.0159 nA I_raw_max=0.023 nA
+[ 226.52s]   [GentleZ] Z=40000 step=50 I_med=-0.0336 nA I_raw_max=0.108 nA
+[ 231.58s]   [GentleZ] Z=45000 step=50 I_med=-0.0595 nA I_raw_max=0.144 nA
+[ 236.64s]   [GentleZ] Z=50000 step=50 I_med=+0.0526 nA I_raw_max=0.128 nA
+[ 237.05s]   [GentleZ] Z=50400 step=2 I_med=+0.4868 nA I_raw_max=0.527 nA
+[ 237.11s] GENTLE_Z_LOCK reached I=+0.521 nA at Z=50402 -> engaging firmware PID (Kp=0.004, Ki=0.003)!
+[ 237.11s] PID enabled: Kp=0.004, Ki=0.003, Kd=0.0, sp=1.000 nA, limit=5000 pA
+[ 238.13s] GENTLE_Z_LOCK PID LOCKED! Z=50874±618.1 I_med=+1.0352 nA
+[ 239.63s] SCAN_START: 80x80 X[30720..34816] Y[34816..30720] samples=2 (state=恒流)
+[ 241.43s] scan3_wide attempt 1 interrupted: Scan aborted at 160/6400 (2/80 rows) with hardware fault: 控制器故障
+[ 241.58s] Re-locking PID before next scan (retry 1/2, cur state=故障)...
+[ 241.58s] ADC self-test: passed=True raw=32798 alarm=0x0000
+[ 241.73s] GENTLE_Z_LOCK (attempt 1/3): sweeping Z 8000 -> 60000 (target=1.00 nA)
+[ 242.18s]   [GentleZ] Z=10100 step=300 I_med=-0.0444 nA I_raw_max=0.073 nA
+[ 242.81s]   [GentleZ] Z=15200 step=300 I_med=-0.0588 nA I_raw_max=0.089 nA
+[ 243.40s]   [GentleZ] Z=20000 step=300 I_med=-0.0629 nA I_raw_max=0.164 nA
+[ 244.05s]   [GentleZ] Z=25100 step=300 I_med=-0.0422 nA I_raw_max=0.069 nA
+[ 244.68s]   [GentleZ] Z=30200 step=300 I_med=-0.0344 nA I_raw_max=0.072 nA
+[ 244.91s]   [GentleZ] Pre-soaking piezo at Z=32000 for 2.0s to dissipate creep...
+[ 247.35s]   [GentleZ] Z=35000 step=300 I_med=-0.0392 nA I_raw_max=0.166 nA
+[ 251.35s]   [GentleZ] Z=40000 step=50 I_med=-0.0238 nA I_raw_max=0.153 nA
+[ 256.42s]   [GentleZ] Z=45000 step=50 I_med=-0.0431 nA I_raw_max=0.041 nA
+[ 260.57s]   [GentleZ] Z=49100 step=10 I_med=+0.1276 nA I_raw_max=0.106 nA
+[ 260.62s]   [GentleZ] Z=49110 step=10 I_med=+0.1208 nA I_raw_max=0.203 nA
+[ 260.67s]   [GentleZ] Z=49120 step=10 I_med=+0.1778 nA I_raw_max=0.245 nA
+[ 260.72s]   [GentleZ] Z=49130 step=10 I_med=+0.1602 nA I_raw_max=0.181 nA
+[ 260.82s]   [GentleZ] Z=49190 step=10 I_med=+0.2050 nA I_raw_max=0.202 nA
+[ 260.87s]   [GentleZ] Z=49200 step=10 I_med=+0.1300 nA I_raw_max=0.177 nA
+[ 260.92s]   [GentleZ] Z=49210 step=10 I_med=+0.1357 nA I_raw_max=0.255 nA
+[ 260.97s]   [GentleZ] Z=49220 step=10 I_med=+0.1671 nA I_raw_max=0.303 nA
+[ 261.02s]   [GentleZ] Z=49230 step=10 I_med=+0.2006 nA I_raw_max=0.217 nA
+[ 261.07s]   [GentleZ] Z=49240 step=2 I_med=+0.2402 nA I_raw_max=0.298 nA
+[ 261.14s]   [GentleZ] Z=49242 step=10 I_med=+0.2022 nA I_raw_max=0.242 nA
+[ 261.19s]   [GentleZ] Z=49252 step=2 I_med=+0.2372 nA I_raw_max=0.364 nA
+[ 261.25s]   [GentleZ] Z=49254 step=10 I_med=+0.2075 nA I_raw_max=0.358 nA
+[ 261.29s]   [GentleZ] Z=49264 step=2 I_med=+0.2813 nA I_raw_max=0.308 nA
+[ 261.35s]   [GentleZ] Z=49266 step=2 I_med=+0.2943 nA I_raw_max=0.348 nA
+[ 261.41s]   [GentleZ] Z=49268 step=2 I_med=+0.2269 nA I_raw_max=0.363 nA
+[ 261.48s]   [GentleZ] Z=49270 step=2 I_med=+0.2383 nA I_raw_max=0.397 nA
+[ 261.54s]   [GentleZ] Z=49272 step=2 I_med=+0.2645 nA I_raw_max=0.319 nA
+[ 261.61s]   [GentleZ] Z=49274 step=2 I_med=+0.3288 nA I_raw_max=0.569 nA
+[ 261.67s]   [GentleZ] Z=49276 step=2 I_med=+0.4095 nA I_raw_max=0.533 nA
+[ 261.73s]   [GentleZ] Z=49278 step=2 I_med=+0.3812 nA I_raw_max=0.417 nA
+[ 261.80s]   [GentleZ] Z=49280 step=2 I_med=+0.4786 nA I_raw_max=0.536 nA
+[ 261.86s]   [GentleZ] Z=49282 step=2 I_med=+0.4929 nA I_raw_max=0.570 nA
+[ 261.92s]   [GentleZ] Z=49284 step=2 I_med=+0.2652 nA I_raw_max=0.392 nA
+[ 261.99s]   [GentleZ] Z=49286 step=10 I_med=+0.1620 nA I_raw_max=0.209 nA
+[ 262.04s] GENTLE_Z_LOCK reached I=+0.510 nA at Z=49296 -> engaging firmware PID (Kp=0.004, Ki=0.003)!
+[ 262.04s] PID enabled: Kp=0.004, Ki=0.003, Kd=0.0, sp=1.000 nA, limit=5000 pA
+[ 263.05s] GENTLE_Z_LOCK PID LOCKED! Z=49486±289.9 I_med=+1.0297 nA
+[ 264.56s] SCAN_START: 80x80 X[30720..34816] Y[34816..30720] samples=2 (state=恒流)
+[ 272.97s]   [Scan]  10% (640/6400) Z=48398 I=+1.007 nA
+[ 286.58s] scan3_wide attempt 2 interrupted: Scan aborted at 1520/6400 (19/80 rows) with hardware fault: 控制器故障
+[ 287.39s]   Saved partial scan (19x80)!
+[ 287.39s] Safe retract on close: Z -> 8000
+[ 287.39s] Closed COM4

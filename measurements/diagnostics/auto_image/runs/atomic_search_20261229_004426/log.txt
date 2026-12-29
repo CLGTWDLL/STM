@@ -1,0 +1,95 @@
+[   0.11s] Connected COM4: H2 v1.9 (pin v2), uptime=10825528 ms
+[   1.61s] Pre-flight: state=空闲 mot=26254 50Hz=15.8 pA
+[   1.61s] CTRL_CFG applied: z_pol=+1, z=[8000, 60000], flags=0x03
+[   1.61s] Bias set to +150.0 mV (DAC_BIAS=32276)
+[   3.02s] Retracted baseline @ Z=8000: I_med=-0.0328 nA, 50Hz=20.4 pA
+[   3.02s] GENTLE_Z_LOCK (attempt 1/2): sweeping Z 8000 -> 60000 (target=0.80 nA)
+[   3.46s]   [GentleZ] Z=10100 step=300 I_med=+0.0055 nA I_raw_max=0.042 nA
+[   4.11s]   [GentleZ] Z=15200 step=300 I_med=-0.0236 nA I_raw_max=0.080 nA
+[   4.69s]   [GentleZ] Z=20000 step=300 I_med=-0.0149 nA I_raw_max=0.131 nA
+[   5.33s]   [GentleZ] Z=25100 step=300 I_med=-0.0676 nA I_raw_max=0.205 nA
+[   5.97s]   [GentleZ] Z=30200 step=300 I_med=-0.0404 nA I_raw_max=0.077 nA
+[   6.19s]   [GentleZ] Pre-soaking piezo at Z=32000 for 2.0s to dissipate creep...
+[   8.65s]   [GentleZ] Z=35000 step=300 I_med=-0.0493 nA I_raw_max=0.091 nA
+[  12.65s]   [GentleZ] Z=40000 step=50 I_med=-0.0330 nA I_raw_max=0.131 nA
+[  17.71s]   [GentleZ] Z=45000 step=50 I_med=-0.0058 nA I_raw_max=0.058 nA
+[  22.78s]   [GentleZ] Z=50000 step=50 I_med=-0.0281 nA I_raw_max=0.102 nA
+[  27.84s]   [GentleZ] Z=55000 step=50 I_med=-0.0307 nA I_raw_max=0.097 nA
+[  32.89s]   [GentleZ] Z=60000 step=50 I_med=-0.0639 nA I_raw_max=0.150 nA
+[  32.89s] GENTLE_Z_LOCK reached z_max without tunneling
+[  32.89s] Gap drifted past Z=60000 -> running tip-safe batch=1 approach (max 30 steps, limit=4000 pA)...
+[  32.89s] APPROACH_START: sp=0.800 nA (target_code=33280), limit=4000 pA, PID=(0.004,0.004,0.0), dir=+1, batch=1, max_steps=10, hold=15 ms
+[  32.90s]   [Approach] stage=基线测量 steps=0/10 Z=8000 mot=26254 I=-0.0390 nA (zmax=0.000) base=32781 sig=15 peak=25 reason=-
+[  34.41s]   [Approach] stage=Z 粗搜 steps=0/10 Z=51800 mot=26254 I=-0.0117 nA (zmax=0.120) base=32784 sig=21 peak=51 reason=-
+[  34.66s]   [Approach] stage=电机进给 steps=1/10 Z=8000 mot=26255 I=+0.0079 nA (zmax=0.120) base=32784 sig=21 peak=51 reason=-
+[  36.17s]   [Approach] stage=Z 粗搜 steps=1/10 Z=50500 mot=26255 I=-0.0250 nA (zmax=0.120) base=32789 sig=18 peak=50 reason=-
+[  36.47s]   [Approach] stage=电机进给 steps=2/10 Z=8000 mot=26256 I=-0.0828 nA (zmax=0.120) base=32789 sig=18 peak=50 reason=-
+[  37.98s]   [Approach] stage=Z 粗搜 steps=2/10 Z=50800 mot=26256 I=-0.0312 nA (zmax=0.120) base=32786 sig=18 peak=58 reason=-
+[  38.27s]   [Approach] stage=电机进给 steps=3/10 Z=8000 mot=26257 I=-0.0546 nA (zmax=0.120) base=32786 sig=18 peak=58 reason=-
+[  39.78s]   [Approach] stage=Z 粗搜 steps=3/10 Z=50600 mot=26257 I=-0.0156 nA (zmax=0.120) base=32782 sig=21 peak=50 reason=-
+[  40.07s]   [Approach] stage=电机进给 steps=4/10 Z=8000 mot=26258 I=-0.0171 nA (zmax=0.120) base=32782 sig=21 peak=50 reason=-
+[  41.57s]   [Approach] stage=Z 粗搜 steps=4/10 Z=50500 mot=26258 I=-0.0507 nA (zmax=0.120) base=32785 sig=18 peak=50 reason=-
+[  41.87s]   [Approach] stage=电机进给 steps=5/10 Z=8000 mot=26259 I=-0.1187 nA (zmax=0.120) base=32785 sig=18 peak=50 reason=-
+[  43.37s]   [Approach] stage=Z 粗搜 steps=5/10 Z=50400 mot=26259 I=-0.0242 nA (zmax=0.142) base=32787 sig=19 peak=54 reason=-
+[  43.68s]   [Approach] stage=电机进给 steps=6/10 Z=8000 mot=26260 I=+0.0219 nA (zmax=0.144) base=32787 sig=19 peak=54 reason=-
+[  45.18s]   [Approach] stage=Z 粗搜 steps=6/10 Z=50700 mot=26260 I=+0.0016 nA (zmax=0.144) base=32782 sig=18 peak=59 reason=-
+[  45.47s]   [Approach] stage=电机进给 steps=7/10 Z=8000 mot=26261 I=+0.0672 nA (zmax=0.144) base=32782 sig=18 peak=59 reason=-
+[  46.98s]   [Approach] stage=Z 粗搜 steps=7/10 Z=50600 mot=26261 I=-0.0554 nA (zmax=0.144) base=32785 sig=21 peak=56 reason=-
+[  47.27s]   [Approach] stage=电机进给 steps=8/10 Z=8000 mot=26262 I=-0.0093 nA (zmax=0.144) base=32785 sig=21 peak=56 reason=-
+[  48.78s]   [Approach] stage=Z 粗搜 steps=8/10 Z=50500 mot=26262 I=+0.0055 nA (zmax=0.144) base=32784 sig=19 peak=52 reason=-
+[  49.07s]   [Approach] stage=电机进给 steps=9/10 Z=8000 mot=26263 I=-0.0062 nA (zmax=0.144) base=32784 sig=19 peak=52 reason=-
+[  50.57s]   [Approach] stage=Z 粗搜 steps=9/10 Z=50400 mot=26263 I=-0.0015 nA (zmax=0.144) base=32785 sig=22 peak=47 reason=-
+[  50.88s]   [Approach] stage=电机进给 steps=10/10 Z=8000 mot=26264 I=-0.0609 nA (zmax=0.144) base=32785 sig=22 peak=47 reason=-
+[  52.38s]   [Approach] stage=Z 粗搜 steps=10/10 Z=50700 mot=26264 I=-0.0335 nA (zmax=0.144) base=32781 sig=16 peak=60 reason=-
+[  52.68s] Approach ended IDLE: 步数用尽未达标 | Z=8000 mot=26264 zmax|I|=0.144 nA hits=0
+[  52.68s] APPROACH_START: sp=0.800 nA (target_code=33280), limit=4000 pA, PID=(0.004,0.004,0.0), dir=+1, batch=1, max_steps=10, hold=15 ms
+[  52.69s]   [Approach] stage=基线测量 steps=0/10 Z=8000 mot=26264 I=-0.0539 nA (zmax=0.000) base=32797 sig=6 peak=35 reason=-
+[  54.20s]   [Approach] stage=Z 粗搜 steps=0/10 Z=51800 mot=26264 I=-0.0085 nA (zmax=0.094) base=32781 sig=16 peak=49 reason=-
+[  54.45s]   [Approach] stage=电机进给 steps=1/10 Z=8000 mot=26265 I=-0.0593 nA (zmax=0.094) base=32781 sig=16 peak=49 reason=-
+[  55.95s]   [Approach] stage=Z 粗搜 steps=1/10 Z=50500 mot=26265 I=+0.0227 nA (zmax=0.101) base=32782 sig=16 peak=72 reason=-
+[  56.25s]   [Approach] stage=电机进给 steps=2/10 Z=8000 mot=26266 I=+0.0391 nA (zmax=0.101) base=32782 sig=16 peak=72 reason=-
+[  57.75s]   [Approach] stage=Z 粗搜 steps=2/10 Z=50400 mot=26266 I=-0.0335 nA (zmax=0.101) base=32782 sig=18 peak=49 reason=-
+[  58.06s]   [Approach] stage=电机进给 steps=3/10 Z=8000 mot=26267 I=-0.0546 nA (zmax=0.117) base=32782 sig=18 peak=49 reason=-
+[  59.56s]   [Approach] stage=Z 粗搜 steps=3/10 Z=50700 mot=26267 I=-0.0359 nA (zmax=0.117) base=32785 sig=19 peak=55 reason=-
+[  59.86s]   [Approach] stage=电机进给 steps=4/10 Z=8000 mot=26268 I=-0.0015 nA (zmax=0.117) base=32785 sig=19 peak=55 reason=-
+[  61.36s]   [Approach] stage=Z 粗搜 steps=4/10 Z=50500 mot=26268 I=-0.0554 nA (zmax=0.119) base=32785 sig=13 peak=48 reason=-
+[  61.65s]   [Approach] stage=电机进给 steps=5/10 Z=8000 mot=26269 I=-0.1171 nA (zmax=0.119) base=32785 sig=13 peak=48 reason=-
+[  63.16s]   [Approach] stage=Z 粗搜 steps=5/10 Z=50400 mot=26269 I=-0.0195 nA (zmax=0.119) base=32783 sig=18 peak=91 reason=-
+[  63.46s]   [Approach] stage=电机进给 steps=6/10 Z=8000 mot=26270 I=+0.0000 nA (zmax=0.119) base=32783 sig=18 peak=91 reason=-
+[  64.97s]   [Approach] stage=Z 粗搜 steps=6/10 Z=50700 mot=26270 I=-0.0257 nA (zmax=0.119) base=32788 sig=18 peak=65 reason=-
+[  65.26s]   [Approach] stage=电机进给 steps=7/10 Z=8000 mot=26271 I=+0.0329 nA (zmax=0.119) base=32788 sig=18 peak=65 reason=-
+[  66.77s]   [Approach] stage=Z 粗搜 steps=7/10 Z=50600 mot=26271 I=+0.0141 nA (zmax=0.119) base=32779 sig=15 peak=50 reason=-
+[  67.06s]   [Approach] stage=电机进给 steps=8/10 Z=8000 mot=26272 I=-0.0328 nA (zmax=0.119) base=32779 sig=15 peak=50 reason=-
+[  68.56s]   [Approach] stage=Z 粗搜 steps=8/10 Z=50500 mot=26272 I=-0.0421 nA (zmax=0.119) base=32783 sig=21 peak=59 reason=-
+[  68.85s]   [Approach] stage=电机进给 steps=9/10 Z=8000 mot=26273 I=-0.0328 nA (zmax=0.119) base=32783 sig=21 peak=59 reason=-
+[  70.36s]   [Approach] stage=Z 粗搜 steps=9/10 Z=50400 mot=26273 I=-0.0054 nA (zmax=0.119) base=32785 sig=18 peak=68 reason=-
+[  70.66s]   [Approach] stage=电机进给 steps=10/10 Z=8000 mot=26274 I=-0.0109 nA (zmax=0.119) base=32785 sig=18 peak=68 reason=-
+[  72.17s]   [Approach] stage=Z 粗搜 steps=10/10 Z=50700 mot=26274 I=-0.0195 nA (zmax=0.119) base=32775 sig=18 peak=45 reason=-
+[  72.46s] Approach ended IDLE: 步数用尽未达标 | Z=8000 mot=26274 zmax|I|=0.119 nA hits=0
+[  72.46s] APPROACH_START: sp=0.800 nA (target_code=33280), limit=4000 pA, PID=(0.004,0.004,0.0), dir=+1, batch=1, max_steps=10, hold=15 ms
+[  72.47s]   [Approach] stage=基线测量 steps=0/10 Z=8000 mot=26274 I=+0.0040 nA (zmax=0.000) base=32775 sig=3 peak=11 reason=-
+[  73.98s]   [Approach] stage=Z 粗搜 steps=0/10 Z=51800 mot=26274 I=-0.0015 nA (zmax=0.088) base=32784 sig=24 peak=53 reason=-
+[  74.23s]   [Approach] stage=电机进给 steps=1/10 Z=8000 mot=26275 I=-0.0265 nA (zmax=0.088) base=32784 sig=24 peak=53 reason=-
+[  75.74s]   [Approach] stage=Z 粗搜 steps=1/10 Z=50500 mot=26275 I=-0.0375 nA (zmax=0.111) base=32778 sig=12 peak=51 reason=-
+[  76.03s]   [Approach] stage=电机进给 steps=2/10 Z=8000 mot=26276 I=+0.0266 nA (zmax=0.111) base=32778 sig=12 peak=51 reason=-
+[  77.54s]   [Approach] stage=Z 粗搜 steps=2/10 Z=50400 mot=26276 I=-0.0078 nA (zmax=0.111) base=32774 sig=16 peak=42 reason=-
+[  77.84s]   [Approach] stage=电机进给 steps=3/10 Z=8000 mot=26277 I=-0.0859 nA (zmax=0.111) base=32774 sig=16 peak=42 reason=-
+[  79.35s]   [Approach] stage=Z 粗搜 steps=3/10 Z=50700 mot=26277 I=-0.0023 nA (zmax=0.111) base=32777 sig=13 peak=41 reason=-
+[  79.64s]   [Approach] stage=电机进给 steps=4/10 Z=8000 mot=26278 I=-0.1281 nA (zmax=0.111) base=32777 sig=13 peak=41 reason=-
+[  81.15s]   [Approach] stage=Z 粗搜 steps=4/10 Z=50600 mot=26278 I=-0.0210 nA (zmax=0.112) base=32781 sig=21 peak=61 reason=-
+[  81.44s]   [Approach] stage=电机进给 steps=5/10 Z=8000 mot=26279 I=-0.1875 nA (zmax=0.112) base=32781 sig=21 peak=61 reason=-
+[  82.94s]   [Approach] stage=Z 粗搜 steps=5/10 Z=50400 mot=26279 I=-0.0585 nA (zmax=0.112) base=32776 sig=18 peak=54 reason=-
+[  83.25s]   [Approach] stage=电机进给 steps=6/10 Z=8000 mot=26280 I=-0.0468 nA (zmax=0.112) base=32776 sig=18 peak=54 reason=-
+[  84.75s]   [Approach] stage=Z 粗搜 steps=6/10 Z=50700 mot=26280 I=-0.0109 nA (zmax=0.119) base=32782 sig=19 peak=54 reason=-
+[  85.04s]   [Approach] stage=电机进给 steps=7/10 Z=8000 mot=26281 I=+0.0657 nA (zmax=0.119) base=32782 sig=19 peak=54 reason=-
+[  86.55s]   [Approach] stage=Z 粗搜 steps=7/10 Z=50600 mot=26281 I=-0.0484 nA (zmax=0.119) base=32777 sig=9 peak=70 reason=-
+[  86.84s]   [Approach] stage=电机进给 steps=8/10 Z=8000 mot=26282 I=-0.0906 nA (zmax=0.119) base=32777 sig=9 peak=70 reason=-
+[  88.35s]   [Approach] stage=Z 粗搜 steps=8/10 Z=50500 mot=26282 I=-0.0375 nA (zmax=0.119) base=32778 sig=24 peak=64 reason=-
+[  88.64s]   [Approach] stage=电机进给 steps=9/10 Z=8000 mot=26283 I=-0.0421 nA (zmax=0.119) base=32778 sig=24 peak=64 reason=-
+[  90.15s]   [Approach] stage=Z 粗搜 steps=9/10 Z=50400 mot=26283 I=-0.0046 nA (zmax=0.119) base=32785 sig=15 peak=58 reason=-
+[  90.45s]   [Approach] stage=电机进给 steps=10/10 Z=8000 mot=26284 I=-0.0250 nA (zmax=0.119) base=32785 sig=15 peak=58 reason=-
+[  91.96s]   [Approach] stage=Z 粗搜 steps=10/10 Z=50700 mot=26284 I=-0.0140 nA (zmax=0.119) base=32775 sig=16 peak=53 reason=-
+[  92.25s] Approach ended IDLE: 步数用尽未达标 | Z=8000 mot=26284 zmax|I|=0.119 nA hits=0
+[  92.25s] ERROR: RuntimeError('Could not lock tunneling within 30 batch=1 steps.')
+[  92.25s] Safe retract on close: Z -> 8000
+[  92.25s] Closed COM4

@@ -1,0 +1,7 @@
+case,reason,relative_half_steps,maxZ,finalZ,state
+none,2,-1,58982,32768,0
+hit0,14,0,46016,32768,0
+hit1,14,-1,58982,32768,0
+trip,5,-1,58982,32768,7
+adc,3,0,46016,32768,7
+offset,10,0,32768,32768,7

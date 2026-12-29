@@ -1,0 +1,129 @@
+{
+  "start": "2026-12-28T23:25:41.176915+08:00",
+  "port": "COM4",
+  "serial": "334634513333",
+  "profile": "first",
+  "result": "verified_origin",
+  "reference": "fixed_20261228_232404_849460",
+  "physical_setup": "operator confirmed sample removed, no obstruction",
+  "limitation": "command echo only; no physical position feedback",
+  "limit_nA": 2.0,
+  "end": "2026-12-28T23:25:44.127835+08:00",
+  "frames": 274,
+  "pulse_log": [
+    {
+      "index": 0,
+      "offset": 1,
+      "host_dwell_s": 0.123618,
+      "origin_ms": 6102295
+    }
+  ],
+  "tx": [
+    [
+      0.100464,
+      31,
+      "PING",
+      "aa5502011f1372"
+    ],
+    [
+      0.100764,
+      32,
+      "SET_STREAM",
+      "aa55050520026100730f"
+    ],
+    [
+      1.585762,
+      33,
+      "DAC_SET_ONE",
+      "aa5505102102419c191a"
+    ],
+    [
+      1.7094,
+      34,
+      "DAC_SET_ONE",
+      "aa5505102202409cf4b2"
+    ],
+    [
+      2.915684,
+      35,
+      "SET_STREAM",
+      "aa5505052300320023a1"
+    ]
+  ],
+  "ack": [
+    [
+      0.100746,
+      31,
+      "PONG",
+      "H2 v1.9 (pin v2)",
+      6100480
+    ],
+    [
+      0.101208,
+      32,
+      "SET_STREAM"
+    ],
+    [
+      1.586273,
+      33,
+      "DAC_SET_ONE"
+    ],
+    [
+      1.709859,
+      34,
+      "DAC_SET_ONE"
+    ],
+    [
+      2.916345,
+      35,
+      "SET_STREAM"
+    ]
+  ],
+  "crc_errors": 0,
+  "stream_off": true,
+  "offset_unresolved": false,
+  "first": [
+    [
+      0.10131,
+      6100481,
+      0,
+      "idle",
+      1,
+      30768,
+      30773,
+      40000,
+      32440,
+      24817,
+      0,
+      25,
+      32801,
+      32801.0,
+      -0.05464149305556,
+      -0.05464149305556
+    ]
+  ],
+  "last": [
+    [
+      2.915641,
+      6103295,
+      17,
+      "post",
+      1,
+      30768,
+      30773,
+      40000,
+      32440,
+      24817,
+      0,
+      25,
+      32747,
+      32767.0,
+      0.029733506944439998,
+      -0.0015164930555599998
+    ]
+  ],
+  "hashes": {
+    "rx.bin": "afd0ac25f83f5239bdd3a25d37e1c34777f30a5aae72e554f0e94ce870a0c846",
+    "telemetry.csv": "333091a15784e974167cf49c63dcf25803511b930f6917fa1296b8b7dccbf070"
+  }
+}

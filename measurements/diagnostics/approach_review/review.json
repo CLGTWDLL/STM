@@ -1,0 +1,1374 @@
+{
+  "requested_pa": 2000,
+  "runs": [
+    {
+      "run": "run_20261228_233232",
+      "status": "summary_saved",
+      "error": null,
+      "config_limit_pa": 4000,
+      "logged_limits_pa": [
+        4000,
+        4000,
+        4000,
+        4000
+      ],
+      "limit_matches_request": false,
+      "z_bounds": [
+        10000,
+        55000
+      ],
+      "setpoint_na": 0.8,
+      "motion": {
+        "start": 24817,
+        "last_round_counter": 24857,
+        "steps_from_counter": 40,
+        "budget_steps_confirmed": 10,
+        "rounds": [
+          {
+            "status": "idle",
+            "counter": 24827,
+            "delta": 10,
+            "budget_confirmed": true,
+            "reason": 2,
+            "reported_steps": 10,
+            "z": 10000
+          },
+          {
+            "status": "idle",
+            "counter": 24837,
+            "delta": 10,
+            "budget_confirmed": false,
+            "reason": 0,
+            "reported_steps": 10,
+            "z": 10000
+          },
+          {
+            "status": "idle",
+            "counter": 24847,
+            "delta": 10,
+            "budget_confirmed": false,
+            "reason": 0,
+            "reported_steps": 10,
+            "z": 10000
+          },
+          {
+            "status": "idle",
+            "counter": 24857,
+            "delta": 10,
+            "budget_confirmed": false,
+            "reason": 0,
+            "reported_steps": 10,
+            "z": 10000
+          }
+        ]
+      },
+      "pid_entry_reported": false,
+      "scan_interruptions": {},
+      "baseline_na": -0.01211,
+      "close_z_log": [
+        "10000"
+      ],
+      "hashes": {
+        "summary.json": "f16a4d4d6ae291020f834f0586873b528952d64c5c8a2168445cff68f8a094c7",
+        "log.txt": "7c21a8dce4d5bffe7ab7476fd60c4805de3f87d624a02233da0836e475f8175b"
+      },
+      "frames": {},
+      "comparisons": {}
+    },
+    {
+      "run": "run_20261228_233459",
+      "status": "summary_saved",
+      "error": null,
+      "config_limit_pa": 4000,
+      "logged_limits_pa": [
+        4000,
+        4000,
+        4000,
+        4000,
+        4000
+      ],
+      "limit_matches_request": false,
+      "z_bounds": [
+        8000,
+        58000
+      ],
+      "setpoint_na": 0.8,
+      "motion": {
+        "start": 24857,
+        "last_round_counter": 25257,
+        "steps_from_counter": 400,
+        "budget_steps_confirmed": 0,
+        "rounds": [
+          {
+            "status": "idle",
+            "counter": 24937,
+            "delta": 80,
+            "budget_confirmed": false,
+            "reason": 0,
+            "reported_steps": 80,
+            "z": 8000
+          },
+          {
+            "status": "idle",
+            "counter": 25017,
+            "delta": 80,
+            "budget_confirmed": false,
+            "reason": 0,
+            "reported_steps": 80,
+            "z": 8000
+          },
+          {
+            "status": "idle",
+            "counter": 25097,
+            "delta": 80,
+            "budget_confirmed": false,
+            "reason": 0,
+            "reported_steps": 80,
+            "z": 8000
+          },
+          {
+            "status": "idle",
+            "counter": 25177,
+            "delta": 80,
+            "budget_confirmed": false,
+            "reason": 0,
+            "reported_steps": 80,
+            "z": 8000
+          },
+          {
+            "status": "idle",
+            "counter": 25257,
+            "delta": 80,
+            "budget_confirmed": false,
+            "reason": 0,
+            "reported_steps": 80,
+            "z": 8000
+          }
+        ]
+      },
+      "pid_entry_reported": false,
+      "scan_interruptions": {},
+      "baseline_na": -0.01528,
+      "close_z_log": [
+        "8000"
+      ],
+      "hashes": {
+        "summary.json": "e6ff3f3ec40f75e7626de2386b9b3b9550c85756af6bab10ab303047c3669f58",
+        "log.txt": "60c2ae1395c9f2aebfaa656c7882bed9c1b326cabf4ac75d2d013a4b30e08d2b"
+      },
+      "frames": {},
+      "comparisons": {}
+    },
+    {
+      "run": "run_20261228_233924",
+      "status": "summary_saved",
+      "error": "RuntimeError(\"Approach stopped abnormally: {'status': 'fault', 'reason_id': 0, 'reason': '', 'z': 8000, 'stepper_pos': 25513, 'max_abs_i': 0.2594, 'done_steps': 16, 'prog': {'stage': 2, 'stage_name': 'Z 粗搜', 'reason': 0, 'reason_text': '', 'done_steps': 16, 'total_steps': 20, 'baseline': 32765, 'mean': 32766, 'span': 59, 'sigma': 16, 'peak': 31, 'target': 512, 'groups': 41, 'excursions': 0, 'core_span': 37}}\")",
+      "config_limit_pa": 4000,
+      "logged_limits_pa": [
+        4000,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000
+      ],
+      "limit_matches_request": false,
+      "z_bounds": [
+        8000,
+        58000
+      ],
+      "setpoint_na": 0.8,
+      "motion": {
+        "start": 25257,
+        "last_round_counter": null,
+        "steps_from_counter": null,
+        "budget_steps_confirmed": 0,
+        "rounds": []
+      },
+      "pid_entry_reported": false,
+      "scan_interruptions": {},
+      "baseline_na": -0.04188,
+      "close_z_log": [
+        "8000"
+      ],
+      "hashes": {
+        "summary.json": "7acd2c2fb028daacea01d37d8c6b41038c635ee5d601449a18dc2d72aba6d3d6",
+        "log.txt": "316d1b8c130983bf03f725ca0bb8379b022cc6b9d97e05cdc1425536f33b9981"
+      },
+      "frames": {},
+      "comparisons": {}
+    },
+    {
+      "run": "run_20261228_234430",
+      "status": "summary_saved",
+      "error": "RuntimeError('CMD APPROACH_START failed: 4 (硬件故障)')",
+      "config_limit_pa": 5000,
+      "logged_limits_pa": [
+        5000,
+        5000,
+        5000,
+        5000,
+        5000,
+        5000,
+        5000
+      ],
+      "limit_matches_request": false,
+      "z_bounds": [
+        8000,
+        58000
+      ],
+      "setpoint_na": 0.8,
+      "motion": {
+        "start": 25513,
+        "last_round_counter": null,
+        "steps_from_counter": null,
+        "budget_steps_confirmed": 0,
+        "rounds": []
+      },
+      "pid_entry_reported": false,
+      "scan_interruptions": {},
+      "baseline_na": -0.03646,
+      "close_z_log": [
+        "8000"
+      ],
+      "hashes": {
+        "summary.json": "358e71e825379192306b1699be359391ecc80184e922c5b3d3725d6d7d606ee6",
+        "log.txt": "6410fbd55ae1e73c01191b63ffbcbda31481c8be5d4f2e453d4bda6a3c1e1d5e"
+      },
+      "frames": {},
+      "comparisons": {}
+    },
+    {
+      "run": "run_20261228_234651",
+      "status": "summary_saved",
+      "error": "RuntimeError('Scan aborted with hardware fault: 控制器故障')",
+      "config_limit_pa": 5000,
+      "logged_limits_pa": [
+        5000,
+        5000,
+        5000,
+        5000
+      ],
+      "limit_matches_request": false,
+      "z_bounds": [
+        8000,
+        60000
+      ],
+      "setpoint_na": 0.8,
+      "motion": {
+        "start": 26253,
+        "last_round_counter": null,
+        "steps_from_counter": null,
+        "budget_steps_confirmed": 0,
+        "rounds": [
+          {
+            "status": "locked",
+            "counter": null,
+            "delta": null,
+            "budget_confirmed": false,
+            "reason": null,
+            "reported_steps": null,
+            "z": 50347
+          }
+        ]
+      },
+      "pid_entry_reported": true,
+      "scan_interruptions": {},
+      "baseline_na": -0.0365,
+      "close_z_log": [
+        "8000"
+      ],
+      "hashes": {
+        "summary.json": "43ba1cd41ee6c1dddcaa5bbbe133b7823302d06f83ceb5c0a90eb8b553f6118f",
+        "log.txt": "370aaababa55642994ba78f696a02f5544d327fa2053a394fa900456a658a8fe",
+        "iv_check.csv": "c53f8c01dba860c60039207d20daed2935528c77aff070fe88ad3e61087565d3"
+      },
+      "frames": {},
+      "comparisons": {}
+    },
+    {
+      "run": "run_20261228_234831",
+      "status": "summary_saved",
+      "error": "RuntimeError(\"Approach stopped abnormally: {'status': 'fault', 'reason_id': 0, 'reason': '', 'z': 8000, 'stepper_pos': 26253, 'max_abs_i': 0.0, 'z_sweep_hits': 0, 'done_steps': 0, 'prog': {'stage': 2, 'stage_name': 'Z 粗搜', 'reason': 0, 'reason_text': '', 'done_steps': 0, 'total_steps': 10, 'baseline': 32784, 'mean': 32785, 'span': 94, 'sigma': 24, 'peak': 67, 'target': 512, 'groups': 41, 'excursions': 0, 'core_span': 59}}\")",
+      "config_limit_pa": 5000,
+      "logged_limits_pa": [
+        5000,
+        5000
+      ],
+      "limit_matches_request": false,
+      "z_bounds": [
+        8000,
+        60000
+      ],
+      "setpoint_na": 0.8,
+      "motion": {
+        "start": 26253,
+        "last_round_counter": null,
+        "steps_from_counter": null,
+        "budget_steps_confirmed": 0,
+        "rounds": []
+      },
+      "pid_entry_reported": false,
+      "scan_interruptions": {},
+      "baseline_na": -0.03277,
+      "close_z_log": [
+        "8000"
+      ],
+      "hashes": {
+        "summary.json": "00752adf845837dc598799b94ed1202cd2088955681969a0800cdc4087be19af",
+        "log.txt": "ccfcf548ca3b17e22fea5b04ae1d9e05ecaf914c7279336c733a7052dd72b992"
+      },
+      "frames": {},
+      "comparisons": {}
+    },
+    {
+      "run": "run_20261228_234922",
+      "status": "summary_saved",
+      "error": "RuntimeError('CMD PID_CFG failed: 4 (硬件故障)')",
+      "config_limit_pa": 5000,
+      "logged_limits_pa": [
+        5000,
+        5000,
+        5000,
+        5000,
+        5000
+      ],
+      "limit_matches_request": false,
+      "z_bounds": [
+        8000,
+        60000
+      ],
+      "setpoint_na": 0.8,
+      "motion": {
+        "start": 26253,
+        "last_round_counter": null,
+        "steps_from_counter": null,
+        "budget_steps_confirmed": 0,
+        "rounds": []
+      },
+      "pid_entry_reported": false,
+      "scan_interruptions": {},
+      "baseline_na": -0.03676,
+      "close_z_log": [
+        "8000"
+      ],
+      "hashes": {
+        "summary.json": "cd6d45f589684c79c2883e0881d5188489236e9bffb172b58f6a8fbb6bda47ab",
+        "log.txt": "ed08f3a7735c7f56c02f24e861ddd5270663c75cf6c7c3039b1d6a4f821123ef"
+      },
+      "frames": {},
+      "comparisons": {}
+    },
+    {
+      "run": "run_20261228_235054",
+      "status": "summary_saved",
+      "error": "TimeoutError('SELF_TEST timeout')",
+      "config_limit_pa": 5000,
+      "logged_limits_pa": [
+        5000,
+        5000,
+        5000
+      ],
+      "limit_matches_request": false,
+      "z_bounds": [
+        8000,
+        60000
+      ],
+      "setpoint_na": 0.8,
+      "motion": {
+        "start": 26253,
+        "last_round_counter": null,
+        "steps_from_counter": null,
+        "budget_steps_confirmed": 0,
+        "rounds": []
+      },
+      "pid_entry_reported": false,
+      "scan_interruptions": {},
+      "baseline_na": -0.0368,
+      "close_z_log": [
+        "8000"
+      ],
+      "hashes": {
+        "summary.json": "4f8af28a8e50dbb9cff3f467dd9379348a6985c0db150ce022cc35315d1c3855",
+        "log.txt": "868a9a020f396edcfb7621620620591d697483dc86fe7605efe41b27a4562222"
+      },
+      "frames": {},
+      "comparisons": {}
+    },
+    {
+      "run": "run_20261228_235243",
+      "status": "summary_saved",
+      "error": "RuntimeError('Lost PID lock during creep settle: state=故障')",
+      "config_limit_pa": 5000,
+      "logged_limits_pa": [
+        5000,
+        5000
+      ],
+      "limit_matches_request": false,
+      "z_bounds": [
+        8000,
+        60000
+      ],
+      "setpoint_na": 0.8,
+      "motion": {
+        "start": 26253,
+        "last_round_counter": null,
+        "steps_from_counter": null,
+        "budget_steps_confirmed": 0,
+        "rounds": [
+          {
+            "status": "locked",
+            "counter": null,
+            "delta": null,
+            "budget_confirmed": false,
+            "reason": null,
+            "reported_steps": null,
+            "z": 46931
+          }
+        ]
+      },
+      "pid_entry_reported": true,
+      "scan_interruptions": {},
+      "baseline_na": -0.03359,
+      "close_z_log": [
+        "8000"
+      ],
+      "hashes": {
+        "summary.json": "504f5af29f989396a11ad34f339d5cabd25e5f4940763cfe9cfad13a7f20d3b7",
+        "log.txt": "055c0c3ff20eb6b47cd63533b480ff8258d97540a9eb7850c80525d20dcd5404"
+      },
+      "frames": {},
+      "comparisons": {}
+    },
+    {
+      "run": "run_20261228_235355",
+      "status": "summary_saved",
+      "error": "RuntimeError('Scan aborted with hardware fault: 控制器故障')",
+      "config_limit_pa": 5000,
+      "logged_limits_pa": [
+        5000
+      ],
+      "limit_matches_request": false,
+      "z_bounds": [
+        8000,
+        60000
+      ],
+      "setpoint_na": 0.5,
+      "motion": {
+        "start": 26253,
+        "last_round_counter": null,
+        "steps_from_counter": null,
+        "budget_steps_confirmed": 0,
+        "rounds": [
+          {
+            "status": "locked",
+            "counter": null,
+            "delta": null,
+            "budget_confirmed": false,
+            "reason": null,
+            "reported_steps": null,
+            "z": 46915
+          }
+        ]
+      },
+      "pid_entry_reported": true,
+      "scan_interruptions": {},
+      "baseline_na": -0.03238,
+      "close_z_log": [
+        "8000"
+      ],
+      "hashes": {
+        "summary.json": "db66003b459c3ea9d7f39b99dd11d1ec3e9eaa5b1abb6b73db42224c23776a02",
+        "log.txt": "2a719b9ec0e10c37c7873cf61e81d5c0b422ce8c8ec852f22334f5d4ea2f1a54"
+      },
+      "frames": {},
+      "comparisons": {}
+    },
+    {
+      "run": "run_20261228_235509",
+      "status": "summary_saved",
+      "error": "RuntimeError('CMD DAC_SET_ONE failed: 3 (设备忙)')",
+      "config_limit_pa": 5000,
+      "logged_limits_pa": [
+        5000
+      ],
+      "limit_matches_request": false,
+      "z_bounds": [
+        8000,
+        60000
+      ],
+      "setpoint_na": 0.4,
+      "motion": {
+        "start": 26253,
+        "last_round_counter": null,
+        "steps_from_counter": null,
+        "budget_steps_confirmed": 0,
+        "rounds": [
+          {
+            "status": "locked",
+            "counter": null,
+            "delta": null,
+            "budget_confirmed": false,
+            "reason": null,
+            "reported_steps": null,
+            "z": 47041
+          }
+        ]
+      },
+      "pid_entry_reported": true,
+      "scan_interruptions": {},
+      "baseline_na": -0.04275,
+      "close_z_log": [
+        "8000"
+      ],
+      "hashes": {
+        "summary.json": "947a91eec903f0c8fba36d0aa190f1dee83ec8ac294748bbfbf64cbb8fe52061",
+        "log.txt": "5fbd5063b9fb4af60a29bc96e98ca91a8bcdd30e83201eb44d55375e3cb7992a",
+        "scan1_fwd\\ADC.csv": "c54405a1551033f5fdae829c7d110fbba4bf0c47f1654c6ca07a2f3f69bb44fa",
+        "scan1_fwd\\Current_nA.csv": "5e9e5f81730fe62d70427d906a596c4728fe0d800e38afdd441748ac6da54ff1",
+        "scan1_fwd\\Z.csv": "44b6a33fa25cec40a21dbc557e1366d1a290c90e389d7286a8c192f25c9d6799",
+        "scan1_fwd\\meta.json": "3b693cf6de93fcd77257ffbfd42320f59e428873155c6a4bd653e60f07c9ed0c"
+      },
+      "frames": {
+        "scan1_fwd": {
+          "shape": [
+            64,
+            64
+          ],
+          "planned": [
+            64,
+            64
+          ],
+          "partial": false,
+          "bounds": [
+            32512,
+            33024,
+            32512,
+            33024
+          ],
+          "max_adc_conversion_error_na": 4.930555601578845e-07,
+          "conversion_matches_h2_100Mohm": true,
+          "median_na": 0.407859,
+          "std_na": 0.11399716944718141,
+          "abs_peak_pixel_na": 1.957859,
+          "pixels_at_or_above_requested_limit": 0,
+          "z_at_or_outside_bounds": 0,
+          "z": {
+            "candidate": false,
+            "reason": "single_axis_dominates",
+            "vectors": [],
+            "thresholds": {
+              "min_side": 64,
+              "min_cycles_short_side": 8,
+              "max_cycles_pixel": 0.32,
+              "min_peak_background": 24.0,
+              "min_peak_band_power": 0.006,
+              "max_angular_error_deg": 9.0,
+              "max_length_ratio": 1.18,
+              "max_closure_bins": 1.5,
+              "min_relative_power": 0.08,
+              "max_axial_share": 0.65,
+              "axial_half_width_deg": 8.0,
+              "max_harmonic": 9,
+              "alias_tolerance_bins": 1.0,
+              "min_quadrants": 3,
+              "min_local_power": 0.012,
+              "min_local_amplitude_ratio": 0.35,
+              "min_phase_lock": 0.75
+            },
+            "scope": "single_frame_spectrum_only",
+            "shape": [
+              64,
+              64
+            ],
+            "peaks": [
+              {
+                "vector": [
+                  0.04198818923253117,
+                  8.448425529331141
+                ],
+                "band_power": 0.2328628427059544,
+                "contrast": 185.55714037315076
+              },
+              {
+                "vector": [
+                  0.27895100168688136,
+                  15.878572805399559
+                ],
+                "band_power": 0.21512838933699288,
+                "contrast": 957.6655103291827
+              },
+              {
+                "vector": [
+                  0.3796414844600329,
+                  11.642585936719748
+                ],
+                "band_power": 0.1922078576517517,
+                "contrast": 426.6324858015407
+              }
+            ],
+            "axial_share": 0.8211849935349255
+          },
+          "current": {
+            "candidate": false,
+            "reason": "no_prominent_pairs",
+            "vectors": [],
+            "thresholds": {
+              "min_side": 64,
+              "min_cycles_short_side": 8,
+              "max_cycles_pixel": 0.32,
+              "min_peak_background": 24.0,
+              "min_peak_band_power": 0.006,
+              "max_angular_error_deg": 9.0,
+              "max_length_ratio": 1.18,
+              "max_closure_bins": 1.5,
+              "min_relative_power": 0.08,
+              "max_axial_share": 0.65,
+              "axial_half_width_deg": 8.0,
+              "max_harmonic": 9,
+              "alias_tolerance_bins": 1.0,
+              "min_quadrants": 3,
+              "min_local_power": 0.012,
+              "min_local_amplitude_ratio": 0.35,
+              "min_phase_lock": 0.75
+            },
+            "scope": "single_frame_spectrum_only",
+            "shape": [
+              64,
+              64
+            ],
+            "peaks": []
+          }
+        }
+      },
+      "comparisons": {}
+    },
+    {
+      "run": "run_20261228_235645",
+      "status": "summary_saved",
+      "error": "TimeoutError('SELF_TEST timeout')",
+      "config_limit_pa": 5000,
+      "logged_limits_pa": [
+        5000
+      ],
+      "limit_matches_request": false,
+      "z_bounds": [
+        8000,
+        60000
+      ],
+      "setpoint_na": 0.4,
+      "motion": {
+        "start": 26253,
+        "last_round_counter": null,
+        "steps_from_counter": null,
+        "budget_steps_confirmed": 0,
+        "rounds": []
+      },
+      "pid_entry_reported": false,
+      "scan_interruptions": {},
+      "baseline_na": -0.04019,
+      "close_z_log": [
+        "8000"
+      ],
+      "hashes": {
+        "summary.json": "1af2b93a40a0b8257ac5e591ca9870144640b03c178270c9d7cb2a1c7fb5c32e",
+        "log.txt": "312db94108b06254c3eeb7e0c4081c83d1c2a513c8413bcf85996b8a4e9800dc"
+      },
+      "frames": {},
+      "comparisons": {}
+    },
+    {
+      "run": "run_20261228_235729",
+      "status": "summary_saved",
+      "error": "RuntimeError('Lost PID lock during creep settle: state=故障')",
+      "config_limit_pa": 5000,
+      "logged_limits_pa": [
+        5000,
+        5000,
+        5000,
+        5000
+      ],
+      "limit_matches_request": false,
+      "z_bounds": [
+        8000,
+        60000
+      ],
+      "setpoint_na": 0.4,
+      "motion": {
+        "start": 26253,
+        "last_round_counter": 26253,
+        "steps_from_counter": 0,
+        "budget_steps_confirmed": 0,
+        "rounds": [
+          {
+            "status": "locked",
+            "counter": 26253,
+            "delta": 0,
+            "budget_confirmed": false,
+            "reason": 0,
+            "reported_steps": 0,
+            "z": 51781
+          }
+        ]
+      },
+      "pid_entry_reported": true,
+      "scan_interruptions": {},
+      "baseline_na": -0.02791,
+      "close_z_log": [
+        "8000"
+      ],
+      "hashes": {
+        "summary.json": "6c926fab8550b870292803c5450d5a3237547871fafcb21859433d307e16d299",
+        "log.txt": "a8c79f3eb1ae8b0887291ceccb506a1d58ce78611fe1a51de4c75fa392e75688"
+      },
+      "frames": {},
+      "comparisons": {}
+    },
+    {
+      "run": "run_20261228_235900",
+      "status": "summary_saved",
+      "error": null,
+      "config_limit_pa": 5000,
+      "logged_limits_pa": [
+        5000,
+        5000,
+        5000,
+        5000,
+        5000,
+        5000,
+        5000,
+        5000,
+        5000
+      ],
+      "limit_matches_request": false,
+      "z_bounds": [
+        8000,
+        60000
+      ],
+      "setpoint_na": 1.0,
+      "motion": {
+        "start": 26253,
+        "last_round_counter": null,
+        "steps_from_counter": null,
+        "budget_steps_confirmed": 0,
+        "rounds": [
+          {
+            "status": "locked",
+            "counter": null,
+            "delta": null,
+            "budget_confirmed": false,
+            "reason": null,
+            "reported_steps": null,
+            "z": 45827
+          }
+        ]
+      },
+      "pid_entry_reported": true,
+      "scan_interruptions": {
+        "scan1_fwd_err_1": "RuntimeError('Scan aborted at 2560/4096 (40/64 rows) with hardware fault: 控制器故障')",
+        "scan1_fwd_err_2": "RuntimeError('CMD SCAN_START failed: 4 (硬件故障)')",
+        "scan3_wide_err_1": "RuntimeError('CMD SCAN_START failed: 4 (硬件故障)')",
+        "scan3_wide_err_2": "RuntimeError('CMD SCAN_START failed: 4 (硬件故障)')"
+      },
+      "baseline_na": -0.03567,
+      "close_z_log": [
+        "8000"
+      ],
+      "hashes": {
+        "summary.json": "9f2b29d122a83b906330921067d42c2a3ac2c8ad902728457968d72d3c36e586",
+        "log.txt": "4099622608cbb9c1bb1069746e126725ac5cf8f2c0e3fa2ab3b30b92d2c8bb29",
+        "scan1_fwd_partial_1\\ADC.csv": "95b85523743efa77685b824bbb20607bee9c333b5569d27b81c837ca8fe0253c",
+        "scan1_fwd_partial_1\\Current_nA.csv": "b07c794eb9306cf45c81834da43fcbaf38d2b8d1a621383f5168fbc9aeffa6e6",
+        "scan1_fwd_partial_1\\Z.csv": "ead7e8e0546a6841405a25e2a33a3419547d5cc496509bc415dd8f73089cd1db",
+        "scan1_fwd_partial_1\\meta.json": "af16ebc56c117a1ee2c229c9ab56f08ae3894693de155e210b2564b55efac16b"
+      },
+      "frames": {
+        "scan1_fwd_partial_1": {
+          "shape": [
+            40,
+            64
+          ],
+          "planned": [
+            64,
+            64
+          ],
+          "partial": true,
+          "bounds": [
+            31744,
+            33792,
+            31744,
+            33792
+          ],
+          "max_adc_conversion_error_na": 4.930555603799291e-07,
+          "conversion_matches_h2_100Mohm": true,
+          "median_na": 1.023484,
+          "std_na": 0.16359822386805514,
+          "abs_peak_pixel_na": 3.403171,
+          "pixels_at_or_above_requested_limit": 13,
+          "z_at_or_outside_bounds": 0,
+          "z": {
+            "candidate": false,
+            "reason": "incomplete_frame_not_screened"
+          },
+          "current": {
+            "candidate": false,
+            "reason": "incomplete_frame_not_screened"
+          }
+        }
+      },
+      "comparisons": {}
+    },
+    {
+      "run": "run_20261229_000312",
+      "status": "summary_saved",
+      "error": null,
+      "config_limit_pa": 5000,
+      "logged_limits_pa": [
+        5000,
+        5000,
+        5000,
+        5000,
+        5000,
+        5000,
+        5000,
+        5000,
+        5000,
+        5000,
+        5000,
+        5000
+      ],
+      "limit_matches_request": false,
+      "z_bounds": [
+        8000,
+        60000
+      ],
+      "setpoint_na": 1.0,
+      "motion": {
+        "start": 26253,
+        "last_round_counter": 26253,
+        "steps_from_counter": 0,
+        "budget_steps_confirmed": 0,
+        "rounds": [
+          {
+            "status": "locked",
+            "counter": 26253,
+            "delta": 0,
+            "budget_confirmed": false,
+            "reason": 0,
+            "reported_steps": 0,
+            "z": 51865
+          }
+        ]
+      },
+      "pid_entry_reported": true,
+      "scan_interruptions": {
+        "scan1_fwd_err_1": "RuntimeError('Scan aborted at 96/2304 (2/48 rows) with hardware fault: 控制器故障')",
+        "scan1_fwd_err_2": "RuntimeError('Scan aborted at 48/2304 (1/48 rows) with hardware fault: 控制器故障')"
+      },
+      "baseline_na": -0.04041,
+      "close_z_log": [
+        "8000"
+      ],
+      "hashes": {
+        "summary.json": "e26c66f67df4f788fcc152f6a85e40bb5417aa66f0ae9406e8ad6ee27d375fff",
+        "log.txt": "6d8227b26be4a9f75bb3a229dca450bd2012309bc75c17b536adc8d1e1171897"
+      },
+      "frames": {},
+      "comparisons": {}
+    },
+    {
+      "run": "run_20261229_000925",
+      "status": "no_final_summary"
+    },
+    {
+      "run": "run_20261229_001017",
+      "status": "no_final_summary"
+    },
+    {
+      "run": "run_20261229_001516",
+      "status": "summary_saved",
+      "error": null,
+      "config_limit_pa": 4000,
+      "logged_limits_pa": [],
+      "limit_matches_request": false,
+      "z_bounds": [
+        8000,
+        60000
+      ],
+      "setpoint_na": 0.8,
+      "motion": {
+        "start": 26253,
+        "last_round_counter": null,
+        "steps_from_counter": null,
+        "budget_steps_confirmed": 0,
+        "rounds": []
+      },
+      "pid_entry_reported": false,
+      "scan_interruptions": {},
+      "baseline_na": -0.03324,
+      "close_z_log": [
+        "8000"
+      ],
+      "hashes": {
+        "summary.json": "14b1a3965705a1fd1d76694d8026357f1bf9561ac9e465f8b9869187ea8dafa5",
+        "log.txt": "1ac76ab0eafca9dbb54c17e995d3b14b9a8789b7790aea142a65d4a61eb65525"
+      },
+      "frames": {},
+      "comparisons": {}
+    },
+    {
+      "run": "run_20261229_001822",
+      "status": "summary_saved",
+      "error": null,
+      "config_limit_pa": 5000,
+      "logged_limits_pa": [
+        5000,
+        5000,
+        5000,
+        5000,
+        5000,
+        5000,
+        5000,
+        5000,
+        5000,
+        5000,
+        5000
+      ],
+      "limit_matches_request": false,
+      "z_bounds": [
+        8000,
+        60000
+      ],
+      "setpoint_na": 1.0,
+      "motion": {
+        "start": 26253,
+        "last_round_counter": 26254,
+        "steps_from_counter": 1,
+        "budget_steps_confirmed": 0,
+        "rounds": [
+          {
+            "status": "locked",
+            "counter": 26254,
+            "delta": 1,
+            "budget_confirmed": false,
+            "reason": 0,
+            "reported_steps": 1,
+            "z": 58890
+          }
+        ]
+      },
+      "pid_entry_reported": true,
+      "scan_interruptions": {
+        "scan1_fwd_err_1": "RuntimeError('Scan aborted at 576/4096 (9/64 rows) with hardware fault: 控制器故障')",
+        "scan3_wide_err_1": "RuntimeError('Scan aborted at 160/6400 (2/80 rows) with hardware fault: 控制器故障')",
+        "scan3_wide_err_2": "RuntimeError('Scan aborted at 1520/6400 (19/80 rows) with hardware fault: 控制器故障')"
+      },
+      "baseline_na": -0.03064,
+      "close_z_log": [
+        "8000"
+      ],
+      "hashes": {
+        "summary.json": "e82d75326d0ba3464347c1dd990e4f30e0663df0e4d6c085c786a93d42048c30",
+        "log.txt": "eb7db3bba25f12b6e27ccece591e5e6e889a839523a063811da1390418ec99ee",
+        "scan1_fwd_partial_1\\ADC.csv": "a90c5db04dd4ce2a4737cae681b08398fd82b9ae05ca357fd7d10aa148aa27dd",
+        "scan1_fwd_partial_1\\Current_nA.csv": "396ca02b41a95f5177a76665331118ec10e989d63b8abea00fdfe838eee75f09",
+        "scan1_fwd_partial_1\\Z.csv": "4e83ccfb560b4e8f0215713c29338725daacf155d67581682208a0eb4fc2f283",
+        "scan3_wide_partial_2\\ADC.csv": "52321275445f93f4e13b2aab053cc9d03ef439df4845896373c222bb5622bf4d",
+        "scan3_wide_partial_2\\Current_nA.csv": "d9eb07809f61f215fca53010680798ce0e238db2f074d1599395b5e90d71d807",
+        "scan3_wide_partial_2\\Z.csv": "4276294deee514fdff0757b9b9c4cfcd6340226cd3f1c41ce7d59ef37f36664f",
+        "scan1_fwd_partial_1\\meta.json": "5bc27d56a13a391bc5d25060d60bc9f801710566ecb73f5beff2578757fdcb3e",
+        "scan3_wide_partial_2\\meta.json": "34236b28904897fb603ccac9bfd88d9f42db172c36241f77e3b8a9f08b6b6845"
+      },
+      "frames": {
+        "scan1_fwd_partial_1": {
+          "shape": [
+            9,
+            64
+          ],
+          "planned": [
+            64,
+            64
+          ],
+          "partial": true,
+          "bounds": [
+            31744,
+            33792,
+            33792,
+            31744
+          ],
+          "max_adc_conversion_error_na": 4.930555601578845e-07,
+          "conversion_matches_h2_100Mohm": true,
+          "median_na": 0.9898899999999999,
+          "std_na": 0.18587665063005948,
+          "abs_peak_pixel_na": 2.295359,
+          "pixels_at_or_above_requested_limit": 5,
+          "z_at_or_outside_bounds": 0,
+          "z": {
+            "candidate": false,
+            "reason": "incomplete_frame_not_screened"
+          },
+          "current": {
+            "candidate": false,
+            "reason": "incomplete_frame_not_screened"
+          }
+        },
+        "scan3_wide_partial_2": {
+          "shape": [
+            19,
+            80
+          ],
+          "planned": [
+            80,
+            80
+          ],
+          "partial": true,
+          "bounds": [
+            30720,
+            34816,
+            34816,
+            30720
+          ],
+          "max_adc_conversion_error_na": 4.930555601578845e-07,
+          "conversion_matches_h2_100Mohm": true,
+          "median_na": 0.978171,
+          "std_na": 0.1391100662615037,
+          "abs_peak_pixel_na": 2.101609,
+          "pixels_at_or_above_requested_limit": 2,
+          "z_at_or_outside_bounds": 0,
+          "z": {
+            "candidate": false,
+            "reason": "incomplete_frame_not_screened"
+          },
+          "current": {
+            "candidate": false,
+            "reason": "incomplete_frame_not_screened"
+          }
+        }
+      },
+      "comparisons": {}
+    },
+    {
+      "run": "run_20261229_002340",
+      "status": "summary_saved",
+      "error": null,
+      "config_limit_pa": 5000,
+      "logged_limits_pa": [
+        5000,
+        5000,
+        5000,
+        5000,
+        5000,
+        5000,
+        5000
+      ],
+      "limit_matches_request": false,
+      "z_bounds": [
+        8000,
+        60000
+      ],
+      "setpoint_na": 0.85,
+      "motion": {
+        "start": 26254,
+        "last_round_counter": null,
+        "steps_from_counter": null,
+        "budget_steps_confirmed": 0,
+        "rounds": [
+          {
+            "status": "locked",
+            "counter": null,
+            "delta": null,
+            "budget_confirmed": false,
+            "reason": null,
+            "reported_steps": null,
+            "z": 52556
+          }
+        ]
+      },
+      "pid_entry_reported": true,
+      "scan_interruptions": {
+        "scan2_repeat_err_1": "RuntimeError('Scan aborted at 1728/4096 (27/64 rows) with hardware fault: 控制器故障')",
+        "scan2_repeat_err_2": "RuntimeError('Scan aborted at 1024/4096 (16/64 rows) with hardware fault: 控制器故障')",
+        "scan3_wide_err_1": "RuntimeError('Scan aborted at 1216/4096 (19/64 rows) with hardware fault: 控制器故障')"
+      },
+      "baseline_na": -0.03628,
+      "close_z_log": [
+        "8000"
+      ],
+      "hashes": {
+        "summary.json": "54ed4b53e005fe839da07afd6e4f4380a6b909c2509b4ccda5de28ee5c35b3b2",
+        "log.txt": "b36908ee96a711533274bad67a0714abdd2a63a2c2494322239f0e91d9c72112",
+        "scan1_fwd\\ADC.csv": "6eb43000d20e2bc8764ea5bda406ac6dc3adc35a36a415a62962f1eae1622474",
+        "scan1_fwd\\Current_nA.csv": "8c4335b921296d714585c926c32cca938103479a219ce1a972963dff53b3f858",
+        "scan1_fwd\\Z.csv": "e025388f0367411be02bc9198ce789afe1e12f116ad5916e531b33c174605d93",
+        "scan2_repeat_partial_1\\ADC.csv": "65862a7cbee1595fb6cfaa35b8d87d821c87090e02041d7abea23dbde8390ceb",
+        "scan2_repeat_partial_1\\Current_nA.csv": "6d6518d457ad9bb9cefeb11bbbeb804af3032f1283cad852cbf469a0d14d8853",
+        "scan2_repeat_partial_1\\Z.csv": "9c5a5d9d7f426bd79c74dfd2337fe4432d30de7149ae750820a8ea77afce1cea",
+        "scan2_repeat_partial_2\\ADC.csv": "ad95eeb57e13c47f18179193547f987d3366281d272f16581d3c5c27f1634575",
+        "scan2_repeat_partial_2\\Current_nA.csv": "eedc890826e341fe9c94ab0f97ed74638124b07bb7f898cc3d9d05fe47aa50a8",
+        "scan2_repeat_partial_2\\Z.csv": "99aadfd9a73aa2e14e006dcd383e298388ed744984c43b3a8de1725880c1acf1",
+        "scan3_wide_partial_1\\ADC.csv": "af9240a8d33ba40e2ffc88f857733eb7598cb4cc87273161e90de3a09121a8c8",
+        "scan3_wide_partial_1\\Current_nA.csv": "6cc5684670cd9fa85b7c89653adc3806f9260ca3280bd399158043922edc040e",
+        "scan3_wide_partial_1\\Z.csv": "c5413b43e3a514d2e8fbe84ff23ae5acc4d5d3f43cb6edbd59ea511eb2ae5f92",
+        "scan1_fwd\\meta.json": "0cabdc125f629bbb929cd29c62666b47d93f3933a0accb14d8ffefebc19a0bfe",
+        "scan2_repeat_partial_1\\meta.json": "c58e15f1dfba3449ad40c7dd301a2025b280e753df816bd46368c2dc705a6bb8",
+        "scan2_repeat_partial_2\\meta.json": "e0a722160fe18a4334bb1b6fa261942bb36008eea322299289b8882292d00034",
+        "scan3_wide_partial_1\\meta.json": "e6dae9b36506ef123194817aef08abdb033ca620a88da6f553ef5bdc003fe817"
+      },
+      "frames": {
+        "scan1_fwd": {
+          "shape": [
+            64,
+            64
+          ],
+          "planned": [
+            64,
+            64
+          ],
+          "partial": false,
+          "bounds": [
+            32256,
+            33280,
+            32256,
+            33280
+          ],
+          "max_adc_conversion_error_na": 4.930555601578845e-07,
+          "conversion_matches_h2_100Mohm": true,
+          "median_na": 0.856296,
+          "std_na": 0.08110256726753576,
+          "abs_peak_pixel_na": 1.968796,
+          "pixels_at_or_above_requested_limit": 0,
+          "z_at_or_outside_bounds": 0,
+          "z": {
+            "candidate": false,
+            "reason": "single_axis_dominates",
+            "vectors": [],
+            "thresholds": {
+              "min_side": 64,
+              "min_cycles_short_side": 8,
+              "max_cycles_pixel": 0.32,
+              "min_peak_background": 24.0,
+              "min_peak_band_power": 0.006,
+              "max_angular_error_deg": 9.0,
+              "max_length_ratio": 1.18,
+              "max_closure_bins": 1.5,
+              "min_relative_power": 0.08,
+              "max_axial_share": 0.65,
+              "axial_half_width_deg": 8.0,
+              "max_harmonic": 9,
+              "alias_tolerance_bins": 1.0,
+              "min_quadrants": 3,
+              "min_local_power": 0.012,
+              "min_local_amplitude_ratio": 0.35,
+              "min_phase_lock": 0.75
+            },
+            "scope": "single_frame_spectrum_only",
+            "shape": [
+              64,
+              64
+            ],
+            "peaks": [
+              {
+                "vector": [
+                  -0.5443371148130389,
+                  16.90940024053488
+                ],
+                "band_power": 0.25782770149521245,
+                "contrast": 1475.1588587765466
+              },
+              {
+                "vector": [
+                  0.31770808860690386,
+                  13.976545951764543
+                ],
+                "band_power": 0.25333069642531847,
+                "contrast": 782.4831305618299
+              },
+              {
+                "vector": [
+                  -0.21687401747381943,
+                  19.94866811767916
+                ],
+                "band_power": 0.1142017823601393,
+                "contrast": 1017.626574525798
+              },
+              {
+                "vector": [
+                  5.706928648679511,
+                  11.667709367899013
+                ],
+                "band_power": 0.01113217611821701,
+                "contrast": 29.360522753577552
+              }
+            ],
+            "axial_share": 0.8146075685801623
+          },
+          "current": {
+            "candidate": false,
+            "reason": "no_prominent_pairs",
+            "vectors": [],
+            "thresholds": {
+              "min_side": 64,
+              "min_cycles_short_side": 8,
+              "max_cycles_pixel": 0.32,
+              "min_peak_background": 24.0,
+              "min_peak_band_power": 0.006,
+              "max_angular_error_deg": 9.0,
+              "max_length_ratio": 1.18,
+              "max_closure_bins": 1.5,
+              "min_relative_power": 0.08,
+              "max_axial_share": 0.65,
+              "axial_half_width_deg": 8.0,
+              "max_harmonic": 9,
+              "alias_tolerance_bins": 1.0,
+              "min_quadrants": 3,
+              "min_local_power": 0.012,
+              "min_local_amplitude_ratio": 0.35,
+              "min_phase_lock": 0.75
+            },
+            "scope": "single_frame_spectrum_only",
+            "shape": [
+              64,
+              64
+            ],
+            "peaks": []
+          }
+        },
+        "scan2_repeat_partial_1": {
+          "shape": [
+            27,
+            64
+          ],
+          "planned": [
+            64,
+            64
+          ],
+          "partial": true,
+          "bounds": [
+            33280,
+            32256,
+            32256,
+            33280
+          ],
+          "max_adc_conversion_error_na": 4.930555601578845e-07,
+          "conversion_matches_h2_100Mohm": true,
+          "median_na": 0.857859,
+          "std_na": 0.18970492870721367,
+          "abs_peak_pixel_na": 2.465671,
+          "pixels_at_or_above_requested_limit": 5,
+          "z_at_or_outside_bounds": 0,
+          "z": {
+            "candidate": false,
+            "reason": "incomplete_frame_not_screened"
+          },
+          "current": {
+            "candidate": false,
+            "reason": "incomplete_frame_not_screened"
+          }
+        },
+        "scan2_repeat_partial_2": {
+          "shape": [
+            16,
+            64
+          ],
+          "planned": [
+            64,
+            64
+          ],
+          "partial": true,
+          "bounds": [
+            33280,
+            32256,
+            32256,
+            33280
+          ],
+          "max_adc_conversion_error_na": 4.930555601578845e-07,
+          "conversion_matches_h2_100Mohm": true,
+          "median_na": 0.865671,
+          "std_na": 0.22473608322452432,
+          "abs_peak_pixel_na": 2.357859,
+          "pixels_at_or_above_requested_limit": 4,
+          "z_at_or_outside_bounds": 0,
+          "z": {
+            "candidate": false,
+            "reason": "incomplete_frame_not_screened"
+          },
+          "current": {
+            "candidate": false,
+            "reason": "incomplete_frame_not_screened"
+          }
+        },
+        "scan3_wide_partial_1": {
+          "shape": [
+            19,
+            64
+          ],
+          "planned": [
+            64,
+            64
+          ],
+          "partial": true,
+          "bounds": [
+            31744,
+            33792,
+            31744,
+            33792
+          ],
+          "max_adc_conversion_error_na": 4.930555601578845e-07,
+          "conversion_matches_h2_100Mohm": true,
+          "median_na": 0.873484,
+          "std_na": 0.13047781064930397,
+          "abs_peak_pixel_na": 1.778171,
+          "pixels_at_or_above_requested_limit": 0,
+          "z_at_or_outside_bounds": 0,
+          "z": {
+            "candidate": false,
+            "reason": "incomplete_frame_not_screened"
+          },
+          "current": {
+            "candidate": false,
+            "reason": "incomplete_frame_not_screened"
+          }
+        }
+      },
+      "comparisons": {
+        "scan2_repeat_partial_1": {
+          "reversed_axis": "X",
+          "rows": 27,
+          "z": {
+            "raw_r": 0.5437799732291381,
+            "plane_r": 0.27074098675277564,
+            "line_r": -0.010985907107438022
+          },
+          "current": {
+            "raw_r": -0.0015132250357143822,
+            "plane_r": -0.004548004281670693,
+            "line_r": -0.00449431313653911
+          }
+        },
+        "scan2_repeat_partial_2": {
+          "reversed_axis": "X",
+          "rows": 16,
+          "z": {
+            "raw_r": -0.19421618268501514,
+            "plane_r": -0.07195896964604352,
+            "line_r": 0.006292432201117884
+          },
+          "current": {
+            "raw_r": -0.00491271286689528,
+            "plane_r": -0.005635452904003697,
+            "line_r": 0.005172670212391451
+          }
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Logged counters do not measure displacement.",
+    "Log entries are not independent verification of the trip circuit or Z travel.",
+    "Pixel averages may miss short spikes. No independent XY calibration.",
+    "A spectral candidate or PID entry cannot establish HOPG resolution.",
+    "Local hashes detect subsequent changes only."
+  ]
+}

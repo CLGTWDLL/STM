@@ -1,0 +1,317 @@
+{
+  "baseline": {
+    "run": "fixed_20261228_232404_849460",
+    "kind": "fixed",
+    "errors": [],
+    "rx_frames": 586,
+    "crc_errors": 0,
+    "sequence_gaps": 0,
+    "adc_anomalies": 0,
+    "at_or_above_2nA": 0,
+    "csv": {
+      "current.csv": {
+        "rows": 582,
+        "rx_rows": 583,
+        "mismatch_rows": 0,
+        "first_mismatches": [],
+        "rx_minus_csv": 1
+      }
+    },
+    "hashes": {
+      "rx.bin": {
+        "sha256": "f22c96adba4f132652fd9bdbde5b6471b24783250cfe0bedd9a5089807fadf06",
+        "match": true
+      },
+      "current.csv": {
+        "sha256": "6d35d3cfd71ce89ca355d5232944e98dc6d68be517dd6bf4953fbd6aa2ae6ae5",
+        "match": true
+      }
+    },
+    "session_sha256": "038f6e20a02345cc4c560dcbd2f4b62e30db761a55c2b13cf194e24cf58d98b0",
+    "capture_result": "recorded",
+    "capture_error": null,
+    "start": "2026-12-28T23:24:04.850464+08:00",
+    "end": "2026-12-28T23:24:11.000506+08:00",
+    "profile": null,
+    "rate_hz": 97,
+    "tx_count": 3,
+    "tx_matches_complete_allowlist": true,
+    "stop_logged": false,
+    "rx_bytes": 19271,
+    "events": {
+      "PONG": 1,
+      "ACK": 2,
+      "TELEMETRY": 583
+    },
+    "firmware": "H2 v1.9 (pin v2)",
+    "uptime_ms": 6004173,
+    "acks": [
+      72,
+      73
+    ],
+    "off_ack": true,
+    "telemetry": 583,
+    "gap_ms": [
+      10,
+      11
+    ],
+    "observed_z_codes": [
+      40000
+    ],
+    "observed_motor": [
+      24817
+    ],
+    "observed_bias_minmax": [
+      32440,
+      32440
+    ],
+    "flags": {
+      "25": 583
+    },
+    "states": {
+      "0": 583
+    },
+    "final": {
+      "ms": 6010173,
+      "state": 0,
+      "dac": [
+        30768,
+        30773,
+        40000,
+        32440
+      ],
+      "motor": 24817,
+      "flags": 25,
+      "raw": 32748,
+      "mean_code": 32775.22221374512,
+      "valid": true
+    },
+    "rx_only_tail_ms": [
+      6010173
+    ],
+    "ok": true
+  },
+  "runs": {
+    "first": {
+      "folder": "air_first_20261228_232541_176685",
+      "profile": "first",
+      "rx_frames": 279,
+      "crc_errors": 0,
+      "steps": [
+        1
+      ],
+      "verified": true,
+      "telemetry": 274,
+      "raw": {
+        "mean_pA": 11.434008769257519,
+        "sd_pA": 64.25708044572087,
+        "peak_abs_pA": 212.54600694444
+      },
+      "filtered": {
+        "mean_pA": -3.130860582373146,
+        "sd_pA": 15.603332989813119,
+        "peak_abs_pA": 54.64149305556
+      },
+      "events": [
+        {
+          "step": 1,
+          "frames_out": 12,
+          "frames_origin": 117,
+          "host_between_writes_ms": 123.63800000000013,
+          "echoed_duration_ms": 123,
+          "command": 40001,
+          "return_code": 40000,
+          "local_filtered_delta_pA": 7.629242208268915
+        }
+      ],
+      "last_ms": 6103295,
+      "final_z": 40000,
+      "stop_stream_ack": true
+    },
+    "paired": {
+      "folder": "air_paired_20261228_232553_644294",
+      "profile": "paired",
+      "rx_frames": 517,
+      "crc_errors": 0,
+      "steps": [
+        -1,
+        1,
+        1,
+        -1,
+        1,
+        -1,
+        -1,
+        1
+      ],
+      "verified": true,
+      "telemetry": 498,
+      "raw": {
+        "mean_pA": -10.627938838692526,
+        "sd_pA": 62.226427783150775,
+        "peak_abs_pA": 209.32899305556003
+      },
+      "filtered": {
+        "mean_pA": -6.371362658713214,
+        "sd_pA": 14.99973246515549,
+        "peak_abs_pA": 47.610243055560005
+      },
+      "events": [
+        {
+          "step": -1,
+          "frames_out": 12,
+          "frames_origin": 20,
+          "host_between_writes_ms": 123.53799999999993,
+          "echoed_duration_ms": 124,
+          "command": 39999,
+          "return_code": 40000,
+          "local_filtered_delta_pA": -8.029512564341228
+        },
+        {
+          "step": 1,
+          "frames_out": 12,
+          "frames_origin": 20,
+          "host_between_writes_ms": 123.65899999999996,
+          "echoed_duration_ms": 124,
+          "command": 40001,
+          "return_code": 40000,
+          "local_filtered_delta_pA": 3.785687022738988
+        },
+        {
+          "step": 1,
+          "frames_out": 12,
+          "frames_origin": 20,
+          "host_between_writes_ms": 123.58400000000015,
+          "echoed_duration_ms": 124,
+          "command": 40001,
+          "return_code": 40000,
+          "local_filtered_delta_pA": -3.790505727132162
+        },
+        {
+          "step": -1,
+          "frames_out": 12,
+          "frames_origin": 20,
+          "host_between_writes_ms": 123.69999999999992,
+          "echoed_duration_ms": 123,
+          "command": 39999,
+          "return_code": 40000,
+          "local_filtered_delta_pA": 2.9417422082689066
+        },
+        {
+          "step": 1,
+          "frames_out": 12,
+          "frames_origin": 20,
+          "host_between_writes_ms": 123.67799999999995,
+          "echoed_duration_ms": 123,
+          "command": 40001,
+          "return_code": 40000,
+          "local_filtered_delta_pA": 6.722606552971736
+        },
+        {
+          "step": -1,
+          "frames_out": 12,
+          "frames_origin": 20,
+          "host_between_writes_ms": 123.69800000000009,
+          "echoed_duration_ms": 124,
+          "command": 39999,
+          "return_code": 40000,
+          "local_filtered_delta_pA": 0.9548611111111107
+        },
+        {
+          "step": -1,
+          "frames_out": 12,
+          "frames_origin": 20,
+          "host_between_writes_ms": 123.66600000000005,
+          "echoed_duration_ms": 124,
+          "command": 39999,
+          "return_code": 40000,
+          "local_filtered_delta_pA": -3.751933574676512
+        },
+        {
+          "step": 1,
+          "frames_out": 12,
+          "frames_origin": 117,
+          "host_between_writes_ms": 123.68700000000032,
+          "echoed_duration_ms": 124,
+          "command": 40001,
+          "return_code": 40000,
+          "local_filtered_delta_pA": 4.65373992919922
+        }
+      ],
+      "last_ms": 6118072,
+      "final_z": 40000,
+      "stop_stream_ack": true
+    },
+    "abort_demo": {
+      "folder": "air_abort_demo_20261228_232642_948702",
+      "profile": "abort_demo",
+      "rx_frames": 166,
+      "crc_errors": 0,
+      "steps": [
+        1
+      ],
+      "verified": true,
+      "telemetry": 161,
+      "raw": {
+        "mean_pA": 0.31774607487478435,
+        "sd_pA": 61.98290682591719,
+        "peak_abs_pA": 164.01649305556
+      },
+      "filtered": {
+        "mean_pA": -0.3667132382276074,
+        "sd_pA": 14.27450749311887,
+        "peak_abs_pA": 67.14149305556
+      },
+      "events": [
+        {
+          "step": 1,
+          "frames_out": 4,
+          "frames_origin": 12,
+          "host_between_writes_ms": 41.210999999999885,
+          "echoed_duration_ms": 41,
+          "command": 40001,
+          "return_code": 40000
+        }
+      ],
+      "last_ms": 6163900,
+      "final_z": 40000,
+      "stop_stream_ack": true
+    }
+  },
+  "summary": {
+    "round_trips": 10,
+    "host_z_writes": 20,
+    "telemetry": 933,
+    "peak_abs_pA": 212.54600694444,
+    "controller_state": "idle",
+    "command_dac": [
+      30768,
+      30773,
+      40000,
+      32440
+    ],
+    "motor": 24817,
+    "limitations": "DAC codes reflect firmware state, not measured position. Early stop is a host test event. No real overcurrent.",
+    "-1": {
+      "n": 4,
+      "mean_delta_pA": -1.9712107049094307,
+      "sample_sd_pA": 4.918434641174756,
+      "per_step_pA": [
+        -8.029512564341228,
+        2.9417422082689066,
+        0.9548611111111107,
+        -3.751933574676512
+      ]
+    },
+    "1": {
+      "n": 4,
+      "mean_delta_pA": 2.8428819444444455,
+      "sample_sd_pA": 4.590649303967245,
+      "per_step_pA": [
+        3.785687022738988,
+        -3.790505727132162,
+        6.722606552971736,
+        4.65373992919922
+      ]
+    }
+  }
+}

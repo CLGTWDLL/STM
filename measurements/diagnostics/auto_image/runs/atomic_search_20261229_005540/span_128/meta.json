@@ -1,0 +1,58 @@
+{
+  "tag": "Quasi-CH span_128",
+  "span": 128,
+  "shape": [
+    64,
+    64
+  ],
+  "elapsed_s": 6.114,
+  "i_med_na": 0.7985,
+  "i_std_na": 0.103,
+  "i_flat_std_na": 0.0883,
+  "z_mean": 49192.1,
+  "z_flat_std": 25.33,
+  "adj_row_r_i": 0.0369,
+  "adj_row_r_z": -0.0654,
+  "fwd_rev_r_i": -0.0212,
+  "fwd_rev_r_z": -0.0501,
+  "top_peaks_i": [
+    {
+      "kx": 3,
+      "ky": -14,
+      "k_radius": 14.32,
+      "angle_deg": 102.1,
+      "snr": 4.52
+    },
+    {
+      "kx": 3,
+      "ky": -30,
+      "k_radius": 30.15,
+      "angle_deg": 95.7,
+      "snr": 4.37
+    },
+    {
+      "kx": -3,
+      "ky": -31,
+      "k_radius": 31.14,
+      "angle_deg": 84.5,
+      "snr": 4.21
+    },
+    {
+      "kx": 7,
+      "ky": -29,
+      "k_radius": 29.83,
+      "angle_deg": 103.6,
+      "snr": 3.78
+    }
+  ],
+  "hex_i": {
+    "hex_candidate": false,
+    "strong_peaks": 1,
+    "best_triplet": null
+  },
+  "hex_z": {
+    "hex_candidate": false,
+    "strong_peaks": 6,
+    "best_triplet": null
+  }
+}

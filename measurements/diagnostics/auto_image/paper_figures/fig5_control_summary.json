@@ -1,0 +1,74 @@
+[
+  {
+    "mode": "CC Low-SP (0.40nA, +100mV) Kp=0.004",
+    "sp_na": 0.4,
+    "shape": [
+      64,
+      64
+    ],
+    "i_med_na": 0.4079,
+    "i_rms_err_pa": 116.9,
+    "rel_err_pct": 29.22,
+    "z_flat_std_codes": 500.6
+  },
+  {
+    "mode": "CC Wide (1.00nA, +200mV) Kp=0.004",
+    "sp_na": 1.0,
+    "shape": [
+      40,
+      64
+    ],
+    "i_med_na": 1.0235,
+    "i_rms_err_pa": 167.8,
+    "rel_err_pct": 16.78,
+    "z_flat_std_codes": 137.0
+  },
+  {
+    "mode": "CC Optimal (0.85nA, +200mV) Kp=0.005",
+    "sp_na": 0.85,
+    "shape": [
+      64,
+      64
+    ],
+    "i_med_na": 0.8563,
+    "i_rms_err_pa": 81.8,
+    "rel_err_pct": 9.63,
+    "z_flat_std_codes": 144.0
+  },
+  {
+    "mode": "Quasi-CH 128 (0.80nA, +150mV) Kp=0.0012",
+    "sp_na": 0.8,
+    "shape": [
+      64,
+      64
+    ],
+    "i_med_na": 0.7985,
+    "i_rms_err_pa": 103.3,
+    "rel_err_pct": 12.92,
+    "z_flat_std_codes": 25.3
+  },
+  {
+    "mode": "Quasi-CH 256 (0.80nA, +150mV) Kp=0.0012",
+    "sp_na": 0.8,
+    "shape": [
+      64,
+      64
+    ],
+    "i_med_na": 0.8063,
+    "i_rms_err_pa": 146.3,
+    "rel_err_pct": 18.29,
+    "z_flat_std_codes": 34.1
+  },
+  {
+    "mode": "Quasi-CH 512 (0.80nA, +150mV) Kp=0.0012",
+    "sp_na": 0.8,
+    "shape": [
+      64,
+      64
+    ],
+    "i_med_na": 0.8282,
+    "i_rms_err_pa": 249.2,
+    "rel_err_pct": 31.15,
+    "z_flat_std_codes": 86.4
+  }
+]

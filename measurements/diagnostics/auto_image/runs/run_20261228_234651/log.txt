@@ -1,0 +1,52 @@
+[   0.11s] Connected COM4: H2 v1.9 (pin v2), uptime=7371027 ms
+[   0.11s] === STAGE 1: PRE-FLIGHT & BASELINE ===
+[   1.61s] Pre-flight: {"n": 119, "state": 7, "state_name": "故障", "dac": [32768, 32768, 8000, 32440], "stepper_pos": 26253, "range_idx": 3, "bias_mv": 100.098, "i_raw_med_na": -0.04527, "i_raw_mean_na": -0.04642, "i_raw_std_na": 0.06826, "i_raw_min_na": -0.21558, "i_raw_max_na": 0.16567, "i_flt_med_na": -0.04527, "i_flt_mean_na": -0.04642, "i_flt_std_na": 0.06826, "amp50_raw_na": 0.0148, "z_mean": 8000.0, "z_std": 0.0, "z_min": 8000, "z_max": 8000, "all_valid": false}
+[   1.61s] Controller in FAULT or invalid ADC -> running ADC self-test...
+[   1.62s] ADC self-test: passed=True raw=32779 alarm=0x0000
+[   1.62s] CTRL_CFG applied: z_pol=+1, z=[8000, 60000], flags=0x03
+[   1.62s] Bias set to +100.0 mV (DAC_BIAS=32440)
+[   3.32s] Retracted baseline @ Z=8000: I_med=-0.0365 nA, I_raw_std=0.0731 nA, 50Hz=0.0087 nA
+[   3.32s] === STAGE 2a: DIRECT GENTLE Z-CODE LOCK (NO MOTOR MOVE) ===
+[   3.32s] GENTLE_Z_LOCK: sweeping Z from 8000 -> 60000 (target=0.80 nA)
+[   3.78s]   [GentleZ] Z=10000 step=250 I_med=-0.0061 nA I_raw_max=0.083 nA
+[   4.52s]   [GentleZ] Z=15000 step=250 I_med=-0.0135 nA I_raw_max=0.141 nA
+[   5.27s]   [GentleZ] Z=20000 step=250 I_med=-0.0329 nA I_raw_max=0.078 nA
+[   6.03s]   [GentleZ] Z=25000 step=250 I_med=-0.0224 nA I_raw_max=0.039 nA
+[   6.78s]   [GentleZ] Z=30000 step=250 I_med=-0.0399 nA I_raw_max=0.045 nA
+[   7.52s]   [GentleZ] Z=35000 step=250 I_med=-0.0494 nA I_raw_max=0.080 nA
+[   8.27s]   [GentleZ] Z=40000 step=250 I_med=-0.0373 nA I_raw_max=0.061 nA
+[   9.02s]   [GentleZ] Z=45000 step=250 I_med=-0.0598 nA I_raw_max=0.102 nA
+[   9.76s]   [GentleZ] Z=50000 step=50 I_med=-0.0196 nA I_raw_max=0.119 nA
+[  11.38s]   [GentleZ] Z=51600 step=10 I_med=+0.1247 nA I_raw_max=0.209 nA
+[  11.59s]   [GentleZ] Z=51760 step=10 I_med=+0.1595 nA I_raw_max=0.389 nA
+[  11.64s] GENTLE_Z_LOCK reached I=+0.773 nA at Z=51770 -> engaging firmware PID!
+[  11.64s] PID enabled: Kp=0.002, Ki=0.004, Kd=0.0, sp=0.800 nA, limit=5000 pA
+[  12.25s] GENTLE_Z_LOCK PID LOCKED! Z=50202±605.6 I_med=+0.8157 nA
+[  12.25s] === STAGE 3: PID LOCK VERIFICATION & AUTO-TUNING ===
+[  14.75s] Initial lock (Kp=0.002, Ki=0.004): I_med=+0.8149 nA (std=0.1121), Z=46567±1773.6 [44518..50387]
+[  14.75s] PID disabled
+[  14.76s] PID enabled: Kp=0.002, Ki=0.002, Kd=0.0, sp=0.800 nA, limit=5000 pA
+[  16.77s]   PID trial (0.002, 0.002): I_med=+0.8102 std=0.2504 Z=44734±620.0 state=恒流 score=0.7060
+[  16.77s] PID disabled
+[  16.77s] PID enabled: Kp=0.004, Ki=0.005, Kd=0.0, sp=0.800 nA, limit=5000 pA
+[  18.78s]   PID trial (0.004, 0.005): I_med=+0.8184 std=0.2054 Z=43032±1130.8 state=恒流 score=0.9103
+[  18.78s] PID disabled
+[  18.78s] PID enabled: Kp=0.008, Ki=0.01, Kd=0.0, sp=0.800 nA, limit=5000 pA
+[  20.79s]   PID trial (0.008, 0.01): I_med=+0.8020 std=0.1077 Z=43211±518.9 state=恒流 score=0.4251
+[  20.79s] Selected PID: Kp=0.008, Ki=0.01, Kd=0.0
+[  20.79s] === STAGE 3b: I-V JUNCTION CHECK ===
+[  20.79s] IV_START: +20.0..+140.0 mV (DAC 32702..32309, step=32, samples=4)
+[  20.88s] IV done: 14 pts, slope=8.19 pA/mV, r=0.9815, I=[+0.127, +1.264] nA
+[  21.38s] === STAGE 4: 1D TRACE / RETRACE VERIFICATION ===
+[  21.38s] SCAN_START: 1x64 X[32768..32768] Y[31744..33792] samples=4 (state=I-V)
+[  21.89s]   [Scan] 100% (64/64) Z=43926 I=+0.852 nA
+[  22.40s] SCAN_DONE in 1.02s | Z=[42496, 44542] std=488.0 | I=[+0.663, +1.011] med=+0.799 std=0.071 nA
+[  22.40s] SCAN_START: 1x64 X[32768..32768] Y[33792..31744] samples=4 (state=扫描)
+[  23.17s]   [Scan] 100% (64/64) Z=43874 I=+1.059 nA
+[  23.68s] SCAN_DONE in 1.28s | Z=[43256, 45418] std=438.2 | I=[+0.598, +1.381] med=+0.810 std=0.134 nA
+[  23.99s] 1D Trace/Retrace: {'r_raw': 0.0144, 'r_detrended': 0.0233, 'z_span': 2922.0}
+[  23.99s] === STAGE 5: 2D CONSTANT-CURRENT STM IMAGING ===
+[  23.99s] SCAN_START: 64x64 X[31744..33792] Y[31744..33792] samples=4 (state=扫描)
+[  24.65s] ERROR: RuntimeError('Scan aborted with hardware fault: 控制器故障')
+[  24.65s] Safe retract on close: Z -> 8000
+[  24.65s] Closed COM4

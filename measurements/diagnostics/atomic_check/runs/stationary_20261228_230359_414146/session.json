@@ -1,0 +1,68 @@
+{
+  "start": "2026-12-28T23:03:59.414085+08:00",
+  "port": "COM4",
+  "serial": "334634513333",
+  "profile": "long",
+  "shape": [
+    8,
+    64
+  ],
+  "samples": 20,
+  "fixed_codes": [
+    30768,
+    30773,
+    40000,
+    32440
+  ],
+  "stepper": 24817,
+  "range_index": 3,
+  "preamp_MOhm": 100,
+  "h2_cal": true,
+  "offset_nA": 0,
+  "result": "recorded",
+  "experiment": "stationary time series, no spatial extent",
+  "tx": [
+    [
+      0.147213,
+      "PING",
+      "aa55020147eea9"
+    ],
+    [
+      0.147494,
+      "SET_STREAM",
+      "aa5505054802610062d3"
+    ],
+    [
+      1.137417,
+      "SCAN_START",
+      "aa55103249307830780800357835784000140040af"
+    ],
+    [
+      11.539695,
+      "SET_STREAM",
+      "aa5505054b003200327d"
+    ]
+  ],
+  "fw": "H2 v1.9 (pin v2)",
+  "uptime_ms": 4798796,
+  "end_marker_s": 11.133155,
+  "acks": [
+    72,
+    73,
+    75
+  ],
+  "preflight": 97,
+  "postflight": 40,
+  "extrema_nA": [
+    0.007858506944440001,
+    0.26254600694443997
+  ],
+  "end": "2026-12-28T23:04:10.963176+08:00",
+  "points": 512,
+  "crc": 0,
+  "hashes": {
+    "current.csv": "facbce2405c7b899702064d9702589b3e4b44db146fa78863282ff2e34a93b04",
+    "monitor.csv": "aa890a936066b911083094f4549350707e0a6f16faef155201f9e44d5eaaa535",
+    "rx.bin": "6b50807c77bf42470b4451966855891a03286ffa35b89e54a4a47e7ad1b2a1bc"
+  }
+}

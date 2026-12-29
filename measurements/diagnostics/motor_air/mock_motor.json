@@ -1,0 +1,351 @@
+{
+  "simulation_only": true,
+  "passed": 20,
+  "hold_request_us": 15000,
+  "telemetry_hz": 97,
+  "source_sha256": {
+    "stm32h7_self_controller/Core/Src/crosstalk.c": "1f4d70adf3edb040fd9cc22c0c9b108ba9ba6de462a43648775a5494fd36cd99",
+    "stm32h7_self_controller/Core/Src/drv_ad5761.c": "c1721149cbdd7ddb11ab6236d73672a62f65f01bd517ebe6aef5005e4fdf0ac5",
+    "stm32h7_self_controller/Core/Src/drv_adc.c": "935a6a77f8cebe819e65011ce9f4c10249f86c8990bdd228ac0787505640a8cb",
+    "stm32h7_self_controller/Core/Src/drv_ads8685.c": "fda5a5935f33ddcbc6ec05fadfa5f7bf6ce8270e864dd863aea3cea490438a25",
+    "stm32h7_self_controller/Core/Src/drv_stepper.c": "242d42d74aebdc34d738ff2b955cbc0dfdda567dbb63f587341d8a1e720a71c7",
+    "stm32h7_self_controller/Core/Src/pa4_saw.c": "6630681e2e8baaa31fc14f651c769fd89e087a7361ff8d095765eba0a9874e38",
+    "stm32h7_self_controller/Core/Src/proto_usb.c": "8793500735c1953c1b9f90e0f4c76a0e38bbe82b7e134bcfad6d99a6149351b3",
+    "stm32h7_self_controller/Core/Src/stm_engine.c": "a095530db6954f75caf8313cd0ff60fa1b4fcbe54b520879a522433bc49f2a68",
+    "stm32h7_self_controller/tests/approach/approach_test.c": "0034c91ba2201c4ecda315741d2bd00cb88eae8211672a198d81a2a202a7c65d",
+    "stm32h7_self_controller/tests/approach/stm32h7xx_hal.h": "337049ba4b44a8e95371ac2fd14d61688c3051e71db5a4ad67efc610db60e552",
+    "stm32h7_self_controller/tests/approach/usbd_cdc_if.h": "f8813c4757da67009302cf421eb633d25f49f669475122996b644d74448c373b",
+    "diagnostics/motor_air/mock_motor.c": "eec96c72eb0a308477c68dc9585f012ce19e90545186d06a95a16244c6e2b572",
+    "diagnostics/motor_air/mock_motor.py": "d0cbd92cad217573e3f21a4c697444537752e9ec930db3c693d622dd1aa40045"
+  },
+  "tests": [
+    {
+      "case": "round-trip",
+      "direction": 1,
+      "initial_count": 0,
+      "outbound_count": 1,
+      "first_ack_received": true,
+      "return_accepted": true,
+      "uninterrupted_holds_us": [
+        15145,
+        15150
+      ],
+      "final_count": 0,
+      "final_state": 0,
+      "final_running": false,
+      "dac_unchanged": true
+    },
+    {
+      "case": "round-trip",
+      "direction": -1,
+      "initial_count": 0,
+      "outbound_count": -1,
+      "first_ack_received": true,
+      "return_accepted": true,
+      "uninterrupted_holds_us": [
+        15145,
+        15150
+      ],
+      "final_count": 0,
+      "final_state": 0,
+      "final_running": false,
+      "dac_unchanged": true
+    },
+    {
+      "case": "busy-reverse",
+      "direction": 1,
+      "initial_count": 0,
+      "outbound_count": 1,
+      "first_ack_received": true,
+      "return_accepted": true,
+      "uninterrupted_holds_us": [
+        15145,
+        15150
+      ],
+      "final_count": 0,
+      "final_state": 0,
+      "final_running": false,
+      "dac_unchanged": true
+    },
+    {
+      "case": "busy-reverse",
+      "direction": -1,
+      "initial_count": 0,
+      "outbound_count": -1,
+      "first_ack_received": true,
+      "return_accepted": true,
+      "uninterrupted_holds_us": [
+        15145,
+        15150
+      ],
+      "final_count": 0,
+      "final_state": 0,
+      "final_running": false,
+      "dac_unchanged": true
+    },
+    {
+      "case": "stop",
+      "direction": 1,
+      "initial_count": 0,
+      "outbound_count": 1,
+      "first_ack_received": true,
+      "return_accepted": false,
+      "uninterrupted_holds_us": [
+        null,
+        null
+      ],
+      "final_count": 1,
+      "final_state": 0,
+      "final_running": false,
+      "dac_unchanged": true
+    },
+    {
+      "case": "stop",
+      "direction": -1,
+      "initial_count": 0,
+      "outbound_count": -1,
+      "first_ack_received": true,
+      "return_accepted": false,
+      "uninterrupted_holds_us": [
+        null,
+        null
+      ],
+      "final_count": -1,
+      "final_state": 0,
+      "final_running": false,
+      "dac_unchanged": true
+    },
+    {
+      "case": "tx-stall",
+      "direction": 1,
+      "initial_count": 0,
+      "outbound_count": 1,
+      "first_ack_received": true,
+      "return_accepted": false,
+      "uninterrupted_holds_us": [
+        15145,
+        null
+      ],
+      "final_count": 1,
+      "final_state": 0,
+      "final_running": false,
+      "dac_unchanged": true
+    },
+    {
+      "case": "tx-stall",
+      "direction": -1,
+      "initial_count": 0,
+      "outbound_count": -1,
+      "first_ack_received": true,
+      "return_accepted": false,
+      "uninterrupted_holds_us": [
+        15145,
+        null
+      ],
+      "final_count": -1,
+      "final_state": 0,
+      "final_running": false,
+      "dac_unchanged": true
+    },
+    {
+      "case": "usb-before-dispatch",
+      "direction": 1,
+      "initial_count": 0,
+      "outbound_count": 0,
+      "first_ack_received": false,
+      "return_accepted": false,
+      "uninterrupted_holds_us": [
+        null,
+        null
+      ],
+      "final_count": 0,
+      "final_state": 0,
+      "final_running": false,
+      "dac_unchanged": true
+    },
+    {
+      "case": "usb-before-dispatch",
+      "direction": -1,
+      "initial_count": 0,
+      "outbound_count": 0,
+      "first_ack_received": false,
+      "return_accepted": false,
+      "uninterrupted_holds_us": [
+        null,
+        null
+      ],
+      "final_count": 0,
+      "final_state": 0,
+      "final_running": false,
+      "dac_unchanged": true
+    },
+    {
+      "case": "dtr-before-dispatch",
+      "direction": 1,
+      "initial_count": 0,
+      "outbound_count": 0,
+      "first_ack_received": false,
+      "return_accepted": false,
+      "uninterrupted_holds_us": [
+        null,
+        null
+      ],
+      "final_count": 0,
+      "final_state": 0,
+      "final_running": false,
+      "dac_unchanged": true
+    },
+    {
+      "case": "dtr-before-dispatch",
+      "direction": -1,
+      "initial_count": 0,
+      "outbound_count": 0,
+      "first_ack_received": false,
+      "return_accepted": false,
+      "uninterrupted_holds_us": [
+        null,
+        null
+      ],
+      "final_count": 0,
+      "final_state": 0,
+      "final_running": false,
+      "dac_unchanged": true
+    },
+    {
+      "case": "usb-before-ack",
+      "direction": 1,
+      "initial_count": 0,
+      "outbound_count": 1,
+      "first_ack_received": false,
+      "return_accepted": false,
+      "uninterrupted_holds_us": [
+        null,
+        null
+      ],
+      "final_count": 1,
+      "final_state": 0,
+      "final_running": false,
+      "dac_unchanged": true
+    },
+    {
+      "case": "usb-before-ack",
+      "direction": -1,
+      "initial_count": 0,
+      "outbound_count": -1,
+      "first_ack_received": false,
+      "return_accepted": false,
+      "uninterrupted_holds_us": [
+        null,
+        null
+      ],
+      "final_count": -1,
+      "final_state": 0,
+      "final_running": false,
+      "dac_unchanged": true
+    },
+    {
+      "case": "dtr-before-ack",
+      "direction": 1,
+      "initial_count": 0,
+      "outbound_count": 1,
+      "first_ack_received": false,
+      "return_accepted": false,
+      "uninterrupted_holds_us": [
+        null,
+        null
+      ],
+      "final_count": 1,
+      "final_state": 0,
+      "final_running": false,
+      "dac_unchanged": true
+    },
+    {
+      "case": "dtr-before-ack",
+      "direction": -1,
+      "initial_count": 0,
+      "outbound_count": -1,
+      "first_ack_received": false,
+      "return_accepted": false,
+      "uninterrupted_holds_us": [
+        null,
+        null
+      ],
+      "final_count": -1,
+      "final_state": 0,
+      "final_running": false,
+      "dac_unchanged": true
+    },
+    {
+      "case": "usb-after-ack",
+      "direction": 1,
+      "initial_count": 0,
+      "outbound_count": 1,
+      "first_ack_received": true,
+      "return_accepted": false,
+      "uninterrupted_holds_us": [
+        null,
+        null
+      ],
+      "final_count": 1,
+      "final_state": 0,
+      "final_running": false,
+      "dac_unchanged": true
+    },
+    {
+      "case": "usb-after-ack",
+      "direction": -1,
+      "initial_count": 0,
+      "outbound_count": -1,
+      "first_ack_received": true,
+      "return_accepted": false,
+      "uninterrupted_holds_us": [
+        null,
+        null
+      ],
+      "final_count": -1,
+      "final_state": 0,
+      "final_running": false,
+      "dac_unchanged": true
+    },
+    {
+      "case": "dtr-after-ack",
+      "direction": 1,
+      "initial_count": 0,
+      "outbound_count": 1,
+      "first_ack_received": true,
+      "return_accepted": false,
+      "uninterrupted_holds_us": [
+        null,
+        null
+      ],
+      "final_count": 1,
+      "final_state": 0,
+      "final_running": false,
+      "dac_unchanged": true
+    },
+    {
+      "case": "dtr-after-ack",
+      "direction": -1,
+      "initial_count": 0,
+      "outbound_count": -1,
+      "first_ack_received": true,
+      "return_accepted": false,
+      "uninterrupted_holds_us": [
+        null,
+        null
+      ],
+      "final_count": -1,
+      "final_state": 0,
+      "final_running": false,
+      "dac_unchanged": true
+    }
+  ],
+  "notes": [
+    "In-memory mock ADC, GPIO, clock and USB. No hardware operations or physical motion measured.",
+    "Counts are signed half-steps from a fresh mock start. Final state 0 is idle.",
+    "USB link loss and DTR close are injected between engine polls. Final telemetry is freshly requested after reconnect.",
+    "Hold times use mock polling timestamps. Null means interrupted or never commanded.",
+    "busy-reverse checks that the early inverse command is rejected before a later explicit return.",
+    "tx-stall blocks simulated USB transmission, then resumes it after the full half-step."
+  ]
+}

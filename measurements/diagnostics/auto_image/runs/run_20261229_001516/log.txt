@@ -1,0 +1,8 @@
+[   0.11s] Connected COM4: H2 v1.9 (pin v2), uptime=9075792 ms
+[   0.11s] === STAGE 1: PRE-FLIGHT & BASELINE ===
+[   1.61s] Pre-flight: {"n": 119, "state": 0, "state_name": "空闲", "dac": [31744, 33792, 43762, 31621], "stepper_pos": 26253, "range_idx": 3, "bias_mv": 350.037, "i_raw_med_na": 0.00317, "i_raw_mean_na": -0.01505, "i_raw_std_na": 0.50867, "i_raw_min_na": -1.12339, "i_raw_max_na": 1.11098, "i_flt_med_na": -0.01957, "i_flt_mean_na": -0.01585, "i_flt_std_na": 0.03743, "amp50_raw_na": 0.51782, "z_mean": 43762.0, "z_std": 0.0, "z_min": 43762, "z_max": 43762, "all_valid": true}
+[   1.61s] CTRL_CFG applied: z_pol=+1, z=[8000, 60000], flags=0x03
+[   1.61s] Bias set to +200.0 mV (DAC_BIAS=32113)
+[   3.32s] Retracted baseline @ Z=8000, X=31744, Y=31744: I_med=-0.0332 nA, I_raw_std=0.5152 nA, 50Hz=0.5262 nA
+[   3.32s] Safe retract on close: Z -> 8000
+[   3.32s] Closed COM4

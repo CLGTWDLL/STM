@@ -1,0 +1,344 @@
+{
+  "scope": "Three separate idle-controller recordings with fixed commanded outputs. No scanner displacement measurement.",
+  "methods": {
+    "timebase": "Fit device milliseconds against packet index. FFT assumes uniformly spaced transmissions, not exact ADC aperture times.",
+    "spectra": "nA to pA; remove linear trend; Hann coherent-gain corrected peak amplitude; zero-padding for display only.",
+    "alias_search": "Strongest local maximum >=5 Hz below each Nyquist. Test all k*fs +/- peak in 0..500 Hz, allowing +/-fs/N in each run. Heuristic tolerance, not a confidence interval.",
+    "strength": "dB above median amplitude within 2 Hz excluding +/-2 native bins. Variance fraction: OLS improvement from one sinusoid over affine trend.",
+    "drift": "Device-time linear slope and last minus first one-second means. No attribution to thermal or mechanical drift.",
+    "follow_up": "150 Hz check is targeted. Harmonic assignment and frequency above sampled Nyquist are not unique without assumptions.",
+    "limitations": "The streams can support a common time-dependent disturbance but cannot identify its physical origin or establish stable tunneling. Filtered idle telemetry uses a different path from imaging."
+  },
+  "common_source_intervals_hz": [
+    [
+      49.97609689807615,
+      50.068846429224784
+    ]
+  ],
+  "records": [
+    {
+      "path": "runs/fixed_20261228_225933_462715/current.csv",
+      "sha256": "d5c13fe6710326661e345846df4e80f81820951cf9687fac760421494569ae93",
+      "start": "2026-12-28T22:59:33.463075+08:00",
+      "samples": 465,
+      "crc_errors": 0,
+      "span_s": 4.989,
+      "rate_nominal_hz": 93,
+      "fs_est_hz": 93.00554702315378,
+      "nyquist_hz": 46.50277351157689,
+      "native_bin_hz": 0.20001192908205115,
+      "frame_gap_ms": [
+        10,
+        11
+      ],
+      "fixed": {
+        "x": 30768,
+        "y": 30773,
+        "z": 40000,
+        "bias": 32440,
+        "stepper": 24817,
+        "range": 3,
+        "state": 0
+      },
+      "raw": {
+        "mean_pA": 300.99022737454743,
+        "median_pA": 304.73350694444,
+        "sd_pA": 99.72816693444555,
+        "min_pA": -45.266493055560005,
+        "max_pA": 559.42100694444,
+        "p05_p95_pA": [
+          128.48350694444,
+          465.3585069444396
+        ],
+        "first_second_mean_pA": 321.34977038530025,
+        "last_second_mean_pA": 250.24761984766585,
+        "last_minus_first_pA": -71.1021505376344,
+        "linear_slope_pA_s": -19.26207002929349,
+        "detrended_sd_pA": 95.77488628078015
+      },
+      "filtered": {
+        "mean_pA": 304.8318972160267,
+        "median_pA": 302.12935617234524,
+        "sd_pA": 64.9559909556952,
+        "min_pA": 131.99047258164703,
+        "max_pA": 481.7300479676944,
+        "p05_p95_pA": [
+          198.30990960862457,
+          417.5981061723453
+        ],
+        "first_second_mean_pA": 340.350864372796,
+        "last_second_mean_pA": 245.72440691233098,
+        "last_minus_first_pA": -94.62645746046505,
+        "linear_slope_pA_s": -25.064930020174952,
+        "detrended_sd_pA": 53.949629061251265
+      },
+      "raw_peak_above_5Hz": {
+        "freq_hz": 43.05509658004977,
+        "raw_peak_pA": 32.04339007495527,
+        "filtered_at_same_frequency_pA": 0.9043198358876932,
+        "local_median_pA": 7.082902948265595,
+        "above_local_median_dB": 13.11054331209663,
+        "unwindowed_fit_peak_pA": 27.82351421847218,
+        "fraction_of_detrended_variance": 0.04195829020642494
+      },
+      "strongest_raw_peak_all_hz": 0.29969797602622483,
+      "top_peaks_above_5Hz": [
+        {
+          "freq_hz": 43.05509658004977,
+          "peak_pA": 32.04339007495527
+        },
+        {
+          "freq_hz": 10.94798017618208,
+          "peak_pA": 21.075536874985907
+        },
+        {
+          "freq_hz": 36.02505080054819,
+          "peak_pA": 20.41218494046627
+        },
+        {
+          "freq_hz": 45.35975388639851,
+          "peak_pA": 18.162852575077846
+        },
+        {
+          "freq_hz": 5.850248763069784,
+          "peak_pA": 17.34350197756974
+        },
+        {
+          "freq_hz": 27.93246075337744,
+          "peak_pA": 16.32281486662246
+        }
+      ],
+      "predicted_50Hz_alias_hz": 43.00554702315378,
+      "inferred_fs_minus_peak_hz": 49.95045044310401,
+      "predicted_150Hz_alias_hz": 36.01109404630756,
+      "near_150Hz_alias": {
+        "freq_hz": 36.02505080054819,
+        "raw_peak_pA": 20.41218494046627,
+        "filtered_at_same_frequency_pA": 0.6923716924104173,
+        "local_median_pA": 6.1957012093973844,
+        "above_local_median_dB": 10.355980579570234,
+        "unwindowed_fit_peak_pA": 11.440726673146282,
+        "fraction_of_detrended_variance": 0.007136183841284671,
+        "rank_above_5Hz": 3,
+        "nearest_150Hz_branch": 149.98604324575936
+      },
+      "raw_at_predicted_50Hz_alias_pA": 31.14370479145808
+    },
+    {
+      "path": "runs/fixed_20261228_225949_416489/current.csv",
+      "sha256": "28efc073b9ad2fe3322a9ca1083c57165c64cf6ed23ea8138da9fa77926ead3e",
+      "start": "2026-12-28T22:59:49.417324+08:00",
+      "samples": 1264,
+      "crc_errors": 0,
+      "span_s": 15.987,
+      "rate_nominal_hz": 79,
+      "fs_est_hz": 79.00142413282359,
+      "nyquist_hz": 39.50071206641179,
+      "native_bin_hz": 0.06250112668736044,
+      "frame_gap_ms": [
+        12,
+        13
+      ],
+      "fixed": {
+        "x": 30768,
+        "y": 30773,
+        "z": 40000,
+        "bias": 32440,
+        "stepper": 24817,
+        "range": 3,
+        "state": 0
+      },
+      "raw": {
+        "mean_pA": 285.1738253779843,
+        "median_pA": 287.54600694443997,
+        "sd_pA": 100.28350413643011,
+        "min_pA": -71.82899305556,
+        "max_pA": 609.42100694444,
+        "p05_p95_pA": [
+          120.59288194444002,
+          448.4835069444401
+        ],
+        "first_second_mean_pA": 382.9178423874781,
+        "last_second_mean_pA": 266.71926643811105,
+        "last_minus_first_pA": -116.19857594936707,
+        "linear_slope_pA_s": -6.036973408541859,
+        "detrended_sd_pA": 96.32922349582154
+      },
+      "filtered": {
+        "mean_pA": 286.31972684294755,
+        "median_pA": 295.5755274560672,
+        "sd_pA": 70.86471972968052,
+        "min_pA": 89.88975694444,
+        "max_pA": 427.30297258164705,
+        "p05_p95_pA": [
+          149.0173774030429,
+          394.4036643769961
+        ],
+        "first_second_mean_pA": 390.4431653981763,
+        "last_second_mean_pA": 267.2489021451454,
+        "last_minus_first_pA": -123.1942632530309,
+        "linear_slope_pA_s": -5.560553165695534,
+        "detrended_sd_pA": 66.04706217220969
+      },
+      "raw_peak_above_5Hz": {
+        "freq_hz": 28.995078830286165,
+        "raw_peak_pA": 24.664099260391215,
+        "filtered_at_same_frequency_pA": 1.0613041716937486,
+        "local_median_pA": 2.9899251579038086,
+        "above_local_median_dB": 18.32809884171595,
+        "unwindowed_fit_peak_pA": 22.25789606818757,
+        "fraction_of_detrended_variance": 0.026702619539919703
+      },
+      "strongest_raw_peak_all_hz": 0.2207486742779841,
+      "top_peaks_above_5Hz": [
+        {
+          "freq_hz": 28.995078830286165,
+          "peak_pA": 24.664099260391215
+        },
+        {
+          "freq_hz": 7.9845507304430345,
+          "peak_pA": 23.89955889268936
+        },
+        {
+          "freq_hz": 12.289814505945508,
+          "peak_pA": 11.23311213005358
+        },
+        {
+          "freq_hz": 21.73000521412163,
+          "peak_pA": 11.10650733927894
+        },
+        {
+          "freq_hz": 5.984214703848612,
+          "peak_pA": 10.665370811292158
+        },
+        {
+          "freq_hz": 14.46027775676913,
+          "peak_pA": 10.158416416675072
+        }
+      ],
+      "predicted_50Hz_alias_hz": 29.001424132823587,
+      "inferred_fs_minus_peak_hz": 50.006345302537426,
+      "predicted_150Hz_alias_hz": 8.002848265647188,
+      "near_150Hz_alias": {
+        "freq_hz": 7.9845507304430345,
+        "raw_peak_pA": 23.89955889268936,
+        "filtered_at_same_frequency_pA": 1.7295143273829312,
+        "local_median_pA": 4.222617314472948,
+        "above_local_median_dB": 15.056163224331389,
+        "unwindowed_fit_peak_pA": 17.526679418208378,
+        "fraction_of_detrended_variance": 0.01656419207811899,
+        "rank_above_5Hz": 2,
+        "nearest_150Hz_branch": 150.01829753520414
+      },
+      "raw_at_predicted_50Hz_alias_pA": 24.538905447983648
+    },
+    {
+      "path": "runs/fixed_20261228_230005_667076/current.csv",
+      "sha256": "d03f9ab3d25af26520f6e47968ab2fc679978431d3399f03208e9bb210c6dbef",
+      "start": "2026-12-28T23:00:05.673332+08:00",
+      "samples": 1552,
+      "crc_errors": 0,
+      "span_s": 15.989,
+      "rate_nominal_hz": 97,
+      "fs_est_hz": 97.00261910671877,
+      "nyquist_hz": 48.501309553359384,
+      "native_bin_hz": 0.0625016875687621,
+      "frame_gap_ms": [
+        10,
+        11
+      ],
+      "fixed": {
+        "x": 30768,
+        "y": 30773,
+        "z": 40000,
+        "bias": 32440,
+        "stepper": 24817,
+        "range": 3,
+        "state": 0
+      },
+      "raw": {
+        "mean_pA": 240.83813001145032,
+        "median_pA": 235.98350694443997,
+        "sd_pA": 103.7451656304186,
+        "min_pA": -45.266493055560005,
+        "max_pA": 635.9835069444399,
+        "p05_p95_pA": [
+          78.17100694444001,
+          414.10850694444
+        ],
+        "first_second_mean_pA": 339.9300275629967,
+        "last_second_mean_pA": 218.23797123015433,
+        "last_minus_first_pA": -121.69205633284238,
+        "linear_slope_pA_s": -4.9970036584276665,
+        "detrended_sd_pA": 101.14543244314848
+      },
+      "filtered": {
+        "mean_pA": 239.51239823318258,
+        "median_pA": 244.7942774560672,
+        "sd_pA": 70.62758690103126,
+        "min_pA": 63.50087335374176,
+        "max_pA": 443.6224143769962,
+        "p05_p95_pA": [
+          118.79600694444001,
+          353.4097318914155
+        ],
+        "first_second_mean_pA": 337.6784629668795,
+        "last_second_mean_pA": 230.64231818278725,
+        "last_minus_first_pA": -107.03614478409227,
+        "linear_slope_pA_s": -4.544870019405508,
+        "detrended_sd_pA": 67.43607125957577
+      },
+      "raw_peak_above_5Hz": {
+        "freq_hz": 46.964020521073856,
+        "raw_peak_pA": 23.101578930536352,
+        "filtered_at_same_frequency_pA": 0.23231591603012988,
+        "local_median_pA": 3.574222856205206,
+        "above_local_median_dB": 16.20920072144955,
+        "unwindowed_fit_peak_pA": 18.25330764923273,
+        "fraction_of_detrended_variance": 0.016288744015624745
+      },
+      "strongest_raw_peak_all_hz": 0.073239928905486,
+      "top_peaks_above_5Hz": [
+        {
+          "freq_hz": 46.964020521073856,
+          "peak_pA": 23.101578930536352
+        },
+        {
+          "freq_hz": 43.90196870994269,
+          "peak_pA": 14.44821845258416
+        },
+        {
+          "freq_hz": 5.182540618007716,
+          "peak_pA": 13.48831121806717
+        },
+        {
+          "freq_hz": 32.355852772429856,
+          "peak_pA": 12.162864827488221
+        },
+        {
+          "freq_hz": 9.216970267500242,
+          "peak_pA": 12.053057489775895
+        },
+        {
+          "freq_hz": 12.19345674980851,
+          "peak_pA": 11.322555993201336
+        }
+      ],
+      "predicted_50Hz_alias_hz": 47.00261910671876,
+      "inferred_fs_minus_peak_hz": 50.03859858564491,
+      "predicted_150Hz_alias_hz": 44.00523821343753,
+      "near_150Hz_alias": {
+        "freq_hz": 43.90196870994269,
+        "raw_peak_pA": 14.44821845258416,
+        "filtered_at_same_frequency_pA": 0.0916947235756674,
+        "local_median_pA": 3.391343885790165,
+        "above_local_median_dB": 12.588849389895485,
+        "unwindowed_fit_peak_pA": 14.386546006115545,
+        "fraction_of_detrended_variance": 0.010122798460261984,
+        "rank_above_5Hz": 2,
+        "nearest_150Hz_branch": 150.10326950349483
+      },
+      "raw_at_predicted_50Hz_alias_pA": 19.106820990528124
+    }
+  ]
+}

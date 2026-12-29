@@ -1,0 +1,1316 @@
+[   0.11s] Connected COM4: H2 v1.9 (pin v2), uptime=3827536 ms
+[   1.62s] Pre-flight: state=空闲 dac=[32768, 32768, 8000, 32375] mot=37413 I_med=-0.0141 nA 50Hz=21.4 pA
+[   1.62s] CTRL_CFG applied: z_pol=+1, z=[8000, 60000], flags=0x03
+[   1.62s] Bias set to +120.0 mV (DAC_BIAS=32375)
+[   3.83s] Clean retracted baseline @ Z=8000: I_med=-0.0191 nA, 50Hz=21.6 pA
+[   3.83s] GENTLE_Z_LOCK (attempt 1/2): sweeping Z 8000 -> 60000 (target=0.70 nA)
+[   4.26s]   [GentleZ] Z=10100 step=300 I_med=-0.0253 nA I_raw_max=0.027 nA
+[   4.89s]   [GentleZ] Z=15200 step=300 I_med=-0.0020 nA I_raw_max=0.097 nA
+[   5.50s]   [GentleZ] Z=20000 step=300 I_med=-0.0334 nA I_raw_max=0.017 nA
+[   6.12s]   [GentleZ] Z=25100 step=300 I_med=-0.0099 nA I_raw_max=0.123 nA
+[   6.77s]   [GentleZ] Z=30200 step=300 I_med=-0.0122 nA I_raw_max=0.144 nA
+[   6.99s]   [GentleZ] Pre-soaking piezo at Z=32000 for 2.0s to dissipate creep...
+[   9.45s]   [GentleZ] Z=35000 step=300 I_med=-0.0233 nA I_raw_max=0.070 nA
+[  13.44s]   [GentleZ] Z=40000 step=50 I_med=-0.0079 nA I_raw_max=0.031 nA
+[  18.50s]   [GentleZ] Z=45000 step=50 I_med=-0.0114 nA I_raw_max=0.125 nA
+[  23.55s]   [GentleZ] Z=50000 step=50 I_med=-0.0151 nA I_raw_max=0.022 nA
+[  28.61s]   [GentleZ] Z=55000 step=50 I_med=-0.0322 nA I_raw_max=0.055 nA
+[  33.68s]   [GentleZ] Z=60000 step=50 I_med=-0.0105 nA I_raw_max=0.031 nA
+[  33.68s] GENTLE_Z_LOCK reached z_max without tunneling
+[  33.83s] --- New-tip Approach (COARSE): batch=100, chunk=500, hold=6ms, sp=0.30 nA, hint=0.37 nA, done=0/7500 ---
+[  33.83s] APPROACH_START: sp=0.300 nA (target_code=32960), limit=4000 pA, PID=(0.004,0.0035,0.0), dir=+1, batch=100, max_steps=500, hold=6 ms
+[  33.84s]   [Approach] stage=基线测量 steps=0/500 Z=8000 mot=37413 I=-0.0656 nA (zmax=0.000) base=32790 sig=21 peak=42 reason=-
+[  35.35s]   [Approach] stage=Z 粗搜 steps=0/500 Z=51800 mot=37413 I=-0.0328 nA (zmax=0.075) base=32785 sig=13 peak=42 reason=-
+[  36.86s]   [Approach] stage=等待稳定 steps=47/500 Z=8000 mot=37460 I=-0.0750 nA (zmax=0.075) base=32785 sig=13 peak=42 reason=-
+[  36.91s]   [Approach] stage=电机进给 steps=50/500 Z=8000 mot=37463 I=+0.0266 nA (zmax=0.075) base=32785 sig=13 peak=42 reason=-
+[  38.24s]   [Approach] stage=电机进给 steps=100/500 Z=8000 mot=37513 I=-0.0281 nA (zmax=0.075) base=32785 sig=13 peak=42 reason=-
+[  39.74s]   [Approach] stage=Z 粗搜 steps=100/500 Z=50800 mot=37513 I=-0.0203 nA (zmax=0.102) base=32775 sig=13 peak=47 reason=-
+[  41.25s]   [Approach] stage=等待稳定 steps=146/500 Z=8000 mot=37559 I=+0.1250 nA (zmax=0.102) base=32775 sig=13 peak=47 reason=-
+[  41.34s]   [Approach] stage=等待稳定 steps=150/500 Z=8000 mot=37563 I=+0.0469 nA (zmax=0.102) base=32775 sig=13 peak=47 reason=-
+[  42.67s]   [Approach] stage=等待稳定 steps=200/500 Z=8000 mot=37613 I=+0.0032 nA (zmax=0.102) base=32775 sig=13 peak=47 reason=-
+[  44.17s]   [Approach] stage=Z 粗搜 steps=200/500 Z=51000 mot=37613 I=-0.0507 nA (zmax=0.102) base=32774 sig=21 peak=38 reason=-
+[  45.68s]   [Approach] stage=等待稳定 steps=246/500 Z=8000 mot=37659 I=-0.0046 nA (zmax=0.102) base=32774 sig=21 peak=38 reason=-
+[  45.75s]   [Approach] stage=电机进给 steps=250/500 Z=8000 mot=37663 I=+0.0188 nA (zmax=0.102) base=32774 sig=21 peak=38 reason=-
+[  47.08s]   [Approach] stage=电机进给 steps=300/500 Z=8000 mot=37713 I=+0.0907 nA (zmax=0.102) base=32774 sig=21 peak=38 reason=-
+[  48.59s]   [Approach] stage=Z 粗搜 steps=300/500 Z=50800 mot=37713 I=-0.0179 nA (zmax=0.102) base=32774 sig=19 peak=35 reason=-
+[  50.10s]   [Approach] stage=等待稳定 steps=346/500 Z=8000 mot=37759 I=+0.0094 nA (zmax=0.102) base=32774 sig=19 peak=35 reason=-
+[  50.18s]   [Approach] stage=等待稳定 steps=350/500 Z=8000 mot=37763 I=+0.0375 nA (zmax=0.102) base=32774 sig=19 peak=35 reason=-
+[  51.51s]   [Approach] stage=等待稳定 steps=400/500 Z=8000 mot=37813 I=-0.0328 nA (zmax=0.102) base=32774 sig=19 peak=35 reason=-
+[  53.02s]   [Approach] stage=Z 粗搜 steps=400/500 Z=50700 mot=37813 I=+0.0125 nA (zmax=0.102) base=32776 sig=16 peak=53 reason=-
+[  54.53s]   [Approach] stage=等待稳定 steps=446/500 Z=8000 mot=37859 I=+0.0188 nA (zmax=0.102) base=32776 sig=16 peak=53 reason=-
+[  54.62s]   [Approach] stage=等待稳定 steps=450/500 Z=8000 mot=37863 I=+0.0469 nA (zmax=0.102) base=32776 sig=16 peak=53 reason=-
+[  55.94s]   [Approach] stage=等待稳定 steps=500/500 Z=8000 mot=37913 I=+0.0266 nA (zmax=0.102) base=32776 sig=16 peak=53 reason=-
+[  57.45s]   [Approach] stage=Z 粗搜 steps=500/500 Z=50900 mot=37913 I=-0.0257 nA (zmax=0.102) base=32776 sig=16 peak=43 reason=-
+[  57.73s] Approach ended IDLE: 步数用尽未达标 | Z=8000 mot=37913 zmax|I|=0.102 nA hits=0
+[  57.88s] --- New-tip Approach (COARSE): batch=100, chunk=500, hold=6ms, sp=0.30 nA, hint=0.37 nA, done=500/7500 ---
+[  57.88s] APPROACH_START: sp=0.300 nA (target_code=32960), limit=4000 pA, PID=(0.004,0.0035,0.0), dir=+1, batch=100, max_steps=500, hold=6 ms
+[  57.89s]   [Approach] stage=基线测量 steps=0/500 Z=8000 mot=37913 I=-0.0406 nA (zmax=0.000) base=32785 sig=10 peak=26 reason=-
+[  59.40s]   [Approach] stage=Z 粗搜 steps=0/500 Z=51800 mot=37913 I=-0.0210 nA (zmax=0.080) base=32775 sig=21 peak=53 reason=-
+[  60.91s]   [Approach] stage=等待稳定 steps=47/500 Z=8000 mot=37960 I=-0.0484 nA (zmax=0.080) base=32775 sig=21 peak=53 reason=-
+[  60.96s]   [Approach] stage=电机进给 steps=50/500 Z=8000 mot=37963 I=+0.0485 nA (zmax=0.080) base=32775 sig=21 peak=53 reason=-
+[  62.29s]   [Approach] stage=电机进给 steps=100/500 Z=8000 mot=38013 I=+0.0688 nA (zmax=0.080) base=32775 sig=21 peak=53 reason=-
+[  63.79s]   [Approach] stage=Z 粗搜 steps=100/500 Z=50800 mot=38013 I=-0.0453 nA (zmax=0.103) base=32776 sig=21 peak=51 reason=-
+[  65.30s]   [Approach] stage=等待稳定 steps=146/500 Z=8000 mot=38059 I=+0.0313 nA (zmax=0.103) base=32776 sig=21 peak=51 reason=-
+[  65.39s]   [Approach] stage=等待稳定 steps=150/500 Z=8000 mot=38063 I=+0.0532 nA (zmax=0.103) base=32776 sig=21 peak=51 reason=-
+[  66.72s]   [Approach] stage=等待稳定 steps=200/500 Z=8000 mot=38113 I=+0.0063 nA (zmax=0.103) base=32776 sig=21 peak=51 reason=-
+[  68.22s]   [Approach] stage=Z 粗搜 steps=200/500 Z=50700 mot=38113 I=+0.0079 nA (zmax=0.103) base=32780 sig=19 peak=68 reason=-
+[  69.73s]   [Approach] stage=等待稳定 steps=246/500 Z=8000 mot=38159 I=-0.0031 nA (zmax=0.103) base=32780 sig=19 peak=68 reason=-
+[  69.82s]   [Approach] stage=等待稳定 steps=250/500 Z=8000 mot=38163 I=+0.0188 nA (zmax=0.103) base=32780 sig=19 peak=68 reason=-
+[  71.15s]   [Approach] stage=等待稳定 steps=300/500 Z=8000 mot=38213 I=-0.0156 nA (zmax=0.103) base=32780 sig=19 peak=68 reason=-
+[  72.65s]   [Approach] stage=Z 粗搜 steps=300/500 Z=50800 mot=38213 I=+0.0141 nA (zmax=0.103) base=32781 sig=19 peak=52 reason=-
+[  74.16s]   [Approach] stage=等待稳定 steps=346/500 Z=8000 mot=38259 I=+0.0188 nA (zmax=0.103) base=32781 sig=19 peak=52 reason=-
+[  74.25s]   [Approach] stage=等待稳定 steps=350/500 Z=8000 mot=38263 I=-0.0984 nA (zmax=0.103) base=32781 sig=19 peak=52 reason=-
+[  75.58s]   [Approach] stage=等待稳定 steps=400/500 Z=8000 mot=38313 I=+0.0094 nA (zmax=0.103) base=32781 sig=19 peak=52 reason=-
+[  77.08s]   [Approach] stage=Z 粗搜 steps=400/500 Z=51000 mot=38313 I=-0.0257 nA (zmax=0.105) base=32779 sig=16 peak=55 reason=-
+[  78.59s]   [Approach] stage=等待稳定 steps=446/500 Z=8000 mot=38359 I=+0.0188 nA (zmax=0.105) base=32779 sig=16 peak=55 reason=-
+[  78.67s]   [Approach] stage=电机进给 steps=450/500 Z=8000 mot=38363 I=-0.0734 nA (zmax=0.105) base=32779 sig=16 peak=55 reason=-
+[  80.00s]   [Approach] stage=电机进给 steps=500/500 Z=8000 mot=38413 I=-0.0515 nA (zmax=0.105) base=32779 sig=16 peak=55 reason=-
+[  81.50s]   [Approach] stage=Z 粗搜 steps=500/500 Z=50800 mot=38413 I=-0.0515 nA (zmax=0.105) base=32779 sig=24 peak=47 reason=-
+[  81.79s] Approach ended IDLE: 步数用尽未达标 | Z=8000 mot=38413 zmax|I|=0.105 nA hits=0
+[  81.95s] --- New-tip Approach (COARSE): batch=100, chunk=500, hold=6ms, sp=0.30 nA, hint=0.37 nA, done=1000/7500 ---
+[  81.95s] APPROACH_START: sp=0.300 nA (target_code=32960), limit=4000 pA, PID=(0.004,0.0035,0.0), dir=+1, batch=100, max_steps=500, hold=6 ms
+[  81.96s]   [Approach] stage=基线测量 steps=0/500 Z=8000 mot=38413 I=-0.0015 nA (zmax=0.000) base=32781 sig=21 peak=29 reason=-
+[  83.46s]   [Approach] stage=Z 粗搜 steps=0/500 Z=51600 mot=38413 I=-0.0156 nA (zmax=0.081) base=32775 sig=21 peak=59 reason=-
+[  84.97s]   [Approach] stage=等待稳定 steps=47/500 Z=8000 mot=38460 I=-0.0171 nA (zmax=0.092) base=32775 sig=21 peak=59 reason=-
+[  85.03s]   [Approach] stage=等待稳定 steps=50/500 Z=8000 mot=38463 I=+0.0250 nA (zmax=0.092) base=32775 sig=21 peak=59 reason=-
+[  86.36s]   [Approach] stage=等待稳定 steps=100/500 Z=8000 mot=38513 I=-0.0312 nA (zmax=0.092) base=32775 sig=21 peak=59 reason=-
+[  87.87s]   [Approach] stage=Z 粗搜 steps=100/500 Z=51000 mot=38513 I=-0.0140 nA (zmax=0.092) base=32777 sig=22 peak=57 reason=-
+[  89.38s]   [Approach] stage=等待稳定 steps=146/500 Z=8000 mot=38559 I=+0.0625 nA (zmax=0.092) base=32777 sig=22 peak=57 reason=-
+[  89.45s]   [Approach] stage=电机进给 steps=150/500 Z=8000 mot=38563 I=+0.0250 nA (zmax=0.092) base=32777 sig=22 peak=57 reason=-
+[  90.78s]   [Approach] stage=电机进给 steps=200/500 Z=8000 mot=38613 I=-0.0875 nA (zmax=0.092) base=32777 sig=22 peak=57 reason=-
+[  92.29s]   [Approach] stage=Z 粗搜 steps=200/500 Z=50400 mot=38613 I=-0.0281 nA (zmax=0.092) base=32777 sig=19 peak=45 reason=-
+[  93.79s]   [Approach] stage=电机进给 steps=246/500 Z=8000 mot=38659 I=+0.0079 nA (zmax=0.092) base=32777 sig=19 peak=45 reason=-
+[  93.89s]   [Approach] stage=等待稳定 steps=250/500 Z=8000 mot=38663 I=+0.0313 nA (zmax=0.092) base=32777 sig=19 peak=45 reason=-
+[  95.22s]   [Approach] stage=等待稳定 steps=300/500 Z=8000 mot=38713 I=-0.0359 nA (zmax=0.092) base=32777 sig=19 peak=45 reason=-
+[  96.73s]   [Approach] stage=Z 粗搜 steps=300/500 Z=51000 mot=38713 I=-0.0335 nA (zmax=0.092) base=32783 sig=19 peak=48 reason=-
+[  98.24s]   [Approach] stage=等待稳定 steps=346/500 Z=8000 mot=38759 I=-0.0937 nA (zmax=0.092) base=32783 sig=19 peak=48 reason=-
+[  98.31s]   [Approach] stage=电机进给 steps=350/500 Z=8000 mot=38763 I=-0.1312 nA (zmax=0.092) base=32783 sig=19 peak=48 reason=-
+[  99.64s]   [Approach] stage=电机进给 steps=400/500 Z=8000 mot=38813 I=+0.0907 nA (zmax=0.092) base=32783 sig=19 peak=48 reason=-
+[ 101.15s]   [Approach] stage=Z 粗搜 steps=400/500 Z=50800 mot=38813 I=-0.0335 nA (zmax=0.100) base=32780 sig=19 peak=42 reason=-
+[ 102.65s]   [Approach] stage=等待稳定 steps=446/500 Z=8000 mot=38859 I=+0.0610 nA (zmax=0.100) base=32780 sig=19 peak=42 reason=-
+[ 102.74s]   [Approach] stage=等待稳定 steps=450/500 Z=8000 mot=38863 I=-0.0046 nA (zmax=0.100) base=32780 sig=19 peak=42 reason=-
+[ 104.07s]   [Approach] stage=等待稳定 steps=500/500 Z=8000 mot=38913 I=-0.0078 nA (zmax=0.100) base=32780 sig=19 peak=42 reason=-
+[ 105.58s]   [Approach] stage=Z 粗搜 steps=500/500 Z=50600 mot=38913 I=+0.0258 nA (zmax=0.100) base=32780 sig=16 peak=42 reason=-
+[ 105.87s] Approach ended IDLE: 步数用尽未达标 | Z=8000 mot=38913 zmax|I|=0.100 nA hits=0
+[ 106.02s] --- New-tip Approach (COARSE): batch=100, chunk=500, hold=6ms, sp=0.30 nA, hint=0.37 nA, done=1500/7500 ---
+[ 106.02s] APPROACH_START: sp=0.300 nA (target_code=32960), limit=4000 pA, PID=(0.004,0.0035,0.0), dir=+1, batch=100, max_steps=500, hold=6 ms
+[ 106.03s]   [Approach] stage=基线测量 steps=0/500 Z=8000 mot=38913 I=-0.0250 nA (zmax=0.000) base=32781 sig=1 peak=19 reason=-
+[ 107.54s]   [Approach] stage=Z 粗搜 steps=0/500 Z=51800 mot=38913 I=-0.0726 nA (zmax=0.106) base=32778 sig=24 peak=51 reason=-
+[ 109.05s]   [Approach] stage=等待稳定 steps=47/500 Z=8000 mot=38960 I=+0.0204 nA (zmax=0.106) base=32778 sig=24 peak=51 reason=-
+[ 109.10s]   [Approach] stage=电机进给 steps=50/500 Z=8000 mot=38963 I=-0.0046 nA (zmax=0.106) base=32778 sig=24 peak=51 reason=-
+[ 110.43s]   [Approach] stage=电机进给 steps=100/500 Z=8000 mot=39013 I=-0.0328 nA (zmax=0.106) base=32778 sig=24 peak=51 reason=-
+[ 111.93s]   [Approach] stage=Z 粗搜 steps=100/500 Z=50800 mot=39013 I=-0.0132 nA (zmax=0.106) base=32775 sig=16 peak=43 reason=-
+[ 113.44s]   [Approach] stage=等待稳定 steps=146/500 Z=8000 mot=39059 I=+0.0954 nA (zmax=0.106) base=32775 sig=16 peak=43 reason=-
+[ 113.53s]   [Approach] stage=等待稳定 steps=150/500 Z=8000 mot=39063 I=-0.0140 nA (zmax=0.106) base=32775 sig=16 peak=43 reason=-
+[ 114.86s]   [Approach] stage=等待稳定 steps=200/500 Z=8000 mot=39113 I=-0.0890 nA (zmax=0.106) base=32775 sig=16 peak=43 reason=-
+[ 116.36s]   [Approach] stage=Z 粗搜 steps=200/500 Z=51000 mot=39113 I=-0.0023 nA (zmax=0.106) base=32780 sig=25 peak=52 reason=-
+[ 117.87s]   [Approach] stage=等待稳定 steps=246/500 Z=8000 mot=39159 I=-0.0109 nA (zmax=0.106) base=32780 sig=25 peak=52 reason=-
+[ 117.95s]   [Approach] stage=电机进给 steps=250/500 Z=8000 mot=39163 I=-0.0765 nA (zmax=0.106) base=32780 sig=25 peak=52 reason=-
+[ 119.28s]   [Approach] stage=电机进给 steps=300/500 Z=8000 mot=39213 I=-0.0109 nA (zmax=0.106) base=32780 sig=25 peak=52 reason=-
+[ 120.78s]   [Approach] stage=Z 粗搜 steps=300/500 Z=50800 mot=39213 I=+0.0141 nA (zmax=0.106) base=32774 sig=15 peak=33 reason=-
+[ 122.29s]   [Approach] stage=等待稳定 steps=346/500 Z=8000 mot=39259 I=-0.0890 nA (zmax=0.106) base=32774 sig=15 peak=33 reason=-
+[ 122.38s]   [Approach] stage=等待稳定 steps=350/500 Z=8000 mot=39263 I=-0.0078 nA (zmax=0.106) base=32774 sig=15 peak=33 reason=-
+[ 123.71s]   [Approach] stage=等待稳定 steps=400/500 Z=8000 mot=39313 I=-0.0125 nA (zmax=0.106) base=32774 sig=15 peak=33 reason=-
+[ 125.21s]   [Approach] stage=Z 粗搜 steps=400/500 Z=50800 mot=39313 I=-0.0031 nA (zmax=0.115) base=32775 sig=21 peak=45 reason=-
+[ 126.72s]   [Approach] stage=等待稳定 steps=446/500 Z=8000 mot=39359 I=-0.0218 nA (zmax=0.115) base=32775 sig=21 peak=45 reason=-
+[ 126.81s]   [Approach] stage=等待稳定 steps=450/500 Z=8000 mot=39363 I=+0.0750 nA (zmax=0.115) base=32775 sig=21 peak=45 reason=-
+[ 128.14s]   [Approach] stage=等待稳定 steps=500/500 Z=8000 mot=39413 I=+0.0047 nA (zmax=0.115) base=32775 sig=21 peak=45 reason=-
+[ 129.64s]   [Approach] stage=Z 粗搜 steps=500/500 Z=50500 mot=39413 I=+0.0024 nA (zmax=0.115) base=32774 sig=19 peak=62 reason=-
+[ 129.93s] Approach ended IDLE: 步数用尽未达标 | Z=8000 mot=39413 zmax|I|=0.115 nA hits=0
+[ 130.09s] --- New-tip Approach (COARSE): batch=100, chunk=500, hold=6ms, sp=0.30 nA, hint=0.37 nA, done=2000/7500 ---
+[ 130.09s] APPROACH_START: sp=0.300 nA (target_code=32960), limit=4000 pA, PID=(0.004,0.0035,0.0), dir=+1, batch=100, max_steps=500, hold=6 ms
+[ 130.10s]   [Approach] stage=基线测量 steps=0/500 Z=8000 mot=39413 I=-0.0593 nA (zmax=0.000) base=32798 sig=9 peak=38 reason=-
+[ 131.60s]   [Approach] stage=Z 粗搜 steps=0/500 Z=51400 mot=39413 I=+0.0047 nA (zmax=0.079) base=32776 sig=24 peak=59 reason=-
+[ 133.11s]   [Approach] stage=等待稳定 steps=47/500 Z=8000 mot=39460 I=+0.0391 nA (zmax=0.079) base=32776 sig=24 peak=59 reason=-
+[ 133.17s]   [Approach] stage=电机进给 steps=50/500 Z=8000 mot=39463 I=+0.0235 nA (zmax=0.079) base=32776 sig=24 peak=59 reason=-
+[ 134.50s]   [Approach] stage=电机进给 steps=100/500 Z=8000 mot=39513 I=+0.0688 nA (zmax=0.079) base=32776 sig=24 peak=59 reason=-
+[ 136.01s]   [Approach] stage=Z 粗搜 steps=100/500 Z=50800 mot=39513 I=+0.0243 nA (zmax=0.105) base=32776 sig=19 peak=50 reason=-
+[ 137.52s]   [Approach] stage=等待稳定 steps=146/500 Z=8000 mot=39559 I=-0.0812 nA (zmax=0.105) base=32776 sig=19 peak=50 reason=-
+[ 137.60s]   [Approach] stage=等待稳定 steps=150/500 Z=8000 mot=39563 I=-0.0265 nA (zmax=0.105) base=32776 sig=19 peak=50 reason=-
+[ 138.93s]   [Approach] stage=等待稳定 steps=200/500 Z=8000 mot=39613 I=+0.0329 nA (zmax=0.105) base=32776 sig=19 peak=50 reason=-
+[ 140.44s]   [Approach] stage=Z 粗搜 steps=200/500 Z=51000 mot=39613 I=+0.0188 nA (zmax=0.105) base=32775 sig=16 peak=65 reason=-
+[ 141.95s]   [Approach] stage=等待稳定 steps=246/500 Z=8000 mot=39659 I=+0.0250 nA (zmax=0.105) base=32775 sig=16 peak=65 reason=-
+[ 142.02s]   [Approach] stage=电机进给 steps=250/500 Z=8000 mot=39663 I=-0.0859 nA (zmax=0.105) base=32775 sig=16 peak=65 reason=-
+[ 143.35s]   [Approach] stage=电机进给 steps=300/500 Z=8000 mot=39713 I=+0.0344 nA (zmax=0.105) base=32775 sig=16 peak=65 reason=-
+[ 144.86s]   [Approach] stage=Z 粗搜 steps=300/500 Z=50800 mot=39713 I=-0.0203 nA (zmax=0.105) base=32780 sig=19 peak=47 reason=-
+[ 146.36s]   [Approach] stage=等待稳定 steps=346/500 Z=8000 mot=39759 I=-0.1359 nA (zmax=0.105) base=32780 sig=19 peak=47 reason=-
+[ 146.45s]   [Approach] stage=等待稳定 steps=350/500 Z=8000 mot=39763 I=-0.0125 nA (zmax=0.105) base=32780 sig=19 peak=47 reason=-
+[ 147.78s]   [Approach] stage=等待稳定 steps=400/500 Z=8000 mot=39813 I=-0.1218 nA (zmax=0.105) base=32780 sig=19 peak=47 reason=-
+[ 149.29s]   [Approach] stage=Z 粗搜 steps=400/500 Z=51000 mot=39813 I=+0.0141 nA (zmax=0.105) base=32775 sig=10 peak=51 reason=-
+[ 150.79s]   [Approach] stage=等待稳定 steps=446/500 Z=8000 mot=39859 I=+0.0563 nA (zmax=0.105) base=32775 sig=10 peak=51 reason=-
+[ 150.87s]   [Approach] stage=电机进给 steps=450/500 Z=8000 mot=39863 I=-0.0031 nA (zmax=0.105) base=32775 sig=10 peak=51 reason=-
+[ 152.20s]   [Approach] stage=电机进给 steps=500/500 Z=8000 mot=39913 I=+0.0157 nA (zmax=0.105) base=32775 sig=10 peak=51 reason=-
+[ 153.71s]   [Approach] stage=Z 粗搜 steps=500/500 Z=50800 mot=39913 I=-0.0375 nA (zmax=0.105) base=32775 sig=22 peak=44 reason=-
+[ 154.00s] Approach ended IDLE: 步数用尽未达标 | Z=8000 mot=39913 zmax|I|=0.105 nA hits=0
+[ 154.15s] --- New-tip Approach (COARSE): batch=100, chunk=500, hold=6ms, sp=0.30 nA, hint=0.37 nA, done=2500/7500 ---
+[ 154.15s] APPROACH_START: sp=0.300 nA (target_code=32960), limit=4000 pA, PID=(0.004,0.0035,0.0), dir=+1, batch=100, max_steps=500, hold=6 ms
+[ 154.16s]   [Approach] stage=基线测量 steps=0/500 Z=8000 mot=39913 I=+0.0196 nA (zmax=0.000) base=32797 sig=9 peak=37 reason=-
+[ 155.67s]   [Approach] stage=Z 粗搜 steps=0/500 Z=51500 mot=39913 I=-0.0390 nA (zmax=0.077) base=32776 sig=18 peak=68 reason=-
+[ 157.17s]   [Approach] stage=等待稳定 steps=47/500 Z=8000 mot=39960 I=-0.0640 nA (zmax=0.084) base=32776 sig=18 peak=68 reason=-
+[ 157.24s]   [Approach] stage=等待稳定 steps=50/500 Z=8000 mot=39963 I=-0.0671 nA (zmax=0.084) base=32776 sig=18 peak=68 reason=-
+[ 158.57s]   [Approach] stage=等待稳定 steps=100/500 Z=8000 mot=40013 I=+0.0782 nA (zmax=0.084) base=32776 sig=18 peak=68 reason=-
+[ 160.07s]   [Approach] stage=Z 粗搜 steps=100/500 Z=50900 mot=40013 I=-0.0179 nA (zmax=0.087) base=32774 sig=25 peak=50 reason=-
+[ 161.58s]   [Approach] stage=等待稳定 steps=146/500 Z=8000 mot=40059 I=-0.0171 nA (zmax=0.087) base=32774 sig=25 peak=50 reason=-
+[ 161.66s]   [Approach] stage=电机进给 steps=150/500 Z=8000 mot=40063 I=-0.0203 nA (zmax=0.087) base=32774 sig=25 peak=50 reason=-
+[ 162.99s]   [Approach] stage=电机进给 steps=200/500 Z=8000 mot=40113 I=+0.0032 nA (zmax=0.087) base=32774 sig=25 peak=50 reason=-
+[ 164.49s]   [Approach] stage=Z 粗搜 steps=200/500 Z=50700 mot=40113 I=-0.0093 nA (zmax=0.087) base=32775 sig=21 peak=53 reason=-
+[ 166.00s]   [Approach] stage=等待稳定 steps=246/500 Z=8000 mot=40159 I=+0.0735 nA (zmax=0.087) base=32775 sig=21 peak=53 reason=-
+[ 166.09s]   [Approach] stage=等待稳定 steps=250/500 Z=8000 mot=40163 I=+0.0391 nA (zmax=0.087) base=32775 sig=21 peak=53 reason=-
+[ 167.42s]   [Approach] stage=等待稳定 steps=300/500 Z=8000 mot=40213 I=-0.0156 nA (zmax=0.087) base=32775 sig=21 peak=53 reason=-
+[ 168.92s]   [Approach] stage=Z 粗搜 steps=300/500 Z=50900 mot=40213 I=-0.0484 nA (zmax=0.087) base=32780 sig=18 peak=53 reason=-
+[ 170.43s]   [Approach] stage=等待稳定 steps=346/500 Z=8000 mot=40259 I=+0.0344 nA (zmax=0.087) base=32780 sig=18 peak=53 reason=-
+[ 170.50s]   [Approach] stage=电机进给 steps=350/500 Z=8000 mot=40263 I=-0.0171 nA (zmax=0.087) base=32780 sig=18 peak=53 reason=-
+[ 171.83s]   [Approach] stage=电机进给 steps=400/500 Z=8000 mot=40313 I=+0.0235 nA (zmax=0.087) base=32780 sig=18 peak=53 reason=-
+[ 173.34s]   [Approach] stage=Z 粗搜 steps=400/500 Z=50700 mot=40313 I=-0.0460 nA (zmax=0.087) base=32778 sig=19 peak=41 reason=-
+[ 174.85s]   [Approach] stage=等待稳定 steps=446/500 Z=8000 mot=40359 I=-0.0156 nA (zmax=0.087) base=32778 sig=19 peak=41 reason=-
+[ 174.93s]   [Approach] stage=等待稳定 steps=450/500 Z=8000 mot=40363 I=+0.0266 nA (zmax=0.087) base=32778 sig=19 peak=41 reason=-
+[ 176.26s]   [Approach] stage=等待稳定 steps=500/500 Z=8000 mot=40413 I=-0.0171 nA (zmax=0.087) base=32778 sig=19 peak=41 reason=-
+[ 177.77s]   [Approach] stage=Z 粗搜 steps=500/500 Z=50500 mot=40413 I=+0.0344 nA (zmax=0.088) base=32778 sig=19 peak=58 reason=-
+[ 178.06s] Approach ended IDLE: 步数用尽未达标 | Z=8000 mot=40413 zmax|I|=0.088 nA hits=0
+[ 178.21s] --- New-tip Approach (COARSE): batch=100, chunk=500, hold=6ms, sp=0.30 nA, hint=0.37 nA, done=3000/7500 ---
+[ 178.21s] APPROACH_START: sp=0.300 nA (target_code=32960), limit=4000 pA, PID=(0.004,0.0035,0.0), dir=+1, batch=100, max_steps=500, hold=6 ms
+[ 178.23s]   [Approach] stage=基线测量 steps=0/500 Z=8000 mot=40413 I=-0.0570 nA (zmax=0.000) base=32792 sig=16 peak=37 reason=-
+[ 179.73s]   [Approach] stage=Z 粗搜 steps=0/500 Z=51800 mot=40413 I=-0.0375 nA (zmax=0.095) base=32777 sig=13 peak=37 reason=-
+[ 181.24s]   [Approach] stage=等待稳定 steps=47/500 Z=8000 mot=40460 I=-0.0593 nA (zmax=0.095) base=32777 sig=13 peak=37 reason=-
+[ 181.29s]   [Approach] stage=电机进给 steps=50/500 Z=8000 mot=40463 I=-0.0015 nA (zmax=0.095) base=32777 sig=13 peak=37 reason=-
+[ 182.62s]   [Approach] stage=电机进给 steps=100/500 Z=8000 mot=40513 I=+0.1250 nA (zmax=0.095) base=32777 sig=13 peak=37 reason=-
+[ 184.12s]   [Approach] stage=Z 粗搜 steps=100/500 Z=50800 mot=40513 I=+0.0743 nA (zmax=0.095) base=32773 sig=15 peak=43 reason=-
+[ 185.63s]   [Approach] stage=等待稳定 steps=146/500 Z=8000 mot=40559 I=-0.0578 nA (zmax=0.095) base=32773 sig=15 peak=43 reason=-
+[ 185.72s]   [Approach] stage=等待稳定 steps=150/500 Z=8000 mot=40563 I=-0.0109 nA (zmax=0.095) base=32773 sig=15 peak=43 reason=-
+[ 187.05s]   [Approach] stage=等待稳定 steps=200/500 Z=8000 mot=40613 I=+0.0579 nA (zmax=0.095) base=32773 sig=15 peak=43 reason=-
+[ 188.56s]   [Approach] stage=Z 粗搜 steps=200/500 Z=51000 mot=40613 I=+0.0149 nA (zmax=0.095) base=32772 sig=18 peak=42 reason=-
+[ 190.06s]   [Approach] stage=等待稳定 steps=246/500 Z=8000 mot=40659 I=-0.0140 nA (zmax=0.095) base=32772 sig=18 peak=42 reason=-
+[ 190.14s]   [Approach] stage=电机进给 steps=250/500 Z=8000 mot=40663 I=-0.0359 nA (zmax=0.095) base=32772 sig=18 peak=42 reason=-
+[ 191.47s]   [Approach] stage=电机进给 steps=300/500 Z=8000 mot=40713 I=+0.0110 nA (zmax=0.095) base=32772 sig=18 peak=42 reason=-
+[ 192.97s]   [Approach] stage=Z 粗搜 steps=300/500 Z=50400 mot=40713 I=+0.0016 nA (zmax=0.101) base=32781 sig=15 peak=59 reason=-
+[ 194.48s]   [Approach] stage=电机进给 steps=346/500 Z=8000 mot=40759 I=+0.0063 nA (zmax=0.101) base=32781 sig=15 peak=59 reason=-
+[ 194.58s]   [Approach] stage=等待稳定 steps=350/500 Z=8000 mot=40763 I=-0.1359 nA (zmax=0.101) base=32781 sig=15 peak=59 reason=-
+[ 195.91s]   [Approach] stage=等待稳定 steps=400/500 Z=8000 mot=40813 I=-0.0031 nA (zmax=0.101) base=32781 sig=15 peak=59 reason=-
+[ 197.42s]   [Approach] stage=Z 粗搜 steps=400/500 Z=50800 mot=40813 I=-0.0531 nA (zmax=0.101) base=32773 sig=13 peak=51 reason=-
+[ 198.92s]   [Approach] stage=等待稳定 steps=446/500 Z=8000 mot=40859 I=+0.0438 nA (zmax=0.101) base=32773 sig=13 peak=51 reason=-
+[ 199.01s]   [Approach] stage=等待稳定 steps=450/500 Z=8000 mot=40863 I=-0.0734 nA (zmax=0.101) base=32773 sig=13 peak=51 reason=-
+[ 200.34s]   [Approach] stage=等待稳定 steps=500/500 Z=8000 mot=40913 I=+0.0938 nA (zmax=0.101) base=32773 sig=13 peak=51 reason=-
+[ 201.85s]   [Approach] stage=Z 粗搜 steps=500/500 Z=50900 mot=40913 I=-0.0164 nA (zmax=0.101) base=32771 sig=15 peak=56 reason=-
+[ 202.13s] Approach ended IDLE: 步数用尽未达标 | Z=8000 mot=40913 zmax|I|=0.101 nA hits=0
+[ 202.28s] --- New-tip Approach (COARSE): batch=100, chunk=500, hold=6ms, sp=0.30 nA, hint=0.37 nA, done=3500/7500 ---
+[ 202.28s] APPROACH_START: sp=0.300 nA (target_code=32960), limit=4000 pA, PID=(0.004,0.0035,0.0), dir=+1, batch=100, max_steps=500, hold=6 ms
+[ 202.29s]   [Approach] stage=基线测量 steps=0/500 Z=8000 mot=40913 I=-0.0218 nA (zmax=0.000) base=32771 sig=13 peak=36 reason=-
+[ 203.80s]   [Approach] stage=Z 粗搜 steps=0/500 Z=51800 mot=40913 I=+0.0321 nA (zmax=0.081) base=32777 sig=16 peak=56 reason=-
+[ 205.30s]   [Approach] stage=等待稳定 steps=47/500 Z=8000 mot=40960 I=+0.0016 nA (zmax=0.081) base=32777 sig=16 peak=56 reason=-
+[ 205.35s]   [Approach] stage=电机进给 steps=50/500 Z=8000 mot=40963 I=+0.0329 nA (zmax=0.081) base=32777 sig=16 peak=56 reason=-
+[ 206.68s]   [Approach] stage=电机进给 steps=100/500 Z=8000 mot=41013 I=-0.0062 nA (zmax=0.081) base=32777 sig=16 peak=56 reason=-
+[ 208.19s]   [Approach] stage=Z 粗搜 steps=100/500 Z=50800 mot=41013 I=-0.0523 nA (zmax=0.081) base=32777 sig=18 peak=38 reason=-
+[ 209.69s]   [Approach] stage=等待稳定 steps=146/500 Z=8000 mot=41059 I=-0.0203 nA (zmax=0.081) base=32777 sig=18 peak=38 reason=-
+[ 209.78s]   [Approach] stage=等待稳定 steps=150/500 Z=8000 mot=41063 I=+0.0297 nA (zmax=0.081) base=32777 sig=18 peak=38 reason=-
+[ 211.11s]   [Approach] stage=等待稳定 steps=200/500 Z=8000 mot=41113 I=-0.0953 nA (zmax=0.081) base=32777 sig=18 peak=38 reason=-
+[ 212.62s]   [Approach] stage=Z 粗搜 steps=200/500 Z=51000 mot=41113 I=+0.0040 nA (zmax=0.091) base=32772 sig=15 peak=47 reason=-
+[ 214.13s]   [Approach] stage=等待稳定 steps=246/500 Z=8000 mot=41159 I=-0.1203 nA (zmax=0.091) base=32772 sig=15 peak=47 reason=-
+[ 214.20s]   [Approach] stage=电机进给 steps=250/500 Z=8000 mot=41163 I=-0.0875 nA (zmax=0.091) base=32772 sig=15 peak=47 reason=-
+[ 215.53s]   [Approach] stage=电机进给 steps=300/500 Z=8000 mot=41213 I=-0.1000 nA (zmax=0.091) base=32772 sig=15 peak=47 reason=-
+[ 217.04s]   [Approach] stage=Z 粗搜 steps=300/500 Z=50800 mot=41213 I=+0.0204 nA (zmax=0.091) base=32774 sig=16 peak=46 reason=-
+[ 218.54s]   [Approach] stage=等待稳定 steps=346/500 Z=8000 mot=41259 I=-0.1515 nA (zmax=0.091) base=32774 sig=16 peak=46 reason=-
+[ 218.63s]   [Approach] stage=等待稳定 steps=350/500 Z=8000 mot=41263 I=-0.0593 nA (zmax=0.091) base=32774 sig=16 peak=46 reason=-
+[ 219.96s]   [Approach] stage=等待稳定 steps=400/500 Z=8000 mot=41313 I=+0.0938 nA (zmax=0.091) base=32774 sig=16 peak=46 reason=-
+[ 221.47s]   [Approach] stage=Z 粗搜 steps=400/500 Z=51000 mot=41313 I=-0.0179 nA (zmax=0.132) base=32778 sig=12 peak=37 reason=-
+[ 222.97s]   [Approach] stage=等待稳定 steps=446/500 Z=8000 mot=41359 I=-0.1843 nA (zmax=0.132) base=32778 sig=12 peak=37 reason=-
+[ 223.05s]   [Approach] stage=电机进给 steps=450/500 Z=8000 mot=41363 I=-0.0218 nA (zmax=0.132) base=32778 sig=12 peak=37 reason=-
+[ 224.38s]   [Approach] stage=电机进给 steps=500/500 Z=8000 mot=41413 I=-0.0656 nA (zmax=0.132) base=32778 sig=12 peak=37 reason=-
+[ 225.89s]   [Approach] stage=Z 粗搜 steps=500/500 Z=50800 mot=41413 I=-0.0296 nA (zmax=0.132) base=32783 sig=16 peak=49 reason=-
+[ 226.18s] Approach ended IDLE: 步数用尽未达标 | Z=8000 mot=41413 zmax|I|=0.132 nA hits=0
+[ 226.33s] --- New-tip Approach (COARSE): batch=100, chunk=500, hold=6ms, sp=0.30 nA, hint=0.37 nA, done=4000/7500 ---
+[ 226.33s] APPROACH_START: sp=0.300 nA (target_code=32960), limit=4000 pA, PID=(0.004,0.0035,0.0), dir=+1, batch=100, max_steps=500, hold=6 ms
+[ 226.34s]   [Approach] stage=基线测量 steps=0/500 Z=8000 mot=41413 I=-0.0140 nA (zmax=0.000) base=32777 sig=3 peak=13 reason=-
+[ 227.85s]   [Approach] stage=Z 粗搜 steps=0/500 Z=51600 mot=41413 I=-0.0539 nA (zmax=0.094) base=32779 sig=16 peak=51 reason=-
+[ 229.35s]   [Approach] stage=等待稳定 steps=47/500 Z=8000 mot=41460 I=-0.0453 nA (zmax=0.094) base=32779 sig=16 peak=51 reason=-
+[ 229.42s]   [Approach] stage=等待稳定 steps=50/500 Z=8000 mot=41463 I=-0.1000 nA (zmax=0.094) base=32779 sig=16 peak=51 reason=-
+[ 230.75s]   [Approach] stage=等待稳定 steps=100/500 Z=8000 mot=41513 I=-0.0843 nA (zmax=0.094) base=32779 sig=16 peak=51 reason=-
+[ 232.25s]   [Approach] stage=Z 粗搜 steps=100/500 Z=51000 mot=41513 I=-0.0617 nA (zmax=0.118) base=32776 sig=15 peak=42 reason=-
+[ 233.76s]   [Approach] stage=等待稳定 steps=146/500 Z=8000 mot=41559 I=-0.0171 nA (zmax=0.118) base=32776 sig=15 peak=42 reason=-
+[ 233.83s]   [Approach] stage=电机进给 steps=150/500 Z=8000 mot=41563 I=+0.0204 nA (zmax=0.118) base=32776 sig=15 peak=42 reason=-
+[ 235.16s]   [Approach] stage=电机进给 steps=200/500 Z=8000 mot=41613 I=+0.0110 nA (zmax=0.118) base=32776 sig=15 peak=42 reason=-
+[ 236.67s]   [Approach] stage=Z 粗搜 steps=200/500 Z=50700 mot=41613 I=+0.0079 nA (zmax=0.118) base=32770 sig=19 peak=46 reason=-
+[ 238.18s]   [Approach] stage=等待稳定 steps=246/500 Z=8000 mot=41659 I=-0.0421 nA (zmax=0.118) base=32770 sig=19 peak=46 reason=-
+[ 238.27s]   [Approach] stage=等待稳定 steps=250/500 Z=8000 mot=41663 I=-0.0437 nA (zmax=0.118) base=32770 sig=19 peak=46 reason=-
+[ 239.59s]   [Approach] stage=等待稳定 steps=300/500 Z=8000 mot=41713 I=-0.0750 nA (zmax=0.118) base=32770 sig=19 peak=46 reason=-
+[ 241.10s]   [Approach] stage=Z 粗搜 steps=300/500 Z=50900 mot=41713 I=-0.0328 nA (zmax=0.118) base=32783 sig=18 peak=41 reason=-
+[ 242.61s]   [Approach] stage=等待稳定 steps=346/500 Z=8000 mot=41759 I=+0.1422 nA (zmax=0.118) base=32783 sig=18 peak=41 reason=-
+[ 242.68s]   [Approach] stage=电机进给 steps=350/500 Z=8000 mot=41763 I=-0.1562 nA (zmax=0.118) base=32783 sig=18 peak=41 reason=-
+[ 244.01s]   [Approach] stage=电机进给 steps=400/500 Z=8000 mot=41813 I=-0.0125 nA (zmax=0.118) base=32783 sig=18 peak=41 reason=-
+[ 245.52s]   [Approach] stage=Z 粗搜 steps=400/500 Z=50600 mot=41813 I=-0.0414 nA (zmax=0.118) base=32772 sig=18 peak=51 reason=-
+[ 247.02s]   [Approach] stage=等待稳定 steps=446/500 Z=8000 mot=41859 I=-0.0250 nA (zmax=0.118) base=32772 sig=18 peak=51 reason=-
+[ 247.11s]   [Approach] stage=电机进给 steps=450/500 Z=8000 mot=41863 I=-0.0468 nA (zmax=0.118) base=32772 sig=18 peak=51 reason=-
+[ 248.44s]   [Approach] stage=电机进给 steps=500/500 Z=8000 mot=41913 I=-0.0078 nA (zmax=0.118) base=32772 sig=18 peak=51 reason=-
+[ 249.95s]   [Approach] stage=Z 粗搜 steps=500/500 Z=50800 mot=41913 I=+0.0000 nA (zmax=0.118) base=32774 sig=19 peak=54 reason=-
+[ 250.24s] Approach ended IDLE: 步数用尽未达标 | Z=8000 mot=41913 zmax|I|=0.118 nA hits=0
+[ 250.39s] --- New-tip Approach (COARSE): batch=100, chunk=500, hold=6ms, sp=0.30 nA, hint=0.37 nA, done=4500/7500 ---
+[ 250.39s] APPROACH_START: sp=0.300 nA (target_code=32960), limit=4000 pA, PID=(0.004,0.0035,0.0), dir=+1, batch=100, max_steps=500, hold=6 ms
+[ 250.41s]   [Approach] stage=基线测量 steps=0/500 Z=8000 mot=41913 I=+0.0274 nA (zmax=0.000) base=32769 sig=18 peak=18 reason=-
+[ 251.91s]   [Approach] stage=Z 粗搜 steps=0/500 Z=51700 mot=41913 I=-0.0195 nA (zmax=0.071) base=32775 sig=21 peak=47 reason=-
+[ 253.42s]   [Approach] stage=等待稳定 steps=47/500 Z=8000 mot=41960 I=-0.0375 nA (zmax=0.071) base=32775 sig=21 peak=47 reason=-
+[ 253.47s]   [Approach] stage=电机进给 steps=50/500 Z=8000 mot=41963 I=+0.0375 nA (zmax=0.071) base=32775 sig=21 peak=47 reason=-
+[ 254.80s]   [Approach] stage=电机进给 steps=100/500 Z=8000 mot=42013 I=-0.1593 nA (zmax=0.071) base=32775 sig=21 peak=47 reason=-
+[ 256.30s]   [Approach] stage=Z 粗搜 steps=100/500 Z=50700 mot=42013 I=+0.0094 nA (zmax=0.110) base=32780 sig=19 peak=45 reason=-
+[ 257.81s]   [Approach] stage=等待稳定 steps=146/500 Z=8000 mot=42059 I=+0.0500 nA (zmax=0.110) base=32780 sig=19 peak=45 reason=-
+[ 257.90s]   [Approach] stage=等待稳定 steps=150/500 Z=8000 mot=42063 I=-0.0640 nA (zmax=0.110) base=32780 sig=19 peak=45 reason=-
+[ 259.23s]   [Approach] stage=等待稳定 steps=200/500 Z=8000 mot=42113 I=+0.0250 nA (zmax=0.110) base=32780 sig=19 peak=45 reason=-
+[ 260.73s]   [Approach] stage=Z 粗搜 steps=200/500 Z=50900 mot=42113 I=-0.0406 nA (zmax=0.116) base=32780 sig=13 peak=51 reason=-
+[ 262.24s]   [Approach] stage=等待稳定 steps=246/500 Z=8000 mot=42159 I=-0.0015 nA (zmax=0.116) base=32780 sig=13 peak=51 reason=-
+[ 262.32s]   [Approach] stage=电机进给 steps=250/500 Z=8000 mot=42163 I=-0.0562 nA (zmax=0.116) base=32780 sig=13 peak=51 reason=-
+[ 263.65s]   [Approach] stage=电机进给 steps=300/500 Z=8000 mot=42213 I=-0.0156 nA (zmax=0.116) base=32780 sig=13 peak=51 reason=-
+[ 265.15s]   [Approach] stage=Z 粗搜 steps=300/500 Z=50200 mot=42213 I=-0.0414 nA (zmax=0.116) base=32777 sig=21 peak=50 reason=-
+[ 266.66s]   [Approach] stage=等待稳定 steps=345/500 Z=8000 mot=42258 I=+0.0063 nA (zmax=0.116) base=32777 sig=21 peak=50 reason=-
+[ 266.76s]   [Approach] stage=电机进给 steps=350/500 Z=8000 mot=42263 I=-0.1015 nA (zmax=0.116) base=32777 sig=21 peak=50 reason=-
+[ 268.09s]   [Approach] stage=电机进给 steps=400/500 Z=8000 mot=42313 I=+0.0860 nA (zmax=0.116) base=32777 sig=21 peak=50 reason=-
+[ 269.37s]   [Approach] stage=Z 精搜 steps=400/500 Z=43730 mot=42313 I=-0.0070 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.38s]   [Approach] stage=Z 精搜 steps=400/500 Z=43730 mot=42313 I=-0.0070 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.38s]   [Approach] stage=Z 精搜 steps=400/500 Z=43770 mot=42313 I=-0.0585 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.39s]   [Approach] stage=Z 精搜 steps=400/500 Z=43770 mot=42313 I=-0.0585 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.39s]   [Approach] stage=Z 精搜 steps=400/500 Z=43810 mot=42313 I=-0.0062 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.41s]   [Approach] stage=Z 精搜 steps=400/500 Z=43810 mot=42313 I=-0.0062 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.41s]   [Approach] stage=Z 精搜 steps=400/500 Z=43850 mot=42313 I=-0.0101 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.42s]   [Approach] stage=Z 精搜 steps=400/500 Z=43850 mot=42313 I=-0.0101 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.42s]   [Approach] stage=Z 精搜 steps=400/500 Z=43890 mot=42313 I=-0.0312 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.43s]   [Approach] stage=Z 精搜 steps=400/500 Z=43890 mot=42313 I=-0.0312 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.43s]   [Approach] stage=Z 精搜 steps=400/500 Z=43930 mot=42313 I=-0.0125 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.44s]   [Approach] stage=Z 精搜 steps=400/500 Z=43930 mot=42313 I=-0.0125 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.44s]   [Approach] stage=Z 精搜 steps=400/500 Z=43970 mot=42313 I=-0.0218 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.46s]   [Approach] stage=Z 精搜 steps=400/500 Z=43970 mot=42313 I=-0.0218 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.46s]   [Approach] stage=Z 精搜 steps=400/500 Z=44010 mot=42313 I=-0.0328 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.46s]   [Approach] stage=Z 精搜 steps=400/500 Z=44010 mot=42313 I=-0.0328 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.47s]   [Approach] stage=Z 精搜 steps=400/500 Z=44010 mot=42313 I=-0.0328 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.47s]   [Approach] stage=Z 精搜 steps=400/500 Z=44050 mot=42313 I=+0.0016 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.48s]   [Approach] stage=Z 精搜 steps=400/500 Z=44050 mot=42313 I=+0.0016 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.48s]   [Approach] stage=Z 精搜 steps=400/500 Z=44090 mot=42313 I=-0.0718 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.49s]   [Approach] stage=Z 精搜 steps=400/500 Z=44090 mot=42313 I=-0.0718 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.49s]   [Approach] stage=Z 精搜 steps=400/500 Z=44130 mot=42313 I=+0.0125 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.49s]   [Approach] stage=Z 精搜 steps=400/500 Z=44130 mot=42313 I=+0.0125 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.51s]   [Approach] stage=Z 精搜 steps=400/500 Z=44130 mot=42313 I=+0.0125 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.51s]   [Approach] stage=Z 精搜 steps=400/500 Z=44170 mot=42313 I=+0.0524 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.52s]   [Approach] stage=Z 精搜 steps=400/500 Z=44170 mot=42313 I=+0.0524 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.52s]   [Approach] stage=Z 精搜 steps=400/500 Z=44210 mot=42313 I=-0.0117 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.53s]   [Approach] stage=Z 精搜 steps=400/500 Z=44210 mot=42313 I=-0.0117 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.53s]   [Approach] stage=Z 精搜 steps=400/500 Z=44250 mot=42313 I=+0.0204 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.54s]   [Approach] stage=Z 精搜 steps=400/500 Z=44250 mot=42313 I=+0.0204 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.54s]   [Approach] stage=Z 精搜 steps=400/500 Z=44290 mot=42313 I=+0.0165 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.54s]   [Approach] stage=Z 精搜 steps=400/500 Z=44290 mot=42313 I=+0.0165 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.56s]   [Approach] stage=Z 精搜 steps=400/500 Z=44290 mot=42313 I=+0.0165 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.56s]   [Approach] stage=Z 精搜 steps=400/500 Z=44330 mot=42313 I=-0.0507 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.57s]   [Approach] stage=Z 精搜 steps=400/500 Z=44330 mot=42313 I=-0.0507 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.57s]   [Approach] stage=Z 精搜 steps=400/500 Z=44370 mot=42313 I=-0.0390 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.58s]   [Approach] stage=Z 精搜 steps=400/500 Z=44370 mot=42313 I=-0.0390 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.58s]   [Approach] stage=Z 精搜 steps=400/500 Z=44410 mot=42313 I=-0.0710 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.59s]   [Approach] stage=Z 精搜 steps=400/500 Z=44410 mot=42313 I=-0.0710 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.60s]   [Approach] stage=Z 精搜 steps=400/500 Z=44450 mot=42313 I=-0.0054 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.61s]   [Approach] stage=Z 精搜 steps=400/500 Z=44450 mot=42313 I=-0.0054 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.61s]   [Approach] stage=Z 精搜 steps=400/500 Z=44490 mot=42313 I=+0.0125 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.61s]   [Approach] stage=Z 精搜 steps=400/500 Z=44490 mot=42313 I=+0.0125 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.62s]   [Approach] stage=Z 精搜 steps=400/500 Z=44490 mot=42313 I=+0.0125 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.62s]   [Approach] stage=Z 精搜 steps=400/500 Z=44530 mot=42313 I=-0.0632 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.63s]   [Approach] stage=Z 精搜 steps=400/500 Z=44530 mot=42313 I=-0.0632 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.63s]   [Approach] stage=Z 精搜 steps=400/500 Z=44570 mot=42313 I=+0.0313 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.65s]   [Approach] stage=Z 精搜 steps=400/500 Z=44570 mot=42313 I=+0.0313 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.65s]   [Approach] stage=Z 精搜 steps=400/500 Z=44620 mot=42313 I=-0.0554 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.66s]   [Approach] stage=Z 精搜 steps=400/500 Z=44620 mot=42313 I=-0.0554 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.66s]   [Approach] stage=Z 精搜 steps=400/500 Z=44660 mot=42313 I=-0.0296 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.66s]   [Approach] stage=Z 精搜 steps=400/500 Z=44660 mot=42313 I=-0.0296 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.67s]   [Approach] stage=Z 精搜 steps=400/500 Z=44660 mot=42313 I=-0.0296 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.67s]   [Approach] stage=Z 精搜 steps=400/500 Z=44700 mot=42313 I=+0.0438 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.68s]   [Approach] stage=Z 精搜 steps=400/500 Z=44700 mot=42313 I=+0.0438 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.68s]   [Approach] stage=Z 精搜 steps=400/500 Z=44740 mot=42313 I=-0.0375 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.70s]   [Approach] stage=Z 精搜 steps=400/500 Z=44740 mot=42313 I=-0.0375 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.70s]   [Approach] stage=Z 精搜 steps=400/500 Z=44780 mot=42313 I=-0.0054 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.71s]   [Approach] stage=Z 精搜 steps=400/500 Z=44780 mot=42313 I=-0.0054 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.71s]   [Approach] stage=Z 精搜 steps=400/500 Z=44820 mot=42313 I=-0.0078 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.72s]   [Approach] stage=Z 精搜 steps=400/500 Z=44820 mot=42313 I=-0.0078 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.72s]   [Approach] stage=Z 精搜 steps=400/500 Z=44860 mot=42313 I=-0.0375 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.73s]   [Approach] stage=Z 精搜 steps=400/500 Z=44860 mot=42313 I=-0.0375 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.73s]   [Approach] stage=Z 精搜 steps=400/500 Z=44900 mot=42313 I=-0.0093 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.75s]   [Approach] stage=Z 精搜 steps=400/500 Z=44900 mot=42313 I=-0.0093 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.75s]   [Approach] stage=Z 精搜 steps=400/500 Z=44940 mot=42313 I=-0.0390 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.76s]   [Approach] stage=Z 精搜 steps=400/500 Z=44940 mot=42313 I=-0.0390 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.76s]   [Approach] stage=Z 精搜 steps=400/500 Z=44980 mot=42313 I=+0.0157 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.77s]   [Approach] stage=Z 精搜 steps=400/500 Z=44980 mot=42313 I=+0.0157 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.77s]   [Approach] stage=Z 精搜 steps=400/500 Z=45020 mot=42313 I=-0.0539 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.78s]   [Approach] stage=Z 精搜 steps=400/500 Z=45020 mot=42313 I=-0.0539 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.79s]   [Approach] stage=Z 精搜 steps=400/500 Z=45060 mot=42313 I=-0.0125 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.80s]   [Approach] stage=Z 精搜 steps=400/500 Z=45060 mot=42313 I=-0.0125 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.80s]   [Approach] stage=Z 精搜 steps=400/500 Z=45100 mot=42313 I=-0.0492 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.81s]   [Approach] stage=Z 精搜 steps=400/500 Z=45100 mot=42313 I=-0.0492 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.81s]   [Approach] stage=Z 精搜 steps=400/500 Z=45140 mot=42313 I=+0.0305 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.82s]   [Approach] stage=Z 精搜 steps=400/500 Z=45140 mot=42313 I=+0.0305 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.82s]   [Approach] stage=Z 精搜 steps=400/500 Z=45180 mot=42313 I=-0.0671 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.84s]   [Approach] stage=Z 精搜 steps=400/500 Z=45180 mot=42313 I=-0.0671 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.84s]   [Approach] stage=Z 精搜 steps=400/500 Z=45220 mot=42313 I=+0.0008 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.85s]   [Approach] stage=Z 精搜 steps=400/500 Z=45220 mot=42313 I=+0.0008 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.85s]   [Approach] stage=Z 精搜 steps=400/500 Z=45260 mot=42313 I=-0.0226 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.86s]   [Approach] stage=Z 精搜 steps=400/500 Z=45260 mot=42313 I=-0.0226 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.86s]   [Approach] stage=Z 精搜 steps=400/500 Z=45300 mot=42313 I=-0.0195 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.87s]   [Approach] stage=Z 精搜 steps=400/500 Z=45300 mot=42313 I=-0.0195 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.87s]   [Approach] stage=Z 精搜 steps=400/500 Z=45340 mot=42313 I=+0.0071 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.89s]   [Approach] stage=Z 精搜 steps=400/500 Z=45340 mot=42313 I=+0.0071 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.89s]   [Approach] stage=Z 精搜 steps=400/500 Z=45380 mot=42313 I=-0.0109 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.90s]   [Approach] stage=Z 精搜 steps=400/500 Z=45380 mot=42313 I=-0.0109 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.90s]   [Approach] stage=Z 精搜 steps=400/500 Z=45420 mot=42313 I=-0.0070 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.90s]   [Approach] stage=Z 精搜 steps=400/500 Z=45420 mot=42313 I=-0.0070 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.91s]   [Approach] stage=Z 精搜 steps=400/500 Z=45420 mot=42313 I=-0.0070 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.91s]   [Approach] stage=Z 精搜 steps=400/500 Z=45460 mot=42313 I=-0.0242 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.92s]   [Approach] stage=Z 精搜 steps=400/500 Z=45460 mot=42313 I=-0.0242 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.92s]   [Approach] stage=Z 精搜 steps=400/500 Z=45500 mot=42313 I=+0.0000 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.94s]   [Approach] stage=Z 精搜 steps=400/500 Z=45500 mot=42313 I=+0.0000 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.94s]   [Approach] stage=Z 精搜 steps=400/500 Z=45540 mot=42313 I=-0.0664 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.95s]   [Approach] stage=Z 精搜 steps=400/500 Z=45540 mot=42313 I=-0.0664 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.95s]   [Approach] stage=Z 精搜 steps=400/500 Z=45580 mot=42313 I=-0.0289 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.96s]   [Approach] stage=Z 精搜 steps=400/500 Z=45580 mot=42313 I=-0.0289 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.96s]   [Approach] stage=Z 精搜 steps=400/500 Z=45620 mot=42313 I=-0.0554 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.97s]   [Approach] stage=Z 精搜 steps=400/500 Z=45620 mot=42313 I=-0.0554 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.97s]   [Approach] stage=Z 精搜 steps=400/500 Z=45660 mot=42313 I=+0.0274 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.98s]   [Approach] stage=Z 精搜 steps=400/500 Z=45660 mot=42313 I=+0.0274 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.99s]   [Approach] stage=Z 精搜 steps=400/500 Z=45660 mot=42313 I=+0.0274 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 269.99s]   [Approach] stage=Z 精搜 steps=400/500 Z=45710 mot=42313 I=-0.0093 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.00s]   [Approach] stage=Z 精搜 steps=400/500 Z=45710 mot=42313 I=-0.0093 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.00s]   [Approach] stage=Z 精搜 steps=400/500 Z=45750 mot=42313 I=-0.0546 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.01s]   [Approach] stage=Z 精搜 steps=400/500 Z=45750 mot=42313 I=-0.0546 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.01s]   [Approach] stage=Z 精搜 steps=400/500 Z=45790 mot=42313 I=+0.0313 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.03s]   [Approach] stage=Z 精搜 steps=400/500 Z=45790 mot=42313 I=+0.0313 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.03s]   [Approach] stage=Z 精搜 steps=400/500 Z=45830 mot=42313 I=+0.0266 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.04s]   [Approach] stage=Z 精搜 steps=400/500 Z=45830 mot=42313 I=+0.0266 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.04s]   [Approach] stage=Z 精搜 steps=400/500 Z=45870 mot=42313 I=-0.0656 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.05s]   [Approach] stage=Z 精搜 steps=400/500 Z=45870 mot=42313 I=-0.0656 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.05s]   [Approach] stage=Z 精搜 steps=400/500 Z=45910 mot=42313 I=+0.0235 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.05s]   [Approach] stage=Z 精搜 steps=400/500 Z=45910 mot=42313 I=+0.0235 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.06s]   [Approach] stage=Z 精搜 steps=400/500 Z=45910 mot=42313 I=+0.0235 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.06s]   [Approach] stage=Z 精搜 steps=400/500 Z=45950 mot=42313 I=-0.0195 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.08s]   [Approach] stage=Z 精搜 steps=400/500 Z=45950 mot=42313 I=-0.0195 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.08s]   [Approach] stage=Z 精搜 steps=400/500 Z=45990 mot=42313 I=-0.0398 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.09s]   [Approach] stage=Z 精搜 steps=400/500 Z=45990 mot=42313 I=-0.0398 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.09s]   [Approach] stage=Z 精搜 steps=400/500 Z=46030 mot=42313 I=+0.0227 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.10s]   [Approach] stage=Z 精搜 steps=400/500 Z=46030 mot=42313 I=+0.0227 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.10s]   [Approach] stage=Z 精搜 steps=400/500 Z=46070 mot=42313 I=-0.0382 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.11s]   [Approach] stage=Z 精搜 steps=400/500 Z=46070 mot=42313 I=-0.0382 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.11s]   [Approach] stage=Z 精搜 steps=400/500 Z=46110 mot=42313 I=-0.0281 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.13s]   [Approach] stage=Z 精搜 steps=400/500 Z=46110 mot=42313 I=-0.0281 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.13s]   [Approach] stage=Z 精搜 steps=400/500 Z=46150 mot=42313 I=-0.0015 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.13s]   [Approach] stage=Z 精搜 steps=400/500 Z=46150 mot=42313 I=-0.0015 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.14s]   [Approach] stage=Z 精搜 steps=400/500 Z=46150 mot=42313 I=-0.0015 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.14s]   [Approach] stage=Z 精搜 steps=400/500 Z=46190 mot=42313 I=-0.0101 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.15s]   [Approach] stage=Z 精搜 steps=400/500 Z=46190 mot=42313 I=-0.0101 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.15s]   [Approach] stage=Z 精搜 steps=400/500 Z=46230 mot=42313 I=+0.0758 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.16s]   [Approach] stage=Z 精搜 steps=400/500 Z=46230 mot=42313 I=+0.0758 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.16s]   [Approach] stage=Z 精搜 steps=400/500 Z=46270 mot=42313 I=+0.0102 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.18s]   [Approach] stage=Z 精搜 steps=400/500 Z=46270 mot=42313 I=+0.0102 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.18s]   [Approach] stage=Z 精搜 steps=400/500 Z=46310 mot=42313 I=-0.0281 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.18s]   [Approach] stage=Z 精搜 steps=400/500 Z=46310 mot=42313 I=-0.0281 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.19s]   [Approach] stage=Z 精搜 steps=400/500 Z=46310 mot=42313 I=-0.0281 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.19s]   [Approach] stage=Z 精搜 steps=400/500 Z=46350 mot=42313 I=-0.0031 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.20s]   [Approach] stage=Z 精搜 steps=400/500 Z=46350 mot=42313 I=-0.0031 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.20s]   [Approach] stage=Z 精搜 steps=400/500 Z=46390 mot=42313 I=-0.0531 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.22s]   [Approach] stage=Z 精搜 steps=400/500 Z=46390 mot=42313 I=-0.0531 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.22s]   [Approach] stage=Z 精搜 steps=400/500 Z=46430 mot=42313 I=+0.0321 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.23s]   [Approach] stage=Z 精搜 steps=400/500 Z=46430 mot=42313 I=+0.0321 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.23s]   [Approach] stage=Z 精搜 steps=400/500 Z=46470 mot=42313 I=-0.0375 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.24s]   [Approach] stage=Z 精搜 steps=400/500 Z=46470 mot=42313 I=-0.0375 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.24s]   [Approach] stage=Z 精搜 steps=400/500 Z=46510 mot=42313 I=-0.0468 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.25s]   [Approach] stage=Z 精搜 steps=400/500 Z=46510 mot=42313 I=-0.0468 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.25s]   [Approach] stage=Z 精搜 steps=400/500 Z=46550 mot=42313 I=+0.0055 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.27s]   [Approach] stage=Z 精搜 steps=400/500 Z=46550 mot=42313 I=+0.0055 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.27s]   [Approach] stage=Z 精搜 steps=400/500 Z=46590 mot=42313 I=-0.0085 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.28s]   [Approach] stage=Z 精搜 steps=400/500 Z=46590 mot=42313 I=-0.0085 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.28s]   [Approach] stage=Z 精搜 steps=400/500 Z=46630 mot=42313 I=-0.0210 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.29s]   [Approach] stage=Z 精搜 steps=400/500 Z=46630 mot=42313 I=-0.0210 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.29s]   [Approach] stage=Z 精搜 steps=400/500 Z=46670 mot=42313 I=+0.0024 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.30s]   [Approach] stage=Z 精搜 steps=400/500 Z=46670 mot=42313 I=+0.0024 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.30s]   [Approach] stage=Z 精搜 steps=400/500 Z=46710 mot=42313 I=-0.0101 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.32s]   [Approach] stage=Z 精搜 steps=400/500 Z=46710 mot=42313 I=-0.0101 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.32s]   [Approach] stage=Z 精搜 steps=400/500 Z=46750 mot=42313 I=-0.0226 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.33s]   [Approach] stage=Z 精搜 steps=400/500 Z=46750 mot=42313 I=-0.0226 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.33s]   [Approach] stage=Z 精搜 steps=400/500 Z=46800 mot=42313 I=+0.0125 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.34s]   [Approach] stage=Z 精搜 steps=400/500 Z=46800 mot=42313 I=+0.0125 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.34s]   [Approach] stage=Z 精搜 steps=400/500 Z=46840 mot=42313 I=-0.0218 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.35s]   [Approach] stage=Z 精搜 steps=400/500 Z=46840 mot=42313 I=-0.0218 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.36s]   [Approach] stage=Z 精搜 steps=400/500 Z=46880 mot=42313 I=-0.0265 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.37s]   [Approach] stage=Z 精搜 steps=400/500 Z=46880 mot=42313 I=-0.0265 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.37s]   [Approach] stage=Z 精搜 steps=400/500 Z=46920 mot=42313 I=-0.0710 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.38s]   [Approach] stage=Z 精搜 steps=400/500 Z=46920 mot=42313 I=-0.0710 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.38s]   [Approach] stage=Z 精搜 steps=400/500 Z=46960 mot=42313 I=-0.0140 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.39s]   [Approach] stage=Z 精搜 steps=400/500 Z=46960 mot=42313 I=-0.0140 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.39s]   [Approach] stage=Z 精搜 steps=400/500 Z=47000 mot=42313 I=-0.0062 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.39s]   [Approach] stage=Z 精搜 steps=400/500 Z=47000 mot=42313 I=-0.0062 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.41s]   [Approach] stage=Z 精搜 steps=400/500 Z=47000 mot=42313 I=-0.0062 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.41s]   [Approach] stage=Z 精搜 steps=400/500 Z=47040 mot=42313 I=-0.0078 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.42s]   [Approach] stage=Z 精搜 steps=400/500 Z=47040 mot=42313 I=-0.0078 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.42s]   [Approach] stage=Z 精搜 steps=400/500 Z=47080 mot=42313 I=-0.0281 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.43s]   [Approach] stage=Z 精搜 steps=400/500 Z=47080 mot=42313 I=-0.0281 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.43s]   [Approach] stage=Z 精搜 steps=400/500 Z=47120 mot=42313 I=+0.0399 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.44s]   [Approach] stage=Z 精搜 steps=400/500 Z=47120 mot=42313 I=+0.0399 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.44s]   [Approach] stage=Z 精搜 steps=400/500 Z=47160 mot=42313 I=+0.0243 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.46s]   [Approach] stage=Z 精搜 steps=400/500 Z=47160 mot=42313 I=+0.0243 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.46s]   [Approach] stage=Z 精搜 steps=400/500 Z=47200 mot=42313 I=-0.0039 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.46s]   [Approach] stage=Z 精搜 steps=400/500 Z=47200 mot=42313 I=-0.0039 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.47s]   [Approach] stage=Z 精搜 steps=400/500 Z=47200 mot=42313 I=-0.0039 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.47s]   [Approach] stage=Z 精搜 steps=400/500 Z=47240 mot=42313 I=+0.0180 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.48s]   [Approach] stage=Z 精搜 steps=400/500 Z=47240 mot=42313 I=+0.0180 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.48s]   [Approach] stage=Z 精搜 steps=400/500 Z=47280 mot=42313 I=-0.0179 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.49s]   [Approach] stage=Z 精搜 steps=400/500 Z=47280 mot=42313 I=-0.0179 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.49s]   [Approach] stage=Z 精搜 steps=400/500 Z=47320 mot=42313 I=+0.0094 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.49s]   [Approach] stage=Z 精搜 steps=400/500 Z=47320 mot=42313 I=+0.0094 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.51s]   [Approach] stage=Z 精搜 steps=400/500 Z=47320 mot=42313 I=+0.0094 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.51s]   [Approach] stage=Z 精搜 steps=400/500 Z=47360 mot=42313 I=-0.0625 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.52s]   [Approach] stage=Z 精搜 steps=400/500 Z=47360 mot=42313 I=-0.0625 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.52s]   [Approach] stage=Z 精搜 steps=400/500 Z=47400 mot=42313 I=-0.0218 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.53s]   [Approach] stage=Z 精搜 steps=400/500 Z=47400 mot=42313 I=-0.0218 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.53s]   [Approach] stage=Z 精搜 steps=400/500 Z=47440 mot=42313 I=+0.0422 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.53s]   [Approach] stage=Z 精搜 steps=400/500 Z=47440 mot=42313 I=+0.0422 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.54s]   [Approach] stage=Z 精搜 steps=400/500 Z=47440 mot=42313 I=+0.0422 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.54s]   [Approach] stage=Z 精搜 steps=400/500 Z=47480 mot=42313 I=-0.0421 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.56s]   [Approach] stage=Z 精搜 steps=400/500 Z=47480 mot=42313 I=-0.0421 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.56s]   [Approach] stage=Z 精搜 steps=400/500 Z=47520 mot=42313 I=-0.0351 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.57s]   [Approach] stage=Z 精搜 steps=400/500 Z=47520 mot=42313 I=-0.0351 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.57s]   [Approach] stage=Z 精搜 steps=400/500 Z=47560 mot=42313 I=-0.0460 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.58s]   [Approach] stage=Z 精搜 steps=400/500 Z=47560 mot=42313 I=-0.0460 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.58s]   [Approach] stage=Z 精搜 steps=400/500 Z=47600 mot=42313 I=-0.0281 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.60s]   [Approach] stage=Z 精搜 steps=400/500 Z=47600 mot=42313 I=-0.0281 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.60s]   [Approach] stage=Z 精搜 steps=400/500 Z=47640 mot=42313 I=-0.0070 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.61s]   [Approach] stage=Z 精搜 steps=400/500 Z=47640 mot=42313 I=-0.0070 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.61s]   [Approach] stage=Z 精搜 steps=400/500 Z=47680 mot=42313 I=-0.0257 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.62s]   [Approach] stage=Z 精搜 steps=400/500 Z=47680 mot=42313 I=-0.0257 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.62s]   [Approach] stage=Z 精搜 steps=400/500 Z=47720 mot=42313 I=-0.0109 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.63s]   [Approach] stage=Z 精搜 steps=400/500 Z=47720 mot=42313 I=-0.0109 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.63s]   [Approach] stage=Z 精搜 steps=400/500 Z=47760 mot=42313 I=+0.0024 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.65s]   [Approach] stage=Z 精搜 steps=400/500 Z=47760 mot=42313 I=+0.0024 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.65s]   [Approach] stage=Z 精搜 steps=400/500 Z=47800 mot=42313 I=-0.0070 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.65s]   [Approach] stage=Z 精搜 steps=400/500 Z=47800 mot=42313 I=-0.0070 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.66s]   [Approach] stage=Z 精搜 steps=400/500 Z=47800 mot=42313 I=-0.0070 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.66s]   [Approach] stage=Z 精搜 steps=400/500 Z=47840 mot=42313 I=-0.0734 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.67s]   [Approach] stage=Z 精搜 steps=400/500 Z=47840 mot=42313 I=-0.0734 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.67s]   [Approach] stage=Z 精搜 steps=400/500 Z=47880 mot=42313 I=-0.0281 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.67s]   [Approach] stage=Z 精搜 steps=400/500 Z=47880 mot=42313 I=-0.0281 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.67s]   [Approach] stage=Z 精搜 steps=400/500 Z=47880 mot=42313 I=-0.0281 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.68s]   [Approach] stage=Z 精搜 steps=400/500 Z=47880 mot=42313 I=-0.0281 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.68s]   [Approach] stage=Z 精搜 steps=400/500 Z=47930 mot=42313 I=-0.0054 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.70s]   [Approach] stage=Z 精搜 steps=400/500 Z=47930 mot=42313 I=-0.0054 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.70s]   [Approach] stage=Z 精搜 steps=400/500 Z=47970 mot=42313 I=-0.0265 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.71s]   [Approach] stage=Z 精搜 steps=400/500 Z=47970 mot=42313 I=-0.0265 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.71s]   [Approach] stage=Z 精搜 steps=400/500 Z=48010 mot=42313 I=-0.0070 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.72s]   [Approach] stage=Z 精搜 steps=400/500 Z=48010 mot=42313 I=-0.0070 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.72s]   [Approach] stage=Z 精搜 steps=400/500 Z=48050 mot=42313 I=+0.0180 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.73s]   [Approach] stage=Z 精搜 steps=400/500 Z=48050 mot=42313 I=+0.0180 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.73s]   [Approach] stage=Z 精搜 steps=400/500 Z=48090 mot=42313 I=-0.0382 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.75s]   [Approach] stage=Z 精搜 steps=400/500 Z=48090 mot=42313 I=-0.0382 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.75s]   [Approach] stage=Z 精搜 steps=400/500 Z=48130 mot=42313 I=-0.0265 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.76s]   [Approach] stage=Z 精搜 steps=400/500 Z=48130 mot=42313 I=-0.0265 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.76s]   [Approach] stage=Z 精搜 steps=400/500 Z=48170 mot=42313 I=-0.0289 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.77s]   [Approach] stage=Z 精搜 steps=400/500 Z=48170 mot=42313 I=-0.0289 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.77s]   [Approach] stage=Z 精搜 steps=400/500 Z=48210 mot=42313 I=+0.0133 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.78s]   [Approach] stage=Z 精搜 steps=400/500 Z=48210 mot=42313 I=+0.0133 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.79s]   [Approach] stage=Z 精搜 steps=400/500 Z=48250 mot=42313 I=+0.0204 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.80s]   [Approach] stage=Z 精搜 steps=400/500 Z=48250 mot=42313 I=+0.0204 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.80s]   [Approach] stage=Z 精搜 steps=400/500 Z=48290 mot=42313 I=-0.0054 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.81s]   [Approach] stage=Z 精搜 steps=400/500 Z=48290 mot=42313 I=-0.0054 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.81s]   [Approach] stage=Z 精搜 steps=400/500 Z=48330 mot=42313 I=+0.0633 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.82s]   [Approach] stage=Z 精搜 steps=400/500 Z=48330 mot=42313 I=+0.0633 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.82s]   [Approach] stage=Z 精搜 steps=400/500 Z=48370 mot=42313 I=-0.0289 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.84s]   [Approach] stage=Z 精搜 steps=400/500 Z=48370 mot=42313 I=-0.0289 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.84s]   [Approach] stage=Z 精搜 steps=400/500 Z=48410 mot=42313 I=-0.0312 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.85s]   [Approach] stage=Z 精搜 steps=400/500 Z=48410 mot=42313 I=-0.0312 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.85s]   [Approach] stage=Z 精搜 steps=400/500 Z=48450 mot=42313 I=-0.0031 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.86s]   [Approach] stage=Z 精搜 steps=400/500 Z=48450 mot=42313 I=-0.0031 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.86s]   [Approach] stage=Z 精搜 steps=400/500 Z=48490 mot=42313 I=-0.0156 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.87s]   [Approach] stage=Z 精搜 steps=400/500 Z=48490 mot=42313 I=-0.0156 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.87s]   [Approach] stage=Z 精搜 steps=400/500 Z=48530 mot=42313 I=-0.0117 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.89s]   [Approach] stage=Z 精搜 steps=400/500 Z=48530 mot=42313 I=-0.0117 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.89s]   [Approach] stage=Z 精搜 steps=400/500 Z=48570 mot=42313 I=-0.0484 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.90s]   [Approach] stage=Z 精搜 steps=400/500 Z=48570 mot=42313 I=-0.0484 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.90s]   [Approach] stage=Z 精搜 steps=400/500 Z=48610 mot=42313 I=-0.0031 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.91s]   [Approach] stage=Z 精搜 steps=400/500 Z=48610 mot=42313 I=-0.0031 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.91s]   [Approach] stage=Z 精搜 steps=400/500 Z=48650 mot=42313 I=+0.0141 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.92s]   [Approach] stage=Z 精搜 steps=400/500 Z=48650 mot=42313 I=+0.0141 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.92s]   [Approach] stage=Z 精搜 steps=400/500 Z=48690 mot=42313 I=+0.0125 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.94s]   [Approach] stage=Z 精搜 steps=400/500 Z=48690 mot=42313 I=+0.0125 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.94s]   [Approach] stage=Z 精搜 steps=400/500 Z=48730 mot=42313 I=-0.0656 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.95s]   [Approach] stage=Z 精搜 steps=400/500 Z=48730 mot=42313 I=-0.0656 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.95s]   [Approach] stage=Z 精搜 steps=400/500 Z=48770 mot=42313 I=+0.0071 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.96s]   [Approach] stage=Z 精搜 steps=400/500 Z=48770 mot=42313 I=+0.0071 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.96s]   [Approach] stage=Z 精搜 steps=400/500 Z=48810 mot=42313 I=+0.0133 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.97s]   [Approach] stage=Z 精搜 steps=400/500 Z=48810 mot=42313 I=+0.0133 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.98s]   [Approach] stage=Z 精搜 steps=400/500 Z=48850 mot=42313 I=-0.0015 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.99s]   [Approach] stage=Z 精搜 steps=400/500 Z=48850 mot=42313 I=-0.0015 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 270.99s]   [Approach] stage=Z 精搜 steps=400/500 Z=48890 mot=42313 I=-0.0281 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.00s]   [Approach] stage=Z 精搜 steps=400/500 Z=48890 mot=42313 I=-0.0281 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.00s]   [Approach] stage=Z 精搜 steps=400/500 Z=48930 mot=42313 I=-0.0125 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.01s]   [Approach] stage=Z 精搜 steps=400/500 Z=48930 mot=42313 I=-0.0125 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.01s]   [Approach] stage=Z 精搜 steps=400/500 Z=48970 mot=42313 I=+0.0399 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.01s]   [Approach] stage=Z 精搜 steps=400/500 Z=48970 mot=42313 I=+0.0399 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.01s]   [Approach] stage=Z 精搜 steps=400/500 Z=48970 mot=42313 I=+0.0399 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.03s]   [Approach] stage=Z 精搜 steps=400/500 Z=48970 mot=42313 I=+0.0399 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.03s]   [Approach] stage=Z 精搜 steps=400/500 Z=49020 mot=42313 I=-0.0578 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.03s]   [Approach] stage=Z 精搜 steps=400/500 Z=49020 mot=42313 I=-0.0578 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.04s]   [Approach] stage=Z 精搜 steps=400/500 Z=49020 mot=42313 I=-0.0578 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.04s]   [Approach] stage=Z 精搜 steps=400/500 Z=49060 mot=42313 I=-0.0289 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.04s]   [Approach] stage=Z 精搜 steps=400/500 Z=49060 mot=42313 I=-0.0289 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.05s]   [Approach] stage=Z 精搜 steps=400/500 Z=49060 mot=42313 I=-0.0289 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.05s]   [Approach] stage=Z 精搜 steps=400/500 Z=49100 mot=42313 I=+0.0329 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.05s]   [Approach] stage=Z 精搜 steps=400/500 Z=49100 mot=42313 I=+0.0329 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.06s]   [Approach] stage=Z 精搜 steps=400/500 Z=49100 mot=42313 I=+0.0329 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.06s]   [Approach] stage=Z 精搜 steps=400/500 Z=49140 mot=42313 I=-0.0054 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.06s]   [Approach] stage=Z 精搜 steps=400/500 Z=49140 mot=42313 I=-0.0054 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.08s]   [Approach] stage=Z 精搜 steps=400/500 Z=49140 mot=42313 I=-0.0054 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.08s]   [Approach] stage=Z 精搜 steps=400/500 Z=49180 mot=42313 I=-0.0125 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.08s]   [Approach] stage=Z 精搜 steps=400/500 Z=49180 mot=42313 I=-0.0125 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.09s]   [Approach] stage=Z 精搜 steps=400/500 Z=49180 mot=42313 I=-0.0125 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.09s]   [Approach] stage=Z 精搜 steps=400/500 Z=49220 mot=42313 I=+0.0266 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.10s]   [Approach] stage=Z 精搜 steps=400/500 Z=49220 mot=42313 I=+0.0266 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.10s]   [Approach] stage=Z 精搜 steps=400/500 Z=49260 mot=42313 I=+0.0172 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.11s]   [Approach] stage=Z 精搜 steps=400/500 Z=49260 mot=42313 I=+0.0172 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.11s]   [Approach] stage=Z 精搜 steps=400/500 Z=49300 mot=42313 I=-0.0515 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.11s]   [Approach] stage=Z 精搜 steps=400/500 Z=49300 mot=42313 I=-0.0515 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.13s]   [Approach] stage=Z 精搜 steps=400/500 Z=49300 mot=42313 I=-0.0515 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.13s]   [Approach] stage=Z 精搜 steps=400/500 Z=49340 mot=42313 I=-0.0593 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.13s]   [Approach] stage=Z 精搜 steps=400/500 Z=49340 mot=42313 I=-0.0593 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.14s]   [Approach] stage=Z 精搜 steps=400/500 Z=49340 mot=42313 I=-0.0593 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.14s]   [Approach] stage=Z 精搜 steps=400/500 Z=49380 mot=42313 I=-0.0453 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.14s]   [Approach] stage=Z 精搜 steps=400/500 Z=49380 mot=42313 I=-0.0453 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.15s]   [Approach] stage=Z 精搜 steps=400/500 Z=49380 mot=42313 I=-0.0453 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.15s]   [Approach] stage=Z 精搜 steps=400/500 Z=49420 mot=42313 I=-0.0140 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.16s]   [Approach] stage=Z 精搜 steps=400/500 Z=49420 mot=42313 I=-0.0140 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.16s]   [Approach] stage=Z 精搜 steps=400/500 Z=49460 mot=42313 I=-0.0093 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.18s]   [Approach] stage=Z 精搜 steps=400/500 Z=49460 mot=42313 I=-0.0093 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.18s]   [Approach] stage=Z 精搜 steps=400/500 Z=49500 mot=42313 I=-0.0164 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.18s]   [Approach] stage=Z 精搜 steps=400/500 Z=49500 mot=42313 I=-0.0164 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.19s]   [Approach] stage=Z 精搜 steps=400/500 Z=49500 mot=42313 I=-0.0164 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.19s]   [Approach] stage=Z 精搜 steps=400/500 Z=49540 mot=42313 I=-0.0179 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.20s]   [Approach] stage=Z 精搜 steps=400/500 Z=49540 mot=42313 I=-0.0179 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.20s]   [Approach] stage=Z 精搜 steps=400/500 Z=49580 mot=42313 I=+0.0219 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.20s]   [Approach] stage=Z 精搜 steps=400/500 Z=49580 mot=42313 I=+0.0219 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.22s]   [Approach] stage=Z 精搜 steps=400/500 Z=49580 mot=42313 I=+0.0219 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.22s]   [Approach] stage=Z 精搜 steps=400/500 Z=49620 mot=42313 I=-0.0343 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.23s]   [Approach] stage=Z 精搜 steps=400/500 Z=49620 mot=42313 I=-0.0343 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.23s]   [Approach] stage=Z 精搜 steps=400/500 Z=49660 mot=42313 I=+0.0290 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.23s]   [Approach] stage=Z 精搜 steps=400/500 Z=49660 mot=42313 I=+0.0290 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.24s]   [Approach] stage=Z 精搜 steps=400/500 Z=49660 mot=42313 I=+0.0290 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.24s]   [Approach] stage=Z 精搜 steps=400/500 Z=49700 mot=42313 I=-0.0179 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.24s]   [Approach] stage=Z 精搜 steps=400/500 Z=49700 mot=42313 I=-0.0179 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.25s]   [Approach] stage=Z 精搜 steps=400/500 Z=49700 mot=42313 I=-0.0179 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.25s]   [Approach] stage=Z 精搜 steps=400/500 Z=49740 mot=42313 I=+0.0797 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.27s]   [Approach] stage=Z 精搜 steps=400/500 Z=49740 mot=42313 I=+0.0797 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.27s]   [Approach] stage=Z 精搜 steps=400/500 Z=49780 mot=42313 I=-0.0242 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.28s]   [Approach] stage=Z 精搜 steps=400/500 Z=49780 mot=42313 I=-0.0242 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.28s]   [Approach] stage=Z 精搜 steps=400/500 Z=49820 mot=42313 I=-0.0171 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.28s]   [Approach] stage=Z 精搜 steps=400/500 Z=49820 mot=42313 I=-0.0171 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.29s]   [Approach] stage=Z 精搜 steps=400/500 Z=49820 mot=42313 I=-0.0171 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.29s]   [Approach] stage=Z 精搜 steps=400/500 Z=49860 mot=42313 I=+0.0274 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.30s]   [Approach] stage=Z 精搜 steps=400/500 Z=49860 mot=42313 I=+0.0274 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.30s]   [Approach] stage=Z 精搜 steps=400/500 Z=49900 mot=42313 I=+0.0321 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.32s]   [Approach] stage=Z 精搜 steps=400/500 Z=49900 mot=42313 I=+0.0321 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.32s]   [Approach] stage=Z 精搜 steps=400/500 Z=49940 mot=42313 I=+0.0258 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.33s]   [Approach] stage=Z 精搜 steps=400/500 Z=49940 mot=42313 I=+0.0258 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.33s]   [Approach] stage=Z 精搜 steps=400/500 Z=49980 mot=42313 I=-0.0046 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.33s]   [Approach] stage=Z 精搜 steps=400/500 Z=49980 mot=42313 I=-0.0046 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.34s]   [Approach] stage=Z 精搜 steps=400/500 Z=49980 mot=42313 I=-0.0046 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.34s]   [Approach] stage=Z 精搜 steps=400/500 Z=50020 mot=42313 I=-0.0562 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.35s]   [Approach] stage=Z 精搜 steps=400/500 Z=50020 mot=42313 I=-0.0562 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.35s]   [Approach] stage=Z 精搜 steps=400/500 Z=50060 mot=42313 I=+0.0157 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.37s]   [Approach] stage=Z 精搜 steps=400/500 Z=50060 mot=42313 I=+0.0157 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.37s]   [Approach] stage=Z 精搜 steps=400/500 Z=50110 mot=42313 I=-0.0429 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.37s]   [Approach] stage=Z 精搜 steps=400/500 Z=50110 mot=42313 I=-0.0429 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.38s]   [Approach] stage=Z 精搜 steps=400/500 Z=50110 mot=42313 I=-0.0429 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.38s]   [Approach] stage=Z 精搜 steps=400/500 Z=50150 mot=42313 I=-0.0351 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.38s]   [Approach] stage=Z 精搜 steps=400/500 Z=50150 mot=42313 I=-0.0351 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.39s]   [Approach] stage=Z 精搜 steps=400/500 Z=50150 mot=42313 I=-0.0351 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.39s]   [Approach] stage=Z 精搜 steps=400/500 Z=50190 mot=42313 I=-0.0179 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.39s]   [Approach] stage=Z 精搜 steps=400/500 Z=50190 mot=42313 I=-0.0179 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.41s]   [Approach] stage=Z 精搜 steps=400/500 Z=50190 mot=42313 I=-0.0179 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.41s]   [Approach] stage=Z 精搜 steps=400/500 Z=50230 mot=42313 I=+0.0219 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.42s]   [Approach] stage=Z 精搜 steps=400/500 Z=50230 mot=42313 I=+0.0219 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.42s]   [Approach] stage=Z 精搜 steps=400/500 Z=50270 mot=42313 I=-0.0015 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.43s]   [Approach] stage=Z 精搜 steps=400/500 Z=50270 mot=42313 I=-0.0015 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.43s]   [Approach] stage=Z 精搜 steps=400/500 Z=50310 mot=42313 I=+0.0102 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.44s]   [Approach] stage=Z 精搜 steps=400/500 Z=50310 mot=42313 I=+0.0102 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.44s]   [Approach] stage=Z 精搜 steps=400/500 Z=50350 mot=42313 I=-0.0203 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.44s]   [Approach] stage=Z 精搜 steps=400/500 Z=50350 mot=42313 I=-0.0203 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.46s]   [Approach] stage=Z 精搜 steps=400/500 Z=50350 mot=42313 I=-0.0203 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.46s]   [Approach] stage=Z 精搜 steps=400/500 Z=50390 mot=42313 I=-0.0226 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.47s]   [Approach] stage=Z 精搜 steps=400/500 Z=50390 mot=42313 I=-0.0226 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.47s]   [Approach] stage=Z 精搜 steps=400/500 Z=50430 mot=42313 I=-0.0078 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.47s]   [Approach] stage=Z 精搜 steps=400/500 Z=50430 mot=42313 I=-0.0078 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.48s]   [Approach] stage=Z 精搜 steps=400/500 Z=50430 mot=42313 I=-0.0078 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.48s]   [Approach] stage=Z 精搜 steps=400/500 Z=50470 mot=42313 I=-0.0859 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.49s]   [Approach] stage=Z 精搜 steps=400/500 Z=50470 mot=42313 I=-0.0859 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.49s]   [Approach] stage=Z 精搜 steps=400/500 Z=50510 mot=42313 I=-0.0179 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.49s]   [Approach] stage=Z 精搜 steps=400/500 Z=50510 mot=42313 I=-0.0179 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.51s]   [Approach] stage=Z 精搜 steps=400/500 Z=50510 mot=42313 I=-0.0179 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.51s]   [Approach] stage=Z 精搜 steps=400/500 Z=50550 mot=42313 I=+0.0047 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.51s]   [Approach] stage=Z 精搜 steps=400/500 Z=50550 mot=42313 I=+0.0047 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.52s]   [Approach] stage=Z 精搜 steps=400/500 Z=50550 mot=42313 I=+0.0047 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.52s]   [Approach] stage=Z 精搜 steps=400/500 Z=50590 mot=42313 I=-0.0421 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.52s]   [Approach] stage=Z 精搜 steps=400/500 Z=50590 mot=42313 I=-0.0421 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.53s]   [Approach] stage=Z 精搜 steps=400/500 Z=50590 mot=42313 I=-0.0421 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.53s]   [Approach] stage=Z 精搜 steps=400/500 Z=50630 mot=42313 I=+0.0540 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.53s]   [Approach] stage=Z 精搜 steps=400/500 Z=50630 mot=42313 I=+0.0540 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.54s]   [Approach] stage=Z 精搜 steps=400/500 Z=50630 mot=42313 I=+0.0540 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.54s]   [Approach] stage=Z 精搜 steps=400/500 Z=50670 mot=42313 I=-0.0414 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.54s]   [Approach] stage=Z 精搜 steps=400/500 Z=50670 mot=42313 I=-0.0414 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.56s]   [Approach] stage=Z 精搜 steps=400/500 Z=50670 mot=42313 I=-0.0414 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.56s]   [Approach] stage=Z 精搜 steps=400/500 Z=50710 mot=42313 I=+0.0032 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.56s]   [Approach] stage=Z 精搜 steps=400/500 Z=50710 mot=42313 I=+0.0032 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.57s]   [Approach] stage=Z 精搜 steps=400/500 Z=50710 mot=42313 I=+0.0032 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.57s]   [Approach] stage=Z 精搜 steps=400/500 Z=50750 mot=42313 I=-0.0257 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.57s]   [Approach] stage=Z 精搜 steps=400/500 Z=50750 mot=42313 I=-0.0257 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.58s]   [Approach] stage=Z 精搜 steps=400/500 Z=50750 mot=42313 I=-0.0257 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.58s]   [Approach] stage=Z 精搜 steps=400/500 Z=50790 mot=42313 I=-0.0234 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.60s]   [Approach] stage=Z 精搜 steps=400/500 Z=50790 mot=42313 I=-0.0234 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.60s]   [Approach] stage=Z 精搜 steps=400/500 Z=50830 mot=42313 I=-0.0398 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.61s]   [Approach] stage=Z 精搜 steps=400/500 Z=50830 mot=42313 I=-0.0398 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.61s]   [Approach] stage=Z 精搜 steps=400/500 Z=50870 mot=42313 I=-0.0328 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.61s]   [Approach] stage=Z 精搜 steps=400/500 Z=50870 mot=42313 I=-0.0328 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.62s]   [Approach] stage=Z 精搜 steps=400/500 Z=50870 mot=42313 I=-0.0328 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.62s]   [Approach] stage=Z 精搜 steps=400/500 Z=50910 mot=42313 I=-0.0414 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.63s]   [Approach] stage=Z 精搜 steps=400/500 Z=50910 mot=42313 I=-0.0414 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.63s]   [Approach] stage=Z 精搜 steps=400/500 Z=50950 mot=42313 I=-0.0015 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.65s]   [Approach] stage=Z 精搜 steps=400/500 Z=50950 mot=42313 I=-0.0015 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.65s]   [Approach] stage=Z 精搜 steps=400/500 Z=50990 mot=42313 I=+0.0118 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.65s]   [Approach] stage=Z 精搜 steps=400/500 Z=50990 mot=42313 I=+0.0118 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.66s]   [Approach] stage=Z 精搜 steps=400/500 Z=50990 mot=42313 I=+0.0118 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.66s]   [Approach] stage=Z 精搜 steps=400/500 Z=51030 mot=42313 I=-0.0367 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.67s]   [Approach] stage=Z 精搜 steps=400/500 Z=51030 mot=42313 I=-0.0367 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.67s]   [Approach] stage=Z 精搜 steps=400/500 Z=51070 mot=42313 I=+0.0008 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.68s]   [Approach] stage=Z 精搜 steps=400/500 Z=51070 mot=42313 I=+0.0008 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.68s]   [Approach] stage=Z 精搜 steps=400/500 Z=51110 mot=42313 I=-0.0117 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.70s]   [Approach] stage=Z 精搜 steps=400/500 Z=51110 mot=42313 I=-0.0117 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.70s]   [Approach] stage=Z 精搜 steps=400/500 Z=51150 mot=42313 I=-0.0171 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.71s]   [Approach] stage=Z 精搜 steps=400/500 Z=51150 mot=42313 I=-0.0171 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.71s]   [Approach] stage=Z 精搜 steps=400/500 Z=51200 mot=42313 I=+0.0165 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.72s]   [Approach] stage=Z 精搜 steps=400/500 Z=51200 mot=42313 I=+0.0165 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.72s]   [Approach] stage=Z 精搜 steps=400/500 Z=51240 mot=42313 I=-0.0273 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.73s]   [Approach] stage=Z 精搜 steps=400/500 Z=51240 mot=42313 I=-0.0273 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.73s]   [Approach] stage=Z 精搜 steps=400/500 Z=51280 mot=42313 I=-0.0539 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.75s]   [Approach] stage=Z 精搜 steps=400/500 Z=51280 mot=42313 I=-0.0539 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.75s]   [Approach] stage=Z 精搜 steps=400/500 Z=51320 mot=42313 I=-0.0367 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.76s]   [Approach] stage=Z 精搜 steps=400/500 Z=51320 mot=42313 I=-0.0367 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.76s]   [Approach] stage=Z 精搜 steps=400/500 Z=51360 mot=42313 I=-0.0640 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.77s]   [Approach] stage=Z 精搜 steps=400/500 Z=51360 mot=42313 I=-0.0640 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.77s]   [Approach] stage=Z 精搜 steps=400/500 Z=51400 mot=42313 I=-0.0062 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.77s]   [Approach] stage=Z 精搜 steps=400/500 Z=51400 mot=42313 I=-0.0062 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.78s]   [Approach] stage=Z 精搜 steps=400/500 Z=51400 mot=42313 I=-0.0062 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.79s]   [Approach] stage=Z 精搜 steps=400/500 Z=51440 mot=42313 I=-0.0296 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.80s]   [Approach] stage=Z 精搜 steps=400/500 Z=51440 mot=42313 I=-0.0296 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.80s]   [Approach] stage=Z 精搜 steps=400/500 Z=51480 mot=42313 I=-0.0914 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.81s]   [Approach] stage=Z 精搜 steps=400/500 Z=51480 mot=42313 I=-0.0914 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.81s]   [Approach] stage=Z 精搜 steps=400/500 Z=51520 mot=42313 I=-0.0023 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.82s]   [Approach] stage=Z 精搜 steps=400/500 Z=51520 mot=42313 I=-0.0023 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.82s]   [Approach] stage=Z 精搜 steps=400/500 Z=51560 mot=42313 I=-0.0304 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.82s]   [Approach] stage=Z 精搜 steps=400/500 Z=51560 mot=42313 I=-0.0304 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.84s]   [Approach] stage=Z 精搜 steps=400/500 Z=51560 mot=42313 I=-0.0304 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.84s]   [Approach] stage=Z 精搜 steps=400/500 Z=51600 mot=42313 I=-0.0437 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.85s]   [Approach] stage=Z 精搜 steps=400/500 Z=51600 mot=42313 I=-0.0437 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.85s]   [Approach] stage=Z 精搜 steps=400/500 Z=51640 mot=42313 I=+0.0165 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.86s]   [Approach] stage=Z 精搜 steps=400/500 Z=51640 mot=42313 I=+0.0165 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.86s]   [Approach] stage=Z 精搜 steps=400/500 Z=51680 mot=42313 I=-0.0218 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.87s]   [Approach] stage=Z 精搜 steps=400/500 Z=51680 mot=42313 I=-0.0218 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.87s]   [Approach] stage=Z 精搜 steps=400/500 Z=51720 mot=42313 I=-0.0039 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.89s]   [Approach] stage=Z 精搜 steps=400/500 Z=51720 mot=42313 I=-0.0039 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.89s]   [Approach] stage=Z 精搜 steps=400/500 Z=51760 mot=42313 I=-0.0609 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.89s]   [Approach] stage=Z 精搜 steps=400/500 Z=51760 mot=42313 I=-0.0609 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.90s]   [Approach] stage=Z 精搜 steps=400/500 Z=51760 mot=42313 I=-0.0609 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.90s]   [Approach] stage=Z 精搜 steps=400/500 Z=51800 mot=42313 I=-0.0453 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.91s]   [Approach] stage=Z 精搜 steps=400/500 Z=51800 mot=42313 I=-0.0453 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.91s]   [Approach] stage=Z 精搜 steps=400/500 Z=51840 mot=42313 I=+0.0344 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.91s]   [Approach] stage=Z 精搜 steps=400/500 Z=51840 mot=42313 I=+0.0344 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.92s]   [Approach] stage=Z 精搜 steps=400/500 Z=51840 mot=42313 I=+0.0344 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.92s]   [Approach] stage=Z 精搜 steps=400/500 Z=51880 mot=42313 I=-0.0289 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.92s]   [Approach] stage=Z 精搜 steps=400/500 Z=51880 mot=42313 I=-0.0289 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.94s]   [Approach] stage=Z 精搜 steps=400/500 Z=51880 mot=42313 I=-0.0289 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.94s]   [Approach] stage=Z 精搜 steps=400/500 Z=51920 mot=42313 I=-0.0484 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.95s]   [Approach] stage=Z 精搜 steps=400/500 Z=51920 mot=42313 I=-0.0484 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.95s]   [Approach] stage=Z 精搜 steps=400/500 Z=51960 mot=42313 I=-0.0070 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.96s]   [Approach] stage=Z 精搜 steps=400/500 Z=51960 mot=42313 I=-0.0070 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.96s]   [Approach] stage=Z 精搜 steps=400/500 Z=52000 mot=42313 I=-0.0132 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.97s]   [Approach] stage=Z 精搜 steps=400/500 Z=52000 mot=42313 I=-0.0132 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.98s]   [Approach] stage=Z 精搜 steps=400/500 Z=52040 mot=42313 I=-0.0289 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.99s]   [Approach] stage=Z 精搜 steps=400/500 Z=52040 mot=42313 I=-0.0289 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.99s]   [Approach] stage=Z 精搜 steps=400/500 Z=52080 mot=42313 I=+0.0071 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 271.99s]   [Approach] stage=Z 精搜 steps=400/500 Z=52080 mot=42313 I=+0.0071 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.00s]   [Approach] stage=Z 精搜 steps=400/500 Z=52080 mot=42313 I=+0.0071 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.00s]   [Approach] stage=Z 精搜 steps=400/500 Z=52120 mot=42313 I=-0.0632 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.01s]   [Approach] stage=Z 精搜 steps=400/500 Z=52120 mot=42313 I=-0.0632 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.01s]   [Approach] stage=Z 精搜 steps=400/500 Z=52160 mot=42313 I=+0.0297 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.01s]   [Approach] stage=Z 精搜 steps=400/500 Z=52160 mot=42313 I=+0.0297 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.03s]   [Approach] stage=Z 精搜 steps=400/500 Z=52160 mot=42313 I=+0.0297 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.03s]   [Approach] stage=Z 精搜 steps=400/500 Z=52200 mot=42313 I=-0.0023 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.03s]   [Approach] stage=Z 精搜 steps=400/500 Z=52200 mot=42313 I=-0.0023 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.04s]   [Approach] stage=Z 精搜 steps=400/500 Z=52200 mot=42313 I=-0.0023 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.04s]   [Approach] stage=Z 精搜 steps=400/500 Z=52240 mot=42313 I=-0.0218 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.05s]   [Approach] stage=Z 精搜 steps=400/500 Z=52240 mot=42313 I=-0.0218 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.05s]   [Approach] stage=Z 精搜 steps=400/500 Z=52290 mot=42313 I=+0.0282 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.06s]   [Approach] stage=Z 精搜 steps=400/500 Z=52290 mot=42313 I=+0.0282 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.06s]   [Approach] stage=Z 精搜 steps=400/500 Z=52330 mot=42313 I=-0.0648 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.08s]   [Approach] stage=Z 精搜 steps=400/500 Z=52330 mot=42313 I=-0.0648 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.08s]   [Approach] stage=Z 精搜 steps=400/500 Z=52370 mot=42313 I=-0.0070 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.08s]   [Approach] stage=Z 精搜 steps=400/500 Z=52370 mot=42313 I=-0.0070 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.09s]   [Approach] stage=Z 精搜 steps=400/500 Z=52370 mot=42313 I=-0.0070 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.09s]   [Approach] stage=Z 精搜 steps=400/500 Z=52410 mot=42313 I=+0.0008 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.10s]   [Approach] stage=Z 精搜 steps=400/500 Z=52410 mot=42313 I=+0.0008 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.10s]   [Approach] stage=Z 精搜 steps=400/500 Z=52450 mot=42313 I=+0.0266 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.11s]   [Approach] stage=Z 精搜 steps=400/500 Z=52450 mot=42313 I=+0.0266 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.11s]   [Approach] stage=Z 精搜 steps=400/500 Z=52490 mot=42313 I=-0.0226 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.13s]   [Approach] stage=Z 精搜 steps=400/500 Z=52490 mot=42313 I=-0.0226 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.13s]   [Approach] stage=Z 精搜 steps=400/500 Z=52530 mot=42313 I=-0.0140 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.14s]   [Approach] stage=Z 精搜 steps=400/500 Z=52530 mot=42313 I=-0.0140 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.14s]   [Approach] stage=Z 精搜 steps=400/500 Z=52570 mot=42313 I=+0.0383 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.15s]   [Approach] stage=Z 精搜 steps=400/500 Z=52570 mot=42313 I=+0.0383 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.15s]   [Approach] stage=Z 精搜 steps=400/500 Z=52610 mot=42313 I=-0.0039 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.16s]   [Approach] stage=Z 精搜 steps=400/500 Z=52610 mot=42313 I=-0.0039 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.16s]   [Approach] stage=Z 精搜 steps=400/500 Z=52650 mot=42313 I=-0.0367 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.18s]   [Approach] stage=Z 精搜 steps=400/500 Z=52650 mot=42313 I=-0.0367 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.18s]   [Approach] stage=Z 精搜 steps=400/500 Z=52690 mot=42313 I=-0.0070 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.19s]   [Approach] stage=Z 精搜 steps=400/500 Z=52690 mot=42313 I=-0.0070 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.19s]   [Approach] stage=Z 精搜 steps=400/500 Z=52730 mot=42313 I=+0.0305 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.20s]   [Approach] stage=Z 精搜 steps=400/500 Z=52730 mot=42313 I=+0.0305 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.20s]   [Approach] stage=Z 精搜 steps=400/500 Z=52770 mot=42313 I=+0.0196 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.22s]   [Approach] stage=Z 精搜 steps=400/500 Z=52770 mot=42313 I=+0.0196 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.22s]   [Approach] stage=Z 精搜 steps=400/500 Z=52810 mot=42313 I=-0.0640 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.23s]   [Approach] stage=Z 精搜 steps=400/500 Z=52810 mot=42313 I=-0.0640 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.23s]   [Approach] stage=Z 精搜 steps=400/500 Z=52850 mot=42313 I=-0.0171 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.24s]   [Approach] stage=Z 精搜 steps=400/500 Z=52850 mot=42313 I=-0.0171 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.24s]   [Approach] stage=Z 精搜 steps=400/500 Z=52890 mot=42313 I=-0.0156 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.25s]   [Approach] stage=Z 精搜 steps=400/500 Z=52890 mot=42313 I=-0.0156 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.25s]   [Approach] stage=Z 精搜 steps=400/500 Z=52930 mot=42313 I=-0.0507 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.27s]   [Approach] stage=Z 精搜 steps=400/500 Z=52930 mot=42313 I=-0.0507 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.27s]   [Approach] stage=Z 精搜 steps=400/500 Z=52970 mot=42313 I=+0.0118 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.27s]   [Approach] stage=Z 精搜 steps=400/500 Z=52970 mot=42313 I=+0.0118 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.28s]   [Approach] stage=Z 精搜 steps=400/500 Z=52970 mot=42313 I=+0.0118 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.28s]   [Approach] stage=Z 精搜 steps=400/500 Z=53010 mot=42313 I=-0.0218 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.29s]   [Approach] stage=Z 精搜 steps=400/500 Z=53010 mot=42313 I=-0.0218 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.29s]   [Approach] stage=Z 精搜 steps=400/500 Z=53050 mot=42313 I=+0.0165 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.30s]   [Approach] stage=Z 精搜 steps=400/500 Z=53050 mot=42313 I=+0.0165 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.30s]   [Approach] stage=Z 精搜 steps=400/500 Z=53090 mot=42313 I=-0.0125 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.32s]   [Approach] stage=Z 精搜 steps=400/500 Z=53090 mot=42313 I=-0.0125 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.32s]   [Approach] stage=Z 精搜 steps=400/500 Z=53130 mot=42313 I=-0.0531 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.33s]   [Approach] stage=Z 精搜 steps=400/500 Z=53130 mot=42313 I=-0.0531 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.33s]   [Approach] stage=Z 精搜 steps=400/500 Z=53170 mot=42313 I=-0.0210 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.33s]   [Approach] stage=Z 精搜 steps=400/500 Z=53170 mot=42313 I=-0.0210 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.34s]   [Approach] stage=Z 精搜 steps=400/500 Z=53170 mot=42313 I=-0.0210 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.34s]   [Approach] stage=Z 精搜 steps=400/500 Z=53210 mot=42313 I=-0.0632 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.35s]   [Approach] stage=Z 精搜 steps=400/500 Z=53210 mot=42313 I=-0.0632 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.35s]   [Approach] stage=Z 精搜 steps=400/500 Z=53250 mot=42313 I=+0.0290 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.37s]   [Approach] stage=Z 精搜 steps=400/500 Z=53250 mot=42313 I=+0.0290 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.37s]   [Approach] stage=Z 精搜 steps=400/500 Z=53290 mot=42313 I=-0.0023 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.38s]   [Approach] stage=Z 精搜 steps=400/500 Z=53290 mot=42313 I=-0.0023 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.38s]   [Approach] stage=Z 精搜 steps=400/500 Z=53330 mot=42313 I=-0.0296 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.39s]   [Approach] stage=Z 精搜 steps=400/500 Z=53330 mot=42313 I=-0.0296 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.39s]   [Approach] stage=Z 精搜 steps=400/500 Z=53380 mot=42313 I=-0.0492 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.41s]   [Approach] stage=Z 精搜 steps=400/500 Z=53380 mot=42313 I=-0.0492 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.41s]   [Approach] stage=Z 精搜 steps=400/500 Z=53420 mot=42313 I=-0.0109 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.42s]   [Approach] stage=Z 精搜 steps=400/500 Z=53420 mot=42313 I=-0.0109 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.42s]   [Approach] stage=Z 精搜 steps=400/500 Z=53460 mot=42313 I=-0.0328 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.43s]   [Approach] stage=Z 精搜 steps=400/500 Z=53460 mot=42313 I=-0.0328 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.43s]   [Approach] stage=Z 精搜 steps=400/500 Z=53500 mot=42313 I=-0.0375 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.43s]   [Approach] stage=Z 精搜 steps=400/500 Z=53500 mot=42313 I=-0.0375 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.44s]   [Approach] stage=Z 精搜 steps=400/500 Z=53500 mot=42313 I=-0.0375 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.44s]   [Approach] stage=Z 精搜 steps=400/500 Z=53540 mot=42313 I=+0.0125 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.46s]   [Approach] stage=Z 精搜 steps=400/500 Z=53540 mot=42313 I=+0.0125 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.46s]   [Approach] stage=Z 精搜 steps=400/500 Z=53580 mot=42313 I=+0.0000 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.47s]   [Approach] stage=Z 精搜 steps=400/500 Z=53580 mot=42313 I=+0.0000 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.47s]   [Approach] stage=Z 精搜 steps=400/500 Z=53620 mot=42313 I=-0.0046 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.48s]   [Approach] stage=Z 精搜 steps=400/500 Z=53620 mot=42313 I=-0.0046 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.48s]   [Approach] stage=Z 精搜 steps=400/500 Z=53660 mot=42313 I=+0.0102 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.49s]   [Approach] stage=Z 精搜 steps=400/500 Z=53660 mot=42313 I=+0.0102 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.49s]   [Approach] stage=Z 精搜 steps=400/500 Z=53700 mot=42313 I=-0.0335 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.51s]   [Approach] stage=Z 精搜 steps=400/500 Z=53700 mot=42313 I=-0.0335 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.51s]   [Approach] stage=Z 精搜 steps=400/500 Z=53740 mot=42313 I=+0.0133 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.52s]   [Approach] stage=Z 精搜 steps=400/500 Z=53740 mot=42313 I=+0.0133 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.52s]   [Approach] stage=Z 精搜 steps=400/500 Z=53780 mot=42313 I=-0.0250 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.53s]   [Approach] stage=Z 精搜 steps=400/500 Z=53780 mot=42313 I=-0.0250 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.53s]   [Approach] stage=Z 精搜 steps=400/500 Z=53820 mot=42313 I=+0.0000 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.53s]   [Approach] stage=Z 精搜 steps=400/500 Z=53820 mot=42313 I=+0.0000 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.54s]   [Approach] stage=Z 精搜 steps=400/500 Z=53820 mot=42313 I=+0.0000 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.54s]   [Approach] stage=Z 精搜 steps=400/500 Z=53860 mot=42313 I=-0.0390 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.56s]   [Approach] stage=Z 精搜 steps=400/500 Z=53860 mot=42313 I=-0.0390 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.56s]   [Approach] stage=Z 精搜 steps=400/500 Z=53900 mot=42313 I=-0.0109 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.57s]   [Approach] stage=Z 精搜 steps=400/500 Z=53900 mot=42313 I=-0.0109 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.57s]   [Approach] stage=Z 精搜 steps=400/500 Z=53940 mot=42313 I=-0.0117 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.58s]   [Approach] stage=Z 精搜 steps=400/500 Z=53940 mot=42313 I=-0.0117 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.58s]   [Approach] stage=Z 精搜 steps=400/500 Z=53980 mot=42313 I=-0.0250 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.58s]   [Approach] stage=Z 精搜 steps=400/500 Z=53980 mot=42313 I=-0.0250 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.60s]   [Approach] stage=Z 精搜 steps=400/500 Z=53980 mot=42313 I=-0.0250 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.60s]   [Approach] stage=Z 精搜 steps=400/500 Z=54020 mot=42313 I=-0.0601 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.61s]   [Approach] stage=Z 精搜 steps=400/500 Z=54020 mot=42313 I=-0.0601 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.61s]   [Approach] stage=Z 精搜 steps=400/500 Z=54060 mot=42313 I=+0.0094 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.62s]   [Approach] stage=Z 精搜 steps=400/500 Z=54060 mot=42313 I=+0.0094 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.62s]   [Approach] stage=Z 精搜 steps=400/500 Z=54100 mot=42313 I=-0.0554 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.63s]   [Approach] stage=Z 精搜 steps=400/500 Z=54100 mot=42313 I=-0.0554 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.63s]   [Approach] stage=Z 精搜 steps=400/500 Z=54140 mot=42313 I=-0.0007 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.63s]   [Approach] stage=Z 精搜 steps=400/500 Z=54140 mot=42313 I=-0.0007 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.65s]   [Approach] stage=Z 精搜 steps=400/500 Z=54140 mot=42313 I=-0.0007 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.65s]   [Approach] stage=Z 精搜 steps=400/500 Z=54180 mot=42313 I=+0.0165 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.65s]   [Approach] stage=Z 精搜 steps=400/500 Z=54180 mot=42313 I=+0.0165 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.66s]   [Approach] stage=Z 精搜 steps=400/500 Z=54180 mot=42313 I=+0.0165 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.66s]   [Approach] stage=Z 精搜 steps=400/500 Z=54220 mot=42313 I=-0.0273 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.67s]   [Approach] stage=Z 精搜 steps=400/500 Z=54220 mot=42313 I=-0.0273 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.67s]   [Approach] stage=Z 精搜 steps=400/500 Z=54260 mot=42313 I=+0.0352 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.68s]   [Approach] stage=Z 精搜 steps=400/500 Z=54260 mot=42313 I=+0.0352 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.68s]   [Approach] stage=Z 精搜 steps=400/500 Z=54300 mot=42313 I=+0.0290 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.68s]   [Approach] stage=Z 精搜 steps=400/500 Z=54300 mot=42313 I=+0.0290 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.70s]   [Approach] stage=Z 精搜 steps=400/500 Z=54300 mot=42313 I=+0.0290 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.70s]   [Approach] stage=Z 精搜 steps=400/500 Z=54340 mot=42313 I=-0.0414 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.71s]   [Approach] stage=Z 精搜 steps=400/500 Z=54340 mot=42313 I=-0.0414 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.71s]   [Approach] stage=Z 精搜 steps=400/500 Z=54380 mot=42313 I=+0.0047 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.72s]   [Approach] stage=Z 精搜 steps=400/500 Z=54380 mot=42313 I=+0.0047 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.72s]   [Approach] stage=Z 精搜 steps=400/500 Z=54420 mot=42313 I=-0.0359 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.73s]   [Approach] stage=Z 精搜 steps=400/500 Z=54420 mot=42313 I=-0.0359 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.73s]   [Approach] stage=Z 精搜 steps=400/500 Z=54460 mot=42313 I=-0.0250 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.73s]   [Approach] stage=Z 精搜 steps=400/500 Z=54460 mot=42313 I=-0.0250 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.74s]   [Approach] stage=Z 精搜 steps=400/500 Z=54460 mot=42313 I=-0.0250 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.75s]   [Approach] stage=Z 精搜 steps=400/500 Z=54460 mot=42313 I=-0.0250 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.75s]   [Approach] stage=Z 精搜 steps=400/500 Z=54510 mot=42313 I=+0.0032 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.76s]   [Approach] stage=Z 精搜 steps=400/500 Z=54510 mot=42313 I=+0.0032 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.76s]   [Approach] stage=Z 精搜 steps=400/500 Z=54550 mot=42313 I=-0.0609 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.77s]   [Approach] stage=Z 精搜 steps=400/500 Z=54550 mot=42313 I=-0.0609 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.77s]   [Approach] stage=Z 精搜 steps=400/500 Z=54590 mot=42313 I=-0.0445 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.79s]   [Approach] stage=Z 精搜 steps=400/500 Z=54590 mot=42313 I=-0.0445 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.79s]   [Approach] stage=Z 精搜 steps=400/500 Z=54630 mot=42313 I=-0.0367 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.80s]   [Approach] stage=Z 精搜 steps=400/500 Z=54630 mot=42313 I=-0.0367 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.80s]   [Approach] stage=Z 精搜 steps=400/500 Z=54670 mot=42313 I=-0.0140 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.81s]   [Approach] stage=Z 精搜 steps=400/500 Z=54670 mot=42313 I=-0.0140 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.81s]   [Approach] stage=Z 精搜 steps=400/500 Z=54710 mot=42313 I=-0.0015 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.82s]   [Approach] stage=Z 精搜 steps=400/500 Z=54710 mot=42313 I=-0.0015 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.82s]   [Approach] stage=Z 精搜 steps=400/500 Z=54750 mot=42313 I=-0.0351 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.84s]   [Approach] stage=Z 精搜 steps=400/500 Z=54750 mot=42313 I=-0.0351 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.84s]   [Approach] stage=Z 精搜 steps=400/500 Z=54790 mot=42313 I=-0.0367 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.85s]   [Approach] stage=Z 精搜 steps=400/500 Z=54790 mot=42313 I=-0.0367 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.85s]   [Approach] stage=Z 精搜 steps=400/500 Z=54830 mot=42313 I=-0.0242 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.86s]   [Approach] stage=Z 精搜 steps=400/500 Z=54830 mot=42313 I=-0.0242 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.86s]   [Approach] stage=Z 精搜 steps=400/500 Z=54870 mot=42313 I=+0.0172 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.87s]   [Approach] stage=Z 精搜 steps=400/500 Z=54870 mot=42313 I=+0.0172 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.87s]   [Approach] stage=Z 精搜 steps=400/500 Z=54910 mot=42313 I=-0.0101 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.89s]   [Approach] stage=Z 精搜 steps=400/500 Z=54910 mot=42313 I=-0.0101 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.89s]   [Approach] stage=Z 精搜 steps=400/500 Z=54950 mot=42313 I=-0.0164 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.90s]   [Approach] stage=Z 精搜 steps=400/500 Z=54950 mot=42313 I=-0.0164 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.90s]   [Approach] stage=Z 精搜 steps=400/500 Z=54990 mot=42313 I=-0.0531 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.90s]   [Approach] stage=Z 精搜 steps=400/500 Z=54990 mot=42313 I=-0.0531 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.91s]   [Approach] stage=Z 精搜 steps=400/500 Z=54990 mot=42313 I=-0.0531 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.91s]   [Approach] stage=Z 精搜 steps=400/500 Z=55030 mot=42313 I=+0.0219 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.92s]   [Approach] stage=Z 精搜 steps=400/500 Z=55030 mot=42313 I=+0.0219 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.92s]   [Approach] stage=Z 精搜 steps=400/500 Z=55070 mot=42313 I=-0.0210 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.94s]   [Approach] stage=Z 精搜 steps=400/500 Z=55070 mot=42313 I=-0.0210 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.94s]   [Approach] stage=Z 精搜 steps=400/500 Z=55110 mot=42313 I=-0.0585 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.95s]   [Approach] stage=Z 精搜 steps=400/500 Z=55110 mot=42313 I=-0.0585 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.95s]   [Approach] stage=Z 精搜 steps=400/500 Z=55150 mot=42313 I=-0.0304 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.96s]   [Approach] stage=Z 精搜 steps=400/500 Z=55150 mot=42313 I=-0.0304 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.96s]   [Approach] stage=Z 精搜 steps=400/500 Z=55190 mot=42313 I=-0.0218 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.97s]   [Approach] stage=Z 精搜 steps=400/500 Z=55190 mot=42313 I=-0.0218 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.98s]   [Approach] stage=Z 精搜 steps=400/500 Z=55230 mot=42313 I=-0.0437 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.99s]   [Approach] stage=Z 精搜 steps=400/500 Z=55230 mot=42313 I=-0.0437 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 272.99s]   [Approach] stage=Z 精搜 steps=400/500 Z=55270 mot=42313 I=+0.0250 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.00s]   [Approach] stage=Z 精搜 steps=400/500 Z=55270 mot=42313 I=+0.0250 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.00s]   [Approach] stage=Z 精搜 steps=400/500 Z=55310 mot=42313 I=-0.0671 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.01s]   [Approach] stage=Z 精搜 steps=400/500 Z=55310 mot=42313 I=-0.0671 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.01s]   [Approach] stage=Z 精搜 steps=400/500 Z=55350 mot=42313 I=-0.0054 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.03s]   [Approach] stage=Z 精搜 steps=400/500 Z=55350 mot=42313 I=-0.0054 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.03s]   [Approach] stage=Z 精搜 steps=400/500 Z=55390 mot=42313 I=-0.0093 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.04s]   [Approach] stage=Z 精搜 steps=400/500 Z=55390 mot=42313 I=-0.0093 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.04s]   [Approach] stage=Z 精搜 steps=400/500 Z=55430 mot=42313 I=-0.0453 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.05s]   [Approach] stage=Z 精搜 steps=400/500 Z=55430 mot=42313 I=-0.0453 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.05s]   [Approach] stage=Z 精搜 steps=400/500 Z=55470 mot=42313 I=-0.0187 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.05s]   [Approach] stage=Z 精搜 steps=400/500 Z=55470 mot=42313 I=-0.0187 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.06s]   [Approach] stage=Z 精搜 steps=400/500 Z=55470 mot=42313 I=-0.0187 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.06s]   [Approach] stage=Z 精搜 steps=400/500 Z=55510 mot=42313 I=+0.0055 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.08s]   [Approach] stage=Z 精搜 steps=400/500 Z=55510 mot=42313 I=+0.0055 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.08s]   [Approach] stage=Z 精搜 steps=400/500 Z=55550 mot=42313 I=-0.0914 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.08s]   [Approach] stage=Z 精搜 steps=400/500 Z=55550 mot=42313 I=-0.0914 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.08s]   [Approach] stage=Z 精搜 steps=400/500 Z=55550 mot=42313 I=-0.0914 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.09s]   [Approach] stage=Z 精搜 steps=400/500 Z=55550 mot=42313 I=-0.0914 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.09s]   [Approach] stage=Z 精搜 steps=400/500 Z=55600 mot=42313 I=+0.0110 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.10s]   [Approach] stage=Z 精搜 steps=400/500 Z=55600 mot=42313 I=+0.0110 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.10s]   [Approach] stage=Z 精搜 steps=400/500 Z=55640 mot=42313 I=-0.0093 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.11s]   [Approach] stage=Z 精搜 steps=400/500 Z=55640 mot=42313 I=-0.0093 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.11s]   [Approach] stage=Z 精搜 steps=400/500 Z=55680 mot=42313 I=-0.0445 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.13s]   [Approach] stage=Z 精搜 steps=400/500 Z=55680 mot=42313 I=-0.0445 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.13s]   [Approach] stage=Z 精搜 steps=400/500 Z=55720 mot=42313 I=-0.0406 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.14s]   [Approach] stage=Z 精搜 steps=400/500 Z=55720 mot=42313 I=-0.0406 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.14s]   [Approach] stage=Z 精搜 steps=400/500 Z=55760 mot=42313 I=-0.0429 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.15s]   [Approach] stage=Z 精搜 steps=400/500 Z=55760 mot=42313 I=-0.0429 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.15s]   [Approach] stage=Z 精搜 steps=400/500 Z=55800 mot=42313 I=-0.0335 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.16s]   [Approach] stage=Z 精搜 steps=400/500 Z=55800 mot=42313 I=-0.0335 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.16s]   [Approach] stage=Z 精搜 steps=400/500 Z=55840 mot=42313 I=-0.0296 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.18s]   [Approach] stage=Z 精搜 steps=400/500 Z=55840 mot=42313 I=-0.0296 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.18s]   [Approach] stage=Z 精搜 steps=400/500 Z=55880 mot=42313 I=-0.0234 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.19s]   [Approach] stage=Z 精搜 steps=400/500 Z=55880 mot=42313 I=-0.0234 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.19s]   [Approach] stage=Z 精搜 steps=400/500 Z=55920 mot=42313 I=+0.0594 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.20s]   [Approach] stage=Z 精搜 steps=400/500 Z=55920 mot=42313 I=+0.0594 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.20s]   [Approach] stage=Z 精搜 steps=400/500 Z=55960 mot=42313 I=+0.0157 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.22s]   [Approach] stage=Z 精搜 steps=400/500 Z=55960 mot=42313 I=+0.0157 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.22s]   [Approach] stage=Z 精搜 steps=400/500 Z=56000 mot=42313 I=-0.0250 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.23s]   [Approach] stage=Z 精搜 steps=400/500 Z=56000 mot=42313 I=-0.0250 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.23s]   [Approach] stage=Z 精搜 steps=400/500 Z=56040 mot=42313 I=+0.0204 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.24s]   [Approach] stage=Z 精搜 steps=400/500 Z=56040 mot=42313 I=+0.0204 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.24s]   [Approach] stage=Z 精搜 steps=400/500 Z=56080 mot=42313 I=-0.0382 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.25s]   [Approach] stage=Z 精搜 steps=400/500 Z=56080 mot=42313 I=-0.0382 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.25s]   [Approach] stage=Z 精搜 steps=400/500 Z=56120 mot=42313 I=-0.0492 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.27s]   [Approach] stage=Z 精搜 steps=400/500 Z=56120 mot=42313 I=-0.0492 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.27s]   [Approach] stage=Z 精搜 steps=400/500 Z=56160 mot=42313 I=-0.0390 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.28s]   [Approach] stage=Z 精搜 steps=400/500 Z=56160 mot=42313 I=-0.0390 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.28s]   [Approach] stage=Z 精搜 steps=400/500 Z=56200 mot=42313 I=-0.0953 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.29s]   [Approach] stage=Z 精搜 steps=400/500 Z=56200 mot=42313 I=-0.0953 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.29s]   [Approach] stage=Z 精搜 steps=400/500 Z=56240 mot=42313 I=+0.0211 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.29s]   [Approach] stage=Z 精搜 steps=400/500 Z=56240 mot=42313 I=+0.0211 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.30s]   [Approach] stage=Z 精搜 steps=400/500 Z=56240 mot=42313 I=+0.0211 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.30s]   [Approach] stage=Z 精搜 steps=400/500 Z=56280 mot=42313 I=-0.0265 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.32s]   [Approach] stage=Z 精搜 steps=400/500 Z=56280 mot=42313 I=-0.0265 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.32s]   [Approach] stage=Z 精搜 steps=400/500 Z=56320 mot=42313 I=-0.0664 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.33s]   [Approach] stage=Z 精搜 steps=400/500 Z=56320 mot=42313 I=-0.0664 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.33s]   [Approach] stage=Z 精搜 steps=400/500 Z=56360 mot=42313 I=-0.0289 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.34s]   [Approach] stage=Z 精搜 steps=400/500 Z=56360 mot=42313 I=-0.0289 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.34s]   [Approach] stage=Z 精搜 steps=400/500 Z=56400 mot=42313 I=+0.0063 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.35s]   [Approach] stage=Z 精搜 steps=400/500 Z=56400 mot=42313 I=+0.0063 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.35s]   [Approach] stage=Z 精搜 steps=400/500 Z=56440 mot=42313 I=-0.0367 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.37s]   [Approach] stage=Z 精搜 steps=400/500 Z=56440 mot=42313 I=-0.0367 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.37s]   [Approach] stage=Z 精搜 steps=400/500 Z=56480 mot=42313 I=-0.0078 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.37s]   [Approach] stage=Z 精搜 steps=400/500 Z=56480 mot=42313 I=-0.0078 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.38s]   [Approach] stage=Z 精搜 steps=400/500 Z=56480 mot=42313 I=-0.0078 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.38s]   [Approach] stage=Z 精搜 steps=400/500 Z=56520 mot=42313 I=-0.0382 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.39s]   [Approach] stage=Z 精搜 steps=400/500 Z=56520 mot=42313 I=-0.0382 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.39s]   [Approach] stage=Z 精搜 steps=400/500 Z=56560 mot=42313 I=+0.0204 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.41s]   [Approach] stage=Z 精搜 steps=400/500 Z=56560 mot=42313 I=+0.0204 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.41s]   [Approach] stage=Z 精搜 steps=400/500 Z=56600 mot=42313 I=-0.0117 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.42s]   [Approach] stage=Z 精搜 steps=400/500 Z=56600 mot=42313 I=-0.0117 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.42s]   [Approach] stage=Z 精搜 steps=400/500 Z=56640 mot=42313 I=+0.0024 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.42s]   [Approach] stage=Z 精搜 steps=400/500 Z=56640 mot=42313 I=+0.0024 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.43s]   [Approach] stage=Z 精搜 steps=400/500 Z=56640 mot=42313 I=+0.0024 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.43s]   [Approach] stage=Z 精搜 steps=400/500 Z=56690 mot=42313 I=-0.0023 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.44s]   [Approach] stage=Z 精搜 steps=400/500 Z=56690 mot=42313 I=-0.0023 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.44s]   [Approach] stage=Z 精搜 steps=400/500 Z=56730 mot=42313 I=-0.0109 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.46s]   [Approach] stage=Z 精搜 steps=400/500 Z=56730 mot=42313 I=-0.0109 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.46s]   [Approach] stage=Z 精搜 steps=400/500 Z=56770 mot=42313 I=-0.0859 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.47s]   [Approach] stage=Z 精搜 steps=400/500 Z=56770 mot=42313 I=-0.0859 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.47s]   [Approach] stage=Z 精搜 steps=400/500 Z=56810 mot=42313 I=+0.0032 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.48s]   [Approach] stage=Z 精搜 steps=400/500 Z=56810 mot=42313 I=+0.0032 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.48s]   [Approach] stage=Z 精搜 steps=400/500 Z=56850 mot=42313 I=+0.0188 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.49s]   [Approach] stage=Z 精搜 steps=400/500 Z=56850 mot=42313 I=+0.0188 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.49s]   [Approach] stage=Z 精搜 steps=400/500 Z=56890 mot=42313 I=-0.0039 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.49s]   [Approach] stage=Z 精搜 steps=400/500 Z=56890 mot=42313 I=-0.0039 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.51s]   [Approach] stage=Z 精搜 steps=400/500 Z=56890 mot=42313 I=-0.0039 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.51s]   [Approach] stage=Z 精搜 steps=400/500 Z=56930 mot=42313 I=+0.0063 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.52s]   [Approach] stage=Z 精搜 steps=400/500 Z=56930 mot=42313 I=+0.0063 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.52s]   [Approach] stage=Z 精搜 steps=400/500 Z=56970 mot=42313 I=-0.0007 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.53s]   [Approach] stage=Z 精搜 steps=400/500 Z=56970 mot=42313 I=-0.0007 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.53s]   [Approach] stage=Z 精搜 steps=400/500 Z=57010 mot=42313 I=-0.0078 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.53s]   [Approach] stage=Z 精搜 steps=400/500 Z=57010 mot=42313 I=-0.0078 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.54s]   [Approach] stage=Z 精搜 steps=400/500 Z=57010 mot=42313 I=-0.0078 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.54s]   [Approach] stage=Z 精搜 steps=400/500 Z=57050 mot=42313 I=+0.0219 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.56s]   [Approach] stage=Z 精搜 steps=400/500 Z=57050 mot=42313 I=+0.0219 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.56s]   [Approach] stage=Z 精搜 steps=400/500 Z=57090 mot=42313 I=+0.0032 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.57s]   [Approach] stage=Z 精搜 steps=400/500 Z=57090 mot=42313 I=+0.0032 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.57s]   [Approach] stage=Z 精搜 steps=400/500 Z=57130 mot=42313 I=+0.0524 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.57s]   [Approach] stage=Z 精搜 steps=400/500 Z=57130 mot=42313 I=+0.0524 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.58s]   [Approach] stage=Z 精搜 steps=400/500 Z=57130 mot=42313 I=+0.0524 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.58s]   [Approach] stage=Z 精搜 steps=400/500 Z=57170 mot=42313 I=+0.0165 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.58s]   [Approach] stage=Z 精搜 steps=400/500 Z=57170 mot=42313 I=+0.0165 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.60s]   [Approach] stage=Z 精搜 steps=400/500 Z=57170 mot=42313 I=+0.0165 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.60s]   [Approach] stage=Z 精搜 steps=400/500 Z=57210 mot=42313 I=-0.0093 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.61s]   [Approach] stage=Z 精搜 steps=400/500 Z=57210 mot=42313 I=-0.0093 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.61s]   [Approach] stage=Z 精搜 steps=400/500 Z=57250 mot=42313 I=-0.0500 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.62s]   [Approach] stage=Z 精搜 steps=400/500 Z=57250 mot=42313 I=-0.0500 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.62s]   [Approach] stage=Z 精搜 steps=400/500 Z=57290 mot=42313 I=-0.0640 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.63s]   [Approach] stage=Z 精搜 steps=400/500 Z=57290 mot=42313 I=-0.0640 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.63s]   [Approach] stage=Z 精搜 steps=400/500 Z=57330 mot=42313 I=-0.0312 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.65s]   [Approach] stage=Z 精搜 steps=400/500 Z=57330 mot=42313 I=-0.0312 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.65s]   [Approach] stage=Z 精搜 steps=400/500 Z=57370 mot=42313 I=+0.0219 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.66s]   [Approach] stage=Z 精搜 steps=400/500 Z=57370 mot=42313 I=+0.0219 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.66s]   [Approach] stage=Z 精搜 steps=400/500 Z=57410 mot=42313 I=-0.0656 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.67s]   [Approach] stage=Z 精搜 steps=400/500 Z=57410 mot=42313 I=-0.0656 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.67s]   [Approach] stage=Z 精搜 steps=400/500 Z=57450 mot=42313 I=+0.0149 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.68s]   [Approach] stage=Z 精搜 steps=400/500 Z=57450 mot=42313 I=+0.0149 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.68s]   [Approach] stage=Z 精搜 steps=400/500 Z=57490 mot=42313 I=-0.0523 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.68s]   [Approach] stage=Z 精搜 steps=400/500 Z=57490 mot=42313 I=-0.0523 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.70s]   [Approach] stage=Z 精搜 steps=400/500 Z=57490 mot=42313 I=-0.0523 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.70s]   [Approach] stage=Z 精搜 steps=400/500 Z=57530 mot=42313 I=-0.0187 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.70s]   [Approach] stage=Z 精搜 steps=400/500 Z=57530 mot=42313 I=-0.0187 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.71s]   [Approach] stage=Z 精搜 steps=400/500 Z=57530 mot=42313 I=-0.0187 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.71s]   [Approach] stage=Z 精搜 steps=400/500 Z=57570 mot=42313 I=-0.0046 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.71s]   [Approach] stage=Z 精搜 steps=400/500 Z=57570 mot=42313 I=-0.0046 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.72s]   [Approach] stage=Z 精搜 steps=400/500 Z=57570 mot=42313 I=-0.0046 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.72s]   [Approach] stage=Z 精搜 steps=400/500 Z=57610 mot=42313 I=-0.0367 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.73s]   [Approach] stage=Z 精搜 steps=400/500 Z=57610 mot=42313 I=-0.0367 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.73s]   [Approach] stage=Z 精搜 steps=400/500 Z=57650 mot=42313 I=+0.0157 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.75s]   [Approach] stage=Z 精搜 steps=400/500 Z=57650 mot=42313 I=+0.0157 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.75s]   [Approach] stage=Z 精搜 steps=400/500 Z=57690 mot=42313 I=-0.0226 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.75s]   [Approach] stage=Z 精搜 steps=400/500 Z=57690 mot=42313 I=-0.0226 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.76s]   [Approach] stage=Z 精搜 steps=400/500 Z=57690 mot=42313 I=-0.0226 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.76s]   [Approach] stage=Z 精搜 steps=400/500 Z=57730 mot=42313 I=-0.0125 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.77s]   [Approach] stage=Z 精搜 steps=400/500 Z=57730 mot=42313 I=-0.0125 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.77s]   [Approach] stage=Z 精搜 steps=400/500 Z=57780 mot=42313 I=-0.0039 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.79s]   [Approach] stage=Z 精搜 steps=400/500 Z=57780 mot=42313 I=-0.0039 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.79s]   [Approach] stage=Z 精搜 steps=400/500 Z=57820 mot=42313 I=-0.0250 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.80s]   [Approach] stage=Z 精搜 steps=400/500 Z=57820 mot=42313 I=-0.0250 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.80s]   [Approach] stage=Z 精搜 steps=400/500 Z=57860 mot=42313 I=-0.0640 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.81s]   [Approach] stage=Z 精搜 steps=400/500 Z=57860 mot=42313 I=-0.0640 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.81s]   [Approach] stage=Z 精搜 steps=400/500 Z=57900 mot=42313 I=+0.0219 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.82s]   [Approach] stage=Z 精搜 steps=400/500 Z=57900 mot=42313 I=+0.0219 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.82s]   [Approach] stage=Z 精搜 steps=400/500 Z=57940 mot=42313 I=-0.0531 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.84s]   [Approach] stage=Z 精搜 steps=400/500 Z=57940 mot=42313 I=-0.0531 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.84s]   [Approach] stage=Z 精搜 steps=400/500 Z=57980 mot=42313 I=-0.0140 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.84s]   [Approach] stage=Z 精搜 steps=400/500 Z=57980 mot=42313 I=-0.0140 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.85s]   [Approach] stage=Z 精搜 steps=400/500 Z=57980 mot=42313 I=-0.0140 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.85s]   [Approach] stage=Z 精搜 steps=400/500 Z=58020 mot=42313 I=+0.0133 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.86s]   [Approach] stage=Z 精搜 steps=400/500 Z=58020 mot=42313 I=+0.0133 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.86s]   [Approach] stage=Z 精搜 steps=400/500 Z=58060 mot=42313 I=-0.0203 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.87s]   [Approach] stage=Z 精搜 steps=400/500 Z=58060 mot=42313 I=-0.0203 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.87s]   [Approach] stage=Z 精搜 steps=400/500 Z=58100 mot=42313 I=-0.0320 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.89s]   [Approach] stage=Z 精搜 steps=400/500 Z=58100 mot=42313 I=-0.0320 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.89s]   [Approach] stage=Z 精搜 steps=400/500 Z=58140 mot=42313 I=-0.0632 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.90s]   [Approach] stage=Z 精搜 steps=400/500 Z=58140 mot=42313 I=-0.0632 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.90s]   [Approach] stage=Z 精搜 steps=400/500 Z=58180 mot=42313 I=-0.0117 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.91s]   [Approach] stage=Z 精搜 steps=400/500 Z=58180 mot=42313 I=-0.0117 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.91s]   [Approach] stage=Z 精搜 steps=400/500 Z=58220 mot=42313 I=+0.0055 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.92s]   [Approach] stage=Z 精搜 steps=400/500 Z=58220 mot=42313 I=+0.0055 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.92s]   [Approach] stage=Z 精搜 steps=400/500 Z=58260 mot=42313 I=-0.0476 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.94s]   [Approach] stage=Z 精搜 steps=400/500 Z=58260 mot=42313 I=-0.0476 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.94s]   [Approach] stage=Z 精搜 steps=400/500 Z=58300 mot=42313 I=-0.0132 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.95s]   [Approach] stage=Z 精搜 steps=400/500 Z=58300 mot=42313 I=-0.0132 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.95s]   [Approach] stage=Z 精搜 steps=400/500 Z=58340 mot=42313 I=+0.0047 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.95s]   [Approach] stage=Z 精搜 steps=400/500 Z=58340 mot=42313 I=+0.0047 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.96s]   [Approach] stage=Z 精搜 steps=400/500 Z=58340 mot=42313 I=+0.0047 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.96s]   [Approach] stage=Z 精搜 steps=400/500 Z=58380 mot=42313 I=-0.0085 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.96s]   [Approach] stage=Z 精搜 steps=400/500 Z=58380 mot=42313 I=-0.0085 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.97s]   [Approach] stage=Z 精搜 steps=400/500 Z=58380 mot=42313 I=-0.0085 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.98s]   [Approach] stage=Z 精搜 steps=400/500 Z=58420 mot=42313 I=-0.0437 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.98s]   [Approach] stage=Z 精搜 steps=400/500 Z=58420 mot=42313 I=-0.0437 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.99s]   [Approach] stage=Z 精搜 steps=400/500 Z=58420 mot=42313 I=-0.0437 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 273.99s]   [Approach] stage=Z 精搜 steps=400/500 Z=58460 mot=42313 I=+0.0055 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.00s]   [Approach] stage=Z 精搜 steps=400/500 Z=58460 mot=42313 I=+0.0055 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.00s]   [Approach] stage=Z 精搜 steps=400/500 Z=58500 mot=42313 I=-0.0125 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.01s]   [Approach] stage=Z 精搜 steps=400/500 Z=58500 mot=42313 I=-0.0125 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.01s]   [Approach] stage=Z 精搜 steps=400/500 Z=58540 mot=42313 I=+0.0211 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.01s]   [Approach] stage=Z 精搜 steps=400/500 Z=58540 mot=42313 I=+0.0211 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.03s]   [Approach] stage=Z 精搜 steps=400/500 Z=58540 mot=42313 I=+0.0211 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.03s]   [Approach] stage=Z 精搜 steps=400/500 Z=58580 mot=42313 I=-0.0414 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.04s]   [Approach] stage=Z 精搜 steps=400/500 Z=58580 mot=42313 I=-0.0414 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.04s]   [Approach] stage=Z 精搜 steps=400/500 Z=58620 mot=42313 I=+0.0149 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.05s]   [Approach] stage=Z 精搜 steps=400/500 Z=58620 mot=42313 I=+0.0149 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.05s]   [Approach] stage=Z 精搜 steps=400/500 Z=58660 mot=42313 I=+0.0649 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.05s]   [Approach] stage=Z 精搜 steps=400/500 Z=58660 mot=42313 I=+0.0649 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.06s]   [Approach] stage=Z 精搜 steps=400/500 Z=58660 mot=42313 I=+0.0649 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.06s]   [Approach] stage=Z 精搜 steps=400/500 Z=58700 mot=42313 I=-0.0179 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.08s]   [Approach] stage=Z 精搜 steps=400/500 Z=58700 mot=42313 I=-0.0179 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.08s]   [Approach] stage=Z 精搜 steps=400/500 Z=58740 mot=42313 I=-0.0015 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.09s]   [Approach] stage=Z 精搜 steps=400/500 Z=58740 mot=42313 I=-0.0015 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.09s]   [Approach] stage=Z 精搜 steps=400/500 Z=58780 mot=42313 I=-0.0031 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.10s]   [Approach] stage=Z 精搜 steps=400/500 Z=58780 mot=42313 I=-0.0031 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.10s]   [Approach] stage=Z 精搜 steps=400/500 Z=58820 mot=42313 I=-0.0187 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.11s]   [Approach] stage=Z 精搜 steps=400/500 Z=58820 mot=42313 I=-0.0187 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.11s]   [Approach] stage=Z 精搜 steps=400/500 Z=58870 mot=42313 I=+0.0165 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.13s]   [Approach] stage=Z 精搜 steps=400/500 Z=58870 mot=42313 I=+0.0165 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.13s]   [Approach] stage=Z 精搜 steps=400/500 Z=58910 mot=42313 I=+0.0071 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.14s]   [Approach] stage=Z 精搜 steps=400/500 Z=58910 mot=42313 I=+0.0071 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.14s]   [Approach] stage=Z 精搜 steps=400/500 Z=58950 mot=42313 I=+0.0086 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.14s]   [Approach] stage=Z 精搜 steps=400/500 Z=58950 mot=42313 I=+0.0086 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.15s]   [Approach] stage=Z 精搜 steps=400/500 Z=58950 mot=42313 I=+0.0086 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.15s]   [Approach] stage=Z 精搜 steps=400/500 Z=58990 mot=42313 I=-0.0210 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.16s]   [Approach] stage=Z 精搜 steps=400/500 Z=58990 mot=42313 I=-0.0210 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.17s]   [Approach] stage=Z 精搜 steps=400/500 Z=59030 mot=42313 I=-0.0382 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.18s]   [Approach] stage=Z 精搜 steps=400/500 Z=59030 mot=42313 I=-0.0382 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.18s]   [Approach] stage=Z 精搜 steps=400/500 Z=59070 mot=42313 I=-0.0523 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.19s]   [Approach] stage=Z 精搜 steps=400/500 Z=59070 mot=42313 I=-0.0523 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.19s]   [Approach] stage=Z 精搜 steps=400/500 Z=59110 mot=42313 I=+0.0157 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.20s]   [Approach] stage=Z 精搜 steps=400/500 Z=59110 mot=42313 I=+0.0157 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.20s]   [Approach] stage=Z 精搜 steps=400/500 Z=59150 mot=42313 I=-0.0062 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.22s]   [Approach] stage=Z 精搜 steps=400/500 Z=59150 mot=42313 I=-0.0062 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.22s]   [Approach] stage=Z 精搜 steps=400/500 Z=59190 mot=42313 I=-0.0273 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.23s]   [Approach] stage=Z 精搜 steps=400/500 Z=59190 mot=42313 I=-0.0273 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.23s]   [Approach] stage=Z 精搜 steps=400/500 Z=59230 mot=42313 I=-0.0156 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.24s]   [Approach] stage=Z 精搜 steps=400/500 Z=59230 mot=42313 I=-0.0156 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.24s]   [Approach] stage=Z 精搜 steps=400/500 Z=59270 mot=42313 I=+0.0235 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.24s]   [Approach] stage=Z 精搜 steps=400/500 Z=59270 mot=42313 I=+0.0235 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.25s]   [Approach] stage=Z 精搜 steps=400/500 Z=59270 mot=42313 I=+0.0235 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.25s]   [Approach] stage=Z 精搜 steps=400/500 Z=59310 mot=42313 I=-0.0007 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.27s]   [Approach] stage=Z 精搜 steps=400/500 Z=59310 mot=42313 I=-0.0007 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.27s]   [Approach] stage=Z 精搜 steps=400/500 Z=59350 mot=42313 I=+0.0055 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.28s]   [Approach] stage=Z 精搜 steps=400/500 Z=59350 mot=42313 I=+0.0055 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.28s]   [Approach] stage=Z 精搜 steps=400/500 Z=59390 mot=42313 I=-0.0609 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.29s]   [Approach] stage=Z 精搜 steps=400/500 Z=59390 mot=42313 I=-0.0609 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.29s]   [Approach] stage=Z 精搜 steps=400/500 Z=59430 mot=42313 I=+0.0258 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.30s]   [Approach] stage=Z 精搜 steps=400/500 Z=59430 mot=42313 I=+0.0258 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.30s]   [Approach] stage=Z 精搜 steps=400/500 Z=59470 mot=42313 I=-0.0085 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.32s]   [Approach] stage=Z 精搜 steps=400/500 Z=59470 mot=42313 I=-0.0085 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.32s]   [Approach] stage=Z 精搜 steps=400/500 Z=59510 mot=42313 I=-0.0164 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.33s]   [Approach] stage=Z 精搜 steps=400/500 Z=59510 mot=42313 I=-0.0164 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.33s]   [Approach] stage=Z 精搜 steps=400/500 Z=59550 mot=42313 I=+0.0157 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.34s]   [Approach] stage=Z 精搜 steps=400/500 Z=59550 mot=42313 I=+0.0157 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.34s]   [Approach] stage=Z 精搜 steps=400/500 Z=59590 mot=42313 I=-0.0578 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.35s]   [Approach] stage=Z 精搜 steps=400/500 Z=59590 mot=42313 I=-0.0578 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.35s]   [Approach] stage=Z 精搜 steps=400/500 Z=59630 mot=42313 I=-0.0203 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.37s]   [Approach] stage=Z 精搜 steps=400/500 Z=59630 mot=42313 I=-0.0203 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.37s]   [Approach] stage=Z 精搜 steps=400/500 Z=59670 mot=42313 I=-0.0164 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.38s]   [Approach] stage=Z 精搜 steps=400/500 Z=59670 mot=42313 I=-0.0164 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.38s]   [Approach] stage=Z 精搜 steps=400/500 Z=59710 mot=42313 I=-0.0250 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.39s]   [Approach] stage=Z 精搜 steps=400/500 Z=59710 mot=42313 I=-0.0250 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.39s]   [Approach] stage=Z 精搜 steps=400/500 Z=59750 mot=42313 I=-0.0187 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.41s]   [Approach] stage=Z 精搜 steps=400/500 Z=59750 mot=42313 I=-0.0187 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.41s]   [Approach] stage=Z 精搜 steps=400/500 Z=59790 mot=42313 I=+0.0149 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.42s]   [Approach] stage=Z 精搜 steps=400/500 Z=59790 mot=42313 I=+0.0149 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.42s]   [Approach] stage=Z 精搜 steps=400/500 Z=59830 mot=42313 I=-0.0429 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.42s]   [Approach] stage=Z 精搜 steps=400/500 Z=59830 mot=42313 I=-0.0429 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.43s]   [Approach] stage=Z 精搜 steps=400/500 Z=59830 mot=42313 I=-0.0429 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.43s]   [Approach] stage=Z 精搜 steps=400/500 Z=59870 mot=42313 I=+0.0399 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.44s]   [Approach] stage=Z 精搜 steps=400/500 Z=59870 mot=42313 I=+0.0399 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.44s]   [Approach] stage=Z 精搜 steps=400/500 Z=59910 mot=42313 I=-0.0062 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.46s]   [Approach] stage=Z 精搜 steps=400/500 Z=59910 mot=42313 I=-0.0062 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.46s]   [Approach] stage=Z 精搜 steps=400/500 Z=59960 mot=42313 I=-0.0468 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.47s]   [Approach] stage=Z 精搜 steps=400/500 Z=59960 mot=42313 I=-0.0468 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.47s]   [Approach] stage=Z 精搜 steps=400/500 Z=60000 mot=42313 I=+0.0040 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 274.48s]   [Approach] stage=Z 精搜 steps=400/500 Z=60000 mot=42313 I=+0.0040 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 275.79s]   [Approach] stage=等待稳定 steps=450/500 Z=8000 mot=42363 I=-0.0578 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 277.11s]   [Approach] stage=等待稳定 steps=500/500 Z=8000 mot=42413 I=+0.0422 nA (zmax=0.116) base=32779 sig=13 peak=50 reason=-
+[ 278.62s]   [Approach] stage=Z 粗搜 steps=500/500 Z=50900 mot=42413 I=+0.0172 nA (zmax=0.116) base=32782 sig=13 peak=39 reason=-
+[ 278.90s] Approach ended IDLE: 步数用尽未达标 | Z=8000 mot=42413 zmax|I|=0.116 nA hits=0
+[ 279.05s] --- New-tip Approach (COARSE): batch=100, chunk=500, hold=6ms, sp=0.30 nA, hint=0.37 nA, done=5000/7500 ---
+[ 279.05s] APPROACH_START: sp=0.300 nA (target_code=32960), limit=4000 pA, PID=(0.004,0.0035,0.0), dir=+1, batch=100, max_steps=500, hold=6 ms
+[ 279.06s]   [Approach] stage=基线测量 steps=0/500 Z=8000 mot=42413 I=+0.0305 nA (zmax=0.000) base=32766 sig=28 peak=31 reason=-
+[ 280.57s]   [Approach] stage=Z 粗搜 steps=0/500 Z=51600 mot=42413 I=+0.0008 nA (zmax=0.087) base=32775 sig=19 peak=59 reason=-
+[ 282.08s]   [Approach] stage=等待稳定 steps=47/500 Z=8000 mot=42460 I=+0.0313 nA (zmax=0.087) base=32775 sig=19 peak=59 reason=-
+[ 282.14s]   [Approach] stage=等待稳定 steps=50/500 Z=8000 mot=42463 I=-0.0765 nA (zmax=0.087) base=32775 sig=19 peak=59 reason=-
+[ 283.47s]   [Approach] stage=等待稳定 steps=100/500 Z=8000 mot=42513 I=+0.0204 nA (zmax=0.087) base=32775 sig=19 peak=59 reason=-
+[ 284.98s]   [Approach] stage=Z 粗搜 steps=100/500 Z=51000 mot=42513 I=+0.0079 nA (zmax=0.107) base=32774 sig=21 peak=42 reason=-
+[ 286.48s]   [Approach] stage=等待稳定 steps=146/500 Z=8000 mot=42559 I=-0.1281 nA (zmax=0.107) base=32774 sig=21 peak=42 reason=-
+[ 286.56s]   [Approach] stage=电机进给 steps=150/500 Z=8000 mot=42563 I=+0.0282 nA (zmax=0.107) base=32774 sig=21 peak=42 reason=-
+[ 287.89s]   [Approach] stage=电机进给 steps=200/500 Z=8000 mot=42613 I=-0.0546 nA (zmax=0.107) base=32774 sig=21 peak=42 reason=-
+[ 289.39s]   [Approach] stage=Z 粗搜 steps=200/500 Z=50800 mot=42613 I=-0.0203 nA (zmax=0.107) base=32773 sig=21 peak=57 reason=-
+[ 290.90s]   [Approach] stage=等待稳定 steps=246/500 Z=8000 mot=42659 I=+0.0938 nA (zmax=0.107) base=32773 sig=21 peak=57 reason=-
+[ 290.99s]   [Approach] stage=等待稳定 steps=250/500 Z=8000 mot=42663 I=-0.1406 nA (zmax=0.107) base=32773 sig=21 peak=57 reason=-
+[ 292.32s]   [Approach] stage=等待稳定 steps=300/500 Z=8000 mot=42713 I=-0.0234 nA (zmax=0.107) base=32773 sig=21 peak=57 reason=-
+[ 293.82s]   [Approach] stage=Z 粗搜 steps=300/500 Z=51000 mot=42713 I=+0.0305 nA (zmax=0.107) base=32781 sig=22 peak=59 reason=-
+[ 295.33s]   [Approach] stage=等待稳定 steps=346/500 Z=8000 mot=42759 I=+0.0547 nA (zmax=0.107) base=32781 sig=22 peak=59 reason=-
+[ 295.41s]   [Approach] stage=电机进给 steps=350/500 Z=8000 mot=42763 I=-0.1562 nA (zmax=0.107) base=32781 sig=22 peak=59 reason=-
+[ 296.74s]   [Approach] stage=电机进给 steps=400/500 Z=8000 mot=42813 I=+0.0985 nA (zmax=0.107) base=32781 sig=22 peak=59 reason=-
+[ 298.24s]   [Approach] stage=Z 粗搜 steps=400/500 Z=50300 mot=42813 I=-0.0281 nA (zmax=0.107) base=32773 sig=22 peak=48 reason=-
+[ 299.75s]   [Approach] stage=电机进给 steps=446/500 Z=8000 mot=42859 I=-0.0296 nA (zmax=0.107) base=32773 sig=22 peak=48 reason=-
+[ 299.85s]   [Approach] stage=等待稳定 steps=450/500 Z=8000 mot=42863 I=+0.0204 nA (zmax=0.107) base=32773 sig=22 peak=48 reason=-
+[ 301.18s]   [Approach] stage=等待稳定 steps=500/500 Z=8000 mot=42913 I=+0.0375 nA (zmax=0.107) base=32773 sig=22 peak=48 reason=-
+[ 302.68s]   [Approach] stage=Z 粗搜 steps=500/500 Z=50900 mot=42913 I=+0.0375 nA (zmax=0.107) base=32781 sig=19 peak=60 reason=-
+[ 302.96s] Approach ended IDLE: 步数用尽未达标 | Z=8000 mot=42913 zmax|I|=0.107 nA hits=0
+[ 303.12s] --- New-tip Approach (COARSE): batch=100, chunk=500, hold=6ms, sp=0.30 nA, hint=0.37 nA, done=5500/7500 ---
+[ 303.12s] APPROACH_START: sp=0.300 nA (target_code=32960), limit=4000 pA, PID=(0.004,0.0035,0.0), dir=+1, batch=100, max_steps=500, hold=6 ms
+[ 303.13s]   [Approach] stage=基线测量 steps=0/500 Z=8000 mot=42913 I=+0.0227 nA (zmax=0.000) base=32771 sig=15 peak=15 reason=-
+[ 304.63s]   [Approach] stage=Z 粗搜 steps=0/500 Z=51800 mot=42913 I=+0.0032 nA (zmax=0.099) base=32778 sig=19 peak=38 reason=-
+[ 306.14s]   [Approach] stage=等待稳定 steps=47/500 Z=8000 mot=42960 I=+0.0110 nA (zmax=0.099) base=32778 sig=19 peak=38 reason=-
+[ 306.19s]   [Approach] stage=电机进给 steps=50/500 Z=8000 mot=42963 I=-0.0437 nA (zmax=0.099) base=32778 sig=19 peak=38 reason=-
+[ 307.52s]   [Approach] stage=电机进给 steps=100/500 Z=8000 mot=43013 I=-0.0343 nA (zmax=0.099) base=32778 sig=19 peak=38 reason=-
+[ 309.03s]   [Approach] stage=Z 粗搜 steps=100/500 Z=50600 mot=43013 I=-0.0406 nA (zmax=0.107) base=32782 sig=21 peak=68 reason=-
+[ 310.53s]   [Approach] stage=等待稳定 steps=146/500 Z=8000 mot=43059 I=-0.1046 nA (zmax=0.107) base=32782 sig=21 peak=68 reason=-
+[ 310.62s]   [Approach] stage=电机进给 steps=150/500 Z=8000 mot=43063 I=+0.0219 nA (zmax=0.107) base=32782 sig=21 peak=68 reason=-
+[ 311.95s]   [Approach] stage=电机进给 steps=200/500 Z=8000 mot=43113 I=-0.0125 nA (zmax=0.107) base=32782 sig=21 peak=68 reason=-
+[ 313.46s]   [Approach] stage=Z 粗搜 steps=200/500 Z=50800 mot=43113 I=+0.0125 nA (zmax=0.116) base=32775 sig=18 peak=45 reason=-
+[ 314.96s]   [Approach] stage=等待稳定 steps=246/500 Z=8000 mot=43159 I=-0.0203 nA (zmax=0.116) base=32775 sig=18 peak=45 reason=-
+[ 315.05s]   [Approach] stage=等待稳定 steps=250/500 Z=8000 mot=43163 I=-0.0375 nA (zmax=0.116) base=32775 sig=18 peak=45 reason=-
+[ 316.38s]   [Approach] stage=等待稳定 steps=300/500 Z=8000 mot=43213 I=-0.0453 nA (zmax=0.116) base=32775 sig=18 peak=45 reason=-
+[ 317.89s]   [Approach] stage=Z 粗搜 steps=300/500 Z=51000 mot=43213 I=-0.0648 nA (zmax=0.116) base=32772 sig=16 peak=43 reason=-
+[ 319.39s]   [Approach] stage=等待稳定 steps=346/500 Z=8000 mot=43259 I=-0.0484 nA (zmax=0.116) base=32772 sig=16 peak=43 reason=-
+[ 319.47s]   [Approach] stage=电机进给 steps=350/500 Z=8000 mot=43263 I=-0.0078 nA (zmax=0.116) base=32772 sig=16 peak=43 reason=-
+[ 320.80s]   [Approach] stage=电机进给 steps=400/500 Z=8000 mot=43313 I=+0.0438 nA (zmax=0.116) base=32772 sig=16 peak=43 reason=-
+[ 322.31s]   [Approach] stage=Z 粗搜 steps=400/500 Z=50800 mot=43313 I=-0.0484 nA (zmax=0.116) base=32773 sig=21 peak=57 reason=-
+[ 323.81s]   [Approach] stage=等待稳定 steps=446/500 Z=8000 mot=43359 I=+0.0610 nA (zmax=0.116) base=32773 sig=21 peak=57 reason=-
+[ 323.90s]   [Approach] stage=等待稳定 steps=450/500 Z=8000 mot=43363 I=+0.1032 nA (zmax=0.116) base=32773 sig=21 peak=57 reason=-
+[ 325.23s]   [Approach] stage=等待稳定 steps=500/500 Z=8000 mot=43413 I=-0.0781 nA (zmax=0.116) base=32773 sig=21 peak=57 reason=-
+[ 326.74s]   [Approach] stage=Z 粗搜 steps=500/500 Z=51000 mot=43413 I=-0.0320 nA (zmax=0.116) base=32781 sig=16 peak=60 reason=-
+[ 327.01s] Approach ended IDLE: 步数用尽未达标 | Z=8000 mot=43413 zmax|I|=0.116 nA hits=0
+[ 327.17s] --- New-tip Approach (COARSE): batch=100, chunk=500, hold=6ms, sp=0.30 nA, hint=0.37 nA, done=6000/7500 ---
+[ 327.17s] APPROACH_START: sp=0.300 nA (target_code=32960), limit=4000 pA, PID=(0.004,0.0035,0.0), dir=+1, batch=100, max_steps=500, hold=6 ms
+[ 327.18s]   [Approach] stage=基线测量 steps=0/500 Z=8000 mot=43413 I=+0.0594 nA (zmax=0.000) base=32770 sig=39 peak=39 reason=-
+[ 328.69s]   [Approach] stage=Z 粗搜 steps=0/500 Z=51800 mot=43413 I=-0.0742 nA (zmax=0.079) base=32774 sig=19 peak=39 reason=-
+[ 330.19s]   [Approach] stage=等待稳定 steps=47/500 Z=8000 mot=43460 I=+0.0157 nA (zmax=0.087) base=32774 sig=19 peak=39 reason=-
+[ 330.24s]   [Approach] stage=电机进给 steps=50/500 Z=8000 mot=43463 I=+0.0110 nA (zmax=0.087) base=32774 sig=19 peak=39 reason=-
+[ 331.57s]   [Approach] stage=电机进给 steps=100/500 Z=8000 mot=43513 I=-0.0015 nA (zmax=0.087) base=32774 sig=19 peak=39 reason=-
+[ 333.08s]   [Approach] stage=Z 粗搜 steps=100/500 Z=50800 mot=43513 I=-0.0234 nA (zmax=0.088) base=32778 sig=19 peak=51 reason=-
+[ 334.58s]   [Approach] stage=等待稳定 steps=146/500 Z=8000 mot=43559 I=+0.0000 nA (zmax=0.099) base=32778 sig=19 peak=51 reason=-
+[ 334.67s]   [Approach] stage=等待稳定 steps=150/500 Z=8000 mot=43563 I=-0.0125 nA (zmax=0.099) base=32778 sig=19 peak=51 reason=-
+[ 336.00s]   [Approach] stage=等待稳定 steps=200/500 Z=8000 mot=43613 I=-0.1015 nA (zmax=0.099) base=32778 sig=19 peak=51 reason=-
+[ 337.51s]   [Approach] stage=Z 粗搜 steps=200/500 Z=51000 mot=43613 I=+0.0055 nA (zmax=0.099) base=32777 sig=21 peak=46 reason=-
+[ 339.01s]   [Approach] stage=等待稳定 steps=246/500 Z=8000 mot=43659 I=-0.0656 nA (zmax=0.099) base=32777 sig=21 peak=46 reason=-
+[ 339.09s]   [Approach] stage=电机进给 steps=250/500 Z=8000 mot=43663 I=-0.0703 nA (zmax=0.099) base=32777 sig=21 peak=46 reason=-
+[ 340.42s]   [Approach] stage=电机进给 steps=300/500 Z=8000 mot=43713 I=-0.0250 nA (zmax=0.099) base=32777 sig=21 peak=46 reason=-
+[ 341.93s]   [Approach] stage=Z 粗搜 steps=300/500 Z=50700 mot=43713 I=-0.0351 nA (zmax=0.099) base=32776 sig=13 peak=55 reason=-
+[ 343.43s]   [Approach] stage=等待稳定 steps=346/500 Z=8000 mot=43759 I=-0.0062 nA (zmax=0.099) base=32776 sig=13 peak=55 reason=-
+[ 343.52s]   [Approach] stage=等待稳定 steps=350/500 Z=8000 mot=43763 I=+0.0110 nA (zmax=0.099) base=32776 sig=13 peak=55 reason=-
+[ 344.85s]   [Approach] stage=等待稳定 steps=400/500 Z=8000 mot=43813 I=+0.1125 nA (zmax=0.099) base=32776 sig=13 peak=55 reason=-
+[ 346.36s]   [Approach] stage=Z 粗搜 steps=400/500 Z=50900 mot=43813 I=-0.0507 nA (zmax=0.099) base=32773 sig=15 peak=40 reason=-
+[ 347.86s]   [Approach] stage=等待稳定 steps=446/500 Z=8000 mot=43859 I=-0.0843 nA (zmax=0.099) base=32773 sig=15 peak=40 reason=-
+[ 347.94s]   [Approach] stage=电机进给 steps=450/500 Z=8000 mot=43863 I=-0.1546 nA (zmax=0.099) base=32773 sig=15 peak=40 reason=-
+[ 349.27s]   [Approach] stage=电机进给 steps=500/500 Z=8000 mot=43913 I=-0.0578 nA (zmax=0.099) base=32773 sig=15 peak=40 reason=-
+[ 350.77s]   [Approach] stage=Z 粗搜 steps=500/500 Z=50200 mot=43913 I=-0.0398 nA (zmax=0.099) base=32778 sig=12 peak=43 reason=-
+[ 351.08s] Approach ended IDLE: 步数用尽未达标 | Z=8000 mot=43913 zmax|I|=0.099 nA hits=0
+[ 351.23s] --- New-tip Approach (COARSE): batch=100, chunk=500, hold=6ms, sp=0.30 nA, hint=0.37 nA, done=6500/7500 ---
+[ 351.23s] APPROACH_START: sp=0.300 nA (target_code=32960), limit=4000 pA, PID=(0.004,0.0035,0.0), dir=+1, batch=100, max_steps=500, hold=6 ms
+[ 351.24s]   [Approach] stage=基线测量 steps=0/500 Z=8000 mot=43913 I=-0.0320 nA (zmax=0.000) base=32770 sig=27 peak=21 reason=-
+[ 352.75s]   [Approach] stage=Z 粗搜 steps=0/500 Z=51800 mot=43913 I=-0.0070 nA (zmax=0.110) base=32779 sig=12 peak=36 reason=-
+[ 354.26s]   [Approach] stage=等待稳定 steps=47/500 Z=8000 mot=43960 I=-0.0218 nA (zmax=0.110) base=32779 sig=12 peak=36 reason=-
+[ 354.31s]   [Approach] stage=电机进给 steps=50/500 Z=8000 mot=43963 I=-0.0171 nA (zmax=0.110) base=32779 sig=12 peak=36 reason=-
+[ 355.64s]   [Approach] stage=电机进给 steps=100/500 Z=8000 mot=44013 I=+0.0563 nA (zmax=0.110) base=32779 sig=12 peak=36 reason=-
+[ 357.14s]   [Approach] stage=Z 粗搜 steps=100/500 Z=50300 mot=44013 I=-0.0132 nA (zmax=0.110) base=32780 sig=15 peak=46 reason=-
+[ 358.65s]   [Approach] stage=电机进给 steps=146/500 Z=8000 mot=44059 I=-0.1109 nA (zmax=0.110) base=32780 sig=15 peak=46 reason=-
+[ 358.75s]   [Approach] stage=等待稳定 steps=150/500 Z=8000 mot=44063 I=-0.0578 nA (zmax=0.110) base=32780 sig=15 peak=46 reason=-
+[ 360.08s]   [Approach] stage=等待稳定 steps=200/500 Z=8000 mot=44113 I=-0.1296 nA (zmax=0.110) base=32780 sig=15 peak=46 reason=-
+[ 361.58s]   [Approach] stage=Z 粗搜 steps=200/500 Z=50900 mot=44113 I=+0.0196 nA (zmax=0.110) base=32771 sig=19 peak=41 reason=-
+[ 363.09s]   [Approach] stage=等待稳定 steps=246/500 Z=8000 mot=44159 I=-0.0031 nA (zmax=0.110) base=32771 sig=19 peak=41 reason=-
+[ 363.17s]   [Approach] stage=电机进给 steps=250/500 Z=8000 mot=44163 I=-0.0562 nA (zmax=0.110) base=32771 sig=19 peak=41 reason=-
+[ 364.50s]   [Approach] stage=电机进给 steps=300/500 Z=8000 mot=44213 I=-0.0359 nA (zmax=0.110) base=32771 sig=19 peak=41 reason=-
+[ 366.00s]   [Approach] stage=Z 粗搜 steps=300/500 Z=50700 mot=44213 I=+0.0071 nA (zmax=0.110) base=32775 sig=21 peak=42 reason=-
+[ 367.51s]   [Approach] stage=等待稳定 steps=346/500 Z=8000 mot=44259 I=-0.0500 nA (zmax=0.110) base=32775 sig=21 peak=42 reason=-
+[ 367.60s]   [Approach] stage=等待稳定 steps=350/500 Z=8000 mot=44263 I=+0.0063 nA (zmax=0.110) base=32775 sig=21 peak=42 reason=-
+[ 368.93s]   [Approach] stage=等待稳定 steps=400/500 Z=8000 mot=44313 I=-0.0015 nA (zmax=0.110) base=32775 sig=21 peak=42 reason=-
+[ 370.43s]   [Approach] stage=Z 粗搜 steps=400/500 Z=50900 mot=44313 I=-0.0351 nA (zmax=0.110) base=32774 sig=18 peak=42 reason=-
+[ 371.94s]   [Approach] stage=等待稳定 steps=446/500 Z=8000 mot=44359 I=-0.0531 nA (zmax=0.110) base=32774 sig=18 peak=42 reason=-
+[ 372.02s]   [Approach] stage=电机进给 steps=450/500 Z=8000 mot=44363 I=-0.0281 nA (zmax=0.110) base=32774 sig=18 peak=42 reason=-
+[ 373.34s]   [Approach] stage=电机进给 steps=500/500 Z=8000 mot=44413 I=+0.0266 nA (zmax=0.110) base=32774 sig=18 peak=42 reason=-
+[ 374.85s]   [Approach] stage=Z 粗搜 steps=500/500 Z=50700 mot=44413 I=-0.0007 nA (zmax=0.110) base=32776 sig=19 peak=45 reason=-
+[ 375.14s] Approach ended IDLE: 步数用尽未达标 | Z=8000 mot=44413 zmax|I|=0.110 nA hits=0
+[ 375.29s] --- New-tip Approach (COARSE): batch=100, chunk=500, hold=6ms, sp=0.30 nA, hint=0.37 nA, done=7000/7500 ---
+[ 375.29s] APPROACH_START: sp=0.300 nA (target_code=32960), limit=4000 pA, PID=(0.004,0.0035,0.0), dir=+1, batch=100, max_steps=500, hold=6 ms
+[ 375.31s]   [Approach] stage=基线测量 steps=0/500 Z=8000 mot=44413 I=-0.0375 nA (zmax=0.000) base=32794 sig=6 peak=31 reason=-
+[ 376.81s]   [Approach] stage=Z 粗搜 steps=0/500 Z=51800 mot=44413 I=-0.0656 nA (zmax=0.094) base=32775 sig=12 peak=41 reason=-
+[ 378.32s]   [Approach] stage=等待稳定 steps=47/500 Z=8000 mot=44460 I=-0.1593 nA (zmax=0.094) base=32775 sig=12 peak=41 reason=-
+[ 378.37s]   [Approach] stage=电机进给 steps=50/500 Z=8000 mot=44463 I=-0.0359 nA (zmax=0.094) base=32775 sig=12 peak=41 reason=-
+[ 379.70s]   [Approach] stage=电机进给 steps=100/500 Z=8000 mot=44513 I=+0.0438 nA (zmax=0.094) base=32775 sig=12 peak=41 reason=-
+[ 381.21s]   [Approach] stage=Z 粗搜 steps=100/500 Z=50800 mot=44513 I=+0.0188 nA (zmax=0.094) base=32772 sig=19 peak=53 reason=-
+[ 382.71s]   [Approach] stage=等待稳定 steps=146/500 Z=8000 mot=44559 I=-0.0281 nA (zmax=0.094) base=32772 sig=19 peak=53 reason=-
+[ 382.80s]   [Approach] stage=等待稳定 steps=150/500 Z=8000 mot=44563 I=+0.0125 nA (zmax=0.094) base=32772 sig=19 peak=53 reason=-
+[ 384.13s]   [Approach] stage=等待稳定 steps=200/500 Z=8000 mot=44613 I=+0.0422 nA (zmax=0.094) base=32772 sig=19 peak=53 reason=-
+[ 385.64s]   [Approach] stage=Z 粗搜 steps=200/500 Z=51000 mot=44613 I=-0.0039 nA (zmax=0.104) base=32778 sig=19 peak=40 reason=-
+[ 387.14s]   [Approach] stage=等待稳定 steps=246/500 Z=8000 mot=44659 I=-0.0546 nA (zmax=0.104) base=32778 sig=19 peak=40 reason=-
+[ 387.22s]   [Approach] stage=电机进给 steps=250/500 Z=8000 mot=44663 I=-0.0609 nA (zmax=0.104) base=32778 sig=19 peak=40 reason=-
+[ 388.55s]   [Approach] stage=电机进给 steps=300/500 Z=8000 mot=44713 I=-0.0359 nA (zmax=0.104) base=32778 sig=19 peak=40 reason=-
+[ 390.05s]   [Approach] stage=Z 粗搜 steps=300/500 Z=50800 mot=44713 I=-0.0226 nA (zmax=0.112) base=32777 sig=18 peak=47 reason=-
+[ 391.56s]   [Approach] stage=等待稳定 steps=346/500 Z=8000 mot=44759 I=+0.0625 nA (zmax=0.112) base=32777 sig=18 peak=47 reason=-
+[ 391.65s]   [Approach] stage=等待稳定 steps=350/500 Z=8000 mot=44763 I=+0.0188 nA (zmax=0.112) base=32777 sig=18 peak=47 reason=-
+[ 392.98s]   [Approach] stage=等待稳定 steps=400/500 Z=8000 mot=44813 I=+0.0047 nA (zmax=0.112) base=32777 sig=18 peak=47 reason=-
+[ 394.48s]   [Approach] stage=Z 粗搜 steps=400/500 Z=51000 mot=44813 I=-0.0554 nA (zmax=0.112) base=32770 sig=15 peak=55 reason=-
+[ 394.89s] Approach FAULT (reason=8): 进给前电流偏高 | fault=控制器故障 | Z=8000 mot=44818
+[ 394.89s] Approach event (reason=8: 进给前电流偏高) -> clearing fault & gentle recovery...
+[ 394.89s] ADC self-test: passed=True raw=32931 alarm=0x0000
+[ 395.30s] GENTLE_Z_LOCK (attempt 1/1): sweeping Z 8000 -> 60000 (target=0.70 nA)
+[ 395.75s]   [GentleZ] Z=10100 step=300 I_med=-0.0190 nA I_raw_max=0.061 nA
+[ 396.37s]   [GentleZ] Z=15200 step=300 I_med=-0.0359 nA I_raw_max=0.078 nA
+[ 396.98s]   [GentleZ] Z=20000 step=300 I_med=-0.0247 nA I_raw_max=0.111 nA
+[ 397.62s]   [GentleZ] Z=25100 step=300 I_med=-0.0351 nA I_raw_max=0.075 nA
+[ 398.27s]   [GentleZ] Z=30200 step=300 I_med=-0.0247 nA I_raw_max=0.019 nA
+[ 398.50s]   [GentleZ] Pre-soaking piezo at Z=32000 for 2.0s to dissipate creep...
+[ 400.94s]   [GentleZ] Z=35000 step=300 I_med=-0.0002 nA I_raw_max=0.100 nA
+[ 404.94s]   [GentleZ] Z=40000 step=50 I_med=-0.0047 nA I_raw_max=0.097 nA
+[ 410.00s]   [GentleZ] Z=45000 step=50 I_med=-0.0106 nA I_raw_max=0.087 nA
+[ 415.07s]   [GentleZ] Z=50000 step=50 I_med=-0.0191 nA I_raw_max=0.053 nA
+[ 420.13s]   [GentleZ] Z=55000 step=50 I_med=-0.0157 nA I_raw_max=0.206 nA
+[ 425.17s]   [GentleZ] Z=60000 step=50 I_med=-0.0030 nA I_raw_max=0.031 nA
+[ 425.17s] GENTLE_Z_LOCK reached z_max without tunneling
+[ 425.17s] Mid-air motor EMI spike (backed=0 & Z sweep clean) -> staying in COARSE mode.
+[ 425.32s] --- New-tip Approach (COARSE): batch=100, chunk=95, hold=6ms, sp=0.30 nA, hint=0.37 nA, done=7405/7500 ---
+[ 425.32s] APPROACH_START: sp=0.300 nA (target_code=32960), limit=4000 pA, PID=(0.004,0.0035,0.0), dir=+1, batch=100, max_steps=95, hold=6 ms
+[ 425.33s]   [Approach] stage=基线测量 steps=0/95 Z=8000 mot=44818 I=-0.0078 nA (zmax=0.000) base=32771 sig=16 peak=41 reason=-
+[ 426.84s]   [Approach] stage=Z 粗搜 steps=0/95 Z=51700 mot=44818 I=+0.0110 nA (zmax=0.071) base=32779 sig=22 peak=41 reason=-
+[ 428.35s]   [Approach] stage=等待稳定 steps=47/95 Z=8000 mot=44865 I=+0.0672 nA (zmax=0.071) base=32779 sig=22 peak=41 reason=-
+[ 428.40s]   [Approach] stage=电机进给 steps=50/95 Z=8000 mot=44868 I=-0.0375 nA (zmax=0.071) base=32779 sig=22 peak=41 reason=-
+[ 429.60s]   [Approach] stage=等待稳定 steps=95/95 Z=8000 mot=44913 I=-0.0453 nA (zmax=0.071) base=32779 sig=22 peak=41 reason=-
+[ 431.11s]   [Approach] stage=Z 粗搜 steps=95/95 Z=50900 mot=44913 I=-0.0507 nA (zmax=0.087) base=32773 sig=19 peak=52 reason=-
+[ 431.38s]   [Approach] stage=已停止 steps=95/95 Z=8000 mot=44913 I=+0.0594 nA (zmax=0.087) base=32773 sig=19 peak=52 reason=步数用尽未达标
+[ 431.38s] Approach ended IDLE: 步数用尽未达标 | Z=8000 mot=44913 zmax|I|=0.087 nA hits=0
+[ 431.38s] ERROR: RuntimeError('New tip did not reach tunneling within 7500 steps.')
+[ 431.39s] Safe retract on close: Z -> 8000
+[ 431.39s] Closed COM4

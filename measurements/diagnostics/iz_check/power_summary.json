@@ -1,0 +1,187 @@
+{
+  "battery": [
+    {
+      "session": "fixed_20261228_231349_502298",
+      "legacy_replay_errors": [],
+      "checked_rows": 948,
+      "tail_frames": 1,
+      "actual_fs": 79.0022524401435,
+      "codes": [
+        30768,
+        30773,
+        40000,
+        32440,
+        24817,
+        3
+      ],
+      "crc": 0,
+      "raw": {
+        "sd_pA": 63.894693630940864,
+        "median_pA": 31.29600694444,
+        "at50_pA": 4.2049843783000025,
+        "max_fit_pA": 4.864425744247989,
+        "max_fit_freq": 49.95,
+        "strongest_over5_Hz": 35.12162208318452,
+        "strongest_over5_pA": 12.821746092153521,
+        "folded_band_Hann_peak_pA": 7.8332946004944155,
+        "folded_to_local_median_db": 7.09728098485982
+      },
+      "filtered": {
+        "sd_pA": 15.118393004994358,
+        "median_pA": 31.903664376996154,
+        "at50_pA": 0.6317901199441255,
+        "max_fit_pA": 1.1355780159581577,
+        "max_fit_freq": 49.829,
+        "strongest_over5_Hz": 20.818617243061496,
+        "strongest_over5_pA": 3.3196867942818566,
+        "folded_band_Hann_peak_pA": 0.8330440872350313,
+        "folded_to_local_median_db": 2.811839288365739
+      },
+      "power": {
+        "before": {
+          "time": "2026-12-28T23:13:49.495736+08:00",
+          "ac": 0,
+          "percent": 35
+        },
+        "run": "fixed_20261228_231349_502298",
+        "after": {
+          "time": "2026-12-28T23:14:01.654771+08:00",
+          "ac": 0,
+          "percent": 34
+        }
+      }
+    },
+    {
+      "session": "fixed_20261228_231456_461225",
+      "legacy_replay_errors": [
+        "unexpected extra RX"
+      ],
+      "checked_rows": 3721,
+      "tail_frames": 1,
+      "actual_fs": 93.00697552316424,
+      "codes": [
+        30768,
+        30773,
+        40000,
+        32440,
+        24817,
+        3
+      ],
+      "crc": 0,
+      "raw": {
+        "sd_pA": 63.928881668765314,
+        "median_pA": 10.98350694444,
+        "at50_pA": 3.6593917388299135,
+        "max_fit_pA": 4.86861593669013,
+        "max_fit_freq": 49.854,
+        "strongest_over5_Hz": 9.53259055464316,
+        "strongest_over5_pA": 7.215623843785632,
+        "folded_band_Hann_peak_pA": 6.117965702336122,
+        "folded_to_local_median_db": 9.583159844835127
+      },
+      "filtered": {
+        "sd_pA": 15.647062798865027,
+        "median_pA": 11.07031514909088,
+        "at50_pA": 0.14494600916509798,
+        "max_fit_pA": 0.32197778317166786,
+        "max_fit_freq": 49.827,
+        "strongest_over5_Hz": 14.875779990139886,
+        "strongest_over5_pA": 2.0159399882383098,
+        "folded_band_Hann_peak_pA": 0.266175127120877,
+        "folded_to_local_median_db": 4.715674360131537
+      },
+      "power": {
+        "before": {
+          "time": "2026-12-28T23:14:56.454236+08:00",
+          "ac": 0,
+          "percent": 34
+        },
+        "run": "fixed_20261228_231456_461225",
+        "after": {
+          "time": "2026-12-28T23:15:36.632048+08:00",
+          "ac": 0,
+          "percent": 34
+        }
+      }
+    },
+    {
+      "session": "fixed_20261228_231405_895081",
+      "legacy_replay_errors": [],
+      "checked_rows": 1164,
+      "tail_frames": 1,
+      "actual_fs": 96.99749791492911,
+      "codes": [
+        30768,
+        30773,
+        40000,
+        32440,
+        24817,
+        3
+      ],
+      "crc": 0,
+      "raw": {
+        "sd_pA": 62.43469307131103,
+        "median_pA": 18.796006944440002,
+        "at50_pA": 3.2922529779546097,
+        "max_fit_pA": 7.292073180436569,
+        "max_fit_freq": 50.162,
+        "strongest_over5_Hz": 5.125462879629509,
+        "strongest_over5_pA": 11.062120948257906,
+        "folded_band_Hann_peak_pA": 8.118222010650381,
+        "folded_to_local_median_db": 6.372476936716083
+      },
+      "filtered": {
+        "sd_pA": 15.253558153303407,
+        "median_pA": 16.018239763043518,
+        "at50_pA": 0.05698030838670767,
+        "max_fit_pA": 0.40778191692211185,
+        "max_fit_freq": 50.172,
+        "strongest_over5_Hz": 11.081241865372837,
+        "strongest_over5_pA": 2.8864073234034002,
+        "folded_band_Hann_peak_pA": 0.4886615290642187,
+        "folded_to_local_median_db": 9.541274421684946
+      },
+      "power": {
+        "before": {
+          "time": "2026-12-28T23:14:05.889630+08:00",
+          "ac": 0,
+          "percent": 34
+        },
+        "run": "fixed_20261228_231405_895081",
+        "after": {
+          "time": "2026-12-28T23:14:18.048196+08:00",
+          "ac": 0,
+          "percent": 34
+        }
+      }
+    }
+  ],
+  "historical": {
+    "拔线前": {
+      "n": 2,
+      "near50_pA": 109.35050000000001,
+      "raw_sd_pA": 108.834
+    },
+    "拔线后稳定段": {
+      "n": 2,
+      "near50_pA": 4.928,
+      "raw_sd_pA": 30.947000000000003
+    },
+    "仅充电器移远": {
+      "n": 4,
+      "near50_pA": 115.1925,
+      "raw_sd_pA": 113.88625
+    },
+    "电脑也移远": {
+      "n": 4,
+      "near50_pA": 120.07475,
+      "raw_sd_pA": 119.32724999999999
+    },
+    "再次拔线": {
+      "n": 4,
+      "near50_pA": 3.7562499999999996,
+      "raw_sd_pA": 30.70075
+    }
+  },
+  "note": "Applied the sine projection near 50 Hz to controller milliseconds. A band maximum includes noise and aliases. It is not an identified line."
+}

@@ -8,11 +8,14 @@
 | 屏蔽盒和盖子的 SolidWorks 源文件及 STL、STEP 导出 | [shield_box](shield_box/) |
 | 旧版控制板的电源母线功耗估算 | [2026-11-13 功耗核算](docs/STM_功耗与母线电流核算.md) |
 | 电路 SPICE 仿真代码、TI 宏模型、实测对照与分析报告 | [simulation](simulation/) |
-| STM 软件报告 | [STM软件报告.pdf](docs/STM软件报告.pdf) |
+| **STM 软硬件系统设计与测试报告（最新综合版，含 LaTeX 与配图）** | [2班第11组STM软硬件系统设计与测试报告.pdf](docs/STM软硬件设计与测试报告/2班第11组STM软硬件系统设计与测试报告.pdf) |
+| **STM 结项汇报资料**（电路设计报告、结构设计报告定稿、软件报告） | [STM结项汇报](STM结项汇报/) |
+| **最新实测扫描数据、诊断复核与实物照片**（12 月 21–29 日） | [measurements](measurements/) |
+| STM 软件报告（12 月 19 日阶段版） | [STM软件报告.pdf](docs/STM软件报告.pdf) |
 | **OpenSTM-H7 桌面上位机**（PySide6 + pyqtgraph，一键启动） | [software/OpenSTM-H7](software/OpenSTM-H7/) |
 | **STM32H723 自研控制板固件**（CMake + HAL + USB CDC） | [software/stm32h7_self_controller](software/stm32h7_self_controller/) |
 
-真机实测：零点偏移仅 0.8mV，本底噪声峰峰值 11.3pA，压电正弦回环 RMS误差<0.04%，通道串扰<0.2mV，全程 0错帧实时遥测。
+真机实测（截至 2026-12-29）：自制板 `H2` 裸板 E 档（±5.12 V）接地去均值底噪 96.77 µV（0.97 pA 等效，较 B 档降噪 52.1%）、零偏 −0.308 mV（C 档零偏较 `H1` 小 14.1 倍），12 kS/s 160 Hz 四路 DAC→ADC 同步串扰未检出（0.31–2.27 µV RMS），耦合 100 MΩ 前放斜率与示波器误差 < 0.7%，HOPG $I\text{–}u_Z$ 指数隧穿与 64×64 恒流 PI 闭环（15,872 点 $R^2 = 0.9989$、RMSE 0.437 码）实测通过，全程 0 错帧实时遥测。
 
 PCB 工程可用嘉立创 EDA 专业版导入。控制板使用 ADS8685 采集前放信号，四颗 AD5761R 提供扫描和偏置输出。前放板使用 OPA627，把隧穿电流转换成电压。
 

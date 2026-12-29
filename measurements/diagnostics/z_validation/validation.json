@@ -1,0 +1,256 @@
+{
+  "created": "2026-12-28T23:21:25.525285+08:00",
+  "telemetry": {
+    "folder": "fixed_20261228_231821_706941",
+    "frames": 1455,
+    "first_ms": 5661051,
+    "last_ms": 5676040,
+    "sha256_rx": "44168f3bb3b41b92b09efb03bf8c573e79e851d94e728777b523a59abeeff45a",
+    "replay_report": {
+      "run": "fixed_20261228_231821_706941",
+      "kind": "fixed",
+      "errors": [],
+      "rx_frames": 1459,
+      "crc_errors": 0,
+      "sequence_gaps": 0,
+      "adc_anomalies": 0,
+      "at_or_above_2nA": 0,
+      "csv": {
+        "current.csv": {
+          "rows": 1455,
+          "rx_rows": 1456,
+          "mismatch_rows": 0,
+          "first_mismatches": [],
+          "rx_minus_csv": 1
+        }
+      },
+      "hashes": {
+        "rx.bin": {
+          "sha256": "44168f3bb3b41b92b09efb03bf8c573e79e851d94e728777b523a59abeeff45a",
+          "match": true
+        },
+        "current.csv": {
+          "sha256": "7b1521d54476c012c69d070b4ff5c8d8935afc4b47f44c5fa64465a90c6adb11",
+          "match": true
+        }
+      },
+      "session_sha256": "5d74a66f15a1f25c5c9816bb4fce76145ce59c6752be6d7ebc054d1c2b33b53e",
+      "capture_result": "recorded",
+      "capture_error": null,
+      "start": "2026-12-28T23:18:21.713210+08:00",
+      "end": "2026-12-28T23:18:36.862853+08:00",
+      "profile": null,
+      "rate_hz": 97,
+      "tx_count": 3,
+      "tx_matches_complete_allowlist": true,
+      "stop_logged": false,
+      "rx_bytes": 48080,
+      "events": {
+        "PONG": 1,
+        "ACK": 2,
+        "TELEMETRY": 1456
+      },
+      "firmware": "H2 v1.9 (pin v2)",
+      "uptime_ms": 5661050,
+      "acks": [
+        72,
+        73
+      ],
+      "off_ack": true,
+      "telemetry": 1456,
+      "gap_ms": [
+        10,
+        11
+      ],
+      "observed_z_codes": [
+        40000
+      ],
+      "observed_motor": [
+        24817
+      ],
+      "observed_bias_minmax": [
+        32440,
+        32440
+      ],
+      "flags": {
+        "25": 1456
+      },
+      "states": {
+        "0": 1456
+      },
+      "final": {
+        "ms": 5676050,
+        "state": 0,
+        "dac": [
+          30768,
+          30773,
+          40000,
+          32440
+        ],
+        "motor": 24817,
+        "flags": 25,
+        "raw": 32710,
+        "mean_code": 32740.277770996094,
+        "valid": true
+      },
+      "rx_only_tail_ms": [
+        5676050
+      ],
+      "ok": true
+    },
+    "exclude_first_for_statistics": 10,
+    "raw": {
+      "median_pA": 7.858506944440001,
+      "sd_pA": 62.7413105110418,
+      "negative_share": 0.44567474048442907,
+      "peak_abs_all_pA": 232.85850694444
+    },
+    "filtered": {
+      "median_pA": 6.990472581647033,
+      "sd_pA": 14.961438911724827,
+      "negative_share": 0.31418685121107265,
+      "peak_abs_all_pA": 96.82899305555999
+    },
+    "time_only_windows": {
+      "windows": 285,
+      "loose_count": 0,
+      "strict_count": 0,
+      "best": null,
+      "best_loose": null,
+      "best_strict": null
+    }
+  },
+  "recorded_sweeps": [
+    {
+      "consumed": 93,
+      "reason": "current_stop",
+      "observed_code": 29200,
+      "observed_nA": 2.169693,
+      "observation": null,
+      "command_sent": false,
+      "source": "IZ_20261228_014132.csv",
+      "sha256": "86fdaa894d7dcf9455f09cca9ace1d8c3b6ea59bf7306f96dfcca78cdce3e64e",
+      "rows": 93
+    },
+    {
+      "consumed": 385,
+      "reason": "current_stop",
+      "observed_code": 20384,
+      "observed_nA": 2.624727,
+      "observation": null,
+      "command_sent": false,
+      "source": "IZ_20261228_014454.csv",
+      "sha256": "a37c67784b05014f287ad1a2710dec8c0a4878db17457b5f93c10873ca2d9d80",
+      "rows": 385
+    },
+    {
+      "consumed": 82,
+      "reason": "current_stop",
+      "observed_code": 28100,
+      "observed_nA": 2.111533,
+      "observation": null,
+      "command_sent": false,
+      "source": "IZ_20261228_015227.csv",
+      "sha256": "8fde629f7aeb3fe75ad2cf57c3ba0a5bc1ce25c69f4b4aceb3ce66aa5860cb82",
+      "rows": 82
+    },
+    {
+      "consumed": 68,
+      "reason": "current_stop",
+      "observed_code": 26700,
+      "observed_nA": 2.099727,
+      "observation": null,
+      "command_sent": false,
+      "source": "IZ_20261228_015249.csv",
+      "sha256": "4479757dc3606f2c4a05f02893c662ea3a4b15a017b8ff471d249aef5004d84c",
+      "rows": 68
+    },
+    {
+      "consumed": 65,
+      "reason": "current_stop",
+      "observed_code": 26400,
+      "observed_nA": 2.06188,
+      "observation": null,
+      "command_sent": false,
+      "source": "IZ_20261228_015305.csv",
+      "sha256": "e28d7793e80f48253b041ec7290192dcbde1e6b24bb802560ec297695973c12e",
+      "rows": 65
+    },
+    {
+      "consumed": 58,
+      "reason": "candidate_stop_needs_independent_repeat",
+      "observed_code": 25700,
+      "observed_nA": 1.474207,
+      "observation": {
+        "start": 24300.0,
+        "end": 25700.0,
+        "start_nA": 0.286533,
+        "end_nA": 1.474207,
+        "r2_log": 0.9332907060442148,
+        "ratio": 5.144981555353136,
+        "slope": 0.001143264624356605,
+        "exp_better": true,
+        "n": 15
+      },
+      "command_sent": false,
+      "source": "IZ_20261228_015612.csv",
+      "sha256": "5d05bbdb28ed4e4f764d384a77208bb6a9fae0980e530996c5d5d0012765d76f",
+      "rows": 59
+    },
+    {
+      "consumed": 1828,
+      "reason": "current_stop",
+      "observed_code": 41827,
+      "observed_nA": 2.03824,
+      "observation": null,
+      "command_sent": false,
+      "source": "IZ_20261228_222327.csv",
+      "sha256": "76216a8911c7275d8381df8c9862f34c34dcf3d1c5c43ac2963700e85013e6dd",
+      "rows": 1828
+    },
+    {
+      "consumed": 69,
+      "reason": "current_stop",
+      "observed_code": 46800,
+      "observed_nA": 3.246921,
+      "observation": null,
+      "command_sent": false,
+      "source": "IZ_20261228_224724.csv",
+      "sha256": "d7ce6ef68fa464b9d94c4911b6664a4e687c2d5713b489683d36654582aefea6",
+      "rows": 69
+    },
+    {
+      "consumed": 59,
+      "reason": "current_stop",
+      "observed_code": 45800,
+      "observed_nA": 5.151869,
+      "observation": null,
+      "command_sent": false,
+      "source": "IZ_20261228_224740.csv",
+      "sha256": "ffdcb40e8adbbb6dadd757a7040dc67e5069427e0eaba5f078e147a57e7c8057",
+      "rows": 59
+    }
+  ],
+  "limit_nA": 2,
+  "software_only": true,
+  "stock_no_origin_return": [
+    "over-current",
+    "rail-zero",
+    "range-error",
+    "disconnect",
+    "close-port",
+    "stop",
+    "no-host"
+  ],
+  "model_checks": 13,
+  "verified_displacement": false,
+  "physical_gap": "not visible; sample present",
+  "state": "no_live_motion",
+  "commands_to_move": 0,
+  "confirmed_intervals": [],
+  "restrictions": [
+    "No independent gap or Z readback",
+    "Only PC mock implements the proposed return logic",
+    "Consecutive historical CSV files cannot attest unchanged motor position or setup"
+  ]
+}

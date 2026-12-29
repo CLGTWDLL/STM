@@ -1,0 +1,368 @@
+{
+  "run": "run_20261229_002340",
+  "status": "summary_saved",
+  "error": null,
+  "config_limit_pa": 5000,
+  "logged_limits_pa": [
+    5000,
+    5000,
+    5000,
+    5000,
+    5000,
+    5000,
+    5000
+  ],
+  "limit_matches_request": false,
+  "z_bounds": [
+    8000,
+    60000
+  ],
+  "setpoint_na": 0.85,
+  "motion": {
+    "start": 26254,
+    "last_round_counter": null,
+    "steps_from_counter": null,
+    "budget_steps_confirmed": 0,
+    "rounds": [
+      {
+        "status": "locked",
+        "counter": null,
+        "delta": null,
+        "budget_confirmed": false,
+        "reason": null,
+        "reported_steps": null,
+        "z": 52556
+      }
+    ]
+  },
+  "pid_entry_reported": true,
+  "scan_interruptions": {
+    "scan2_repeat_err_1": "RuntimeError('Scan aborted at 1728/4096 (27/64 rows) with hardware fault: 控制器故障')",
+    "scan2_repeat_err_2": "RuntimeError('Scan aborted at 1024/4096 (16/64 rows) with hardware fault: 控制器故障')",
+    "scan3_wide_err_1": "RuntimeError('Scan aborted at 1216/4096 (19/64 rows) with hardware fault: 控制器故障')"
+  },
+  "baseline_na": -0.03628,
+  "close_z_log": [
+    "8000"
+  ],
+  "hashes": {
+    "summary.json": "54ed4b53e005fe839da07afd6e4f4380a6b909c2509b4ccda5de28ee5c35b3b2",
+    "log.txt": "b36908ee96a711533274bad67a0714abdd2a63a2c2494322239f0e91d9c72112",
+    "scan1_fwd\\ADC.csv": "6eb43000d20e2bc8764ea5bda406ac6dc3adc35a36a415a62962f1eae1622474",
+    "scan1_fwd\\Current_nA.csv": "8c4335b921296d714585c926c32cca938103479a219ce1a972963dff53b3f858",
+    "scan1_fwd\\Z.csv": "e025388f0367411be02bc9198ce789afe1e12f116ad5916e531b33c174605d93",
+    "scan2_repeat_partial_1\\ADC.csv": "65862a7cbee1595fb6cfaa35b8d87d821c87090e02041d7abea23dbde8390ceb",
+    "scan2_repeat_partial_1\\Current_nA.csv": "6d6518d457ad9bb9cefeb11bbbeb804af3032f1283cad852cbf469a0d14d8853",
+    "scan2_repeat_partial_1\\Z.csv": "9c5a5d9d7f426bd79c74dfd2337fe4432d30de7149ae750820a8ea77afce1cea",
+    "scan2_repeat_partial_2\\ADC.csv": "ad95eeb57e13c47f18179193547f987d3366281d272f16581d3c5c27f1634575",
+    "scan2_repeat_partial_2\\Current_nA.csv": "eedc890826e341fe9c94ab0f97ed74638124b07bb7f898cc3d9d05fe47aa50a8",
+    "scan2_repeat_partial_2\\Z.csv": "99aadfd9a73aa2e14e006dcd383e298388ed744984c43b3a8de1725880c1acf1",
+    "scan3_wide_partial_1\\ADC.csv": "af9240a8d33ba40e2ffc88f857733eb7598cb4cc87273161e90de3a09121a8c8",
+    "scan3_wide_partial_1\\Current_nA.csv": "6cc5684670cd9fa85b7c89653adc3806f9260ca3280bd399158043922edc040e",
+    "scan3_wide_partial_1\\Z.csv": "c5413b43e3a514d2e8fbe84ff23ae5acc4d5d3f43cb6edbd59ea511eb2ae5f92",
+    "scan1_fwd\\meta.json": "0cabdc125f629bbb929cd29c62666b47d93f3933a0accb14d8ffefebc19a0bfe",
+    "scan2_repeat_partial_1\\meta.json": "c58e15f1dfba3449ad40c7dd301a2025b280e753df816bd46368c2dc705a6bb8",
+    "scan2_repeat_partial_2\\meta.json": "e0a722160fe18a4334bb1b6fa261942bb36008eea322299289b8882292d00034",
+    "scan3_wide_partial_1\\meta.json": "e6dae9b36506ef123194817aef08abdb033ca620a88da6f553ef5bdc003fe817"
+  },
+  "frames": {
+    "scan1_fwd": {
+      "shape": [
+        64,
+        64
+      ],
+      "planned": [
+        64,
+        64
+      ],
+      "partial": false,
+      "bounds": [
+        32256,
+        33280,
+        32256,
+        33280
+      ],
+      "max_adc_conversion_error_na": 4.930555601578845e-07,
+      "conversion_matches_h2_100Mohm": true,
+      "median_na": 0.856296,
+      "std_na": 0.08110256726753576,
+      "abs_peak_pixel_na": 1.968796,
+      "pixels_at_or_above_requested_limit": 0,
+      "z_at_or_outside_bounds": 0,
+      "z": {
+        "candidate": false,
+        "reason": "single_axis_dominates",
+        "vectors": [],
+        "thresholds": {
+          "min_side": 64,
+          "min_cycles_short_side": 8,
+          "max_cycles_pixel": 0.32,
+          "min_peak_background": 24.0,
+          "min_peak_band_power": 0.006,
+          "max_angular_error_deg": 9.0,
+          "max_length_ratio": 1.18,
+          "max_closure_bins": 1.5,
+          "min_relative_power": 0.08,
+          "max_axial_share": 0.65,
+          "axial_half_width_deg": 8.0,
+          "max_harmonic": 9,
+          "alias_tolerance_bins": 1.0,
+          "min_quadrants": 3,
+          "min_local_power": 0.012,
+          "min_local_amplitude_ratio": 0.35,
+          "min_phase_lock": 0.75
+        },
+        "scope": "single_frame_spectrum_only",
+        "shape": [
+          64,
+          64
+        ],
+        "peaks": [
+          {
+            "vector": [
+              -0.5443371148130389,
+              16.90940024053488
+            ],
+            "band_power": 0.25782770149521245,
+            "contrast": 1475.1588587765466
+          },
+          {
+            "vector": [
+              0.31770808860690386,
+              13.976545951764543
+            ],
+            "band_power": 0.25333069642531847,
+            "contrast": 782.4831305618299
+          },
+          {
+            "vector": [
+              -0.21687401747381943,
+              19.94866811767916
+            ],
+            "band_power": 0.1142017823601393,
+            "contrast": 1017.626574525798
+          },
+          {
+            "vector": [
+              5.706928648679511,
+              11.667709367899013
+            ],
+            "band_power": 0.01113217611821701,
+            "contrast": 29.360522753577552
+          }
+        ],
+        "axial_share": 0.8146075685801623
+      },
+      "current": {
+        "candidate": false,
+        "reason": "no_prominent_pairs",
+        "vectors": [],
+        "thresholds": {
+          "min_side": 64,
+          "min_cycles_short_side": 8,
+          "max_cycles_pixel": 0.32,
+          "min_peak_background": 24.0,
+          "min_peak_band_power": 0.006,
+          "max_angular_error_deg": 9.0,
+          "max_length_ratio": 1.18,
+          "max_closure_bins": 1.5,
+          "min_relative_power": 0.08,
+          "max_axial_share": 0.65,
+          "axial_half_width_deg": 8.0,
+          "max_harmonic": 9,
+          "alias_tolerance_bins": 1.0,
+          "min_quadrants": 3,
+          "min_local_power": 0.012,
+          "min_local_amplitude_ratio": 0.35,
+          "min_phase_lock": 0.75
+        },
+        "scope": "single_frame_spectrum_only",
+        "shape": [
+          64,
+          64
+        ],
+        "peaks": []
+      }
+    },
+    "scan2_repeat_partial_1": {
+      "shape": [
+        27,
+        64
+      ],
+      "planned": [
+        64,
+        64
+      ],
+      "partial": true,
+      "bounds": [
+        33280,
+        32256,
+        32256,
+        33280
+      ],
+      "max_adc_conversion_error_na": 4.930555601578845e-07,
+      "conversion_matches_h2_100Mohm": true,
+      "median_na": 0.857859,
+      "std_na": 0.18970492870721367,
+      "abs_peak_pixel_na": 2.465671,
+      "pixels_at_or_above_requested_limit": 5,
+      "z_at_or_outside_bounds": 0,
+      "z": {
+        "candidate": false,
+        "reason": "incomplete_frame_not_screened"
+      },
+      "current": {
+        "candidate": false,
+        "reason": "incomplete_frame_not_screened"
+      }
+    },
+    "scan2_repeat_partial_2": {
+      "shape": [
+        16,
+        64
+      ],
+      "planned": [
+        64,
+        64
+      ],
+      "partial": true,
+      "bounds": [
+        33280,
+        32256,
+        32256,
+        33280
+      ],
+      "max_adc_conversion_error_na": 4.930555601578845e-07,
+      "conversion_matches_h2_100Mohm": true,
+      "median_na": 0.865671,
+      "std_na": 0.22473608322452432,
+      "abs_peak_pixel_na": 2.357859,
+      "pixels_at_or_above_requested_limit": 4,
+      "z_at_or_outside_bounds": 0,
+      "z": {
+        "candidate": false,
+        "reason": "incomplete_frame_not_screened"
+      },
+      "current": {
+        "candidate": false,
+        "reason": "incomplete_frame_not_screened"
+      }
+    },
+    "scan3_wide_partial_1": {
+      "shape": [
+        19,
+        64
+      ],
+      "planned": [
+        64,
+        64
+      ],
+      "partial": true,
+      "bounds": [
+        31744,
+        33792,
+        31744,
+        33792
+      ],
+      "max_adc_conversion_error_na": 4.930555601578845e-07,
+      "conversion_matches_h2_100Mohm": true,
+      "median_na": 0.873484,
+      "std_na": 0.13047781064930397,
+      "abs_peak_pixel_na": 1.778171,
+      "pixels_at_or_above_requested_limit": 0,
+      "z_at_or_outside_bounds": 0,
+      "z": {
+        "candidate": false,
+        "reason": "incomplete_frame_not_screened"
+      },
+      "current": {
+        "candidate": false,
+        "reason": "incomplete_frame_not_screened"
+      }
+    }
+  },
+  "comparisons": {
+    "scan2_repeat_partial_1": {
+      "reversed_axis": "X",
+      "rows": 27,
+      "z": {
+        "raw_r": 0.5437799732291381,
+        "plane_r": 0.27074098675277564,
+        "line_r": -0.010985907107438022,
+        "best_shift_x3_y4": {
+          "best_r": 0.1905735874217448,
+          "x": 3,
+          "y": -4
+        }
+      },
+      "current": {
+        "raw_r": -0.0015132250357143822,
+        "plane_r": -0.004548004281670693,
+        "line_r": -0.00449431313653911,
+        "best_shift_x3_y4": {
+          "best_r": 0.07540506296951922,
+          "x": -1,
+          "y": -2
+        }
+      }
+    },
+    "scan2_repeat_partial_2": {
+      "reversed_axis": "X",
+      "rows": 16,
+      "z": {
+        "raw_r": -0.19421618268501514,
+        "plane_r": -0.07195896964604352,
+        "line_r": 0.006292432201117884,
+        "best_shift_x3_y4": {
+          "best_r": 0.09910324252793505,
+          "x": 0,
+          "y": -4
+        }
+      },
+      "current": {
+        "raw_r": -0.00491271286689528,
+        "plane_r": -0.005635452904003697,
+        "line_r": 0.005172670212391451,
+        "best_shift_x3_y4": {
+          "best_r": 0.0778089737762962,
+          "x": 2,
+          "y": 4
+        }
+      }
+    }
+  },
+  "forward": {
+    "z": {
+      "line_residual_adjacent_r": {
+        "along_y": 0.9312746066460286,
+        "across_x": 0.0020842465068939098
+      },
+      "top_rows_1based": [
+        61,
+        58,
+        64
+      ],
+      "top_three_residual_power": 0.5130905288356742,
+      "incremental_r2_50hz_assuming_2ms": 0.017605421719738557
+    },
+    "current": {
+      "line_residual_adjacent_r": {
+        "along_y": 0.3989660022736455,
+        "across_x": 0.012328576774991796
+      },
+      "top_rows_1based": [
+        64,
+        58,
+        61
+      ],
+      "top_three_residual_power": 0.38409953326720675,
+      "incremental_r2_50hz_assuming_2ms": 0.05443521678086094
+    }
+  },
+  "notes": [
+    "Uncalibrated command space. Partial frames use the first rows of the original grid.",
+    "FFT screening band 8 to 20.48 cycles per image, angular half width 8 degrees.",
+    "50 Hz fit uses nominal within-row timing only. No pixel timestamps are available.",
+    "A fault is logged for each partial image. Exact underlying causes are not resolved."
+  ]
+}

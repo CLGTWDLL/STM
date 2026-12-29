@@ -1,0 +1,146 @@
+{
+  "start": "2026-12-28T23:31:31.361377+08:00",
+  "result": "counter_restored",
+  "port": "COM4",
+  "serial": "334634513333",
+  "delay_us": 15000,
+  "rate": 97,
+  "limit_na": 2.0,
+  "confirmed_setup": "sample removed, clearance on both sides",
+  "limitation": "motor command count only; no physical encoder or travel-switch telemetry",
+  "end": "2026-12-28T23:31:40.535374+08:00",
+  "tx": [
+    [
+      0.12333,
+      61,
+      "PING",
+      "aa5502013d3376"
+    ],
+    [
+      0.123598,
+      62,
+      "SET_STREAM",
+      "aa5505053e0261008eb6"
+    ],
+    [
+      3.113865,
+      63,
+      "MOTOR_MOVE",
+      "aa5508203f01000000983a7ada"
+    ],
+    [
+      6.124381,
+      64,
+      "MOTOR_MOVE",
+      "aa55082040ffffffff983a821b"
+    ],
+    [
+      9.134721,
+      66,
+      "SET_STREAM",
+      "aa55050542003200458e"
+    ]
+  ],
+  "ack": [
+    [
+      0.123582,
+      61,
+      "PONG",
+      "H2 v1.9 (pin v2)",
+      6450673
+    ],
+    [
+      0.124018,
+      62,
+      "SET_STREAM"
+    ],
+    [
+      3.114201,
+      63,
+      "MOTOR_MOVE"
+    ],
+    [
+      6.124882,
+      64,
+      "MOTOR_MOVE"
+    ],
+    [
+      9.135044,
+      66,
+      "SET_STREAM"
+    ]
+  ],
+  "phases": [
+    {
+      "phase": "before",
+      "count": 24817,
+      "first_ms": 6450674,
+      "idle_ms": 6450674,
+      "active_frames": 0,
+      "idle_frames": 291
+    },
+    {
+      "phase": "plus",
+      "count": 24818,
+      "first_ms": 6453674,
+      "idle_ms": 6453684,
+      "active_frames": 1,
+      "idle_frames": 291
+    },
+    {
+      "phase": "return",
+      "count": 24817,
+      "first_ms": 6456684,
+      "idle_ms": 6456694,
+      "active_frames": 1,
+      "idle_frames": 291
+    }
+  ],
+  "frames": 875,
+  "crc_errors": 0,
+  "stream_off": true,
+  "first": [
+    [
+      0.12413,
+      6450674,
+      0,
+      "before",
+      1,
+      30768,
+      30773,
+      40000,
+      32440,
+      24817,
+      0,
+      25,
+      32732,
+      32732.0,
+      0.05317100694444,
+      0.05317100694444
+    ]
+  ],
+  "last": [
+    [
+      9.134548,
+      6459684,
+      106,
+      "return",
+      1,
+      30768,
+      30773,
+      40000,
+      32440,
+      24817,
+      0,
+      25,
+      32770,
+      32783.5,
+      -0.00620399305556,
+      -0.02729774305556
+    ]
+  ],
+  "hashes": {
+    "rx.bin": "ac708eb5808739c33c3b09d112ef0f8c4081a9bc7bbcdf977e1d0b140e8bc98a",
+    "telemetry.csv": "875e9fd2602f67b9ee8a5e8748a5c1b84db013daa8e588396ed6294187218c8d"
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "run_dir": "E:\\STM\\STM_Soft\\diagnostics\\auto_image\\runs\\ccc_20261229_111131",
+  "args": {
+    "port": "",
+    "bias_mv": 120.0,
+    "setpoint_na": 0.75,
+    "limit_pa": 4000,
+    "coarse_sp_na": 0.35,
+    "lock_kp": 0.0045,
+    "lock_ki": 0.0038,
+    "slow_kp": 0.0012,
+    "slow_ki": 0.001,
+    "settle_s": 15.0,
+    "z_min": 8000,
+    "z_max": 60000,
+    "cx": 32768,
+    "cy": 32768,
+    "hold_ms": 10,
+    "coarse_start_batch": 5,
+    "max_steps": 500,
+    "qch_spans": "16,32,64,128,256,512",
+    "cc_spans": "512,1024",
+    "skip_benchmarks": false
+  },
+  "results": {},
+  "pong": {
+    "version": "H2 v1.9 (pin v2)",
+    "uptime_ms": 2856394
+  },
+  "preflight": {
+    "n": 95,
+    "state": 0,
+    "state_name": "空闲",
+    "dac": [
+      32768,
+      32768,
+      8000,
+      32375
+    ],
+    "stepper_pos": 41895,
+    "range_idx": 3,
+    "bias_mv": 119.934,
+    "i_raw_med_na": -0.00777,
+    "i_raw_mean_na": -0.01359,
+    "i_raw_std_na": 0.06348,
+    "i_raw_min_na": -0.18277,
+    "i_raw_max_na": 0.12505,
+    "i_flt_med_na": -0.01211,
+    "i_flt_mean_na": -0.01358,
+    "i_flt_std_na": 0.01452,
+    "amp50_raw_na": 0.01527,
+    "z_mean": 8000.0,
+    "z_std": 0.0,
+    "z_min": 8000,
+    "z_max": 8000,
+    "all_valid": true
+  },
+  "baseline": {
+    "n": 396,
+    "state": 0,
+    "state_name": "空闲",
+    "dac": [
+      32768,
+      32768,
+      8000,
+      32375
+    ],
+    "stepper_pos": 41895,
+    "range_idx": 3,
+    "bias_mv": 119.934,
+    "i_raw_med_na": -0.00464,
+    "i_raw_mean_na": -0.00364,
+    "i_raw_std_na": 0.06182,
+    "i_raw_min_na": -0.2937,
+    "i_raw_max_na": 0.16255,
+    "i_flt_med_na": -0.00508,
+    "i_flt_mean_na": -0.0057,
+    "i_flt_std_na": 0.01469,
+    "amp50_raw_na": 0.0059,
+    "z_mean": 8000.0,
+    "z_std": 0.0,
+    "z_min": 8000,
+    "z_max": 8000,
+    "all_valid": true
+  },
+  "baseline_psd": {
+    "fs_hz": 76.92,
+    "n_samples": 396,
+    "raw_std_pa": 61.82,
+    "flt_std_pa": 14.69,
+    "amp50_pa": 5.9,
+    "median_asd_pa_sqrthz": 8.32
+  },
+  "approach": {
+    "locked": false,
+    "steps_done": 0,
+    "rounds_count": 18
+  }
+}

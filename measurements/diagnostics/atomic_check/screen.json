@@ -1,0 +1,2872 @@
+{
+  "limitations": "Nominal pixel FFT assumes square spacing. Collapsing repeated coordinates loses time order and cannot eliminate drift. Insufficient grid size does not exclude loci below detection. No physical pitch inferred.",
+  "exports": 11,
+  "unique_data": 9,
+  "records": [
+    {
+      "scan": "scan_20261228_003028",
+      "shape": [
+        128,
+        128
+      ],
+      "z_codes": [
+        40000,
+        40000
+      ],
+      "digest": "cdd27670fce075bdadbf016760c54becf2f1d340d3b1e83264f6fdbdd8d607af",
+      "nominal_screen": {
+        "candidate": false,
+        "reason": "single_axis_dominates",
+        "vectors": [],
+        "thresholds": {
+          "min_side": 64,
+          "min_cycles_short_side": 8,
+          "max_cycles_pixel": 0.32,
+          "min_peak_background": 24.0,
+          "min_peak_band_power": 0.006,
+          "max_angular_error_deg": 9.0,
+          "max_length_ratio": 1.18,
+          "max_closure_bins": 1.5,
+          "min_relative_power": 0.08,
+          "max_axial_share": 0.65,
+          "axial_half_width_deg": 8.0,
+          "max_harmonic": 9,
+          "alias_tolerance_bins": 1.0,
+          "min_quadrants": 3,
+          "min_local_power": 0.012,
+          "min_local_amplitude_ratio": 0.35,
+          "min_phase_lock": 0.75
+        },
+        "scope": "single_frame_spectrum_only",
+        "shape": [
+          128,
+          128
+        ],
+        "peaks": [
+          {
+            "vector": [
+              0.01370034448923613,
+              10.795995836919948
+            ],
+            "band_power": 0.23854653871035011,
+            "contrast": 873.6407293404624
+          },
+          {
+            "vector": [
+              0.10521324528533088,
+              30.19781747615413
+            ],
+            "band_power": 0.039083864460474696,
+            "contrast": 837.6411161745168
+          },
+          {
+            "vector": [
+              -0.2453257963619318,
+              26.724532267439635
+            ],
+            "band_power": 0.036645264865732725,
+            "contrast": 489.46706274780814
+          },
+          {
+            "vector": [
+              -0.1866578900948907,
+              22.995625927662378
+            ],
+            "band_power": 0.03326467657968028,
+            "contrast": 299.4213343852024
+          },
+          {
+            "vector": [
+              -0.02711790784088267,
+              18.7057103876932
+            ],
+            "band_power": 0.024876593999955968,
+            "contrast": 214.8985175427612
+          },
+          {
+            "vector": [
+              -0.13236594526973375,
+              35.07726684375792
+            ],
+            "band_power": 0.024675357431146096,
+            "contrast": 561.0831334039992
+          },
+          {
+            "vector": [
+              0.18804813363190317,
+              38.104585925307646
+            ],
+            "band_power": 0.020721485158629566,
+            "contrast": 711.4410424767508
+          }
+        ],
+        "axial_share": 0.8749011174722673
+      },
+      "span_codes": null,
+      "independent_calibration": false,
+      "z_command_screen": {
+        "candidate": false,
+        "reason": "no_resolved_variation",
+        "vectors": [],
+        "thresholds": {
+          "min_side": 64,
+          "min_cycles_short_side": 8,
+          "max_cycles_pixel": 0.32,
+          "min_peak_background": 24.0,
+          "min_peak_band_power": 0.006,
+          "max_angular_error_deg": 9.0,
+          "max_length_ratio": 1.18,
+          "max_closure_bins": 1.5,
+          "min_relative_power": 0.08,
+          "max_axial_share": 0.65,
+          "axial_half_width_deg": 8.0,
+          "max_harmonic": 9,
+          "alias_tolerance_bins": 1.0,
+          "min_quadrants": 3,
+          "min_local_power": 0.012,
+          "min_local_amplitude_ratio": 0.35,
+          "min_phase_lock": 0.75
+        },
+        "scope": "single_frame_spectrum_only",
+        "shape": [
+          128,
+          128
+        ]
+      },
+      "row_median_removed_screen": {
+        "candidate": false,
+        "reason": "no_closed_triangular_triplet",
+        "vectors": [],
+        "thresholds": {
+          "min_side": 64,
+          "min_cycles_short_side": 8,
+          "max_cycles_pixel": 0.32,
+          "min_peak_background": 24.0,
+          "min_peak_band_power": 0.006,
+          "max_angular_error_deg": 9.0,
+          "max_length_ratio": 1.18,
+          "max_closure_bins": 1.5,
+          "min_relative_power": 0.08,
+          "max_axial_share": 0.65,
+          "axial_half_width_deg": 8.0,
+          "max_harmonic": 9,
+          "alias_tolerance_bins": 1.0,
+          "min_quadrants": 3,
+          "min_local_power": 0.012,
+          "min_local_amplitude_ratio": 0.35,
+          "min_phase_lock": 0.75
+        },
+        "scope": "single_frame_spectrum_only",
+        "shape": [
+          128,
+          128
+        ],
+        "peaks": [
+          {
+            "vector": [
+              -0.1765846375510446,
+              25.798773878404532
+            ],
+            "band_power": 0.055524182009242765,
+            "contrast": 174.49300895592896
+          },
+          {
+            "vector": [
+              2.040130634812141,
+              9.006186761962834
+            ],
+            "band_power": 0.04034907536396747,
+            "contrast": 44.289146695228155
+          },
+          {
+            "vector": [
+              -0.23252262049006087,
+              19.22947286820231
+            ],
+            "band_power": 0.03815498729381022,
+            "contrast": 73.30325980509573
+          },
+          {
+            "vector": [
+              -0.9906782067844306,
+              37.99302046944384
+            ],
+            "band_power": 0.02893148554898625,
+            "contrast": 209.20493373237554
+          },
+          {
+            "vector": [
+              -0.1653766612116497,
+              16.102595832220093
+            ],
+            "band_power": 0.022889061653003518,
+            "contrast": 34.72384917186553
+          },
+          {
+            "vector": [
+              -0.9026415177974656,
+              34.187487503883126
+            ],
+            "band_power": 0.022848226872357203,
+            "contrast": 122.34207885053314
+          },
+          {
+            "vector": [
+              -1.9921152386669456,
+              12.916084278387908
+            ],
+            "band_power": 0.02196205540880171,
+            "contrast": 24.284442534566857
+          },
+          {
+            "vector": [
+              5.1987503465836316,
+              38.657121829027744
+            ],
+            "band_power": 0.008394314312284563,
+            "contrast": 48.588866192807544
+          }
+        ],
+        "axial_share": 0.6090004337259444
+      },
+      "duplicate_of": null
+    },
+    {
+      "scan": "scan_20261228_003035",
+      "shape": [
+        128,
+        128
+      ],
+      "z_codes": [
+        40000,
+        40000
+      ],
+      "digest": "cdd27670fce075bdadbf016760c54becf2f1d340d3b1e83264f6fdbdd8d607af",
+      "nominal_screen": {
+        "candidate": false,
+        "reason": "single_axis_dominates",
+        "vectors": [],
+        "thresholds": {
+          "min_side": 64,
+          "min_cycles_short_side": 8,
+          "max_cycles_pixel": 0.32,
+          "min_peak_background": 24.0,
+          "min_peak_band_power": 0.006,
+          "max_angular_error_deg": 9.0,
+          "max_length_ratio": 1.18,
+          "max_closure_bins": 1.5,
+          "min_relative_power": 0.08,
+          "max_axial_share": 0.65,
+          "axial_half_width_deg": 8.0,
+          "max_harmonic": 9,
+          "alias_tolerance_bins": 1.0,
+          "min_quadrants": 3,
+          "min_local_power": 0.012,
+          "min_local_amplitude_ratio": 0.35,
+          "min_phase_lock": 0.75
+        },
+        "scope": "single_frame_spectrum_only",
+        "shape": [
+          128,
+          128
+        ],
+        "peaks": [
+          {
+            "vector": [
+              0.01370034448923613,
+              10.795995836919948
+            ],
+            "band_power": 0.23854653871035011,
+            "contrast": 873.6407293404624
+          },
+          {
+            "vector": [
+              0.10521324528533088,
+              30.19781747615413
+            ],
+            "band_power": 0.039083864460474696,
+            "contrast": 837.6411161745168
+          },
+          {
+            "vector": [
+              -0.2453257963619318,
+              26.724532267439635
+            ],
+            "band_power": 0.036645264865732725,
+            "contrast": 489.46706274780814
+          },
+          {
+            "vector": [
+              -0.1866578900948907,
+              22.995625927662378
+            ],
+            "band_power": 0.03326467657968028,
+            "contrast": 299.4213343852024
+          },
+          {
+            "vector": [
+              -0.02711790784088267,
+              18.7057103876932
+            ],
+            "band_power": 0.024876593999955968,
+            "contrast": 214.8985175427612
+          },
+          {
+            "vector": [
+              -0.13236594526973375,
+              35.07726684375792
+            ],
+            "band_power": 0.024675357431146096,
+            "contrast": 561.0831334039992
+          },
+          {
+            "vector": [
+              0.18804813363190317,
+              38.104585925307646
+            ],
+            "band_power": 0.020721485158629566,
+            "contrast": 711.4410424767508
+          }
+        ],
+        "axial_share": 0.8749011174722673
+      },
+      "span_codes": null,
+      "independent_calibration": false,
+      "z_command_screen": {
+        "candidate": false,
+        "reason": "no_resolved_variation",
+        "vectors": [],
+        "thresholds": {
+          "min_side": 64,
+          "min_cycles_short_side": 8,
+          "max_cycles_pixel": 0.32,
+          "min_peak_background": 24.0,
+          "min_peak_band_power": 0.006,
+          "max_angular_error_deg": 9.0,
+          "max_length_ratio": 1.18,
+          "max_closure_bins": 1.5,
+          "min_relative_power": 0.08,
+          "max_axial_share": 0.65,
+          "axial_half_width_deg": 8.0,
+          "max_harmonic": 9,
+          "alias_tolerance_bins": 1.0,
+          "min_quadrants": 3,
+          "min_local_power": 0.012,
+          "min_local_amplitude_ratio": 0.35,
+          "min_phase_lock": 0.75
+        },
+        "scope": "single_frame_spectrum_only",
+        "shape": [
+          128,
+          128
+        ]
+      },
+      "row_median_removed_screen": {
+        "candidate": false,
+        "reason": "no_closed_triangular_triplet",
+        "vectors": [],
+        "thresholds": {
+          "min_side": 64,
+          "min_cycles_short_side": 8,
+          "max_cycles_pixel": 0.32,
+          "min_peak_background": 24.0,
+          "min_peak_band_power": 0.006,
+          "max_angular_error_deg": 9.0,
+          "max_length_ratio": 1.18,
+          "max_closure_bins": 1.5,
+          "min_relative_power": 0.08,
+          "max_axial_share": 0.65,
+          "axial_half_width_deg": 8.0,
+          "max_harmonic": 9,
+          "alias_tolerance_bins": 1.0,
+          "min_quadrants": 3,
+          "min_local_power": 0.012,
+          "min_local_amplitude_ratio": 0.35,
+          "min_phase_lock": 0.75
+        },
+        "scope": "single_frame_spectrum_only",
+        "shape": [
+          128,
+          128
+        ],
+        "peaks": [
+          {
+            "vector": [
+              -0.1765846375510446,
+              25.798773878404532
+            ],
+            "band_power": 0.055524182009242765,
+            "contrast": 174.49300895592896
+          },
+          {
+            "vector": [
+              2.040130634812141,
+              9.006186761962834
+            ],
+            "band_power": 0.04034907536396747,
+            "contrast": 44.289146695228155
+          },
+          {
+            "vector": [
+              -0.23252262049006087,
+              19.22947286820231
+            ],
+            "band_power": 0.03815498729381022,
+            "contrast": 73.30325980509573
+          },
+          {
+            "vector": [
+              -0.9906782067844306,
+              37.99302046944384
+            ],
+            "band_power": 0.02893148554898625,
+            "contrast": 209.20493373237554
+          },
+          {
+            "vector": [
+              -0.1653766612116497,
+              16.102595832220093
+            ],
+            "band_power": 0.022889061653003518,
+            "contrast": 34.72384917186553
+          },
+          {
+            "vector": [
+              -0.9026415177974656,
+              34.187487503883126
+            ],
+            "band_power": 0.022848226872357203,
+            "contrast": 122.34207885053314
+          },
+          {
+            "vector": [
+              -1.9921152386669456,
+              12.916084278387908
+            ],
+            "band_power": 0.02196205540880171,
+            "contrast": 24.284442534566857
+          },
+          {
+            "vector": [
+              5.1987503465836316,
+              38.657121829027744
+            ],
+            "band_power": 0.008394314312284563,
+            "contrast": 48.588866192807544
+          }
+        ],
+        "axial_share": 0.6090004337259444
+      },
+      "duplicate_of": "scan_20261228_003028"
+    },
+    {
+      "scan": "scan_20261228_025439",
+      "shape": [
+        128,
+        128
+      ],
+      "z_codes": [
+        30369,
+        31245
+      ],
+      "digest": "480ae56766c9f5e3daca094593ce0354bcef1dc6bbdd953b2212372ee6760268",
+      "nominal_screen": {
+        "candidate": false,
+        "reason": "fewer_than_three_independent_pairs",
+        "vectors": [],
+        "thresholds": {
+          "min_side": 64,
+          "min_cycles_short_side": 8,
+          "max_cycles_pixel": 0.32,
+          "min_peak_background": 24.0,
+          "min_peak_band_power": 0.006,
+          "max_angular_error_deg": 9.0,
+          "max_length_ratio": 1.18,
+          "max_closure_bins": 1.5,
+          "min_relative_power": 0.08,
+          "max_axial_share": 0.65,
+          "axial_half_width_deg": 8.0,
+          "max_harmonic": 9,
+          "alias_tolerance_bins": 1.0,
+          "min_quadrants": 3,
+          "min_local_power": 0.012,
+          "min_local_amplitude_ratio": 0.35,
+          "min_phase_lock": 0.75
+        },
+        "scope": "single_frame_spectrum_only",
+        "shape": [
+          128,
+          128
+        ],
+        "peaks": [
+          {
+            "vector": [
+              25.593873761252418,
+              27.0429007956154
+            ],
+            "band_power": 0.1370523081543942,
+            "contrast": 200.79722640805474
+          },
+          {
+            "vector": [
+              0.22644411078318016,
+              32.0956213355397
+            ],
+            "band_power": 0.022381537009974882,
+            "contrast": 26.260084849046656
+          }
+        ],
+        "axial_share": 0.229151572267433
+      },
+      "span_codes": null,
+      "independent_calibration": false,
+      "z_command_screen": {
+        "candidate": false,
+        "reason": "no_prominent_pairs",
+        "vectors": [],
+        "thresholds": {
+          "min_side": 64,
+          "min_cycles_short_side": 8,
+          "max_cycles_pixel": 0.32,
+          "min_peak_background": 24.0,
+          "min_peak_band_power": 0.006,
+          "max_angular_error_deg": 9.0,
+          "max_length_ratio": 1.18,
+          "max_closure_bins": 1.5,
+          "min_relative_power": 0.08,
+          "max_axial_share": 0.65,
+          "axial_half_width_deg": 8.0,
+          "max_harmonic": 9,
+          "alias_tolerance_bins": 1.0,
+          "min_quadrants": 3,
+          "min_local_power": 0.012,
+          "min_local_amplitude_ratio": 0.35,
+          "min_phase_lock": 0.75
+        },
+        "scope": "single_frame_spectrum_only",
+        "shape": [
+          128,
+          128
+        ],
+        "peaks": []
+      },
+      "row_median_removed_screen": {
+        "candidate": false,
+        "reason": "fewer_than_three_independent_pairs",
+        "vectors": [],
+        "thresholds": {
+          "min_side": 64,
+          "min_cycles_short_side": 8,
+          "max_cycles_pixel": 0.32,
+          "min_peak_background": 24.0,
+          "min_peak_band_power": 0.006,
+          "max_angular_error_deg": 9.0,
+          "max_length_ratio": 1.18,
+          "max_closure_bins": 1.5,
+          "min_relative_power": 0.08,
+          "max_axial_share": 0.65,
+          "axial_half_width_deg": 8.0,
+          "max_harmonic": 9,
+          "alias_tolerance_bins": 1.0,
+          "min_quadrants": 3,
+          "min_local_power": 0.012,
+          "min_local_amplitude_ratio": 0.35,
+          "min_phase_lock": 0.75
+        },
+        "scope": "single_frame_spectrum_only",
+        "shape": [
+          128,
+          128
+        ],
+        "peaks": [
+          {
+            "vector": [
+              25.59387324180039,
+              27.04290145506065
+            ],
+            "band_power": 0.144820881654163,
+            "contrast": 200.10823978063524
+          }
+        ],
+        "axial_share": 0.24214027775233007
+      },
+      "duplicate_of": null
+    },
+    {
+      "scan": "scan_20261228_025834",
+      "shape": [
+        128,
+        128
+      ],
+      "z_codes": [
+        32000,
+        32000
+      ],
+      "digest": "8f55bda03929ce62bc11c04da53c74f93dd0af37a1941d772ec7c169a2b3f84b",
+      "nominal_screen": {
+        "candidate": false,
+        "reason": "single_axis_dominates",
+        "vectors": [],
+        "thresholds": {
+          "min_side": 64,
+          "min_cycles_short_side": 8,
+          "max_cycles_pixel": 0.32,
+          "min_peak_background": 24.0,
+          "min_peak_band_power": 0.006,
+          "max_angular_error_deg": 9.0,
+          "max_length_ratio": 1.18,
+          "max_closure_bins": 1.5,
+          "min_relative_power": 0.08,
+          "max_axial_share": 0.65,
+          "axial_half_width_deg": 8.0,
+          "max_harmonic": 9,
+          "alias_tolerance_bins": 1.0,
+          "min_quadrants": 3,
+          "min_local_power": 0.012,
+          "min_local_amplitude_ratio": 0.35,
+          "min_phase_lock": 0.75
+        },
+        "scope": "single_frame_spectrum_only",
+        "shape": [
+          128,
+          128
+        ],
+        "peaks": [
+          {
+            "vector": [
+              0.22453144855702417,
+              21.222641851946438
+            ],
+            "band_power": 0.121178185312956,
+            "contrast": 844.2441677920016
+          },
+          {
+            "vector": [
+              0.021916755742710646,
+              28.86614190507326
+            ],
+            "band_power": 0.0569713896186427,
+            "contrast": 496.9189125785352
+          },
+          {
+            "vector": [
+              0.3810061863424302,
+              32.166501280937865
+            ],
+            "band_power": 0.05517107819777162,
+            "contrast": 404.11915301103556
+          },
+          {
+            "vector": [
+              0.4363982758341031,
+              38.97051791658386
+            ],
+            "band_power": 0.03603132647218774,
+            "contrast": 384.7489580281554
+          },
+          {
+            "vector": [
+              0.3278459035329288,
+              25.605572827873125
+            ],
+            "band_power": 0.033747098781183364,
+            "contrast": 250.5644191292349
+          }
+        ],
+        "axial_share": 0.8579842132785347
+      },
+      "span_codes": null,
+      "independent_calibration": false,
+      "z_command_screen": {
+        "candidate": false,
+        "reason": "no_resolved_variation",
+        "vectors": [],
+        "thresholds": {
+          "min_side": 64,
+          "min_cycles_short_side": 8,
+          "max_cycles_pixel": 0.32,
+          "min_peak_background": 24.0,
+          "min_peak_band_power": 0.006,
+          "max_angular_error_deg": 9.0,
+          "max_length_ratio": 1.18,
+          "max_closure_bins": 1.5,
+          "min_relative_power": 0.08,
+          "max_axial_share": 0.65,
+          "axial_half_width_deg": 8.0,
+          "max_harmonic": 9,
+          "alias_tolerance_bins": 1.0,
+          "min_quadrants": 3,
+          "min_local_power": 0.012,
+          "min_local_amplitude_ratio": 0.35,
+          "min_phase_lock": 0.75
+        },
+        "scope": "single_frame_spectrum_only",
+        "shape": [
+          128,
+          128
+        ]
+      },
+      "row_median_removed_screen": {
+        "candidate": false,
+        "reason": "no_closed_triangular_triplet",
+        "vectors": [],
+        "thresholds": {
+          "min_side": 64,
+          "min_cycles_short_side": 8,
+          "max_cycles_pixel": 0.32,
+          "min_peak_background": 24.0,
+          "min_peak_band_power": 0.006,
+          "max_angular_error_deg": 9.0,
+          "max_length_ratio": 1.18,
+          "max_closure_bins": 1.5,
+          "min_relative_power": 0.08,
+          "max_axial_share": 0.65,
+          "axial_half_width_deg": 8.0,
+          "max_harmonic": 9,
+          "alias_tolerance_bins": 1.0,
+          "min_quadrants": 3,
+          "min_local_power": 0.012,
+          "min_local_amplitude_ratio": 0.35,
+          "min_phase_lock": 0.75
+        },
+        "scope": "single_frame_spectrum_only",
+        "shape": [
+          128,
+          128
+        ],
+        "peaks": [
+          {
+            "vector": [
+              1.4939402256657737,
+              18.420404228409303
+            ],
+            "band_power": 0.053175548139884635,
+            "contrast": 77.31938820593966
+          },
+          {
+            "vector": [
+              1.2259979243298884,
+              24.95011893936291
+            ],
+            "band_power": 0.04892485703497062,
+            "contrast": 110.15633081946615
+          },
+          {
+            "vector": [
+              -1.3788671436042377,
+              28.11089232168993
+            ],
+            "band_power": 0.03616004664243769,
+            "contrast": 60.03858283187697
+          },
+          {
+            "vector": [
+              -1.4123752382248096,
+              38.640425820406264
+            ],
+            "band_power": 0.03334742875652121,
+            "contrast": 92.51819582753161
+          },
+          {
+            "vector": [
+              -2.036690772811631,
+              33.534975286824796
+            ],
+            "band_power": 0.03175569044183539,
+            "contrast": 66.16363524359043
+          },
+          {
+            "vector": [
+              -2.0716116313012494,
+              14.951429964011735
+            ],
+            "band_power": 0.03140679249917356,
+            "contrast": 45.89520624552167
+          },
+          {
+            "vector": [
+              1.3901037660912217,
+              32.1852159361828
+            ],
+            "band_power": 0.028853842371072334,
+            "contrast": 77.99443669241371
+          },
+          {
+            "vector": [
+              1.8586943072400233,
+              35.04632579834238
+            ],
+            "band_power": 0.019370193644976053,
+            "contrast": 56.47267131084297
+          },
+          {
+            "vector": [
+              -1.9365213985307408,
+              22.042619907703386
+            ],
+            "band_power": 0.015354738693641845,
+            "contrast": 34.39701101291112
+          }
+        ],
+        "axial_share": 0.43900545900831867
+      },
+      "duplicate_of": null
+    },
+    {
+      "scan": "scan_20261228_222449",
+      "shape": [
+        128,
+        128
+      ],
+      "z_codes": [
+        40000,
+        40000
+      ],
+      "digest": "542207e9220674d4c06cdd11551567317da0da9c8bedddde49fb1b533b738595",
+      "nominal_screen": {
+        "candidate": false,
+        "reason": "no_closed_triangular_triplet",
+        "vectors": [],
+        "thresholds": {
+          "min_side": 64,
+          "min_cycles_short_side": 8,
+          "max_cycles_pixel": 0.32,
+          "min_peak_background": 24.0,
+          "min_peak_band_power": 0.006,
+          "max_angular_error_deg": 9.0,
+          "max_length_ratio": 1.18,
+          "max_closure_bins": 1.5,
+          "min_relative_power": 0.08,
+          "max_axial_share": 0.65,
+          "axial_half_width_deg": 8.0,
+          "max_harmonic": 9,
+          "alias_tolerance_bins": 1.0,
+          "min_quadrants": 3,
+          "min_local_power": 0.012,
+          "min_local_amplitude_ratio": 0.35,
+          "min_phase_lock": 0.75
+        },
+        "scope": "single_frame_spectrum_only",
+        "shape": [
+          128,
+          128
+        ],
+        "peaks": [
+          {
+            "vector": [
+              -22.505337239198433,
+              12.09913557728682
+            ],
+            "band_power": 0.10306305331255385,
+            "contrast": 348.5029483690479
+          },
+          {
+            "vector": [
+              0.4921938184974349,
+              14.40820290667208
+            ],
+            "band_power": 0.07524233949655632,
+            "contrast": 126.50369011959006
+          },
+          {
+            "vector": [
+              -0.11579467053312449,
+              9.825067554770978
+            ],
+            "band_power": 0.05887325003129836,
+            "contrast": 99.15032008554813
+          },
+          {
+            "vector": [
+              0.33632182130160415,
+              36.295175311686144
+            ],
+            "band_power": 0.05846214178236322,
+            "contrast": 357.04586753786134
+          },
+          {
+            "vector": [
+              0.08565991497424127,
+              19.539648603430063
+            ],
+            "band_power": 0.053996416019515076,
+            "contrast": 108.58384200036332
+          },
+          {
+            "vector": [
+              1.3950692386145223,
+              29.790662665408522
+            ],
+            "band_power": 0.020753287790560845,
+            "contrast": 77.93256616332616
+          },
+          {
+            "vector": [
+              -3.3528806133847486,
+              30.21207280053535
+            ],
+            "band_power": 0.01635240567240434,
+            "contrast": 58.422571502737526
+          },
+          {
+            "vector": [
+              5.864693284833691,
+              35.380982721309536
+            ],
+            "band_power": 0.006781201837897135,
+            "contrast": 29.11738643543791
+          }
+        ],
+        "axial_share": 0.13227344854523385
+      },
+      "span_codes": 50,
+      "independent_calibration": false,
+      "z_command_screen": {
+        "candidate": false,
+        "reason": "no_resolved_variation",
+        "vectors": [],
+        "thresholds": {
+          "min_side": 64,
+          "min_cycles_short_side": 8,
+          "max_cycles_pixel": 0.32,
+          "min_peak_background": 24.0,
+          "min_peak_band_power": 0.006,
+          "max_angular_error_deg": 9.0,
+          "max_length_ratio": 1.18,
+          "max_closure_bins": 1.5,
+          "min_relative_power": 0.08,
+          "max_axial_share": 0.65,
+          "axial_half_width_deg": 8.0,
+          "max_harmonic": 9,
+          "alias_tolerance_bins": 1.0,
+          "min_quadrants": 3,
+          "min_local_power": 0.012,
+          "min_local_amplitude_ratio": 0.35,
+          "min_phase_lock": 0.75
+        },
+        "scope": "single_frame_spectrum_only",
+        "shape": [
+          128,
+          128
+        ]
+      },
+      "row_median_removed_screen": {
+        "candidate": false,
+        "reason": "no_closed_triangular_triplet",
+        "vectors": [],
+        "thresholds": {
+          "min_side": 64,
+          "min_cycles_short_side": 8,
+          "max_cycles_pixel": 0.32,
+          "min_peak_background": 24.0,
+          "min_peak_band_power": 0.006,
+          "max_angular_error_deg": 9.0,
+          "max_length_ratio": 1.18,
+          "max_closure_bins": 1.5,
+          "min_relative_power": 0.08,
+          "max_axial_share": 0.65,
+          "axial_half_width_deg": 8.0,
+          "max_harmonic": 9,
+          "alias_tolerance_bins": 1.0,
+          "min_quadrants": 3,
+          "min_local_power": 0.012,
+          "min_local_amplitude_ratio": 0.35,
+          "min_phase_lock": 0.75
+        },
+        "scope": "single_frame_spectrum_only",
+        "shape": [
+          128,
+          128
+        ],
+        "peaks": [
+          {
+            "vector": [
+              -22.50534180402559,
+              12.099129621060849
+            ],
+            "band_power": 0.13836690846243754,
+            "contrast": 345.2779642200971
+          },
+          {
+            "vector": [
+              0.7200076658078987,
+              13.559790711368278
+            ],
+            "band_power": 0.058164878347214594,
+            "contrast": 80.16784986253309
+          },
+          {
+            "vector": [
+              1.2385111817045316,
+              33.553445100967345
+            ],
+            "band_power": 0.031187681291990905,
+            "contrast": 133.4587371014398
+          },
+          {
+            "vector": [
+              -1.4475498824512056,
+              22.73194815215088
+            ],
+            "band_power": 0.0282299530993769,
+            "contrast": 63.97044554837826
+          },
+          {
+            "vector": [
+              1.7167438909587645,
+              17.939225629784175
+            ],
+            "band_power": 0.023503419156658333,
+            "contrast": 38.201905492508
+          },
+          {
+            "vector": [
+              1.547825384824715,
+              29.874280356012598
+            ],
+            "band_power": 0.018622712269273124,
+            "contrast": 62.26578873632594
+          },
+          {
+            "vector": [
+              1.2684591125176063,
+              38.78254244085299
+            ],
+            "band_power": 0.016200201446994467,
+            "contrast": 78.88042111872365
+          },
+          {
+            "vector": [
+              5.864660584203968,
+              35.38102481098743
+            ],
+            "band_power": 0.009102457807528275,
+            "contrast": 28.92322989738228
+          },
+          {
+            "vector": [
+              -4.025008977284109,
+              39.68379511312461
+            ],
+            "band_power": 0.0073591560624703565,
+            "contrast": 37.494891502797245
+          }
+        ],
+        "axial_share": 0.17758428717300476
+      },
+      "unique_codes": [
+        51,
+        51
+      ],
+      "unique_pairs": 2601,
+      "min_repeats": 1,
+      "max_repeats": 9,
+      "variance_within_same_codes": 0.5385693903702384,
+      "command_grid_screen": {
+        "candidate": false,
+        "reason": "invalid_matrix",
+        "vectors": [],
+        "thresholds": {
+          "min_side": 64,
+          "min_cycles_short_side": 8,
+          "max_cycles_pixel": 0.32,
+          "min_peak_background": 24.0,
+          "min_peak_band_power": 0.006,
+          "max_angular_error_deg": 9.0,
+          "max_length_ratio": 1.18,
+          "max_closure_bins": 1.5,
+          "min_relative_power": 0.08,
+          "max_axial_share": 0.65,
+          "axial_half_width_deg": 8.0,
+          "max_harmonic": 9,
+          "alias_tolerance_bins": 1.0,
+          "min_quadrants": 3,
+          "min_local_power": 0.012,
+          "min_local_amplitude_ratio": 0.35,
+          "min_phase_lock": 0.75
+        },
+        "scope": "single_frame_spectrum_only"
+      },
+      "local_period_near_50Hz_points": 5.688888888888889,
+      "band_share_0p16_0p19": 0.1046512177712729,
+      "dwell_model_removed_screen": {
+        "candidate": false,
+        "reason": "no_closed_triangular_triplet",
+        "vectors": [],
+        "thresholds": {
+          "min_side": 64,
+          "min_cycles_short_side": 8,
+          "max_cycles_pixel": 0.32,
+          "min_peak_background": 24.0,
+          "min_peak_band_power": 0.006,
+          "max_angular_error_deg": 9.0,
+          "max_length_ratio": 1.18,
+          "max_closure_bins": 1.5,
+          "min_relative_power": 0.08,
+          "max_axial_share": 0.65,
+          "axial_half_width_deg": 8.0,
+          "max_harmonic": 9,
+          "alias_tolerance_bins": 1.0,
+          "min_quadrants": 3,
+          "min_local_power": 0.012,
+          "min_local_amplitude_ratio": 0.35,
+          "min_phase_lock": 0.75
+        },
+        "scope": "single_frame_spectrum_only",
+        "shape": [
+          128,
+          128
+        ],
+        "peaks": [
+          {
+            "vector": [
+              1.1611958233360786,
+              12.95513452869164
+            ],
+            "band_power": 0.07554455372868955,
+            "contrast": 89.79423134843577
+          },
+          {
+            "vector": [
+              -1.2799831292560435,
+              22.840427949748193
+            ],
+            "band_power": 0.040630778080350385,
+            "contrast": 111.60955001012444
+          },
+          {
+            "vector": [
+              1.2736445049627958,
+              33.5906992684536
+            ],
+            "band_power": 0.03465611494568128,
+            "contrast": 134.67817399019293
+          },
+          {
+            "vector": [
+              -0.7552553757850611,
+              30.755664129257873
+            ],
+            "band_power": 0.027353942946796227,
+            "contrast": 116.0524800725443
+          },
+          {
+            "vector": [
+              1.813638044133376,
+              17.93693111872032
+            ],
+            "band_power": 0.02289606794766874,
+            "contrast": 39.3345016711696
+          },
+          {
+            "vector": [
+              1.2247316774681476,
+              38.7869736783828
+            ],
+            "band_power": 0.020565810623933357,
+            "contrast": 89.19030677060856
+          },
+          {
+            "vector": [
+              -0.9369502062977555,
+              16.600409667670263
+            ],
+            "band_power": 0.017085859649937744,
+            "contrast": 25.5666621073405
+          },
+          {
+            "vector": [
+              -4.301165537005711,
+              25.995899865869898
+            ],
+            "band_power": 0.01174778162810898,
+            "contrast": 26.463747057069305
+          },
+          {
+            "vector": [
+              5.86463150448848,
+              35.38092659361808
+            ],
+            "band_power": 0.010602709890292326,
+            "contrast": 28.723955508599268
+          },
+          {
+            "vector": [
+              -4.024856739798422,
+              39.68381482233358
+            ],
+            "band_power": 0.008572533573673498,
+            "contrast": 37.89242775519346
+          },
+          {
+            "vector": [
+              -10.676316933946163,
+              34.69973500896336
+            ],
+            "band_power": 0.006359160554142612,
+            "contrast": 25.224056111983284
+          }
+        ],
+        "axial_share": 0.4318900693139034
+      },
+      "dwell_model_within_row_fraction": 0.08483411520322359,
+      "duplicate_of": null
+    },
+    {
+      "scan": "scan_20261228_222624",
+      "shape": [
+        128,
+        128
+      ],
+      "z_codes": [
+        41000,
+        41000
+      ],
+      "digest": "32bcf3352986fb954b5f6fee5ee3f1a89a4bc4156d21f44b97069abbf6661a97",
+      "nominal_screen": {
+        "candidate": false,
+        "reason": "no_closed_triangular_triplet",
+        "vectors": [],
+        "thresholds": {
+          "min_side": 64,
+          "min_cycles_short_side": 8,
+          "max_cycles_pixel": 0.32,
+          "min_peak_background": 24.0,
+          "min_peak_band_power": 0.006,
+          "max_angular_error_deg": 9.0,
+          "max_length_ratio": 1.18,
+          "max_closure_bins": 1.5,
+          "min_relative_power": 0.08,
+          "max_axial_share": 0.65,
+          "axial_half_width_deg": 8.0,
+          "max_harmonic": 9,
+          "alias_tolerance_bins": 1.0,
+          "min_quadrants": 3,
+          "min_local_power": 0.012,
+          "min_local_amplitude_ratio": 0.35,
+          "min_phase_lock": 0.75
+        },
+        "scope": "single_frame_spectrum_only",
+        "shape": [
+          128,
+          128
+        ],
+        "peaks": [
+          {
+            "vector": [
+              0.2240443022483903,
+              8.981067124562777
+            ],
+            "band_power": 0.10943704199168833,
+            "contrast": 139.59747744176286
+          },
+          {
+            "vector": [
+              0.26439055606501966,
+              16.830210714356895
+            ],
+            "band_power": 0.0462940425279647,
+            "contrast": 104.2797607938466
+          },
+          {
+            "vector": [
+              0.1810584119025694,
+              20.0885804927164
+            ],
+            "band_power": 0.04416329617969256,
+            "contrast": 98.09185861198681
+          },
+          {
+            "vector": [
+              -0.04467691749396948,
+              23.945107982373525
+            ],
+            "band_power": 0.02719591954744715,
+            "contrast": 58.734704963025415
+          },
+          {
+            "vector": [
+              -22.569329434281425,
+              9.332522259560909
+            ],
+            "band_power": 0.01883702617100346,
+            "contrast": 34.00442587655449
+          },
+          {
+            "vector": [
+              1.0054176915111914,
+              34.465815696656
+            ],
+            "band_power": 0.014395406948558478,
+            "contrast": 27.0477261983191
+          },
+          {
+            "vector": [
+              0.8005327484065473,
+              30.87062780493597
+            ],
+            "band_power": 0.012759454655400395,
+            "contrast": 30.552007703456642
+          }
+        ],
+        "axial_share": 0.42853937716669427
+      },
+      "span_codes": 25,
+      "independent_calibration": false,
+      "z_command_screen": {
+        "candidate": false,
+        "reason": "no_resolved_variation",
+        "vectors": [],
+        "thresholds": {
+          "min_side": 64,
+          "min_cycles_short_side": 8,
+          "max_cycles_pixel": 0.32,
+          "min_peak_background": 24.0,
+          "min_peak_band_power": 0.006,
+          "max_angular_error_deg": 9.0,
+          "max_length_ratio": 1.18,
+          "max_closure_bins": 1.5,
+          "min_relative_power": 0.08,
+          "max_axial_share": 0.65,
+          "axial_half_width_deg": 8.0,
+          "max_harmonic": 9,
+          "alias_tolerance_bins": 1.0,
+          "min_quadrants": 3,
+          "min_local_power": 0.012,
+          "min_local_amplitude_ratio": 0.35,
+          "min_phase_lock": 0.75
+        },
+        "scope": "single_frame_spectrum_only",
+        "shape": [
+          128,
+          128
+        ]
+      },
+      "row_median_removed_screen": {
+        "candidate": false,
+        "reason": "no_closed_triangular_triplet",
+        "vectors": [],
+        "thresholds": {
+          "min_side": 64,
+          "min_cycles_short_side": 8,
+          "max_cycles_pixel": 0.32,
+          "min_peak_background": 24.0,
+          "min_peak_band_power": 0.006,
+          "max_angular_error_deg": 9.0,
+          "max_length_ratio": 1.18,
+          "max_closure_bins": 1.5,
+          "min_relative_power": 0.08,
+          "max_axial_share": 0.65,
+          "axial_half_width_deg": 8.0,
+          "max_harmonic": 9,
+          "alias_tolerance_bins": 1.0,
+          "min_quadrants": 3,
+          "min_local_power": 0.012,
+          "min_local_amplitude_ratio": 0.35,
+          "min_phase_lock": 0.75
+        },
+        "scope": "single_frame_spectrum_only",
+        "shape": [
+          128,
+          128
+        ],
+        "peaks": [
+          {
+            "vector": [
+              -22.569370068297584,
+              9.332512677225683
+            ],
+            "band_power": 0.027367831492059076,
+            "contrast": 35.49316888234179
+          },
+          {
+            "vector": [
+              0.8318688525820147,
+              34.349158306471296
+            ],
+            "band_power": 0.02691081121885931,
+            "contrast": 33.75119705199846
+          },
+          {
+            "vector": [
+              -1.3141324588136176,
+              30.686382379374304
+            ],
+            "band_power": 0.018611612374158693,
+            "contrast": 29.414594930278557
+          }
+        ],
+        "axial_share": 0.08771355791033274
+      },
+      "unique_codes": [
+        26,
+        26
+      ],
+      "unique_pairs": 676,
+      "min_repeats": 1,
+      "max_repeats": 36,
+      "variance_within_same_codes": 0.9487745977764988,
+      "command_grid_screen": {
+        "candidate": false,
+        "reason": "invalid_matrix",
+        "vectors": [],
+        "thresholds": {
+          "min_side": 64,
+          "min_cycles_short_side": 8,
+          "max_cycles_pixel": 0.32,
+          "min_peak_background": 24.0,
+          "min_peak_band_power": 0.006,
+          "max_angular_error_deg": 9.0,
+          "max_length_ratio": 1.18,
+          "max_closure_bins": 1.5,
+          "min_relative_power": 0.08,
+          "max_axial_share": 0.65,
+          "axial_half_width_deg": 8.0,
+          "max_harmonic": 9,
+          "alias_tolerance_bins": 1.0,
+          "min_quadrants": 3,
+          "min_local_power": 0.012,
+          "min_local_amplitude_ratio": 0.35,
+          "min_phase_lock": 0.75
+        },
+        "scope": "single_frame_spectrum_only"
+      },
+      "local_period_near_50Hz_points": 5.680998613037448,
+      "band_share_0p16_0p19": 0.7321427392518696,
+      "dwell_model_removed_screen": {
+        "candidate": false,
+        "reason": "fewer_than_three_independent_pairs",
+        "vectors": [],
+        "thresholds": {
+          "min_side": 64,
+          "min_cycles_short_side": 8,
+          "max_cycles_pixel": 0.32,
+          "min_peak_background": 24.0,
+          "min_peak_band_power": 0.006,
+          "max_angular_error_deg": 9.0,
+          "max_length_ratio": 1.18,
+          "max_closure_bins": 1.5,
+          "min_relative_power": 0.08,
+          "max_axial_share": 0.65,
+          "axial_half_width_deg": 8.0,
+          "max_harmonic": 9,
+          "alias_tolerance_bins": 1.0,
+          "min_quadrants": 3,
+          "min_local_power": 0.012,
+          "min_local_amplitude_ratio": 0.35,
+          "min_phase_lock": 0.75
+        },
+        "scope": "single_frame_spectrum_only",
+        "shape": [
+          128,
+          128
+        ],
+        "peaks": [
+          {
+            "vector": [
+              -1.4010697678850141,
+              30.576764026779905
+            ],
+            "band_power": 0.022756773891944346,
+            "contrast": 29.260887573319707
+          }
+        ],
+        "axial_share": 0.19297840045928472
+      },
+      "dwell_model_within_row_fraction": 0.8272610748976696,
+      "duplicate_of": null
+    },
+    {
+      "scan": "scan_20261228_222732",
+      "shape": [
+        128,
+        128
+      ],
+      "z_codes": [
+        41000,
+        41000
+      ],
+      "digest": "450df50e9d5e19281dbcd33c4e652df619d22b54782e98c1ce744923c946a72a",
+      "nominal_screen": {
+        "candidate": false,
+        "reason": "no_closed_triangular_triplet",
+        "vectors": [],
+        "thresholds": {
+          "min_side": 64,
+          "min_cycles_short_side": 8,
+          "max_cycles_pixel": 0.32,
+          "min_peak_background": 24.0,
+          "min_peak_band_power": 0.006,
+          "max_angular_error_deg": 9.0,
+          "max_length_ratio": 1.18,
+          "max_closure_bins": 1.5,
+          "min_relative_power": 0.08,
+          "max_axial_share": 0.65,
+          "axial_half_width_deg": 8.0,
+          "max_harmonic": 9,
+          "alias_tolerance_bins": 1.0,
+          "min_quadrants": 3,
+          "min_local_power": 0.012,
+          "min_local_amplitude_ratio": 0.35,
+          "min_phase_lock": 0.75
+        },
+        "scope": "single_frame_spectrum_only",
+        "shape": [
+          128,
+          128
+        ],
+        "peaks": [
+          {
+            "vector": [
+              0.6015563988266195,
+              38.2423669475786
+            ],
+            "band_power": 0.04656645645741867,
+            "contrast": 45.75186301186482
+          },
+          {
+            "vector": [
+              0.020394704620758135,
+              25.665698461783382
+            ],
+            "band_power": 0.03627387680790975,
+            "contrast": 41.29194873394229
+          },
+          {
+            "vector": [
+              38.72444888416447,
+              1.9530754512226187
+            ],
+            "band_power": 0.029965888983698567,
+            "contrast": 44.35311795614885
+          },
+          {
+            "vector": [
+              0.25650160302431163,
+              19.385772844841362
+            ],
+            "band_power": 0.029796910350651958,
+            "contrast": 25.80315618913315
+          }
+        ],
+        "axial_share": 0.3672417240039794
+      },
+      "span_codes": 10,
+      "independent_calibration": false,
+      "z_command_screen": {
+        "candidate": false,
+        "reason": "no_resolved_variation",
+        "vectors": [],
+        "thresholds": {
+          "min_side": 64,
+          "min_cycles_short_side": 8,
+          "max_cycles_pixel": 0.32,
+          "min_peak_background": 24.0,
+          "min_peak_band_power": 0.006,
+          "max_angular_error_deg": 9.0,
+          "max_length_ratio": 1.18,
+          "max_closure_bins": 1.5,
+          "min_relative_power": 0.08,
+          "max_axial_share": 0.65,
+          "axial_half_width_deg": 8.0,
+          "max_harmonic": 9,
+          "alias_tolerance_bins": 1.0,
+          "min_quadrants": 3,
+          "min_local_power": 0.012,
+          "min_local_amplitude_ratio": 0.35,
+          "min_phase_lock": 0.75
+        },
+        "scope": "single_frame_spectrum_only",
+        "shape": [
+          128,
+          128
+        ]
+      },
+      "row_median_removed_screen": {
+        "candidate": false,
+        "reason": "no_closed_triangular_triplet",
+        "vectors": [],
+        "thresholds": {
+          "min_side": 64,
+          "min_cycles_short_side": 8,
+          "max_cycles_pixel": 0.32,
+          "min_peak_background": 24.0,
+          "min_peak_band_power": 0.006,
+          "max_angular_error_deg": 9.0,
+          "max_length_ratio": 1.18,
+          "max_closure_bins": 1.5,
+          "min_relative_power": 0.08,
+          "max_axial_share": 0.65,
+          "axial_half_width_deg": 8.0,
+          "max_harmonic": 9,
+          "alias_tolerance_bins": 1.0,
+          "min_quadrants": 3,
+          "min_local_power": 0.012,
+          "min_local_amplitude_ratio": 0.35,
+          "min_phase_lock": 0.75
+        },
+        "scope": "single_frame_spectrum_only",
+        "shape": [
+          128,
+          128
+        ],
+        "peaks": [
+          {
+            "vector": [
+              38.72444410249215,
+              1.9530694828686697
+            ],
+            "band_power": 0.03256924971067084,
+            "contrast": 44.35149925647516
+          },
+          {
+            "vector": [
+              1.1317763521966637,
+              38.47481549396521
+            ],
+            "band_power": 0.030007425798139205,
+            "contrast": 28.11334173670969
+          },
+          {
+            "vector": [
+              -0.04343450924359972,
+              29.892985069760236
+            ],
+            "band_power": 0.029036255117075832,
+            "contrast": 28.921701661927933
+          },
+          {
+            "vector": [
+              -0.6640164672245357,
+              23.093886411101803
+            ],
+            "band_power": 0.028313969961724233,
+            "contrast": 27.995024238734068
+          }
+        ],
+        "axial_share": 0.09476138645268016
+      },
+      "unique_codes": [
+        11,
+        11
+      ],
+      "unique_pairs": 121,
+      "min_repeats": 1,
+      "max_repeats": 169,
+      "variance_within_same_codes": 0.9761210423461915,
+      "command_grid_screen": {
+        "candidate": false,
+        "reason": "invalid_matrix",
+        "vectors": [],
+        "thresholds": {
+          "min_side": 64,
+          "min_cycles_short_side": 8,
+          "max_cycles_pixel": 0.32,
+          "min_peak_background": 24.0,
+          "min_peak_band_power": 0.006,
+          "max_angular_error_deg": 9.0,
+          "max_length_ratio": 1.18,
+          "max_closure_bins": 1.5,
+          "min_relative_power": 0.08,
+          "max_axial_share": 0.65,
+          "axial_half_width_deg": 8.0,
+          "max_harmonic": 9,
+          "alias_tolerance_bins": 1.0,
+          "min_quadrants": 3,
+          "min_local_power": 0.012,
+          "min_local_amplitude_ratio": 0.35,
+          "min_phase_lock": 0.75
+        },
+        "scope": "single_frame_spectrum_only"
+      },
+      "local_period_near_50Hz_points": 5.680998613037448,
+      "band_share_0p16_0p19": 0.6433404409162863,
+      "dwell_model_removed_screen": {
+        "candidate": false,
+        "reason": "fewer_than_three_independent_pairs",
+        "vectors": [],
+        "thresholds": {
+          "min_side": 64,
+          "min_cycles_short_side": 8,
+          "max_cycles_pixel": 0.32,
+          "min_peak_background": 24.0,
+          "min_peak_band_power": 0.006,
+          "max_angular_error_deg": 9.0,
+          "max_length_ratio": 1.18,
+          "max_closure_bins": 1.5,
+          "min_relative_power": 0.08,
+          "max_axial_share": 0.65,
+          "axial_half_width_deg": 8.0,
+          "max_harmonic": 9,
+          "alias_tolerance_bins": 1.0,
+          "min_quadrants": 3,
+          "min_local_power": 0.012,
+          "min_local_amplitude_ratio": 0.35,
+          "min_phase_lock": 0.75
+        },
+        "scope": "single_frame_spectrum_only",
+        "shape": [
+          128,
+          128
+        ],
+        "peaks": [
+          {
+            "vector": [
+              38.724441907283314,
+              1.9530823299403994
+            ],
+            "band_power": 0.03659108753844437,
+            "contrast": 46.00216615931898
+          },
+          {
+            "vector": [
+              1.3209121399007846,
+              38.347893360013856
+            ],
+            "band_power": 0.027133505733508596,
+            "contrast": 26.021423849139804
+          }
+        ],
+        "axial_share": 0.10331290616296795
+      },
+      "dwell_model_within_row_fraction": 0.7744268816157738,
+      "duplicate_of": null
+    },
+    {
+      "scan": "scan_20261228_224046",
+      "shape": [
+        128,
+        128
+      ],
+      "z_codes": [
+        40000,
+        40000
+      ],
+      "digest": "0e1b44b7aa1607bc6dfab88e6882a1cbf079389cc0ba69720f6bfec2a84d01d4",
+      "nominal_screen": {
+        "candidate": false,
+        "reason": "fewer_than_three_independent_pairs",
+        "vectors": [],
+        "thresholds": {
+          "min_side": 64,
+          "min_cycles_short_side": 8,
+          "max_cycles_pixel": 0.32,
+          "min_peak_background": 24.0,
+          "min_peak_band_power": 0.006,
+          "max_angular_error_deg": 9.0,
+          "max_length_ratio": 1.18,
+          "max_closure_bins": 1.5,
+          "min_relative_power": 0.08,
+          "max_axial_share": 0.65,
+          "axial_half_width_deg": 8.0,
+          "max_harmonic": 9,
+          "alias_tolerance_bins": 1.0,
+          "min_quadrants": 3,
+          "min_local_power": 0.012,
+          "min_local_amplitude_ratio": 0.35,
+          "min_phase_lock": 0.75
+        },
+        "scope": "single_frame_spectrum_only",
+        "shape": [
+          128,
+          128
+        ],
+        "peaks": [
+          {
+            "vector": [
+              -7.574593223617507,
+              0.27638896672341146
+            ],
+            "band_power": 0.01316789262607806,
+            "contrast": 24.199037532299986
+          }
+        ],
+        "axial_share": 0.11917615381032154
+      },
+      "span_codes": 5,
+      "independent_calibration": false,
+      "z_command_screen": {
+        "candidate": false,
+        "reason": "no_resolved_variation",
+        "vectors": [],
+        "thresholds": {
+          "min_side": 64,
+          "min_cycles_short_side": 8,
+          "max_cycles_pixel": 0.32,
+          "min_peak_background": 24.0,
+          "min_peak_band_power": 0.006,
+          "max_angular_error_deg": 9.0,
+          "max_length_ratio": 1.18,
+          "max_closure_bins": 1.5,
+          "min_relative_power": 0.08,
+          "max_axial_share": 0.65,
+          "axial_half_width_deg": 8.0,
+          "max_harmonic": 9,
+          "alias_tolerance_bins": 1.0,
+          "min_quadrants": 3,
+          "min_local_power": 0.012,
+          "min_local_amplitude_ratio": 0.35,
+          "min_phase_lock": 0.75
+        },
+        "scope": "single_frame_spectrum_only",
+        "shape": [
+          128,
+          128
+        ]
+      },
+      "row_median_removed_screen": {
+        "candidate": false,
+        "reason": "fewer_than_three_independent_pairs",
+        "vectors": [],
+        "thresholds": {
+          "min_side": 64,
+          "min_cycles_short_side": 8,
+          "max_cycles_pixel": 0.32,
+          "min_peak_background": 24.0,
+          "min_peak_band_power": 0.006,
+          "max_angular_error_deg": 9.0,
+          "max_length_ratio": 1.18,
+          "max_closure_bins": 1.5,
+          "min_relative_power": 0.08,
+          "max_axial_share": 0.65,
+          "axial_half_width_deg": 8.0,
+          "max_harmonic": 9,
+          "alias_tolerance_bins": 1.0,
+          "min_quadrants": 3,
+          "min_local_power": 0.012,
+          "min_local_amplitude_ratio": 0.35,
+          "min_phase_lock": 0.75
+        },
+        "scope": "single_frame_spectrum_only",
+        "shape": [
+          128,
+          128
+        ],
+        "peaks": [
+          {
+            "vector": [
+              -7.575134855392955,
+              0.2764297490143409
+            ],
+            "band_power": 0.013414953755514289,
+            "contrast": 24.216444283160538
+          }
+        ],
+        "axial_share": 0.12134741468081363
+      },
+      "unique_codes": [
+        6,
+        6
+      ],
+      "unique_pairs": 36,
+      "min_repeats": 1,
+      "max_repeats": 676,
+      "variance_within_same_codes": 0.933386157841213,
+      "command_grid_screen": {
+        "candidate": false,
+        "reason": "invalid_matrix",
+        "vectors": [],
+        "thresholds": {
+          "min_side": 64,
+          "min_cycles_short_side": 8,
+          "max_cycles_pixel": 0.32,
+          "min_peak_background": 24.0,
+          "min_peak_band_power": 0.006,
+          "max_angular_error_deg": 9.0,
+          "max_length_ratio": 1.18,
+          "max_closure_bins": 1.5,
+          "min_relative_power": 0.08,
+          "max_axial_share": 0.65,
+          "axial_half_width_deg": 8.0,
+          "max_harmonic": 9,
+          "alias_tolerance_bins": 1.0,
+          "min_quadrants": 3,
+          "min_local_power": 0.012,
+          "min_local_amplitude_ratio": 0.35,
+          "min_phase_lock": 0.75
+        },
+        "scope": "single_frame_spectrum_only"
+      },
+      "local_period_near_50Hz_points": 5.673130193905817,
+      "band_share_0p16_0p19": 0.07256485089433598,
+      "dwell_model_removed_screen": {
+        "candidate": false,
+        "reason": "fewer_than_three_independent_pairs",
+        "vectors": [],
+        "thresholds": {
+          "min_side": 64,
+          "min_cycles_short_side": 8,
+          "max_cycles_pixel": 0.32,
+          "min_peak_background": 24.0,
+          "min_peak_band_power": 0.006,
+          "max_angular_error_deg": 9.0,
+          "max_length_ratio": 1.18,
+          "max_closure_bins": 1.5,
+          "min_relative_power": 0.08,
+          "max_axial_share": 0.65,
+          "axial_half_width_deg": 8.0,
+          "max_harmonic": 9,
+          "alias_tolerance_bins": 1.0,
+          "min_quadrants": 3,
+          "min_local_power": 0.012,
+          "min_local_amplitude_ratio": 0.35,
+          "min_phase_lock": 0.75
+        },
+        "scope": "single_frame_spectrum_only",
+        "shape": [
+          128,
+          128
+        ],
+        "peaks": [
+          {
+            "vector": [
+              -7.5751150872315165,
+              0.27640129601321595
+            ],
+            "band_power": 0.013755839648154867,
+            "contrast": 25.325698611695987
+          }
+        ],
+        "axial_share": 0.12395495099101793
+      },
+      "dwell_model_within_row_fraction": 0.055060584237912824,
+      "duplicate_of": null
+    },
+    {
+      "scan": "scan_20261228_224533",
+      "shape": [
+        128,
+        128
+      ],
+      "z_codes": [
+        40000,
+        40000
+      ],
+      "digest": "0e1b44b7aa1607bc6dfab88e6882a1cbf079389cc0ba69720f6bfec2a84d01d4",
+      "nominal_screen": {
+        "candidate": false,
+        "reason": "fewer_than_three_independent_pairs",
+        "vectors": [],
+        "thresholds": {
+          "min_side": 64,
+          "min_cycles_short_side": 8,
+          "max_cycles_pixel": 0.32,
+          "min_peak_background": 24.0,
+          "min_peak_band_power": 0.006,
+          "max_angular_error_deg": 9.0,
+          "max_length_ratio": 1.18,
+          "max_closure_bins": 1.5,
+          "min_relative_power": 0.08,
+          "max_axial_share": 0.65,
+          "axial_half_width_deg": 8.0,
+          "max_harmonic": 9,
+          "alias_tolerance_bins": 1.0,
+          "min_quadrants": 3,
+          "min_local_power": 0.012,
+          "min_local_amplitude_ratio": 0.35,
+          "min_phase_lock": 0.75
+        },
+        "scope": "single_frame_spectrum_only",
+        "shape": [
+          128,
+          128
+        ],
+        "peaks": [
+          {
+            "vector": [
+              -7.574593223617507,
+              0.27638896672341146
+            ],
+            "band_power": 0.01316789262607806,
+            "contrast": 24.199037532299986
+          }
+        ],
+        "axial_share": 0.11917615381032154
+      },
+      "span_codes": 5,
+      "independent_calibration": false,
+      "z_command_screen": {
+        "candidate": false,
+        "reason": "no_resolved_variation",
+        "vectors": [],
+        "thresholds": {
+          "min_side": 64,
+          "min_cycles_short_side": 8,
+          "max_cycles_pixel": 0.32,
+          "min_peak_background": 24.0,
+          "min_peak_band_power": 0.006,
+          "max_angular_error_deg": 9.0,
+          "max_length_ratio": 1.18,
+          "max_closure_bins": 1.5,
+          "min_relative_power": 0.08,
+          "max_axial_share": 0.65,
+          "axial_half_width_deg": 8.0,
+          "max_harmonic": 9,
+          "alias_tolerance_bins": 1.0,
+          "min_quadrants": 3,
+          "min_local_power": 0.012,
+          "min_local_amplitude_ratio": 0.35,
+          "min_phase_lock": 0.75
+        },
+        "scope": "single_frame_spectrum_only",
+        "shape": [
+          128,
+          128
+        ]
+      },
+      "row_median_removed_screen": {
+        "candidate": false,
+        "reason": "fewer_than_three_independent_pairs",
+        "vectors": [],
+        "thresholds": {
+          "min_side": 64,
+          "min_cycles_short_side": 8,
+          "max_cycles_pixel": 0.32,
+          "min_peak_background": 24.0,
+          "min_peak_band_power": 0.006,
+          "max_angular_error_deg": 9.0,
+          "max_length_ratio": 1.18,
+          "max_closure_bins": 1.5,
+          "min_relative_power": 0.08,
+          "max_axial_share": 0.65,
+          "axial_half_width_deg": 8.0,
+          "max_harmonic": 9,
+          "alias_tolerance_bins": 1.0,
+          "min_quadrants": 3,
+          "min_local_power": 0.012,
+          "min_local_amplitude_ratio": 0.35,
+          "min_phase_lock": 0.75
+        },
+        "scope": "single_frame_spectrum_only",
+        "shape": [
+          128,
+          128
+        ],
+        "peaks": [
+          {
+            "vector": [
+              -7.575134855392955,
+              0.2764297490143409
+            ],
+            "band_power": 0.013414953755514289,
+            "contrast": 24.216444283160538
+          }
+        ],
+        "axial_share": 0.12134741468081363
+      },
+      "unique_codes": [
+        6,
+        6
+      ],
+      "unique_pairs": 36,
+      "min_repeats": 1,
+      "max_repeats": 676,
+      "variance_within_same_codes": 0.933386157841213,
+      "command_grid_screen": {
+        "candidate": false,
+        "reason": "invalid_matrix",
+        "vectors": [],
+        "thresholds": {
+          "min_side": 64,
+          "min_cycles_short_side": 8,
+          "max_cycles_pixel": 0.32,
+          "min_peak_background": 24.0,
+          "min_peak_band_power": 0.006,
+          "max_angular_error_deg": 9.0,
+          "max_length_ratio": 1.18,
+          "max_closure_bins": 1.5,
+          "min_relative_power": 0.08,
+          "max_axial_share": 0.65,
+          "axial_half_width_deg": 8.0,
+          "max_harmonic": 9,
+          "alias_tolerance_bins": 1.0,
+          "min_quadrants": 3,
+          "min_local_power": 0.012,
+          "min_local_amplitude_ratio": 0.35,
+          "min_phase_lock": 0.75
+        },
+        "scope": "single_frame_spectrum_only"
+      },
+      "local_period_near_50Hz_points": 5.673130193905817,
+      "band_share_0p16_0p19": 0.07256485089433598,
+      "dwell_model_removed_screen": {
+        "candidate": false,
+        "reason": "fewer_than_three_independent_pairs",
+        "vectors": [],
+        "thresholds": {
+          "min_side": 64,
+          "min_cycles_short_side": 8,
+          "max_cycles_pixel": 0.32,
+          "min_peak_background": 24.0,
+          "min_peak_band_power": 0.006,
+          "max_angular_error_deg": 9.0,
+          "max_length_ratio": 1.18,
+          "max_closure_bins": 1.5,
+          "min_relative_power": 0.08,
+          "max_axial_share": 0.65,
+          "axial_half_width_deg": 8.0,
+          "max_harmonic": 9,
+          "alias_tolerance_bins": 1.0,
+          "min_quadrants": 3,
+          "min_local_power": 0.012,
+          "min_local_amplitude_ratio": 0.35,
+          "min_phase_lock": 0.75
+        },
+        "scope": "single_frame_spectrum_only",
+        "shape": [
+          128,
+          128
+        ],
+        "peaks": [
+          {
+            "vector": [
+              -7.5751150872315165,
+              0.27640129601321595
+            ],
+            "band_power": 0.013755839648154867,
+            "contrast": 25.325698611695987
+          }
+        ],
+        "axial_share": 0.12395495099101793
+      },
+      "dwell_model_within_row_fraction": 0.055060584237912824,
+      "duplicate_of": "scan_20261228_224046"
+    },
+    {
+      "scan": "scan_20261228_224846",
+      "shape": [
+        128,
+        128
+      ],
+      "z_codes": [
+        40000,
+        40000
+      ],
+      "digest": "12b3cdaa8cf3acfb6ce817e650870653bd41dd1cc7cdd1b022a591894568fc43",
+      "nominal_screen": {
+        "candidate": false,
+        "reason": "single_axis_dominates",
+        "vectors": [],
+        "thresholds": {
+          "min_side": 64,
+          "min_cycles_short_side": 8,
+          "max_cycles_pixel": 0.32,
+          "min_peak_background": 24.0,
+          "min_peak_band_power": 0.006,
+          "max_angular_error_deg": 9.0,
+          "max_length_ratio": 1.18,
+          "max_closure_bins": 1.5,
+          "min_relative_power": 0.08,
+          "max_axial_share": 0.65,
+          "axial_half_width_deg": 8.0,
+          "max_harmonic": 9,
+          "alias_tolerance_bins": 1.0,
+          "min_quadrants": 3,
+          "min_local_power": 0.012,
+          "min_local_amplitude_ratio": 0.35,
+          "min_phase_lock": 0.75
+        },
+        "scope": "single_frame_spectrum_only",
+        "shape": [
+          128,
+          128
+        ],
+        "peaks": [
+          {
+            "vector": [
+              0.1949727949529757,
+              8.584953773632199
+            ],
+            "band_power": 0.35897553083557865,
+            "contrast": 1025.6101591028053
+          },
+          {
+            "vector": [
+              0.34666266464335455,
+              13.696452794424344
+            ],
+            "band_power": 0.09151932562326945,
+            "contrast": 348.8304679834238
+          },
+          {
+            "vector": [
+              0.31516928449776066,
+              22.786424410405484
+            ],
+            "band_power": 0.0431117706863874,
+            "contrast": 161.9916671986243
+          },
+          {
+            "vector": [
+              -0.8436436890095093,
+              37.102328826732624
+            ],
+            "band_power": 0.02927784391606471,
+            "contrast": 238.19398995175635
+          },
+          {
+            "vector": [
+              -1.2168334952306568,
+              19.336922826098036
+            ],
+            "band_power": 0.028865439406338005,
+            "contrast": 65.16487754529325
+          },
+          {
+            "vector": [
+              -1.0789889270516992,
+              28.321438050712022
+            ],
+            "band_power": 0.023665037979391016,
+            "contrast": 120.8049005503367
+          },
+          {
+            "vector": [
+              -0.24505919253272807,
+              32.46172946773407
+            ],
+            "band_power": 0.022444469328368688,
+            "contrast": 103.21265811141316
+          },
+          {
+            "vector": [
+              -3.6788601814180826,
+              38.525593058617346
+            ],
+            "band_power": 0.0099846836712625,
+            "contrast": 73.46346852459425
+          }
+        ],
+        "axial_share": 0.7713722697787511
+      },
+      "span_codes": 5,
+      "independent_calibration": false,
+      "z_command_screen": {
+        "candidate": false,
+        "reason": "no_resolved_variation",
+        "vectors": [],
+        "thresholds": {
+          "min_side": 64,
+          "min_cycles_short_side": 8,
+          "max_cycles_pixel": 0.32,
+          "min_peak_background": 24.0,
+          "min_peak_band_power": 0.006,
+          "max_angular_error_deg": 9.0,
+          "max_length_ratio": 1.18,
+          "max_closure_bins": 1.5,
+          "min_relative_power": 0.08,
+          "max_axial_share": 0.65,
+          "axial_half_width_deg": 8.0,
+          "max_harmonic": 9,
+          "alias_tolerance_bins": 1.0,
+          "min_quadrants": 3,
+          "min_local_power": 0.012,
+          "min_local_amplitude_ratio": 0.35,
+          "min_phase_lock": 0.75
+        },
+        "scope": "single_frame_spectrum_only",
+        "shape": [
+          128,
+          128
+        ]
+      },
+      "row_median_removed_screen": {
+        "candidate": false,
+        "reason": "no_closed_triangular_triplet",
+        "vectors": [],
+        "thresholds": {
+          "min_side": 64,
+          "min_cycles_short_side": 8,
+          "max_cycles_pixel": 0.32,
+          "min_peak_background": 24.0,
+          "min_peak_band_power": 0.006,
+          "max_angular_error_deg": 9.0,
+          "max_length_ratio": 1.18,
+          "max_closure_bins": 1.5,
+          "min_relative_power": 0.08,
+          "max_axial_share": 0.65,
+          "axial_half_width_deg": 8.0,
+          "max_harmonic": 9,
+          "alias_tolerance_bins": 1.0,
+          "min_quadrants": 3,
+          "min_local_power": 0.012,
+          "min_local_amplitude_ratio": 0.35,
+          "min_phase_lock": 0.75
+        },
+        "scope": "single_frame_spectrum_only",
+        "shape": [
+          128,
+          128
+        ],
+        "peaks": [
+          {
+            "vector": [
+              -1.1900540386168943,
+              19.918232694320874
+            ],
+            "band_power": 0.07171545938869738,
+            "contrast": 79.53642013421292
+          },
+          {
+            "vector": [
+              -1.1024314431907152,
+              13.853816245162587
+            ],
+            "band_power": 0.05507071746142355,
+            "contrast": 83.52901216430168
+          },
+          {
+            "vector": [
+              -1.1013503160325857,
+              27.424494984983408
+            ],
+            "band_power": 0.04415408668853661,
+            "contrast": 110.62547697001183
+          },
+          {
+            "vector": [
+              -1.253096546996599,
+              37.35541017866853
+            ],
+            "band_power": 0.032374458545251075,
+            "contrast": 143.44243857194746
+          },
+          {
+            "vector": [
+              -1.3687069141366632,
+              33.07240511338162
+            ],
+            "band_power": 0.023261836207139095,
+            "contrast": 59.93124902799791
+          },
+          {
+            "vector": [
+              -1.3140535060265661,
+              8.168976103365761
+            ],
+            "band_power": 0.022573818402919443,
+            "contrast": 47.12676203478999
+          },
+          {
+            "vector": [
+              -3.6776109214566244,
+              38.52552400187755
+            ],
+            "band_power": 0.021415035453936367,
+            "contrast": 73.37382961960432
+          }
+        ],
+        "axial_share": 0.609564745629567
+      },
+      "unique_codes": [
+        6,
+        6
+      ],
+      "unique_pairs": 36,
+      "min_repeats": 1,
+      "max_repeats": 676,
+      "variance_within_same_codes": 0.7021873416816167,
+      "command_grid_screen": {
+        "candidate": false,
+        "reason": "invalid_matrix",
+        "vectors": [],
+        "thresholds": {
+          "min_side": 64,
+          "min_cycles_short_side": 8,
+          "max_cycles_pixel": 0.32,
+          "min_peak_background": 24.0,
+          "min_peak_band_power": 0.006,
+          "max_angular_error_deg": 9.0,
+          "max_length_ratio": 1.18,
+          "max_closure_bins": 1.5,
+          "min_relative_power": 0.08,
+          "max_axial_share": 0.65,
+          "axial_half_width_deg": 8.0,
+          "max_harmonic": 9,
+          "alias_tolerance_bins": 1.0,
+          "min_quadrants": 3,
+          "min_local_power": 0.012,
+          "min_local_amplitude_ratio": 0.35,
+          "min_phase_lock": 0.75
+        },
+        "scope": "single_frame_spectrum_only"
+      },
+      "local_period_near_50Hz_points": 5.673130193905817,
+      "band_share_0p16_0p19": 0.03813037635501056,
+      "dwell_model_removed_screen": {
+        "candidate": false,
+        "reason": "no_closed_triangular_triplet",
+        "vectors": [],
+        "thresholds": {
+          "min_side": 64,
+          "min_cycles_short_side": 8,
+          "max_cycles_pixel": 0.32,
+          "min_peak_background": 24.0,
+          "min_peak_band_power": 0.006,
+          "max_angular_error_deg": 9.0,
+          "max_length_ratio": 1.18,
+          "max_closure_bins": 1.5,
+          "min_relative_power": 0.08,
+          "max_axial_share": 0.65,
+          "axial_half_width_deg": 8.0,
+          "max_harmonic": 9,
+          "alias_tolerance_bins": 1.0,
+          "min_quadrants": 3,
+          "min_local_power": 0.012,
+          "min_local_amplitude_ratio": 0.35,
+          "min_phase_lock": 0.75
+        },
+        "scope": "single_frame_spectrum_only",
+        "shape": [
+          128,
+          128
+        ],
+        "peaks": [
+          {
+            "vector": [
+              -1.195450248039934,
+              18.906861584131445
+            ],
+            "band_power": 0.08263295640114814,
+            "contrast": 87.5515151003562
+          },
+          {
+            "vector": [
+              -1.2314125682753314,
+              13.87174017892698
+            ],
+            "band_power": 0.052345921179727375,
+            "contrast": 84.77202811179087
+          },
+          {
+            "vector": [
+              -1.1862984351655028,
+              27.64465372034413
+            ],
+            "band_power": 0.04277879639980129,
+            "contrast": 121.54665164593641
+          },
+          {
+            "vector": [
+              -1.1805477030590292,
+              37.35931617187855
+            ],
+            "band_power": 0.039050681087559797,
+            "contrast": 162.81739220922375
+          },
+          {
+            "vector": [
+              -1.2789271998588831,
+              33.204406836895366
+            ],
+            "band_power": 0.030228976716584085,
+            "contrast": 84.98078930097405
+          },
+          {
+            "vector": [
+              -3.6775433373015054,
+              38.52523058499656
+            ],
+            "band_power": 0.021793184740724857,
+            "contrast": 74.5103662847689
+          },
+          {
+            "vector": [
+              -1.3639668105082676,
+              8.074823896966782
+            ],
+            "band_power": 0.02150232802079118,
+            "contrast": 49.84706524505977
+          },
+          {
+            "vector": [
+              -6.524673976594578,
+              39.472735907232334
+            ],
+            "band_power": 0.007020166530322063,
+            "contrast": 24.19037215278476
+          }
+        ],
+        "axial_share": 0.601200171318858
+      },
+      "dwell_model_within_row_fraction": 0.008603728124011778,
+      "duplicate_of": null
+    },
+    {
+      "scan": "scan_20261228_225225",
+      "shape": [
+        128,
+        128
+      ],
+      "z_codes": [
+        40000,
+        40000
+      ],
+      "digest": "ca8b87f9aed932b64112bf699bf7e3b8d6aaf1ac96eed00b41ddf31fe6902355",
+      "nominal_screen": {
+        "candidate": false,
+        "reason": "single_axis_dominates",
+        "vectors": [],
+        "thresholds": {
+          "min_side": 64,
+          "min_cycles_short_side": 8,
+          "max_cycles_pixel": 0.32,
+          "min_peak_background": 24.0,
+          "min_peak_band_power": 0.006,
+          "max_angular_error_deg": 9.0,
+          "max_length_ratio": 1.18,
+          "max_closure_bins": 1.5,
+          "min_relative_power": 0.08,
+          "max_axial_share": 0.65,
+          "axial_half_width_deg": 8.0,
+          "max_harmonic": 9,
+          "alias_tolerance_bins": 1.0,
+          "min_quadrants": 3,
+          "min_local_power": 0.012,
+          "min_local_amplitude_ratio": 0.35,
+          "min_phase_lock": 0.75
+        },
+        "scope": "single_frame_spectrum_only",
+        "shape": [
+          128,
+          128
+        ],
+        "peaks": [
+          {
+            "vector": [
+              0.14530664287061112,
+              11.356839563915937
+            ],
+            "band_power": 0.185317249727625,
+            "contrast": 429.404588590227
+          },
+          {
+            "vector": [
+              0.1950348448131435,
+              13.892134818716798
+            ],
+            "band_power": 0.13465171240513774,
+            "contrast": 493.0342294571689
+          },
+          {
+            "vector": [
+              0.25453147581275704,
+              16.919672382690432
+            ],
+            "band_power": 0.06163429327209832,
+            "contrast": 224.6079626666581
+          },
+          {
+            "vector": [
+              0.20007990293480593,
+              22.87841555807
+            ],
+            "band_power": 0.05506024765705946,
+            "contrast": 296.72455547692607
+          },
+          {
+            "vector": [
+              0.4246009711083676,
+              34.65739919528601
+            ],
+            "band_power": 0.04196027875730189,
+            "contrast": 426.3769302281712
+          },
+          {
+            "vector": [
+              0.43516980983659664,
+              31.692790552083498
+            ],
+            "band_power": 0.03939675843139481,
+            "contrast": 374.12536863512366
+          },
+          {
+            "vector": [
+              0.6097487350273427,
+              37.57932878909069
+            ],
+            "band_power": 0.037859952430155566,
+            "contrast": 290.15191394546986
+          },
+          {
+            "vector": [
+              0.21469641923819202,
+              25.845548253548895
+            ],
+            "band_power": 0.03326546367142542,
+            "contrast": 306.24565571595247
+          },
+          {
+            "vector": [
+              0.23799502314415386,
+              20.054149811607484
+            ],
+            "band_power": 0.030890694816149786,
+            "contrast": 212.99577343093276
+          },
+          {
+            "vector": [
+              0.4215850569209184,
+              28.71375181596361
+            ],
+            "band_power": 0.026481062144323407,
+            "contrast": 267.38472119230636
+          }
+        ],
+        "axial_share": 0.8361164369032107
+      },
+      "span_codes": 5,
+      "independent_calibration": false,
+      "z_command_screen": {
+        "candidate": false,
+        "reason": "no_resolved_variation",
+        "vectors": [],
+        "thresholds": {
+          "min_side": 64,
+          "min_cycles_short_side": 8,
+          "max_cycles_pixel": 0.32,
+          "min_peak_background": 24.0,
+          "min_peak_band_power": 0.006,
+          "max_angular_error_deg": 9.0,
+          "max_length_ratio": 1.18,
+          "max_closure_bins": 1.5,
+          "min_relative_power": 0.08,
+          "max_axial_share": 0.65,
+          "axial_half_width_deg": 8.0,
+          "max_harmonic": 9,
+          "alias_tolerance_bins": 1.0,
+          "min_quadrants": 3,
+          "min_local_power": 0.012,
+          "min_local_amplitude_ratio": 0.35,
+          "min_phase_lock": 0.75
+        },
+        "scope": "single_frame_spectrum_only",
+        "shape": [
+          128,
+          128
+        ]
+      },
+      "row_median_removed_screen": {
+        "candidate": false,
+        "reason": "no_closed_triangular_triplet",
+        "vectors": [],
+        "thresholds": {
+          "min_side": 64,
+          "min_cycles_short_side": 8,
+          "max_cycles_pixel": 0.32,
+          "min_peak_background": 24.0,
+          "min_peak_band_power": 0.006,
+          "max_angular_error_deg": 9.0,
+          "max_length_ratio": 1.18,
+          "max_closure_bins": 1.5,
+          "min_relative_power": 0.08,
+          "max_axial_share": 0.65,
+          "axial_half_width_deg": 8.0,
+          "max_harmonic": 9,
+          "alias_tolerance_bins": 1.0,
+          "min_quadrants": 3,
+          "min_local_power": 0.012,
+          "min_local_amplitude_ratio": 0.35,
+          "min_phase_lock": 0.75
+        },
+        "scope": "single_frame_spectrum_only",
+        "shape": [
+          128,
+          128
+        ],
+        "peaks": [
+          {
+            "vector": [
+              1.2443269378056088,
+              37.61548598235144
+            ],
+            "band_power": 0.04834643748410349,
+            "contrast": 151.0341326361902
+          },
+          {
+            "vector": [
+              1.1695281625553948,
+              31.936272469631643
+            ],
+            "band_power": 0.042688183275606036,
+            "contrast": 149.65407209772826
+          },
+          {
+            "vector": [
+              1.1996546706262032,
+              34.76440522636475
+            ],
+            "band_power": 0.038675697084025656,
+            "contrast": 149.70797563103798
+          },
+          {
+            "vector": [
+              0.5971429775618475,
+              11.48130724362972
+            ],
+            "band_power": 0.03510272437559439,
+            "contrast": 27.150569963435437
+          },
+          {
+            "vector": [
+              0.8388622027069121,
+              29.11954111096261
+            ],
+            "band_power": 0.033241917658654176,
+            "contrast": 104.6684053252123
+          },
+          {
+            "vector": [
+              0.4418853723767389,
+              26.063961057675964
+            ],
+            "band_power": 0.02785779768830367,
+            "contrast": 55.75426871094016
+          },
+          {
+            "vector": [
+              0.48452784750229067,
+              20.407365822722873
+            ],
+            "band_power": 0.024084624133145542,
+            "contrast": 29.614758246500074
+          },
+          {
+            "vector": [
+              0.4862390041834151,
+              23.169921897135982
+            ],
+            "band_power": 0.021895918150798534,
+            "contrast": 34.22356083928002
+          },
+          {
+            "vector": [
+              -1.5746036514163197,
+              38.42589186760674
+            ],
+            "band_power": 0.01789243327889248,
+            "contrast": 40.56079270159724
+          },
+          {
+            "vector": [
+              -1.8486814728129453,
+              32.96103179322771
+            ],
+            "band_power": 0.015082123194610227,
+            "contrast": 63.730100266867346
+          }
+        ],
+        "axial_share": 0.504716412643594
+      },
+      "unique_codes": [
+        6,
+        6
+      ],
+      "unique_pairs": 36,
+      "min_repeats": 1,
+      "max_repeats": 676,
+      "variance_within_same_codes": 0.755128658425114,
+      "command_grid_screen": {
+        "candidate": false,
+        "reason": "invalid_matrix",
+        "vectors": [],
+        "thresholds": {
+          "min_side": 64,
+          "min_cycles_short_side": 8,
+          "max_cycles_pixel": 0.32,
+          "min_peak_background": 24.0,
+          "min_peak_band_power": 0.006,
+          "max_angular_error_deg": 9.0,
+          "max_length_ratio": 1.18,
+          "max_closure_bins": 1.5,
+          "min_relative_power": 0.08,
+          "max_axial_share": 0.65,
+          "axial_half_width_deg": 8.0,
+          "max_harmonic": 9,
+          "alias_tolerance_bins": 1.0,
+          "min_quadrants": 3,
+          "min_local_power": 0.012,
+          "min_local_amplitude_ratio": 0.35,
+          "min_phase_lock": 0.75
+        },
+        "scope": "single_frame_spectrum_only"
+      },
+      "local_period_near_50Hz_points": 5.704735376044568,
+      "band_share_0p16_0p19": 0.06044044908248206,
+      "dwell_model_removed_screen": {
+        "candidate": false,
+        "reason": "no_closed_triangular_triplet",
+        "vectors": [],
+        "thresholds": {
+          "min_side": 64,
+          "min_cycles_short_side": 8,
+          "max_cycles_pixel": 0.32,
+          "min_peak_background": 24.0,
+          "min_peak_band_power": 0.006,
+          "max_angular_error_deg": 9.0,
+          "max_length_ratio": 1.18,
+          "max_closure_bins": 1.5,
+          "min_relative_power": 0.08,
+          "max_axial_share": 0.65,
+          "axial_half_width_deg": 8.0,
+          "max_harmonic": 9,
+          "alias_tolerance_bins": 1.0,
+          "min_quadrants": 3,
+          "min_local_power": 0.012,
+          "min_local_amplitude_ratio": 0.35,
+          "min_phase_lock": 0.75
+        },
+        "scope": "single_frame_spectrum_only",
+        "shape": [
+          128,
+          128
+        ],
+        "peaks": [
+          {
+            "vector": [
+              1.3513593689822354,
+              37.67860000984661
+            ],
+            "band_power": 0.045860922570940384,
+            "contrast": 132.1261753969558
+          },
+          {
+            "vector": [
+              1.3382459756741114,
+              32.15170804673813
+            ],
+            "band_power": 0.039298000278873715,
+            "contrast": 130.5639746200501
+          },
+          {
+            "vector": [
+              1.282553200855818,
+              34.91025705902009
+            ],
+            "band_power": 0.03665791611496167,
+            "contrast": 136.19413181959402
+          },
+          {
+            "vector": [
+              1.2984602062513426,
+              29.338607307198235
+            ],
+            "band_power": 0.024468938994817124,
+            "contrast": 64.76970502005817
+          },
+          {
+            "vector": [
+              -1.0875777983479027,
+              24.116512888518972
+            ],
+            "band_power": 0.011045741550381568,
+            "contrast": 25.374866812797976
+          }
+        ],
+        "axial_share": 0.4463104434341295
+      },
+      "dwell_model_within_row_fraction": 0.04126362330624167,
+      "duplicate_of": null
+    }
+  ]
+}

@@ -1,0 +1,216 @@
+{
+  "simulation_only": true,
+  "source_sha256": "a095530db6954f75caf8313cd0ff60fa1b4fcbe54b520879a522433bc49f2a68",
+  "tests": [
+    {
+      "case": "normal-return",
+      "model": "unmodified engine on mock peripherals",
+      "start_z": 40000,
+      "requested_z": 40001,
+      "final_z": 40000,
+      "frames_after_request": 64,
+      "raw_input": 32768,
+      "usb_connected": true,
+      "state_last_sent": 0,
+      "restored": true,
+      "host_return_requested": true
+    },
+    {
+      "case": "over-current",
+      "model": "unmodified engine on mock peripherals",
+      "start_z": 40000,
+      "requested_z": 40001,
+      "final_z": 40001,
+      "frames_after_request": 59,
+      "raw_input": 31000,
+      "usb_connected": true,
+      "state_last_sent": 0,
+      "restored": false,
+      "host_return_requested": false
+    },
+    {
+      "case": "rail-zero",
+      "model": "unmodified engine on mock peripherals",
+      "start_z": 40000,
+      "requested_z": 40001,
+      "final_z": 40001,
+      "frames_after_request": 59,
+      "raw_input": 0,
+      "usb_connected": true,
+      "state_last_sent": 0,
+      "restored": false,
+      "host_return_requested": false
+    },
+    {
+      "case": "range-error",
+      "model": "unmodified engine on mock peripherals",
+      "start_z": 40000,
+      "requested_z": 40001,
+      "final_z": 40001,
+      "frames_after_request": 59,
+      "raw_input": 32768,
+      "usb_connected": true,
+      "state_last_sent": 0,
+      "restored": false,
+      "host_return_requested": false
+    },
+    {
+      "case": "disconnect",
+      "model": "unmodified engine on mock peripherals",
+      "start_z": 40000,
+      "requested_z": 40001,
+      "final_z": 40001,
+      "frames_after_request": 0,
+      "raw_input": 32768,
+      "usb_connected": false,
+      "state_last_sent": 0,
+      "restored": false,
+      "host_return_requested": false
+    },
+    {
+      "case": "close-port",
+      "model": "unmodified engine on mock peripherals",
+      "start_z": 40000,
+      "requested_z": 40001,
+      "final_z": 40001,
+      "frames_after_request": 0,
+      "raw_input": 32768,
+      "usb_connected": true,
+      "state_last_sent": 0,
+      "restored": false,
+      "host_return_requested": false
+    },
+    {
+      "case": "stop",
+      "model": "unmodified engine on mock peripherals",
+      "start_z": 40000,
+      "requested_z": 40001,
+      "final_z": 40001,
+      "frames_after_request": 59,
+      "raw_input": 32768,
+      "usb_connected": true,
+      "state_last_sent": 0,
+      "restored": false,
+      "host_return_requested": false
+    },
+    {
+      "case": "no-host",
+      "model": "unmodified engine on mock peripherals",
+      "start_z": 40000,
+      "requested_z": 40001,
+      "final_z": 40001,
+      "frames_after_request": 0,
+      "raw_input": 32768,
+      "usb_connected": true,
+      "state_last_sent": 0,
+      "restored": false,
+      "host_return_requested": false
+    }
+  ],
+  "proposed": [
+    {
+      "case": "normal-return",
+      "model": "proposed, PC only",
+      "stepped": true,
+      "reason": "timeout-return",
+      "final_z": 40000,
+      "mock_duration_us": 50055
+    },
+    {
+      "case": "over-current",
+      "model": "proposed, PC only",
+      "stepped": true,
+      "reason": "adc-or-current",
+      "final_z": 40000,
+      "mock_duration_us": 250
+    },
+    {
+      "case": "rail-zero",
+      "model": "proposed, PC only",
+      "stepped": true,
+      "reason": "adc-or-current",
+      "final_z": 40000,
+      "mock_duration_us": 250
+    },
+    {
+      "case": "range-error",
+      "model": "proposed, PC only",
+      "stepped": true,
+      "reason": "adc-or-current",
+      "final_z": 40000,
+      "mock_duration_us": 250
+    },
+    {
+      "case": "disconnect",
+      "model": "proposed, PC only",
+      "stepped": true,
+      "reason": "cancel",
+      "final_z": 40000,
+      "mock_duration_us": 112
+    },
+    {
+      "case": "close-port",
+      "model": "proposed, PC only",
+      "stepped": true,
+      "reason": "cancel",
+      "final_z": 40000,
+      "mock_duration_us": 112
+    },
+    {
+      "case": "stop",
+      "model": "proposed, PC only",
+      "stepped": true,
+      "reason": "cancel",
+      "final_z": 40000,
+      "mock_duration_us": 112
+    },
+    {
+      "case": "no-host",
+      "model": "proposed, PC only",
+      "stepped": true,
+      "reason": "timeout-return",
+      "final_z": 40000,
+      "mock_duration_us": 50055
+    },
+    {
+      "case": "negative-over",
+      "model": "proposed, PC only",
+      "stepped": true,
+      "reason": "adc-or-current",
+      "final_z": 40000,
+      "mock_duration_us": 250
+    },
+    {
+      "case": "unknown-gap",
+      "model": "proposed, PC only",
+      "stepped": false,
+      "reason": "isolation-required",
+      "final_z": 40000,
+      "mock_duration_us": 0
+    },
+    {
+      "case": "initial-high",
+      "model": "proposed, PC only",
+      "stepped": false,
+      "reason": "preflight-refused",
+      "final_z": 40000,
+      "mock_duration_us": 0
+    },
+    {
+      "case": "initial-bad",
+      "model": "proposed, PC only",
+      "stepped": false,
+      "reason": "preflight-refused",
+      "final_z": 40000,
+      "mock_duration_us": 0
+    },
+    {
+      "case": "clock-wrap",
+      "model": "proposed, PC only",
+      "stepped": true,
+      "reason": "timeout-return",
+      "final_z": 40000,
+      "mock_duration_us": 50055
+    }
+  ]
+}

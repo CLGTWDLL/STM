@@ -1,0 +1,16 @@
+{
+  "battery": {
+    "raw_std_pa": 63.41,
+    "flt_std_pa": 15.67,
+    "amp50_pa": 2.7,
+    "median_asd_pa_sqrthz": 8.71
+  },
+  "ac_charger": {
+    "raw_std_pa": 219.53,
+    "flt_std_pa": 18.94,
+    "amp50_pa": 233.87,
+    "median_asd_pa_sqrthz": 12.84
+  },
+  "ratio_50hz": 86.6,
+  "db_50hz": 38.8
+}

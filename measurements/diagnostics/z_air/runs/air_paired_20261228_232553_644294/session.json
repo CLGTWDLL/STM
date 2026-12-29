@@ -1,0 +1,325 @@
+{
+  "start": "2026-12-28T23:25:53.644544+08:00",
+  "port": "COM4",
+  "serial": "334634513333",
+  "profile": "paired",
+  "result": "verified_origin",
+  "reference": "fixed_20261228_232404_849460",
+  "physical_setup": "operator confirmed sample removed, no obstruction",
+  "limitation": "command echo only; no physical position feedback",
+  "limit_nA": 2.0,
+  "end": "2026-12-28T23:25:58.906452+08:00",
+  "frames": 498,
+  "pulse_log": [
+    {
+      "index": 0,
+      "offset": -1,
+      "host_dwell_s": 0.123519,
+      "origin_ms": 6114763
+    },
+    {
+      "index": 1,
+      "offset": 1,
+      "host_dwell_s": 0.123641,
+      "origin_ms": 6115093
+    },
+    {
+      "index": 2,
+      "offset": 1,
+      "host_dwell_s": 0.123563,
+      "origin_ms": 6115422
+    },
+    {
+      "index": 3,
+      "offset": -1,
+      "host_dwell_s": 0.123678,
+      "origin_ms": 6115752
+    },
+    {
+      "index": 4,
+      "offset": 1,
+      "host_dwell_s": 0.123655,
+      "origin_ms": 6116082
+    },
+    {
+      "index": 5,
+      "offset": -1,
+      "host_dwell_s": 0.123673,
+      "origin_ms": 6116412
+    },
+    {
+      "index": 6,
+      "offset": -1,
+      "host_dwell_s": 0.123649,
+      "origin_ms": 6116742
+    },
+    {
+      "index": 7,
+      "offset": 1,
+      "host_dwell_s": 0.123671,
+      "origin_ms": 6117072
+    }
+  ],
+  "tx": [
+    [
+      0.100263,
+      31,
+      "PING",
+      "aa5502011f1372"
+    ],
+    [
+      0.100687,
+      32,
+      "SET_STREAM",
+      "aa55050520026100730f"
+    ],
+    [
+      1.585701,
+      33,
+      "DAC_SET_ONE",
+      "aa55051021023f9c4f31"
+    ],
+    [
+      1.709239,
+      34,
+      "DAC_SET_ONE",
+      "aa5505102202409cf4b2"
+    ],
+    [
+      1.915473,
+      35,
+      "DAC_SET_ONE",
+      "aa5505102302419c71f7"
+    ],
+    [
+      2.039132,
+      36,
+      "DAC_SET_ONE",
+      "aa5505102402409c6d95"
+    ],
+    [
+      2.24559,
+      37,
+      "DAC_SET_ONE",
+      "aa5505102502419ce8d0"
+    ],
+    [
+      2.369174,
+      38,
+      "DAC_SET_ONE",
+      "aa5505102602409c0578"
+    ],
+    [
+      2.575233,
+      39,
+      "DAC_SET_ONE",
+      "aa55051027023f9cd616"
+    ],
+    [
+      2.698933,
+      40,
+      "DAC_SET_ONE",
+      "aa5505102802409c5fda"
+    ],
+    [
+      2.905157,
+      41,
+      "DAC_SET_ONE",
+      "aa5505102902419cda9f"
+    ],
+    [
+      3.028835,
+      42,
+      "DAC_SET_ONE",
+      "aa5505102a02409c3737"
+    ],
+    [
+      3.235081,
+      43,
+      "DAC_SET_ONE",
+      "aa5505102b023f9ce459"
+    ],
+    [
+      3.358779,
+      44,
+      "DAC_SET_ONE",
+      "aa5505102c02409cae10"
+    ],
+    [
+      3.564975,
+      45,
+      "DAC_SET_ONE",
+      "aa5505102d023f9c7d7e"
+    ],
+    [
+      3.688641,
+      46,
+      "DAC_SET_ONE",
+      "aa5505102e02409cc6fd"
+    ],
+    [
+      3.89485,
+      47,
+      "DAC_SET_ONE",
+      "aa5505102f02419c43b8"
+    ],
+    [
+      4.018537,
+      48,
+      "DAC_SET_ONE",
+      "aa5505103002409c3b44"
+    ],
+    [
+      5.225041,
+      49,
+      "SET_STREAM",
+      "aa55050531003200ec57"
+    ]
+  ],
+  "ack": [
+    [
+      0.100667,
+      31,
+      "PONG",
+      "H2 v1.9 (pin v2)",
+      6112948
+    ],
+    [
+      0.101055,
+      32,
+      "SET_STREAM"
+    ],
+    [
+      1.586178,
+      33,
+      "DAC_SET_ONE"
+    ],
+    [
+      1.709601,
+      34,
+      "DAC_SET_ONE"
+    ],
+    [
+      1.915855,
+      35,
+      "DAC_SET_ONE"
+    ],
+    [
+      2.039496,
+      36,
+      "DAC_SET_ONE"
+    ],
+    [
+      2.246252,
+      37,
+      "DAC_SET_ONE"
+    ],
+    [
+      2.369559,
+      38,
+      "DAC_SET_ONE"
+    ],
+    [
+      2.575601,
+      39,
+      "DAC_SET_ONE"
+    ],
+    [
+      2.6993,
+      40,
+      "DAC_SET_ONE"
+    ],
+    [
+      2.905532,
+      41,
+      "DAC_SET_ONE"
+    ],
+    [
+      3.029257,
+      42,
+      "DAC_SET_ONE"
+    ],
+    [
+      3.235862,
+      43,
+      "DAC_SET_ONE"
+    ],
+    [
+      3.359153,
+      44,
+      "DAC_SET_ONE"
+    ],
+    [
+      3.565351,
+      45,
+      "DAC_SET_ONE"
+    ],
+    [
+      3.689027,
+      46,
+      "DAC_SET_ONE"
+    ],
+    [
+      3.89525,
+      47,
+      "DAC_SET_ONE"
+    ],
+    [
+      4.018907,
+      48,
+      "DAC_SET_ONE"
+    ],
+    [
+      5.22524,
+      49,
+      "SET_STREAM"
+    ]
+  ],
+  "crc_errors": 0,
+  "stream_off": true,
+  "offset_unresolved": false,
+  "first": [
+    [
+      0.101196,
+      6112948,
+      0,
+      "idle",
+      1,
+      30768,
+      30773,
+      40000,
+      32440,
+      24817,
+      0,
+      25,
+      32741,
+      32741.0,
+      0.03910850694444,
+      0.03910850694444
+    ]
+  ],
+  "last": [
+    [
+      5.225005,
+      6118072,
+      241,
+      "post",
+      1,
+      30768,
+      30773,
+      40000,
+      32440,
+      24817,
+      0,
+      25,
+      32755,
+      32782.111099243164,
+      0.01723350694444,
+      -0.02512758562300385
+    ]
+  ],
+  "hashes": {
+    "rx.bin": "482d5f1ecff65dcdd5d069d7f646470d34474b7d271e6615c09d07b05d40c9f5",
+    "telemetry.csv": "fe7a18b71a65e54bcee45a0714150cb1e3d8d5ddd82590939283604fded8306f"
+  }
+}

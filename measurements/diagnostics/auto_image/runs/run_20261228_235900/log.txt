@@ -1,0 +1,222 @@
+[   0.11s] Connected COM4: H2 v1.9 (pin v2), uptime=8099303 ms
+[   0.11s] === STAGE 1: PRE-FLIGHT & BASELINE ===
+[   1.61s] Pre-flight: {"n": 118, "state": 7, "state_name": "故障", "dac": [31744, 31744, 8000, 32440], "stepper_pos": 26253, "range_idx": 3, "bias_mv": 100.098, "i_raw_med_na": -0.03277, "i_raw_mean_na": -0.03197, "i_raw_std_na": 0.07285, "i_raw_min_na": -0.25464, "i_raw_max_na": 0.14223, "i_flt_med_na": -0.03277, "i_flt_mean_na": -0.03197, "i_flt_std_na": 0.07285, "amp50_raw_na": 0.01218, "z_mean": 8000.0, "z_std": 0.0, "z_min": 8000, "z_max": 8000, "all_valid": false}
+[   1.61s] Controller in FAULT or invalid ADC -> running ADC self-test...
+[   1.62s] ADC self-test: passed=True raw=32805 alarm=0x0000
+[   1.62s] CTRL_CFG applied: z_pol=+1, z=[8000, 60000], flags=0x03
+[   1.62s] Bias set to +200.0 mV (DAC_BIAS=32113)
+[   3.32s] Retracted baseline @ Z=8000, X=31744, Y=31744: I_med=-0.0357 nA, I_raw_std=0.0710 nA, 50Hz=0.0093 nA
+[   3.32s] === STAGE 2a: DIRECT GENTLE Z-CODE LOCK (NO MOTOR MOVE) ===
+[   3.32s] GENTLE_Z_LOCK (attempt 1/3): sweeping Z 8000 -> 60000 (target=1.00 nA)
+[   3.76s]   [GentleZ] Z=10100 step=300 I_med=-0.0456 nA I_raw_max=0.189 nA
+[   4.41s]   [GentleZ] Z=15200 step=300 I_med=-0.0211 nA I_raw_max=0.122 nA
+[   4.99s]   [GentleZ] Z=20000 step=300 I_med=-0.0452 nA I_raw_max=0.061 nA
+[   5.64s]   [GentleZ] Z=25100 step=300 I_med=-0.0263 nA I_raw_max=0.011 nA
+[   6.27s]   [GentleZ] Z=30200 step=300 I_med=-0.0293 nA I_raw_max=0.153 nA
+[   6.49s]   [GentleZ] Pre-soaking piezo at Z=32000 for 2.0s to dissipate creep...
+[   8.94s]   [GentleZ] Z=35000 step=300 I_med=-0.0304 nA I_raw_max=0.023 nA
+[  12.94s]   [GentleZ] Z=40000 step=50 I_med=-0.0585 nA I_raw_max=0.242 nA
+[  18.00s]   [GentleZ] Z=45000 step=50 I_med=-0.0205 nA I_raw_max=0.075 nA
+[  19.52s]   [GentleZ] Z=46500 step=2 I_med=+0.1683 nA I_raw_max=0.292 nA
+[  19.59s]   [GentleZ] Z=46502 step=10 I_med=+0.0950 nA I_raw_max=0.247 nA
+[  19.64s]   [GentleZ] Z=46512 step=2 I_med=+0.2032 nA I_raw_max=0.338 nA
+[  19.70s]   [GentleZ] Z=46514 step=2 I_med=+0.1460 nA I_raw_max=0.217 nA
+[  19.76s]   [GentleZ] Z=46516 step=2 I_med=+0.1483 nA I_raw_max=0.230 nA
+[  19.83s]   [GentleZ] Z=46518 step=2 I_med=+0.3439 nA I_raw_max=0.423 nA
+[  19.89s] GENTLE_Z_LOCK reached I=+0.360 nA at Z=46520 -> engaging firmware PID (Kp=0.004, Ki=0.003)!
+[  19.89s] PID enabled: Kp=0.004, Ki=0.003, Kd=0.0, sp=1.000 nA, limit=5000 pA
+[  20.90s] GENTLE_Z_LOCK PID did not hold (state=故障) trace=[(48608, 0.41, 4), (50584, 0.43, 4), (52371, 0.79, 4), (52227, 1.0, 4), (52881, 0.69, 4), (52874, 1.12, 4), (53405, 0.53, 4), (53386, 0.57, 4), (53052, 1.07, 4), (53385, 1.0, 4)]
+[  20.91s] ADC self-test: passed=True raw=32771 alarm=0x0000
+[  21.41s] GENTLE_Z_LOCK (attempt 2/3): sweeping Z 8000 -> 60000 (target=1.00 nA)
+[  21.85s]   [GentleZ] Z=10100 step=300 I_med=-0.0337 nA I_raw_max=0.034 nA
+[  22.50s]   [GentleZ] Z=15200 step=300 I_med=-0.0550 nA I_raw_max=0.117 nA
+[  23.11s]   [GentleZ] Z=20000 step=300 I_med=-0.0107 nA I_raw_max=0.031 nA
+[  23.74s]   [GentleZ] Z=25100 step=300 I_med=-0.0349 nA I_raw_max=0.108 nA
+[  24.36s]   [GentleZ] Z=30200 step=300 I_med=-0.0310 nA I_raw_max=0.098 nA
+[  24.59s]   [GentleZ] Pre-soaking piezo at Z=32000 for 2.0s to dissipate creep...
+[  27.04s]   [GentleZ] Z=35000 step=300 I_med=-0.0310 nA I_raw_max=0.112 nA
+[  31.04s]   [GentleZ] Z=40000 step=50 I_med=-0.0592 nA I_raw_max=0.086 nA
+[  36.11s]   [GentleZ] Z=45000 step=50 I_med=-0.0414 nA I_raw_max=0.136 nA
+[  36.46s]   [GentleZ] Z=45350 step=2 I_med=+0.1876 nA I_raw_max=0.220 nA
+[  36.52s]   [GentleZ] Z=45352 step=2 I_med=+0.2274 nA I_raw_max=0.258 nA
+[  36.59s]   [GentleZ] Z=45354 step=2 I_med=+0.2519 nA I_raw_max=0.222 nA
+[  36.65s]   [GentleZ] Z=45356 step=2 I_med=+0.1993 nA I_raw_max=0.311 nA
+[  36.71s]   [GentleZ] Z=45358 step=2 I_med=+0.2894 nA I_raw_max=0.388 nA
+[  36.78s]   [GentleZ] Z=45360 step=2 I_med=+0.2389 nA I_raw_max=0.289 nA
+[  36.84s]   [GentleZ] Z=45362 step=2 I_med=+0.2547 nA I_raw_max=0.469 nA
+[  36.90s]   [GentleZ] Z=45364 step=2 I_med=+0.3474 nA I_raw_max=0.477 nA
+[  36.97s]   [GentleZ] Z=45366 step=2 I_med=+0.3241 nA I_raw_max=0.400 nA
+[  37.03s]   [GentleZ] Z=45368 step=2 I_med=+0.3348 nA I_raw_max=0.364 nA
+[  37.09s] GENTLE_Z_LOCK reached I=+0.366 nA at Z=45370 -> engaging firmware PID (Kp=0.004, Ki=0.003)!
+[  37.10s] PID enabled: Kp=0.004, Ki=0.003, Kd=0.0, sp=1.000 nA, limit=5000 pA
+[  38.11s] GENTLE_Z_LOCK PID LOCKED! Z=46629±1245.7 I_med=+1.0352 nA
+[  38.11s] === STAGE 3: PIEZO CREEP SETTLE (3s) & PID AUTO-TUNING ===
+[  40.12s]   [Settle] state=故障 Z=22798±20100.7 I_med=+0.0126 nA (std=0.5397)
+[  40.12s] Transient during settle -> clearing fault & re-locking cleanly...
+[  40.12s] ADC self-test: passed=True raw=32781 alarm=0x0000
+[  40.12s] GENTLE_Z_LOCK (attempt 1/3): sweeping Z 8000 -> 60000 (target=1.00 nA)
+[  40.59s]   [GentleZ] Z=10100 step=300 I_med=-0.0411 nA I_raw_max=0.114 nA
+[  41.22s]   [GentleZ] Z=15200 step=300 I_med=-0.0699 nA I_raw_max=0.070 nA
+[  41.80s]   [GentleZ] Z=20000 step=300 I_med=-0.0065 nA I_raw_max=0.091 nA
+[  42.45s]   [GentleZ] Z=25100 step=300 I_med=-0.0342 nA I_raw_max=0.042 nA
+[  43.09s]   [GentleZ] Z=30200 step=300 I_med=-0.0384 nA I_raw_max=0.125 nA
+[  43.32s]   [GentleZ] Pre-soaking piezo at Z=32000 for 2.0s to dissipate creep...
+[  45.77s]   [GentleZ] Z=35000 step=300 I_med=-0.0224 nA I_raw_max=0.164 nA
+[  49.77s]   [GentleZ] Z=40000 step=50 I_med=-0.0246 nA I_raw_max=0.033 nA
+[  54.83s]   [GentleZ] Z=45000 step=10 I_med=+0.0900 nA I_raw_max=0.116 nA
+[  54.88s] GENTLE_Z_LOCK reached I=+0.730 nA at Z=45010 -> engaging firmware PID (Kp=0.004, Ki=0.003)!
+[  54.88s] PID enabled: Kp=0.004, Ki=0.003, Kd=0.0, sp=1.000 nA, limit=5000 pA
+[  55.89s] GENTLE_Z_LOCK PID LOCKED! Z=46332±394.9 I_med=+0.9852 nA
+[  57.91s]   [Settle] state=恒流 Z=43336±341.0 I_med=+1.0157 nA (std=0.1891)
+[  59.92s] Post-settle lock (Kp=0.004, Ki=0.003): I_med=+1.0118 nA (std=0.1753), Z=42817±520.1 [42320..44656]
+[  59.92s] === STAGE 5: 2D CONSTANT-CURRENT STM IMAGING ===
+[  60.07s] SCAN_START: 64x64 X[31744..33792] Y[31744..33792] samples=2 (state=恒流)
+[  64.03s]   [Scan]  10% (448/4096) Z=42137 I=+0.856 nA
+[  72.33s]   [Scan]  31% (1280/4096) Z=40848 I=+0.995 nA
+[  80.62s]   [Scan]  51% (2112/4096) Z=40998 I=+0.815 nA
+[  85.35s] scan1_fwd attempt 1 interrupted: Scan aborted at 2560/4096 (40/64 rows) with hardware fault: 控制器故障
+[  86.30s]   Saved partial scan (40x64)!
+[  86.45s] Re-locking PID before next scan (cur state=故障)...
+[  86.45s] ADC self-test: passed=True raw=32745 alarm=0x0000
+[  86.60s] GENTLE_Z_LOCK (attempt 1/3): sweeping Z 8000 -> 60000 (target=1.00 nA)
+[  87.05s]   [GentleZ] Z=10100 step=300 I_med=-0.0563 nA I_raw_max=0.062 nA
+[  87.69s]   [GentleZ] Z=15200 step=300 I_med=-0.0605 nA I_raw_max=0.105 nA
+[  88.30s]   [GentleZ] Z=20000 step=300 I_med=-0.0369 nA I_raw_max=0.072 nA
+[  88.93s]   [GentleZ] Z=25100 step=300 I_med=-0.0388 nA I_raw_max=0.114 nA
+[  89.55s]   [GentleZ] Z=30200 step=300 I_med=-0.0468 nA I_raw_max=0.041 nA
+[  89.78s]   [GentleZ] Pre-soaking piezo at Z=32000 for 2.0s to dissipate creep...
+[  92.23s]   [GentleZ] Z=35000 step=300 I_med=-0.0404 nA I_raw_max=0.033 nA
+[  96.23s]   [GentleZ] Z=40000 step=50 I_med=-0.0277 nA I_raw_max=0.055 nA
+[  99.32s]   [GentleZ] Z=43050 step=2 I_med=+0.1957 nA I_raw_max=0.138 nA
+[  99.39s]   [GentleZ] Z=43052 step=10 I_med=+0.1197 nA I_raw_max=0.202 nA
+[  99.44s]   [GentleZ] Z=43062 step=2 I_med=+0.1847 nA I_raw_max=0.300 nA
+[  99.50s]   [GentleZ] Z=43064 step=2 I_med=+0.2706 nA I_raw_max=0.433 nA
+[  99.56s]   [GentleZ] Z=43066 step=2 I_med=+0.3206 nA I_raw_max=0.458 nA
+[  99.63s]   [GentleZ] Z=43068 step=2 I_med=+0.3388 nA I_raw_max=0.480 nA
+[  99.69s] GENTLE_Z_LOCK reached I=+0.386 nA at Z=43070 -> engaging firmware PID (Kp=0.004, Ki=0.003)!
+[  99.69s] PID enabled: Kp=0.004, Ki=0.003, Kd=0.0, sp=1.000 nA, limit=5000 pA
+[ 100.70s] GENTLE_Z_LOCK PID LOCKED! Z=43513±594.1 I_med=+1.0313 nA
+[ 103.21s] SCAN_START: 64x64 X[31744..33792] Y[31744..33792] samples=2 (state=故障)
+[ 103.21s] scan1_fwd attempt 2 interrupted: CMD SCAN_START failed: 4 (硬件故障)
+[ 103.59s] Re-locking PID before next scan (cur state=故障)...
+[ 103.59s] ADC self-test: passed=True raw=32864 alarm=0x0000
+[ 103.74s] GENTLE_Z_LOCK (attempt 1/3): sweeping Z 8000 -> 60000 (target=1.00 nA)
+[ 104.21s]   [GentleZ] Z=10100 step=300 I_med=-0.0414 nA I_raw_max=0.131 nA
+[ 104.86s]   [GentleZ] Z=15200 step=300 I_med=-0.0228 nA I_raw_max=0.122 nA
+[ 105.46s]   [GentleZ] Z=20000 step=300 I_med=-0.0357 nA I_raw_max=0.183 nA
+[ 106.11s]   [GentleZ] Z=25100 step=300 I_med=-0.0693 nA I_raw_max=0.112 nA
+[ 106.75s]   [GentleZ] Z=30200 step=300 I_med=-0.0373 nA I_raw_max=0.111 nA
+[ 106.98s]   [GentleZ] Pre-soaking piezo at Z=32000 for 2.0s to dissipate creep...
+[ 109.44s]   [GentleZ] Z=35000 step=300 I_med=-0.0194 nA I_raw_max=0.045 nA
+[ 113.44s]   [GentleZ] Z=40000 step=50 I_med=-0.0309 nA I_raw_max=0.073 nA
+[ 117.18s]   [GentleZ] Z=43700 step=10 I_med=+0.0869 nA I_raw_max=0.144 nA
+[ 117.49s]   [GentleZ] Z=43960 step=10 I_med=+0.1191 nA I_raw_max=0.184 nA
+[ 117.54s]   [GentleZ] Z=43970 step=10 I_med=+0.0864 nA I_raw_max=0.036 nA
+[ 117.69s]   [GentleZ] Z=44080 step=2 I_med=+0.2771 nA I_raw_max=0.397 nA
+[ 117.75s] GENTLE_Z_LOCK reached I=+0.374 nA at Z=44082 -> engaging firmware PID (Kp=0.004, Ki=0.003)!
+[ 117.76s] PID enabled: Kp=0.004, Ki=0.003, Kd=0.0, sp=1.000 nA, limit=5000 pA
+[ 118.77s] GENTLE_Z_LOCK PID did not hold (state=故障) trace=[(44861, 0.75, 4), (44780, 1.38, 4), (44718, 0.81, 4), (44806, 0.93, 4), (44774, 0.92, 4), (45397, 0.65, 4), (44760, 1.08, 4), (45090, 0.93, 4), (45329, 0.49, 4), (45889, 0.98, 4)]
+[ 118.77s] ADC self-test: passed=True raw=32784 alarm=0x0000
+[ 119.27s] GENTLE_Z_LOCK (attempt 2/3): sweeping Z 8000 -> 60000 (target=1.00 nA)
+[ 119.73s]   [GentleZ] Z=10100 step=300 I_med=-0.0092 nA I_raw_max=0.061 nA
+[ 120.36s]   [GentleZ] Z=15200 step=300 I_med=-0.0024 nA I_raw_max=0.098 nA
+[ 120.96s]   [GentleZ] Z=20000 step=300 I_med=-0.0178 nA I_raw_max=0.056 nA
+[ 121.60s]   [GentleZ] Z=25100 step=300 I_med=-0.0397 nA I_raw_max=0.052 nA
+[ 122.24s]   [GentleZ] Z=30200 step=300 I_med=-0.0539 nA I_raw_max=0.141 nA
+[ 122.46s]   [GentleZ] Pre-soaking piezo at Z=32000 for 2.0s to dissipate creep...
+[ 124.92s]   [GentleZ] Z=35000 step=300 I_med=-0.0459 nA I_raw_max=0.055 nA
+[ 128.91s]   [GentleZ] Z=40000 step=50 I_med=-0.0430 nA I_raw_max=0.122 nA
+[ 133.06s]   [GentleZ] Z=44100 step=10 I_med=+0.1304 nA I_raw_max=0.245 nA
+[ 133.11s]   [GentleZ] Z=44110 step=2 I_med=+0.1557 nA I_raw_max=0.178 nA
+[ 133.17s]   [GentleZ] Z=44112 step=2 I_med=+0.1558 nA I_raw_max=0.227 nA
+[ 133.24s]   [GentleZ] Z=44114 step=2 I_med=+0.1992 nA I_raw_max=0.186 nA
+[ 133.30s]   [GentleZ] Z=44116 step=2 I_med=+0.2190 nA I_raw_max=0.289 nA
+[ 133.36s]   [GentleZ] Z=44118 step=2 I_med=+0.1625 nA I_raw_max=0.277 nA
+[ 133.43s]   [GentleZ] Z=44120 step=2 I_med=+0.1564 nA I_raw_max=0.363 nA
+[ 133.59s]   [GentleZ] Z=44222 step=2 I_med=+0.0586 nA I_raw_max=0.781 nA
+[ 133.65s] GENTLE_Z_LOCK reached I=+0.782 nA at Z=44224 -> engaging firmware PID (Kp=0.004, Ki=0.003)!
+[ 133.65s] PID enabled: Kp=0.004, Ki=0.003, Kd=0.0, sp=1.000 nA, limit=5000 pA
+[ 134.67s] GENTLE_Z_LOCK PID LOCKED! Z=44136±526.4 I_med=+1.0008 nA
+[ 137.17s] SCAN_START: 64x64 X[30720..34816] Y[30720..34816] samples=2 (state=故障)
+[ 137.17s] scan3_wide attempt 1 interrupted: CMD SCAN_START failed: 4 (硬件故障)
+[ 137.32s] Re-locking PID before next scan (cur state=故障)...
+[ 137.33s] ADC self-test: passed=True raw=32783 alarm=0x0000
+[ 137.48s] GENTLE_Z_LOCK (attempt 1/3): sweeping Z 8000 -> 60000 (target=1.00 nA)
+[ 137.94s]   [GentleZ] Z=10100 step=300 I_med=-0.0505 nA I_raw_max=0.091 nA
+[ 138.59s]   [GentleZ] Z=15200 step=300 I_med=-0.0484 nA I_raw_max=0.228 nA
+[ 139.20s]   [GentleZ] Z=20000 step=300 I_med=-0.0276 nA I_raw_max=0.061 nA
+[ 139.41s]   [GentleZ] Z=21800 step=10 I_med=-0.0953 nA I_raw_max=0.128 nA
+[ 139.87s]   [GentleZ] Z=25110 step=300 I_med=-0.0729 nA I_raw_max=0.084 nA
+[ 140.50s]   [GentleZ] Z=30210 step=300 I_med=-0.0329 nA I_raw_max=0.087 nA
+[ 140.73s]   [GentleZ] Pre-soaking piezo at Z=32010 for 2.0s to dissipate creep...
+[ 143.19s]   [GentleZ] Z=35010 step=300 I_med=-0.0239 nA I_raw_max=0.064 nA
+[ 147.19s]   [GentleZ] Z=40010 step=50 I_med=-0.0652 nA I_raw_max=0.137 nA
+[ 150.12s]   [GentleZ] Z=42910 step=2 I_med=+0.1529 nA I_raw_max=0.345 nA
+[ 150.19s]   [GentleZ] Z=42912 step=2 I_med=+0.3250 nA I_raw_max=0.420 nA
+[ 150.25s]   [GentleZ] Z=42914 step=2 I_med=+0.2977 nA I_raw_max=0.422 nA
+[ 150.31s] GENTLE_Z_LOCK reached I=+0.428 nA at Z=42916 -> engaging firmware PID (Kp=0.004, Ki=0.003)!
+[ 150.31s] PID enabled: Kp=0.004, Ki=0.003, Kd=0.0, sp=1.000 nA, limit=5000 pA
+[ 151.32s] GENTLE_Z_LOCK PID did not hold (state=故障) trace=[(43931, 0.54, 4), (44699, 0.75, 4), (44950, 0.82, 4), (45079, 0.74, 4), (45937, 0.74, 4), (45593, 1.31, 4), (45408, 1.2, 4), (45341, 1.25, 4), (45985, 1.21, 4), (45269, 1.54, 4)]
+[ 151.33s] ADC self-test: passed=True raw=32835 alarm=0x0000
+[ 151.83s] GENTLE_Z_LOCK (attempt 2/3): sweeping Z 8000 -> 60000 (target=1.00 nA)
+[ 152.27s]   [GentleZ] Z=10100 step=300 I_med=-0.0658 nA I_raw_max=0.027 nA
+[ 152.92s]   [GentleZ] Z=15200 step=300 I_med=-0.0424 nA I_raw_max=0.025 nA
+[ 153.53s]   [GentleZ] Z=20000 step=300 I_med=-0.0314 nA I_raw_max=0.069 nA
+[ 154.16s]   [GentleZ] Z=25100 step=300 I_med=-0.0354 nA I_raw_max=0.011 nA
+[ 154.79s]   [GentleZ] Z=30200 step=300 I_med=-0.0233 nA I_raw_max=0.105 nA
+[ 155.02s]   [GentleZ] Pre-soaking piezo at Z=32000 for 2.0s to dissipate creep...
+[ 157.48s]   [GentleZ] Z=35000 step=300 I_med=-0.0294 nA I_raw_max=0.038 nA
+[ 161.46s]   [GentleZ] Z=40000 step=50 I_med=-0.0330 nA I_raw_max=0.178 nA
+[ 164.55s]   [GentleZ] Z=43050 step=2 I_med=+0.2979 nA I_raw_max=0.303 nA
+[ 164.62s] GENTLE_Z_LOCK reached I=+0.393 nA at Z=43052 -> engaging firmware PID (Kp=0.004, Ki=0.003)!
+[ 164.62s] PID enabled: Kp=0.004, Ki=0.003, Kd=0.0, sp=1.000 nA, limit=5000 pA
+[ 165.63s] GENTLE_Z_LOCK PID did not hold (state=故障) trace=[(44675, 0.45, 4), (45614, 0.75, 4), (45422, 1.57, 4), (45130, 1.0, 4), (44784, 1.16, 4), (44558, 1.03, 4), (44813, 0.89, 4), (44795, 1.59, 4), (44663, 1.09, 4), (44545, 0.69, 4)]
+[ 165.63s] ADC self-test: passed=True raw=32818 alarm=0x0000
+[ 166.13s] GENTLE_Z_LOCK (attempt 3/3): sweeping Z 8000 -> 60000 (target=1.00 nA)
+[ 166.59s]   [GentleZ] Z=10100 step=300 I_med=-0.0321 nA I_raw_max=0.053 nA
+[ 167.22s]   [GentleZ] Z=15200 step=300 I_med=-0.0314 nA I_raw_max=0.094 nA
+[ 167.82s]   [GentleZ] Z=20000 step=300 I_med=-0.0119 nA I_raw_max=0.073 nA
+[ 168.45s]   [GentleZ] Z=25100 step=300 I_med=-0.0050 nA I_raw_max=0.108 nA
+[ 169.08s]   [GentleZ] Z=30200 step=300 I_med=-0.0252 nA I_raw_max=0.106 nA
+[ 169.31s]   [GentleZ] Pre-soaking piezo at Z=32000 for 2.0s to dissipate creep...
+[ 171.77s]   [GentleZ] Z=35000 step=300 I_med=-0.0454 nA I_raw_max=0.034 nA
+[ 175.77s]   [GentleZ] Z=40000 step=50 I_med=-0.0335 nA I_raw_max=0.033 nA
+[ 178.84s]   [GentleZ] Z=43050 step=10 I_med=+0.0895 nA I_raw_max=0.109 nA
+[ 178.90s]   [GentleZ] Z=43060 step=2 I_med=+0.1752 nA I_raw_max=0.369 nA
+[ 178.96s]   [GentleZ] Z=43062 step=2 I_med=+0.2294 nA I_raw_max=0.294 nA
+[ 179.02s]   [GentleZ] Z=43064 step=2 I_med=+0.3101 nA I_raw_max=0.327 nA
+[ 179.08s]   [GentleZ] Z=43066 step=2 I_med=+0.3134 nA I_raw_max=0.367 nA
+[ 179.15s]   [GentleZ] Z=43068 step=2 I_med=+0.3169 nA I_raw_max=0.420 nA
+[ 179.21s]   [GentleZ] Z=43070 step=2 I_med=+0.2814 nA I_raw_max=0.325 nA
+[ 179.27s]   [GentleZ] Z=43072 step=2 I_med=+0.3084 nA I_raw_max=0.414 nA
+[ 179.34s]   [GentleZ] Z=43074 step=10 I_med=+0.1290 nA I_raw_max=0.231 nA
+[ 179.44s]   [GentleZ] Z=43134 step=10 I_med=+0.0887 nA I_raw_max=0.172 nA
+[ 179.54s]   [GentleZ] Z=43194 step=2 I_med=+0.1745 nA I_raw_max=0.189 nA
+[ 179.60s]   [GentleZ] Z=43196 step=2 I_med=+0.2761 nA I_raw_max=0.353 nA
+[ 179.67s]   [GentleZ] Z=43198 step=2 I_med=+0.1905 nA I_raw_max=0.295 nA
+[ 179.73s]   [GentleZ] Z=43200 step=2 I_med=+0.1732 nA I_raw_max=0.259 nA
+[ 179.79s]   [GentleZ] Z=43202 step=2 I_med=+0.2786 nA I_raw_max=0.384 nA
+[ 179.86s]   [GentleZ] Z=43204 step=2 I_med=+0.2455 nA I_raw_max=0.384 nA
+[ 179.92s]   [GentleZ] Z=43206 step=2 I_med=+0.2587 nA I_raw_max=0.352 nA
+[ 179.98s]   [GentleZ] Z=43208 step=2 I_med=+0.1894 nA I_raw_max=0.234 nA
+[ 180.05s]   [GentleZ] Z=43210 step=2 I_med=+0.2204 nA I_raw_max=0.395 nA
+[ 180.11s]   [GentleZ] Z=43212 step=2 I_med=+0.2356 nA I_raw_max=0.336 nA
+[ 180.17s]   [GentleZ] Z=43214 step=2 I_med=+0.2413 nA I_raw_max=0.314 nA
+[ 180.24s]   [GentleZ] Z=43216 step=10 I_med=+0.1007 nA I_raw_max=0.169 nA
+[ 180.29s]   [GentleZ] Z=43226 step=2 I_med=+0.1709 nA I_raw_max=0.181 nA
+[ 180.35s]   [GentleZ] Z=43228 step=2 I_med=+0.1760 nA I_raw_max=0.209 nA
+[ 180.41s]   [GentleZ] Z=43230 step=2 I_med=+0.2297 nA I_raw_max=0.363 nA
+[ 180.48s]   [GentleZ] Z=43232 step=2 I_med=+0.2383 nA I_raw_max=0.253 nA
+[ 180.54s]   [GentleZ] Z=43234 step=2 I_med=+0.2826 nA I_raw_max=0.378 nA
+[ 180.60s]   [GentleZ] Z=43236 step=2 I_med=+0.2538 nA I_raw_max=0.273 nA
+[ 180.67s]   [GentleZ] Z=43238 step=2 I_med=+0.2965 nA I_raw_max=0.500 nA
+[ 180.73s]   [GentleZ] Z=43240 step=2 I_med=+0.1719 nA I_raw_max=0.244 nA
+[ 180.79s]   [GentleZ] Z=43242 step=2 I_med=+0.2328 nA I_raw_max=0.309 nA
+[ 180.86s]   [GentleZ] Z=43244 step=2 I_med=+0.3001 nA I_raw_max=0.483 nA
+[ 180.92s] GENTLE_Z_LOCK reached I=+0.436 nA at Z=43246 -> engaging firmware PID (Kp=0.004, Ki=0.003)!
+[ 180.92s] PID enabled: Kp=0.004, Ki=0.003, Kd=0.0, sp=1.000 nA, limit=5000 pA
+[ 181.93s] GENTLE_Z_LOCK PID LOCKED! Z=44464±583.4 I_med=+1.0071 nA
+[ 184.44s] SCAN_START: 64x64 X[30720..34816] Y[30720..34816] samples=2 (state=故障)
+[ 184.44s] scan3_wide attempt 2 interrupted: CMD SCAN_START failed: 4 (硬件故障)
+[ 184.44s] Safe retract on close: Z -> 8000
+[ 184.44s] Closed COM4

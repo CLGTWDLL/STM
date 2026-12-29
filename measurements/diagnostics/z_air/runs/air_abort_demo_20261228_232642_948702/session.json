@@ -1,0 +1,124 @@
+{
+  "start": "2026-12-28T23:26:42.949047+08:00",
+  "port": "COM4",
+  "serial": "334634513333",
+  "profile": "abort_demo",
+  "result": "verified_early_return",
+  "reference": "fixed_20261228_232404_849460",
+  "physical_setup": "operator confirmed sample removed, no obstruction",
+  "limitation": "command echo only; no physical position feedback",
+  "limit_nA": 2.0,
+  "software_test_event": "Bench validation: controlled early stop via exception handler",
+  "actual_overcurrent": false,
+  "end": "2026-12-28T23:26:44.733504+08:00",
+  "frames": 161,
+  "pulse_log": [],
+  "tx": [
+    [
+      0.100595,
+      31,
+      "PING",
+      "aa5502011f1372"
+    ],
+    [
+      0.101132,
+      32,
+      "SET_STREAM",
+      "aa55050520026100730f"
+    ],
+    [
+      1.586049,
+      33,
+      "DAC_SET_ONE",
+      "aa5505102102419c191a"
+    ],
+    [
+      1.62726,
+      34,
+      "DAC_SET_ONE",
+      "aa5505102202409cf4b2"
+    ],
+    [
+      1.750936,
+      35,
+      "SET_STREAM",
+      "aa5505052300320023a1"
+    ]
+  ],
+  "ack": [
+    [
+      0.101096,
+      31,
+      "PONG",
+      "H2 v1.9 (pin v2)",
+      6162250
+    ],
+    [
+      0.102287,
+      32,
+      "SET_STREAM"
+    ],
+    [
+      1.586537,
+      33,
+      "DAC_SET_ONE"
+    ],
+    [
+      1.627652,
+      34,
+      "DAC_SET_ONE"
+    ],
+    [
+      1.751115,
+      35,
+      "SET_STREAM"
+    ]
+  ],
+  "crc_errors": 0,
+  "stream_off": true,
+  "offset_unresolved": false,
+  "first": [
+    [
+      0.102355,
+      6162251,
+      0,
+      "idle",
+      1,
+      30768,
+      30773,
+      40000,
+      32440,
+      24817,
+      0,
+      25,
+      32809,
+      32809.0,
+      -0.06714149305556001,
+      -0.06714149305556001
+    ]
+  ],
+  "last": [
+    [
+      1.750914,
+      6163900,
+      160,
+      "recovery",
+      1,
+      30768,
+      30773,
+      40000,
+      32440,
+      24817,
+      0,
+      25,
+      32695,
+      32757.66665649414,
+      0.11098350694444001,
+      0.013066856172345275
+    ]
+  ],
+  "hashes": {
+    "rx.bin": "55346fd89e7038836826673c2a2cd9e90eaf3b788ff6145f84cab21b0ed864e6",
+    "telemetry.csv": "89decb256c7324edc2377ab801f8c38125a152595091e36940e6d81a01c0e50a"
+  }
+}

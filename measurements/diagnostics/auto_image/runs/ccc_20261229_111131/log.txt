@@ -1,0 +1,635 @@
+[   0.11s] Connected COM4: H2 v1.9 (pin v2), uptime=2856394 ms
+[   0.11s] === STAGE 1: PRE-FLIGHT & 5s BASELINE PSD ===
+[   1.31s] Pre-flight: state=空闲 dac=[32768, 32768, 8000, 32375] mot=41895 range=3 I_med=-0.0121 nA 50Hz=15.3 pA
+[   1.31s] CTRL_CFG applied: z_pol=+1, z=[8000, 60000], flags=0x03
+[   1.31s] Bias set to +120.0 mV (DAC_BIAS=32375)
+[   8.07s] Clean 5s baseline @ Z=8000: I_med=-0.0051 nA, raw_std=61.8 pA, flt_std=14.7 pA, 50Hz=5.9 pA
+[   8.07s] === STAGE 2: ADAPTIVE COARSE-TO-FINE APPROACH ===
+[   8.36s] Bias set to +120.0 mV (DAC_BIAS=32375)
+[   8.51s] MICRO_Z_LOCK (try 1/4) at (32768, 32768) Kp=0.0045 Ki=0.0038 sp=0.75 nA (slow_start=41500)...
+[   8.70s]   [MicroZ] Z=10100 step=300 I_flt=+0.0223 nA I_rmax=0.012 nA
+[   9.13s]   [MicroZ] Z=15200 step=300 I_flt=+0.0067 nA I_rmax=0.087 nA
+[   9.54s]   [MicroZ] Z=20000 step=300 I_flt=+0.0039 nA I_rmax=0.061 nA
+[   9.97s]   [MicroZ] Z=25100 step=300 I_flt=+0.0027 nA I_rmax=0.047 nA
+[  10.40s]   [MicroZ] Z=30200 step=300 I_flt=-0.0063 nA I_rmax=0.006 nA
+[  10.52s]   [MicroZ] Pre-soaking piezo at Z=32000 for 1.8s...
+[  12.61s]   [MicroZ] Z=35000 step=300 I_flt=-0.0231 nA I_rmax=0.002 nA
+[  13.04s]   [MicroZ] Z=40100 step=300 I_flt=-0.0076 nA I_rmax=0.156 nA
+[  17.47s]   [MicroZ] Z=45000 step=20 I_flt=+0.0219 nA I_rmax=0.022 nA
+[  23.30s]   [MicroZ] Saturation/invalid ADC at Z=49600 -> retracting!
+[  23.45s] ADC self-test: passed=True raw=32784 alarm=0x0000
+[  23.61s] Bias set to +120.0 mV (DAC_BIAS=32375)
+[  23.76s] MICRO_Z_LOCK (try 2/4) at (32768, 32768) Kp=0.0045 Ki=0.0038 sp=0.75 nA (slow_start=45600)...
+[  23.95s]   [MicroZ] Z=10100 step=300 I_flt=+0.0221 nA I_rmax=0.064 nA
+[  24.39s]   [MicroZ] Z=15200 step=300 I_flt=+0.0023 nA I_rmax=0.030 nA
+[  24.79s]   [MicroZ] Z=20000 step=300 I_flt=-0.0311 nA I_rmax=0.142 nA
+[  25.22s]   [MicroZ] Z=25100 step=300 I_flt=-0.0102 nA I_rmax=0.013 nA
+[  25.65s]   [MicroZ] Z=30200 step=300 I_flt=+0.0154 nA I_rmax=0.031 nA
+[  25.78s]   [MicroZ] Pre-soaking piezo at Z=32000 for 1.8s...
+[  27.87s]   [MicroZ] Z=35000 step=300 I_flt=+0.0194 nA I_rmax=0.011 nA
+[  28.30s]   [MicroZ] Z=40100 step=300 I_flt=-0.0110 nA I_rmax=0.031 nA
+[  28.73s]   [MicroZ] Z=45200 step=300 I_flt=+0.0144 nA I_rmax=0.061 nA
+[  32.52s]   [MicroZ] Saturation/invalid ADC at Z=48760 -> retracting!
+[  32.68s] ADC self-test: passed=True raw=32747 alarm=0x0000
+[  32.84s] Bias set to +120.0 mV (DAC_BIAS=32375)
+[  32.99s] MICRO_Z_LOCK (try 3/4) at (32768, 32768) Kp=0.0045 Ki=0.0038 sp=0.75 nA (slow_start=44760)...
+[  33.18s]   [MicroZ] Z=10100 step=300 I_flt=+0.0493 nA I_rmax=0.066 nA
+[  33.61s]   [MicroZ] Z=15200 step=300 I_flt=+0.0255 nA I_rmax=0.042 nA
+[  34.01s]   [MicroZ] Z=20000 step=300 I_flt=-0.0071 nA I_rmax=0.091 nA
+[  34.44s]   [MicroZ] Z=25100 step=300 I_flt=+0.0113 nA I_rmax=0.083 nA
+[  34.87s]   [MicroZ] Z=30200 step=300 I_flt=+0.0161 nA I_rmax=0.002 nA
+[  34.99s]   [MicroZ] Pre-soaking piezo at Z=32000 for 1.8s...
+[  37.08s]   [MicroZ] Z=35000 step=300 I_flt=+0.0155 nA I_rmax=0.006 nA
+[  37.51s]   [MicroZ] Z=40100 step=300 I_flt=-0.0152 nA I_rmax=0.130 nA
+[  38.04s]   [MicroZ] Z=45000 step=20 I_flt=-0.0059 nA I_rmax=0.005 nA
+[  41.84s]   [MicroZ] Saturation/invalid ADC at Z=48000 -> retracting!
+[  41.99s] ADC self-test: passed=True raw=32805 alarm=0x0000
+[  42.16s] Bias set to +120.0 mV (DAC_BIAS=32375)
+[  42.31s] MICRO_Z_LOCK (try 4/4) at (32768, 32768) Kp=0.0045 Ki=0.0038 sp=0.75 nA (slow_start=44000)...
+[  42.50s]   [MicroZ] Z=10100 step=300 I_flt=+0.0015 nA I_rmax=0.034 nA
+[  42.93s]   [MicroZ] Z=15200 step=300 I_flt=-0.0159 nA I_rmax=0.031 nA
+[  43.33s]   [MicroZ] Z=20000 step=300 I_flt=-0.0066 nA I_rmax=0.020 nA
+[  43.77s]   [MicroZ] Z=25100 step=300 I_flt=-0.0478 nA I_rmax=0.036 nA
+[  44.20s]   [MicroZ] Z=30200 step=300 I_flt=-0.0161 nA I_rmax=0.028 nA
+[  44.32s]   [MicroZ] Pre-soaking piezo at Z=32000 for 1.8s...
+[  46.41s]   [MicroZ] Z=35000 step=300 I_flt=-0.0038 nA I_rmax=0.013 nA
+[  46.84s]   [MicroZ] Z=40100 step=300 I_flt=+0.0209 nA I_rmax=0.036 nA
+[  48.44s]   [MicroZ] Z=45000 step=20 I_flt=-0.0021 nA I_rmax=0.025 nA
+[  51.45s]   [MicroZ] Spike I_flt=+22.976, I_rmax=28.359 nA at Z=47380 -> backing off Z by -150
+[  51.73s]   [MicroZ] Saturation/invalid ADC at Z=47230 -> retracting!
+[  51.88s] ADC self-test: passed=True raw=32806 alarm=0x0000
+[  52.01s] --- Approach (COARSE): batch=5, chunk=20, hold=10ms, sp=0.35 nA, done=0/500 (mot=41895) ---
+[  52.01s] APPROACH_START: sp=0.350 nA (target_code=32992), limit=4000 pA, PID=(0.0045,0.0038,0.0), dir=+1, batch=5, max_steps=20, hold=10 ms
+[  52.02s]   [Approach] stage=基线测量 steps=0/20 Z=8000 mot=41895 I=+0.0024 nA (zmax=0.000) base=32781 sig=3 peak=17 reason=-
+[  53.46s] Approach FAULT (reason=5): 超过保护电流 | fault=控制器故障 | Z=8000 mot=41895
+[  53.46s] Approach event (reason=5: 超过保护电流) -> clearing fault & checking...
+[  53.46s] ADC self-test: passed=True raw=32756 alarm=0x0000
+[  54.16s] Bias set to +120.0 mV (DAC_BIAS=32375)
+[  54.31s] MICRO_Z_LOCK (try 1/4) at (32768, 32768) Kp=0.0045 Ki=0.0038 sp=0.75 nA (slow_start=43230)...
+[  54.50s]   [MicroZ] Z=10100 step=300 I_flt=-0.0022 nA I_rmax=0.000 nA
+[  54.93s]   [MicroZ] Z=15200 step=300 I_flt=-0.0259 nA I_rmax=0.031 nA
+[  55.34s]   [MicroZ] Z=20000 step=300 I_flt=-0.0044 nA I_rmax=0.064 nA
+[  55.77s]   [MicroZ] Z=25100 step=300 I_flt=-0.0093 nA I_rmax=0.008 nA
+[  56.19s]   [MicroZ] Z=30200 step=300 I_flt=-0.0062 nA I_rmax=0.020 nA
+[  56.31s]   [MicroZ] Pre-soaking piezo at Z=32000 for 1.8s...
+[  58.40s]   [MicroZ] Z=35000 step=300 I_flt=+0.0022 nA I_rmax=0.056 nA
+[  58.83s]   [MicroZ] Z=40100 step=300 I_flt=+0.0199 nA I_rmax=0.109 nA
+[  61.13s]   [MicroZ] Z=45000 step=20 I_flt=-0.0115 nA I_rmax=0.077 nA
+[  63.72s]   [MicroZ] Saturation/invalid ADC at Z=47040 -> retracting!
+[  63.87s] ADC self-test: passed=True raw=32717 alarm=0x0000
+[  64.03s] Bias set to +120.0 mV (DAC_BIAS=32375)
+[  64.18s] MICRO_Z_LOCK (try 2/4) at (32768, 32768) Kp=0.0045 Ki=0.0038 sp=0.75 nA (slow_start=43040)...
+[  64.37s]   [MicroZ] Z=10100 step=300 I_flt=-0.0049 nA I_rmax=0.025 nA
+[  64.79s]   [MicroZ] Z=15200 step=300 I_flt=+0.0329 nA I_rmax=0.125 nA
+[  65.20s]   [MicroZ] Z=20000 step=300 I_flt=+0.0223 nA I_rmax=0.044 nA
+[  65.63s]   [MicroZ] Z=25100 step=300 I_flt=+0.0150 nA I_rmax=0.045 nA
+[  66.06s]   [MicroZ] Z=30200 step=300 I_flt=-0.0078 nA I_rmax=0.122 nA
+[  66.18s]   [MicroZ] Pre-soaking piezo at Z=32000 for 1.8s...
+[  68.27s]   [MicroZ] Z=35000 step=300 I_flt=-0.0107 nA I_rmax=0.019 nA
+[  68.70s]   [MicroZ] Z=40100 step=300 I_flt=+0.0161 nA I_rmax=0.044 nA
+[  71.36s]   [MicroZ] Z=45000 step=20 I_flt=-0.0285 nA I_rmax=0.105 nA
+[  73.36s]   [MicroZ] Spike I_flt=+9.715, I_rmax=42.266 nA at Z=46580 -> backing off Z by -150
+[  73.64s]   [MicroZ] Saturation/invalid ADC at Z=46430 -> retracting!
+[  73.79s] ADC self-test: passed=True raw=32781 alarm=0x0000
+[  73.95s] Bias set to +120.0 mV (DAC_BIAS=32375)
+[  74.10s] MICRO_Z_LOCK (try 3/4) at (32768, 32768) Kp=0.0045 Ki=0.0038 sp=0.75 nA (slow_start=42430)...
+[  74.30s]   [MicroZ] Z=10100 step=300 I_flt=-0.0075 nA I_rmax=0.031 nA
+[  74.73s]   [MicroZ] Z=15200 step=300 I_flt=+0.0009 nA I_rmax=0.102 nA
+[  75.13s]   [MicroZ] Z=20000 step=300 I_flt=+0.0116 nA I_rmax=0.033 nA
+[  75.55s]   [MicroZ] Z=25100 step=300 I_flt=-0.0005 nA I_rmax=0.114 nA
+[  75.98s]   [MicroZ] Z=30200 step=300 I_flt=-0.0031 nA I_rmax=0.038 nA
+[  76.11s]   [MicroZ] Pre-soaking piezo at Z=32000 for 1.8s...
+[  78.20s]   [MicroZ] Z=35000 step=300 I_flt=-0.0046 nA I_rmax=0.145 nA
+[  78.63s]   [MicroZ] Z=40100 step=300 I_flt=-0.0144 nA I_rmax=0.075 nA
+[  81.99s]   [MicroZ] Z=45000 step=20 I_flt=-0.0073 nA I_rmax=0.025 nA
+[  83.49s]   [MicroZ] Saturation/invalid ADC at Z=46180 -> retracting!
+[  83.64s] ADC self-test: passed=True raw=32808 alarm=0x0000
+[  83.80s] Bias set to +120.0 mV (DAC_BIAS=32375)
+[  83.95s] MICRO_Z_LOCK (try 4/4) at (32768, 32768) Kp=0.0045 Ki=0.0038 sp=0.75 nA (slow_start=42180)...
+[  84.15s]   [MicroZ] Z=10100 step=300 I_flt=+0.0033 nA I_rmax=0.045 nA
+[  84.58s]   [MicroZ] Z=15200 step=300 I_flt=+0.0434 nA I_rmax=0.003 nA
+[  84.98s]   [MicroZ] Z=20000 step=300 I_flt=+0.0064 nA I_rmax=0.016 nA
+[  85.41s]   [MicroZ] Z=25100 step=300 I_flt=+0.0063 nA I_rmax=0.033 nA
+[  85.84s]   [MicroZ] Z=30200 step=300 I_flt=+0.0469 nA I_rmax=0.069 nA
+[  85.97s]   [MicroZ] Pre-soaking piezo at Z=32000 for 1.8s...
+[  88.06s]   [MicroZ] Z=35000 step=300 I_flt=-0.0214 nA I_rmax=0.064 nA
+[  88.49s]   [MicroZ] Z=40100 step=300 I_flt=+0.0209 nA I_rmax=0.008 nA
+[  92.21s]   [MicroZ] Z=45000 step=20 I_flt=+0.0090 nA I_rmax=0.094 nA
+[  93.37s]   [MicroZ] Spike I_flt=+8.130, I_rmax=13.134 nA at Z=45920 -> backing off Z by -150
+[  93.65s]   [MicroZ] Saturation/invalid ADC at Z=45770 -> retracting!
+[  93.81s] ADC self-test: passed=True raw=32737 alarm=0x0000
+[  93.81s] Mid-air motor EMI spike (backed=0 & Z sweep clean) -> staying in current mode.
+[  93.93s] --- Approach (COARSE): batch=5, chunk=20, hold=10ms, sp=0.35 nA, done=0/500 (mot=41895) ---
+[  93.93s] APPROACH_START: sp=0.350 nA (target_code=32992), limit=4000 pA, PID=(0.0045,0.0038,0.0), dir=+1, batch=5, max_steps=20, hold=10 ms
+[  93.94s]   [Approach] stage=基线测量 steps=0/20 Z=8000 mot=41895 I=-0.0195 nA (zmax=0.000) base=32765 sig=19 peak=15 reason=-
+[  95.34s] Approach FAULT (reason=3): ADC 采样无效 | fault=控制器故障 | Z=8000 mot=41895
+[  95.34s] Approach event (reason=3: ADC 采样无效) -> clearing fault & checking...
+[  95.34s] ADC self-test: passed=True raw=32765 alarm=0x0000
+[  95.62s] --- Approach (COARSE): batch=5, chunk=20, hold=10ms, sp=0.35 nA, done=0/500 (mot=41895) ---
+[  95.62s] APPROACH_START: sp=0.350 nA (target_code=32992), limit=4000 pA, PID=(0.0045,0.0038,0.0), dir=+1, batch=5, max_steps=20, hold=10 ms
+[  95.63s]   [Approach] stage=基线测量 steps=0/20 Z=8000 mot=41895 I=-0.0234 nA (zmax=0.000) base=32777 sig=6 peak=15 reason=-
+[  97.05s] Approach FAULT (reason=5): 超过保护电流 | fault=控制器故障 | Z=8000 mot=41895
+[  97.05s] Approach event (reason=5: 超过保护电流) -> clearing fault & checking...
+[  97.05s] ADC self-test: passed=True raw=32839 alarm=0x0000
+[  97.74s] Bias set to +120.0 mV (DAC_BIAS=32375)
+[  97.89s] MICRO_Z_LOCK (try 1/4) at (32768, 32768) Kp=0.0045 Ki=0.0038 sp=0.75 nA (slow_start=41770)...
+[  98.08s]   [MicroZ] Z=10100 step=300 I_flt=+0.0263 nA I_rmax=0.063 nA
+[  98.51s]   [MicroZ] Z=15200 step=300 I_flt=+0.0239 nA I_rmax=0.036 nA
+[  98.92s]   [MicroZ] Z=20000 step=300 I_flt=+0.0479 nA I_rmax=0.000 nA
+[  99.35s]   [MicroZ] Z=25100 step=300 I_flt=-0.0117 nA I_rmax=0.027 nA
+[  99.78s]   [MicroZ] Z=30200 step=300 I_flt=+0.0083 nA I_rmax=0.044 nA
+[  99.91s]   [MicroZ] Pre-soaking piezo at Z=32000 for 1.8s...
+[ 101.99s]   [MicroZ] Z=35000 step=300 I_flt=+0.0052 nA I_rmax=0.055 nA
+[ 102.42s]   [MicroZ] Z=40100 step=300 I_flt=+0.0215 nA I_rmax=0.036 nA
+[ 106.50s]   [MicroZ] Z=45000 step=20 I_flt=+0.0090 nA I_rmax=0.016 nA
+[ 107.74s]   [MicroZ] Spike I_flt=+0.046, I_rmax=5.202 nA at Z=45980 -> backing off Z by -150
+[ 108.02s]   [MicroZ] Saturation/invalid ADC at Z=45830 -> retracting!
+[ 108.17s] ADC self-test: passed=True raw=32736 alarm=0x0000
+[ 108.33s] Bias set to +120.0 mV (DAC_BIAS=32375)
+[ 108.49s] MICRO_Z_LOCK (try 2/4) at (32768, 32768) Kp=0.0045 Ki=0.0038 sp=0.75 nA (slow_start=41830)...
+[ 108.68s]   [MicroZ] Z=10100 step=300 I_flt=-0.0474 nA I_rmax=0.037 nA
+[ 109.11s]   [MicroZ] Z=15200 step=300 I_flt=+0.0019 nA I_rmax=0.067 nA
+[ 109.51s]   [MicroZ] Z=20000 step=300 I_flt=+0.0225 nA I_rmax=0.003 nA
+[ 109.94s]   [MicroZ] Z=25100 step=300 I_flt=+0.0046 nA I_rmax=0.066 nA
+[ 110.37s]   [MicroZ] Z=30200 step=300 I_flt=-0.0029 nA I_rmax=0.006 nA
+[ 110.50s]   [MicroZ] Pre-soaking piezo at Z=32000 for 1.8s...
+[ 112.59s]   [MicroZ] Z=35000 step=300 I_flt=+0.0047 nA I_rmax=0.033 nA
+[ 113.02s]   [MicroZ] Z=40100 step=300 I_flt=+0.0042 nA I_rmax=0.128 nA
+[ 117.10s]   [MicroZ] Z=45000 step=20 I_flt=-0.0120 nA I_rmax=0.055 nA
+[ 118.08s]   [MicroZ] Spike I_flt=+2.696, I_rmax=24.170 nA at Z=45681 -> backing off Z by -150
+[ 118.36s]   [MicroZ] Saturation/invalid ADC at Z=45531 -> retracting!
+[ 118.51s] ADC self-test: passed=True raw=32772 alarm=0x0000
+[ 118.68s] Bias set to +120.0 mV (DAC_BIAS=32375)
+[ 118.83s] MICRO_Z_LOCK (try 3/4) at (32768, 32768) Kp=0.0045 Ki=0.0038 sp=0.75 nA (slow_start=41531)...
+[ 119.02s]   [MicroZ] Z=10100 step=300 I_flt=+0.0253 nA I_rmax=0.022 nA
+[ 119.45s]   [MicroZ] Z=15200 step=300 I_flt=-0.0106 nA I_rmax=0.083 nA
+[ 119.84s]   [MicroZ] Z=20000 step=300 I_flt=+0.0104 nA I_rmax=0.045 nA
+[ 120.27s]   [MicroZ] Z=25100 step=300 I_flt=+0.0221 nA I_rmax=0.086 nA
+[ 120.70s]   [MicroZ] Z=30200 step=300 I_flt=+0.0086 nA I_rmax=0.069 nA
+[ 120.83s]   [MicroZ] Pre-soaking piezo at Z=32000 for 1.8s...
+[ 122.92s]   [MicroZ] Z=35000 step=300 I_flt=+0.0353 nA I_rmax=0.022 nA
+[ 123.35s]   [MicroZ] Z=40100 step=300 I_flt=-0.0052 nA I_rmax=0.078 nA
+[ 127.78s]   [MicroZ] Z=45000 step=20 I_flt=-0.0015 nA I_rmax=0.003 nA
+[ 128.29s]   [MicroZ] Saturation/invalid ADC at Z=45400 -> retracting!
+[ 128.44s] ADC self-test: passed=True raw=32807 alarm=0x0000
+[ 128.60s] Bias set to +120.0 mV (DAC_BIAS=32375)
+[ 128.75s] MICRO_Z_LOCK (try 4/4) at (32768, 32768) Kp=0.0045 Ki=0.0038 sp=0.75 nA (slow_start=41400)...
+[ 128.94s]   [MicroZ] Z=10100 step=300 I_flt=+0.0029 nA I_rmax=0.050 nA
+[ 129.37s]   [MicroZ] Z=15200 step=300 I_flt=+0.0286 nA I_rmax=0.036 nA
+[ 129.78s]   [MicroZ] Z=20000 step=300 I_flt=+0.0111 nA I_rmax=0.080 nA
+[ 130.21s]   [MicroZ] Z=25100 step=300 I_flt=-0.0009 nA I_rmax=0.000 nA
+[ 130.64s]   [MicroZ] Z=30200 step=300 I_flt=+0.0307 nA I_rmax=0.041 nA
+[ 130.76s]   [MicroZ] Pre-soaking piezo at Z=32000 for 1.8s...
+[ 132.84s]   [MicroZ] Z=35000 step=300 I_flt=+0.0275 nA I_rmax=0.102 nA
+[ 133.27s]   [MicroZ] Z=40100 step=300 I_flt=+0.0402 nA I_rmax=0.002 nA
+[ 137.70s]   [MicroZ] Z=45000 step=20 I_flt=-0.0092 nA I_rmax=0.009 nA
+[ 138.08s]   [MicroZ] Saturation/invalid ADC at Z=45300 -> retracting!
+[ 138.24s] ADC self-test: passed=True raw=32684 alarm=0x0000
+[ 138.24s] Mid-air motor EMI spike (backed=0 & Z sweep clean) -> staying in current mode.
+[ 138.36s] --- Approach (COARSE): batch=5, chunk=20, hold=10ms, sp=0.35 nA, done=0/500 (mot=41895) ---
+[ 138.36s] APPROACH_START: sp=0.350 nA (target_code=32992), limit=4000 pA, PID=(0.0045,0.0038,0.0), dir=+1, batch=5, max_steps=20, hold=10 ms
+[ 138.38s]   [Approach] stage=基线测量 steps=0/20 Z=8000 mot=41895 I=-0.0039 nA (zmax=0.000) base=32769 sig=4 peak=6 reason=-
+[ 139.76s] Approach FAULT (reason=3): ADC 采样无效 | fault=控制器故障 | Z=8000 mot=41895
+[ 139.76s] Approach event (reason=3: ADC 采样无效) -> clearing fault & checking...
+[ 139.76s] ADC self-test: passed=True raw=32777 alarm=0x0000
+[ 140.03s] --- Approach (COARSE): batch=5, chunk=20, hold=10ms, sp=0.35 nA, done=0/500 (mot=41895) ---
+[ 140.03s] APPROACH_START: sp=0.350 nA (target_code=32992), limit=4000 pA, PID=(0.0045,0.0038,0.0), dir=+1, batch=5, max_steps=20, hold=10 ms
+[ 140.05s]   [Approach] stage=基线测量 steps=0/20 Z=8000 mot=41895 I=-0.0195 nA (zmax=0.000) base=32783 sig=6 peak=20 reason=-
+[ 141.45s] Approach FAULT (reason=5): 超过保护电流 | fault=控制器故障 | Z=8000 mot=41895
+[ 141.45s] Approach event (reason=5: 超过保护电流) -> clearing fault & checking...
+[ 141.45s] ADC self-test: passed=True raw=32743 alarm=0x0000
+[ 142.15s] Bias set to +120.0 mV (DAC_BIAS=32375)
+[ 142.30s] MICRO_Z_LOCK (try 1/4) at (32768, 32768) Kp=0.0045 Ki=0.0038 sp=0.75 nA (slow_start=41300)...
+[ 142.49s]   [MicroZ] Z=10100 step=300 I_flt=+0.0334 nA I_rmax=0.034 nA
+[ 142.92s]   [MicroZ] Z=15200 step=300 I_flt=+0.0459 nA I_rmax=0.094 nA
+[ 143.32s]   [MicroZ] Z=20000 step=300 I_flt=+0.0167 nA I_rmax=0.042 nA
+[ 143.75s]   [MicroZ] Z=25100 step=300 I_flt=+0.0489 nA I_rmax=0.025 nA
+[ 144.19s]   [MicroZ] Z=30200 step=300 I_flt=+0.0019 nA I_rmax=0.031 nA
+[ 144.31s]   [MicroZ] Pre-soaking piezo at Z=32000 for 1.8s...
+[ 146.40s]   [MicroZ] Z=35000 step=300 I_flt=-0.0018 nA I_rmax=0.087 nA
+[ 146.83s]   [MicroZ] Z=40100 step=300 I_flt=+0.0191 nA I_rmax=0.019 nA
+[ 151.62s]   [MicroZ] Z=45000 step=20 I_flt=-0.0169 nA I_rmax=0.011 nA
+[ 152.25s]   [MicroZ] Spike I_flt=+16.870, I_rmax=36.972 nA at Z=45500 -> backing off Z by -150
+[ 152.53s]   [MicroZ] Saturation/invalid ADC at Z=45350 -> retracting!
+[ 152.68s] ADC self-test: passed=True raw=32830 alarm=0x0000
+[ 152.84s] Bias set to +120.0 mV (DAC_BIAS=32375)
+[ 152.99s] MICRO_Z_LOCK (try 2/4) at (32768, 32768) Kp=0.0045 Ki=0.0038 sp=0.75 nA (slow_start=41350)...
+[ 153.19s]   [MicroZ] Z=10100 step=300 I_flt=+0.0205 nA I_rmax=0.042 nA
+[ 153.62s]   [MicroZ] Z=15200 step=300 I_flt=+0.0344 nA I_rmax=0.064 nA
+[ 154.02s]   [MicroZ] Z=20000 step=300 I_flt=+0.0219 nA I_rmax=0.039 nA
+[ 154.45s]   [MicroZ] Z=25100 step=300 I_flt=+0.0285 nA I_rmax=0.003 nA
+[ 154.88s]   [MicroZ] Z=30200 step=300 I_flt=-0.0217 nA I_rmax=0.031 nA
+[ 155.01s]   [MicroZ] Pre-soaking piezo at Z=32000 for 1.8s...
+[ 157.10s]   [MicroZ] Z=35000 step=300 I_flt=+0.0027 nA I_rmax=0.028 nA
+[ 157.53s]   [MicroZ] Z=40100 step=300 I_flt=-0.0223 nA I_rmax=0.069 nA
+[ 161.96s]   [MicroZ] Z=45000 step=20 I_flt=-0.0007 nA I_rmax=0.088 nA
+[ 162.26s]   [MicroZ] Saturation/invalid ADC at Z=45240 -> retracting!
+[ 162.41s] ADC self-test: passed=True raw=32799 alarm=0x0000
+[ 162.58s] Bias set to +120.0 mV (DAC_BIAS=32375)
+[ 162.73s] MICRO_Z_LOCK (try 3/4) at (32768, 32768) Kp=0.0045 Ki=0.0038 sp=0.75 nA (slow_start=41240)...
+[ 162.92s]   [MicroZ] Z=10100 step=300 I_flt=+0.0347 nA I_rmax=0.098 nA
+[ 163.38s]   [MicroZ] Z=15205 step=300 I_flt=+0.0056 nA I_rmax=0.037 nA
+[ 163.78s]   [MicroZ] Z=20005 step=300 I_flt=+0.0128 nA I_rmax=0.031 nA
+[ 164.21s]   [MicroZ] Z=25105 step=300 I_flt=+0.0337 nA I_rmax=0.006 nA
+[ 164.64s]   [MicroZ] Z=30205 step=300 I_flt=+0.0012 nA I_rmax=0.075 nA
+[ 164.77s]   [MicroZ] Pre-soaking piezo at Z=32005 for 1.8s...
+[ 166.86s]   [MicroZ] Z=35005 step=300 I_flt=-0.0144 nA I_rmax=0.002 nA
+[ 167.29s]   [MicroZ] Z=40105 step=300 I_flt=-0.0079 nA I_rmax=0.027 nA
+[ 172.07s]   [MicroZ] Z=45005 step=20 I_flt=-0.0086 nA I_rmax=0.041 nA
+[ 172.17s]   [MicroZ] Saturation/invalid ADC at Z=45085 -> retracting!
+[ 172.32s] ADC self-test: passed=True raw=32706 alarm=0x0000
+[ 172.49s] Bias set to +120.0 mV (DAC_BIAS=32375)
+[ 172.64s] MICRO_Z_LOCK (try 4/4) at (32768, 32768) Kp=0.0045 Ki=0.0038 sp=0.75 nA (slow_start=41085)...
+[ 172.83s]   [MicroZ] Z=10100 step=300 I_flt=+0.0344 nA I_rmax=0.052 nA
+[ 173.26s]   [MicroZ] Z=15200 step=300 I_flt=-0.0211 nA I_rmax=0.019 nA
+[ 173.67s]   [MicroZ] Z=20000 step=300 I_flt=+0.0157 nA I_rmax=0.041 nA
+[ 174.10s]   [MicroZ] Z=25100 step=300 I_flt=+0.0019 nA I_rmax=0.089 nA
+[ 174.52s]   [MicroZ] Z=30200 step=300 I_flt=-0.0115 nA I_rmax=0.025 nA
+[ 174.64s]   [MicroZ] Pre-soaking piezo at Z=32000 for 1.8s...
+[ 176.73s]   [MicroZ] Z=35000 step=300 I_flt=+0.0108 nA I_rmax=0.013 nA
+[ 177.16s]   [MicroZ] Z=40100 step=300 I_flt=+0.0231 nA I_rmax=0.120 nA
+[ 181.95s]   [MicroZ] Saturation/invalid ADC at Z=45000 -> retracting!
+[ 182.10s] ADC self-test: passed=True raw=32700 alarm=0x0000
+[ 182.10s] Mid-air motor EMI spike (backed=0 & Z sweep clean) -> staying in current mode.
+[ 182.22s] --- Approach (COARSE): batch=5, chunk=20, hold=10ms, sp=0.35 nA, done=0/500 (mot=41895) ---
+[ 182.22s] APPROACH_START: sp=0.350 nA (target_code=32992), limit=4000 pA, PID=(0.0045,0.0038,0.0), dir=+1, batch=5, max_steps=20, hold=10 ms
+[ 182.24s]   [Approach] stage=基线测量 steps=0/20 Z=8000 mot=41895 I=-0.0054 nA (zmax=0.000) base=32770 sig=21 peak=19 reason=-
+[ 183.60s] Approach FAULT (reason=3): ADC 采样无效 | fault=控制器故障 | Z=8000 mot=41895
+[ 183.61s] Approach event (reason=3: ADC 采样无效) -> clearing fault & checking...
+[ 183.61s] ADC self-test: passed=True raw=32730 alarm=0x0000
+[ 183.88s] --- Approach (COARSE): batch=5, chunk=20, hold=10ms, sp=0.35 nA, done=0/500 (mot=41895) ---
+[ 183.88s] APPROACH_START: sp=0.350 nA (target_code=32992), limit=4000 pA, PID=(0.0045,0.0038,0.0), dir=+1, batch=5, max_steps=20, hold=10 ms
+[ 183.90s]   [Approach] stage=基线测量 steps=0/20 Z=8000 mot=41895 I=-0.0164 nA (zmax=0.000) base=32768 sig=13 peak=11 reason=-
+[ 185.29s] Approach FAULT (reason=5): 超过保护电流 | fault=控制器故障 | Z=8000 mot=41895
+[ 185.29s] Approach event (reason=5: 超过保护电流) -> clearing fault & checking...
+[ 185.29s] ADC self-test: passed=True raw=32823 alarm=0x0000
+[ 185.98s] Bias set to +120.0 mV (DAC_BIAS=32375)
+[ 186.13s] MICRO_Z_LOCK (try 1/4) at (32768, 32768) Kp=0.0045 Ki=0.0038 sp=0.75 nA (slow_start=41000)...
+[ 186.33s]   [MicroZ] Z=10100 step=300 I_flt=-0.0015 nA I_rmax=0.039 nA
+[ 186.76s]   [MicroZ] Z=15200 step=300 I_flt=+0.0206 nA I_rmax=0.025 nA
+[ 187.16s]   [MicroZ] Z=20000 step=300 I_flt=+0.0160 nA I_rmax=0.081 nA
+[ 187.59s]   [MicroZ] Z=25100 step=300 I_flt=+0.0157 nA I_rmax=0.036 nA
+[ 188.02s]   [MicroZ] Z=30200 step=300 I_flt=+0.0323 nA I_rmax=0.066 nA
+[ 188.15s]   [MicroZ] Pre-soaking piezo at Z=32000 for 1.8s...
+[ 190.24s]   [MicroZ] Z=35000 step=300 I_flt=+0.0242 nA I_rmax=0.033 nA
+[ 190.67s]   [MicroZ] Z=40100 step=300 I_flt=+0.0154 nA I_rmax=0.003 nA
+[ 195.81s]   [MicroZ] Z=45000 step=20 I_flt=+0.0005 nA I_rmax=0.047 nA
+[ 196.09s]   [MicroZ] Saturation/invalid ADC at Z=45220 -> retracting!
+[ 196.24s] ADC self-test: passed=True raw=32870 alarm=0x0000
+[ 196.40s] Bias set to +120.0 mV (DAC_BIAS=32375)
+[ 196.55s] MICRO_Z_LOCK (try 2/4) at (32768, 32768) Kp=0.0045 Ki=0.0038 sp=0.75 nA (slow_start=41220)...
+[ 196.73s]   [MicroZ] Z=10100 step=300 I_flt=+0.0363 nA I_rmax=0.009 nA
+[ 197.16s]   [MicroZ] Z=15200 step=300 I_flt=+0.0299 nA I_rmax=0.097 nA
+[ 197.57s]   [MicroZ] Z=20000 step=300 I_flt=-0.0082 nA I_rmax=0.022 nA
+[ 198.00s]   [MicroZ] Z=25100 step=300 I_flt=-0.0109 nA I_rmax=0.044 nA
+[ 198.43s]   [MicroZ] Z=30200 step=300 I_flt=+0.0331 nA I_rmax=0.038 nA
+[ 198.55s]   [MicroZ] Pre-soaking piezo at Z=32000 for 1.8s...
+[ 200.64s]   [MicroZ] Z=35000 step=300 I_flt=+0.0174 nA I_rmax=0.005 nA
+[ 201.07s]   [MicroZ] Z=40100 step=300 I_flt=+0.0077 nA I_rmax=0.041 nA
+[ 205.86s]   [MicroZ] Saturation/invalid ADC at Z=45000 -> retracting!
+[ 206.01s] ADC self-test: passed=True raw=32768 alarm=0x0000
+[ 206.17s] Bias set to +120.0 mV (DAC_BIAS=32375)
+[ 206.32s] MICRO_Z_LOCK (try 3/4) at (32768, 32768) Kp=0.0045 Ki=0.0038 sp=0.75 nA (slow_start=41000)...
+[ 206.52s]   [MicroZ] Z=10100 step=300 I_flt=-0.0055 nA I_rmax=0.091 nA
+[ 206.95s]   [MicroZ] Z=15200 step=300 I_flt=+0.0320 nA I_rmax=0.016 nA
+[ 207.35s]   [MicroZ] Z=20000 step=300 I_flt=+0.0218 nA I_rmax=0.053 nA
+[ 207.78s]   [MicroZ] Z=25100 step=300 I_flt=-0.0012 nA I_rmax=0.013 nA
+[ 208.21s]   [MicroZ] Z=30200 step=300 I_flt=+0.0313 nA I_rmax=0.017 nA
+[ 208.34s]   [MicroZ] Pre-soaking piezo at Z=32000 for 1.8s...
+[ 210.43s]   [MicroZ] Z=35000 step=300 I_flt=+0.0023 nA I_rmax=0.019 nA
+[ 210.86s]   [MicroZ] Z=40100 step=300 I_flt=-0.0024 nA I_rmax=0.020 nA
+[ 215.82s]   [MicroZ] Saturation/invalid ADC at Z=44860 -> retracting!
+[ 215.97s] ADC self-test: passed=True raw=32879 alarm=0x0000
+[ 216.13s] Bias set to +120.0 mV (DAC_BIAS=32375)
+[ 216.28s] MICRO_Z_LOCK (try 4/4) at (32768, 32768) Kp=0.0045 Ki=0.0038 sp=0.75 nA (slow_start=40860)...
+[ 216.48s]   [MicroZ] Z=10100 step=300 I_flt=+0.0056 nA I_rmax=0.077 nA
+[ 216.91s]   [MicroZ] Z=15200 step=300 I_flt=+0.0219 nA I_rmax=0.028 nA
+[ 217.31s]   [MicroZ] Z=20000 step=300 I_flt=-0.0116 nA I_rmax=0.008 nA
+[ 217.74s]   [MicroZ] Z=25100 step=300 I_flt=+0.0391 nA I_rmax=0.047 nA
+[ 218.17s]   [MicroZ] Z=30200 step=300 I_flt=-0.0107 nA I_rmax=0.081 nA
+[ 218.30s]   [MicroZ] Pre-soaking piezo at Z=32000 for 1.8s...
+[ 220.39s]   [MicroZ] Z=35000 step=300 I_flt=+0.0260 nA I_rmax=0.073 nA
+[ 220.82s]   [MicroZ] Z=40100 step=300 I_flt=-0.0052 nA I_rmax=0.006 nA
+[ 225.68s]   [MicroZ] Saturation/invalid ADC at Z=44780 -> retracting!
+[ 225.83s] ADC self-test: passed=True raw=32786 alarm=0x0000
+[ 225.83s] Mid-air motor EMI spike (backed=0 & Z sweep clean) -> staying in current mode.
+[ 225.96s] --- Approach (COARSE): batch=5, chunk=20, hold=10ms, sp=0.35 nA, done=0/500 (mot=41895) ---
+[ 225.96s] APPROACH_START: sp=0.350 nA (target_code=32992), limit=4000 pA, PID=(0.0045,0.0038,0.0), dir=+1, batch=5, max_steps=20, hold=10 ms
+[ 225.97s]   [Approach] stage=基线测量 steps=0/20 Z=8000 mot=41895 I=-0.0281 nA (zmax=0.000) base=32784 sig=16 peak=29 reason=-
+[ 227.33s] Approach FAULT (reason=5): 超过保护电流 | fault=控制器故障 | Z=8000 mot=41895
+[ 227.33s] Approach event (reason=5: 超过保护电流) -> clearing fault & checking...
+[ 227.33s] ADC self-test: passed=True raw=32732 alarm=0x0000
+[ 228.02s] Bias set to +120.0 mV (DAC_BIAS=32375)
+[ 228.17s] MICRO_Z_LOCK (try 1/4) at (32768, 32768) Kp=0.0045 Ki=0.0038 sp=0.75 nA (slow_start=40780)...
+[ 228.36s]   [MicroZ] Z=10100 step=300 I_flt=+0.0016 nA I_rmax=0.027 nA
+[ 228.80s]   [MicroZ] Z=15200 step=300 I_flt=-0.0207 nA I_rmax=0.028 nA
+[ 229.20s]   [MicroZ] Z=20000 step=300 I_flt=-0.0018 nA I_rmax=0.102 nA
+[ 229.63s]   [MicroZ] Z=25100 step=300 I_flt=+0.0087 nA I_rmax=0.055 nA
+[ 230.06s]   [MicroZ] Z=30200 step=300 I_flt=-0.0095 nA I_rmax=0.034 nA
+[ 230.19s]   [MicroZ] Pre-soaking piezo at Z=32000 for 1.8s...
+[ 232.28s]   [MicroZ] Z=35000 step=300 I_flt=-0.0054 nA I_rmax=0.022 nA
+[ 232.71s]   [MicroZ] Z=40100 step=300 I_flt=+0.0202 nA I_rmax=0.016 nA
+[ 237.77s]   [MicroZ] Spike I_flt=+3.843, I_rmax=35.173 nA at Z=44940 -> backing off Z by -150
+[ 238.05s]   [MicroZ] Spike I_flt=+38.631, I_rmax=49.148 nA at Z=44790 -> backing off Z by -150
+[ 238.33s]   [MicroZ] Saturation/invalid ADC at Z=44640 -> retracting!
+[ 238.48s] ADC self-test: passed=True raw=32754 alarm=0x0000
+[ 238.64s] Bias set to +120.0 mV (DAC_BIAS=32375)
+[ 238.79s] MICRO_Z_LOCK (try 2/4) at (32768, 32768) Kp=0.0045 Ki=0.0038 sp=0.75 nA (slow_start=40640)...
+[ 238.99s]   [MicroZ] Z=10100 step=300 I_flt=+0.0003 nA I_rmax=0.014 nA
+[ 239.42s]   [MicroZ] Z=15200 step=300 I_flt=-0.0289 nA I_rmax=0.080 nA
+[ 239.82s]   [MicroZ] Z=20000 step=300 I_flt=+0.0265 nA I_rmax=0.083 nA
+[ 240.25s]   [MicroZ] Z=25100 step=300 I_flt=+0.0123 nA I_rmax=0.062 nA
+[ 240.68s]   [MicroZ] Z=30200 step=300 I_flt=+0.0056 nA I_rmax=0.058 nA
+[ 240.81s]   [MicroZ] Pre-soaking piezo at Z=32000 for 1.8s...
+[ 242.90s]   [MicroZ] Z=35000 step=300 I_flt=-0.0071 nA I_rmax=0.084 nA
+[ 243.33s]   [MicroZ] Z=40100 step=300 I_flt=-0.0152 nA I_rmax=0.050 nA
+[ 248.42s]   [MicroZ] Spike I_flt=+18.858, I_rmax=13.855 nA at Z=44680 -> backing off Z by -150
+[ 248.69s]   [MicroZ] Saturation/invalid ADC at Z=44530 -> retracting!
+[ 248.85s] ADC self-test: passed=True raw=32796 alarm=0x0000
+[ 249.01s] Bias set to +120.0 mV (DAC_BIAS=32375)
+[ 249.16s] MICRO_Z_LOCK (try 3/4) at (32768, 32768) Kp=0.0045 Ki=0.0038 sp=0.75 nA (slow_start=40530)...
+[ 249.35s]   [MicroZ] Z=10100 step=300 I_flt=-0.0147 nA I_rmax=0.114 nA
+[ 249.77s]   [MicroZ] Z=15200 step=300 I_flt=+0.0110 nA I_rmax=0.102 nA
+[ 250.18s]   [MicroZ] Z=20000 step=300 I_flt=+0.0040 nA I_rmax=0.011 nA
+[ 250.61s]   [MicroZ] Z=25100 step=300 I_flt=-0.0007 nA I_rmax=0.041 nA
+[ 251.04s]   [MicroZ] Z=30200 step=300 I_flt=+0.0005 nA I_rmax=0.038 nA
+[ 251.16s]   [MicroZ] Pre-soaking piezo at Z=32000 for 1.8s...
+[ 253.25s]   [MicroZ] Z=35000 step=300 I_flt=+0.0006 nA I_rmax=0.019 nA
+[ 253.68s]   [MicroZ] Z=40100 step=300 I_flt=-0.0207 nA I_rmax=0.053 nA
+[ 258.67s]   [MicroZ] Spike I_flt=+17.573, I_rmax=16.753 nA at Z=44600 -> backing off Z by -150
+[ 258.95s]   [MicroZ] Saturation/invalid ADC at Z=44450 -> retracting!
+[ 259.10s] ADC self-test: passed=True raw=32871 alarm=0x0000
+[ 259.26s] Bias set to +120.0 mV (DAC_BIAS=32375)
+[ 259.41s] MICRO_Z_LOCK (try 4/4) at (32768, 32768) Kp=0.0045 Ki=0.0038 sp=0.75 nA (slow_start=40450)...
+[ 259.61s]   [MicroZ] Z=10100 step=300 I_flt=+0.0242 nA I_rmax=0.130 nA
+[ 260.04s]   [MicroZ] Z=15200 step=300 I_flt=+0.0025 nA I_rmax=0.067 nA
+[ 260.44s]   [MicroZ] Z=20000 step=300 I_flt=-0.0096 nA I_rmax=0.078 nA
+[ 260.86s]   [MicroZ] Z=25100 step=300 I_flt=-0.0126 nA I_rmax=0.095 nA
+[ 261.29s]   [MicroZ] Z=30200 step=300 I_flt=-0.0254 nA I_rmax=0.078 nA
+[ 261.42s]   [MicroZ] Pre-soaking piezo at Z=32000 for 1.8s...
+[ 263.50s]   [MicroZ] Z=35000 step=300 I_flt=+0.0107 nA I_rmax=0.027 nA
+[ 263.93s]   [MicroZ] Z=40100 step=300 I_flt=-0.0049 nA I_rmax=0.012 nA
+[ 268.85s]   [MicroZ] Spike I_flt=+22.503, I_rmax=29.494 nA at Z=44540 -> backing off Z by -150
+[ 269.12s]   [MicroZ] Saturation/invalid ADC at Z=44390 -> retracting!
+[ 269.28s] ADC self-test: passed=True raw=32787 alarm=0x0000
+[ 269.28s] Mid-air motor EMI spike (backed=0 & Z sweep clean) -> staying in current mode.
+[ 269.40s] --- Approach (COARSE): batch=5, chunk=20, hold=10ms, sp=0.35 nA, done=0/500 (mot=41895) ---
+[ 269.40s] APPROACH_START: sp=0.350 nA (target_code=32992), limit=4000 pA, PID=(0.0045,0.0038,0.0), dir=+1, batch=5, max_steps=20, hold=10 ms
+[ 269.42s]   [Approach] stage=基线测量 steps=0/20 Z=8000 mot=41895 I=+0.0305 nA (zmax=0.000) base=32780 sig=0 peak=20 reason=-
+[ 270.77s] Approach FAULT (reason=5): 超过保护电流 | fault=控制器故障 | Z=8000 mot=41895
+[ 270.77s] Approach event (reason=5: 超过保护电流) -> clearing fault & checking...
+[ 270.77s] ADC self-test: passed=True raw=32763 alarm=0x0000
+[ 271.46s] Bias set to +120.0 mV (DAC_BIAS=32375)
+[ 271.62s] MICRO_Z_LOCK (try 1/4) at (32768, 32768) Kp=0.0045 Ki=0.0038 sp=0.75 nA (slow_start=40390)...
+[ 271.81s]   [MicroZ] Z=10100 step=300 I_flt=+0.0110 nA I_rmax=0.056 nA
+[ 272.24s]   [MicroZ] Z=15200 step=300 I_flt=+0.0108 nA I_rmax=0.017 nA
+[ 272.64s]   [MicroZ] Z=20000 step=300 I_flt=+0.0110 nA I_rmax=0.006 nA
+[ 273.07s]   [MicroZ] Z=25100 step=300 I_flt=-0.0071 nA I_rmax=0.053 nA
+[ 273.50s]   [MicroZ] Z=30200 step=300 I_flt=+0.0192 nA I_rmax=0.106 nA
+[ 273.63s]   [MicroZ] Pre-soaking piezo at Z=32000 for 1.8s...
+[ 275.72s]   [MicroZ] Z=35000 step=300 I_flt=-0.0199 nA I_rmax=0.008 nA
+[ 276.15s]   [MicroZ] Z=40100 step=300 I_flt=+0.0032 nA I_rmax=0.037 nA
+[ 281.64s]   [MicroZ] Spike I_flt=+19.762, I_rmax=18.439 nA at Z=44720 -> backing off Z by -150
+[ 281.92s]   [MicroZ] Saturation/invalid ADC at Z=44570 -> retracting!
+[ 282.08s] ADC self-test: passed=True raw=32769 alarm=0x0000
+[ 282.24s] Bias set to +120.0 mV (DAC_BIAS=32375)
+[ 282.39s] MICRO_Z_LOCK (try 2/4) at (32768, 32768) Kp=0.0045 Ki=0.0038 sp=0.75 nA (slow_start=40570)...
+[ 282.58s]   [MicroZ] Z=10100 step=300 I_flt=+0.0000 nA I_rmax=0.100 nA
+[ 283.01s]   [MicroZ] Z=15200 step=300 I_flt=+0.0152 nA I_rmax=0.019 nA
+[ 283.42s]   [MicroZ] Z=20000 step=300 I_flt=+0.0239 nA I_rmax=0.072 nA
+[ 283.85s]   [MicroZ] Z=25100 step=300 I_flt=+0.0000 nA I_rmax=0.019 nA
+[ 284.28s]   [MicroZ] Z=30200 step=300 I_flt=-0.0125 nA I_rmax=0.020 nA
+[ 284.40s]   [MicroZ] Pre-soaking piezo at Z=32000 for 1.8s...
+[ 286.48s]   [MicroZ] Z=35000 step=300 I_flt=-0.0129 nA I_rmax=0.025 nA
+[ 286.91s]   [MicroZ] Z=40100 step=300 I_flt=+0.0393 nA I_rmax=0.008 nA
+[ 291.87s]   [MicroZ] Spike I_flt=+17.175, I_rmax=22.928 nA at Z=44580 -> backing off Z by -150
+[ 292.15s]   [MicroZ] Saturation/invalid ADC at Z=44430 -> retracting!
+[ 292.30s] ADC self-test: passed=True raw=32676 alarm=0x0000
+[ 292.46s] Bias set to +120.0 mV (DAC_BIAS=32375)
+[ 292.62s] MICRO_Z_LOCK (try 3/4) at (32768, 32768) Kp=0.0045 Ki=0.0038 sp=0.75 nA (slow_start=40430)...
+[ 292.81s]   [MicroZ] Z=10100 step=300 I_flt=+0.0171 nA I_rmax=0.033 nA
+[ 293.24s]   [MicroZ] Z=15200 step=300 I_flt=-0.0142 nA I_rmax=0.058 nA
+[ 293.64s]   [MicroZ] Z=20000 step=300 I_flt=-0.0022 nA I_rmax=0.003 nA
+[ 294.07s]   [MicroZ] Z=25100 step=300 I_flt=+0.0339 nA I_rmax=0.027 nA
+[ 294.51s]   [MicroZ] Z=30200 step=300 I_flt=+0.0079 nA I_rmax=0.022 nA
+[ 294.63s]   [MicroZ] Pre-soaking piezo at Z=32000 for 1.8s...
+[ 296.72s]   [MicroZ] Z=35000 step=300 I_flt=-0.0078 nA I_rmax=0.034 nA
+[ 297.15s]   [MicroZ] Z=40100 step=300 I_flt=+0.0047 nA I_rmax=0.036 nA
+[ 302.04s]   [MicroZ] Saturation/invalid ADC at Z=44520 -> retracting!
+[ 302.19s] ADC self-test: passed=True raw=32719 alarm=0x0000
+[ 302.35s] Bias set to +120.0 mV (DAC_BIAS=32375)
+[ 302.50s] MICRO_Z_LOCK (try 4/4) at (32768, 32768) Kp=0.0045 Ki=0.0038 sp=0.75 nA (slow_start=40520)...
+[ 302.70s]   [MicroZ] Z=10100 step=300 I_flt=-0.0179 nA I_rmax=0.014 nA
+[ 303.13s]   [MicroZ] Z=15200 step=300 I_flt=-0.0004 nA I_rmax=0.028 nA
+[ 303.53s]   [MicroZ] Z=20000 step=300 I_flt=+0.0205 nA I_rmax=0.092 nA
+[ 303.96s]   [MicroZ] Z=25100 step=300 I_flt=+0.0027 nA I_rmax=0.059 nA
+[ 304.39s]   [MicroZ] Z=30200 step=300 I_flt=-0.0258 nA I_rmax=0.034 nA
+[ 304.52s]   [MicroZ] Pre-soaking piezo at Z=32000 for 1.8s...
+[ 306.61s]   [MicroZ] Z=35000 step=300 I_flt=-0.0061 nA I_rmax=0.019 nA
+[ 307.04s]   [MicroZ] Z=40100 step=300 I_flt=-0.0027 nA I_rmax=0.061 nA
+[ 311.87s]   [MicroZ] Spike I_flt=+0.865, I_rmax=13.636 nA at Z=44480 -> backing off Z by -150
+[ 312.15s]   [MicroZ] Saturation/invalid ADC at Z=44330 -> retracting!
+[ 312.30s] ADC self-test: passed=True raw=32815 alarm=0x0000
+[ 312.30s] Mid-air motor EMI spike (backed=0 & Z sweep clean) -> staying in current mode.
+[ 312.43s] --- Approach (COARSE): batch=5, chunk=20, hold=10ms, sp=0.35 nA, done=0/500 (mot=41895) ---
+[ 312.43s] APPROACH_START: sp=0.350 nA (target_code=32992), limit=4000 pA, PID=(0.0045,0.0038,0.0), dir=+1, batch=5, max_steps=20, hold=10 ms
+[ 312.44s]   [Approach] stage=基线测量 steps=0/20 Z=8000 mot=41895 I=-0.0101 nA (zmax=0.000) base=32766 sig=4 peak=7 reason=-
+[ 313.80s] Approach FAULT (reason=3): ADC 采样无效 | fault=控制器故障 | Z=8000 mot=41895
+[ 313.80s] Approach event (reason=3: ADC 采样无效) -> clearing fault & checking...
+[ 313.80s] ADC self-test: passed=True raw=32721 alarm=0x0000
+[ 314.08s] --- Approach (COARSE): batch=5, chunk=20, hold=10ms, sp=0.35 nA, done=0/500 (mot=41895) ---
+[ 314.08s] APPROACH_START: sp=0.350 nA (target_code=32992), limit=4000 pA, PID=(0.0045,0.0038,0.0), dir=+1, batch=5, max_steps=20, hold=10 ms
+[ 314.09s]   [Approach] stage=基线测量 steps=0/20 Z=8000 mot=41895 I=+0.0180 nA (zmax=0.000) base=32770 sig=22 peak=19 reason=-
+[ 315.48s] Approach FAULT (reason=3): ADC 采样无效 | fault=控制器故障 | Z=8000 mot=41895
+[ 315.48s] Approach event (reason=3: ADC 采样无效) -> clearing fault & checking...
+[ 315.48s] ADC self-test: passed=True raw=32816 alarm=0x0000
+[ 315.76s] --- Approach (COARSE): batch=5, chunk=20, hold=10ms, sp=0.35 nA, done=0/500 (mot=41895) ---
+[ 315.76s] APPROACH_START: sp=0.350 nA (target_code=32992), limit=4000 pA, PID=(0.0045,0.0038,0.0), dir=+1, batch=5, max_steps=20, hold=10 ms
+[ 315.77s]   [Approach] stage=基线测量 steps=0/20 Z=8000 mot=41895 I=+0.0024 nA (zmax=0.000) base=32765 sig=10 peak=15 reason=-
+[ 317.16s] Approach FAULT (reason=5): 超过保护电流 | fault=控制器故障 | Z=8000 mot=41895
+[ 317.17s] Approach event (reason=5: 超过保护电流) -> clearing fault & checking...
+[ 317.17s] ADC self-test: passed=True raw=32785 alarm=0x0000
+[ 317.86s] Bias set to +120.0 mV (DAC_BIAS=32375)
+[ 318.01s] MICRO_Z_LOCK (try 1/4) at (32768, 32768) Kp=0.0045 Ki=0.0038 sp=0.75 nA (slow_start=40330)...
+[ 318.20s]   [MicroZ] Z=10100 step=300 I_flt=+0.0283 nA I_rmax=0.050 nA
+[ 318.63s]   [MicroZ] Z=15200 step=300 I_flt=+0.0125 nA I_rmax=0.091 nA
+[ 319.04s]   [MicroZ] Z=20000 step=300 I_flt=-0.0044 nA I_rmax=0.009 nA
+[ 319.47s]   [MicroZ] Z=25100 step=300 I_flt=+0.0319 nA I_rmax=0.095 nA
+[ 319.90s]   [MicroZ] Z=30200 step=300 I_flt=-0.0261 nA I_rmax=0.014 nA
+[ 320.03s]   [MicroZ] Pre-soaking piezo at Z=32000 for 1.8s...
+[ 322.11s]   [MicroZ] Z=35000 step=300 I_flt=-0.0231 nA I_rmax=0.053 nA
+[ 322.53s]   [MicroZ] Z=40100 step=300 I_flt=-0.0002 nA I_rmax=0.003 nA
+[ 328.28s]   [MicroZ] Spike I_flt=+5.789, I_rmax=18.855 nA at Z=44920 -> backing off Z by -150
+[ 328.56s]   [MicroZ] Saturation/invalid ADC at Z=44770 -> retracting!
+[ 328.71s] ADC self-test: passed=True raw=32778 alarm=0x0000
+[ 328.87s] Bias set to +120.0 mV (DAC_BIAS=32375)
+[ 329.02s] MICRO_Z_LOCK (try 2/4) at (32768, 32768) Kp=0.0045 Ki=0.0038 sp=0.75 nA (slow_start=40770)...
+[ 329.22s]   [MicroZ] Z=10100 step=300 I_flt=+0.0543 nA I_rmax=0.022 nA
+[ 329.65s]   [MicroZ] Z=15200 step=300 I_flt=+0.0202 nA I_rmax=0.014 nA
+[ 330.05s]   [MicroZ] Z=20000 step=300 I_flt=+0.0172 nA I_rmax=0.047 nA
+[ 330.48s]   [MicroZ] Z=25100 step=300 I_flt=+0.0043 nA I_rmax=0.025 nA
+[ 330.91s]   [MicroZ] Z=30200 step=300 I_flt=+0.0018 nA I_rmax=0.059 nA
+[ 331.04s]   [MicroZ] Pre-soaking piezo at Z=32000 for 1.8s...
+[ 333.13s]   [MicroZ] Z=35000 step=300 I_flt=+0.0057 nA I_rmax=0.050 nA
+[ 333.58s]   [MicroZ] Z=40105 step=300 I_flt=-0.0082 nA I_rmax=0.016 nA
+[ 338.37s]   [MicroZ] Saturation/invalid ADC at Z=44725 -> retracting!
+[ 338.52s] ADC self-test: passed=True raw=32819 alarm=0x0000
+[ 338.68s] Bias set to +120.0 mV (DAC_BIAS=32375)
+[ 338.83s] MICRO_Z_LOCK (try 3/4) at (32768, 32768) Kp=0.0045 Ki=0.0038 sp=0.75 nA (slow_start=40725)...
+[ 339.03s]   [MicroZ] Z=10100 step=300 I_flt=+0.0006 nA I_rmax=0.073 nA
+[ 339.46s]   [MicroZ] Z=15200 step=300 I_flt=+0.0052 nA I_rmax=0.059 nA
+[ 339.86s]   [MicroZ] Z=20000 step=300 I_flt=+0.0074 nA I_rmax=0.036 nA
+[ 340.29s]   [MicroZ] Z=25100 step=300 I_flt=+0.0188 nA I_rmax=0.087 nA
+[ 340.72s]   [MicroZ] Z=30200 step=300 I_flt=-0.0188 nA I_rmax=0.041 nA
+[ 340.85s]   [MicroZ] Pre-soaking piezo at Z=32000 for 1.8s...
+[ 342.94s]   [MicroZ] Z=35000 step=300 I_flt=+0.0010 nA I_rmax=0.053 nA
+[ 343.37s]   [MicroZ] Z=40100 step=300 I_flt=-0.0100 nA I_rmax=0.005 nA
+[ 348.08s]   [MicroZ] Saturation/invalid ADC at Z=44660 -> retracting!
+[ 348.23s] ADC self-test: passed=True raw=32774 alarm=0x0000
+[ 348.39s] Bias set to +120.0 mV (DAC_BIAS=32375)
+[ 348.54s] MICRO_Z_LOCK (try 4/4) at (32768, 32768) Kp=0.0045 Ki=0.0038 sp=0.75 nA (slow_start=40660)...
+[ 348.73s]   [MicroZ] Z=10100 step=300 I_flt=+0.0381 nA I_rmax=0.052 nA
+[ 349.16s]   [MicroZ] Z=15200 step=300 I_flt=-0.0196 nA I_rmax=0.048 nA
+[ 349.57s]   [MicroZ] Z=20000 step=300 I_flt=-0.0012 nA I_rmax=0.064 nA
+[ 350.00s]   [MicroZ] Z=25100 step=300 I_flt=+0.0367 nA I_rmax=0.022 nA
+[ 350.43s]   [MicroZ] Z=30200 step=300 I_flt=-0.0055 nA I_rmax=0.039 nA
+[ 350.56s]   [MicroZ] Pre-soaking piezo at Z=32000 for 1.8s...
+[ 352.65s]   [MicroZ] Z=35000 step=300 I_flt=+0.0276 nA I_rmax=0.031 nA
+[ 353.08s]   [MicroZ] Z=40100 step=300 I_flt=+0.0304 nA I_rmax=0.036 nA
+[ 358.04s]   [MicroZ] Saturation/invalid ADC at Z=44580 -> retracting!
+[ 358.19s] ADC self-test: passed=True raw=32746 alarm=0x0000
+[ 358.19s] Mid-air motor EMI spike (backed=0 & Z sweep clean) -> staying in current mode.
+[ 358.32s] --- Approach (COARSE): batch=5, chunk=20, hold=10ms, sp=0.35 nA, done=0/500 (mot=41895) ---
+[ 358.32s] APPROACH_START: sp=0.350 nA (target_code=32992), limit=4000 pA, PID=(0.0045,0.0038,0.0), dir=+1, batch=5, max_steps=20, hold=10 ms
+[ 358.33s]   [Approach] stage=基线测量 steps=0/20 Z=8000 mot=41895 I=+0.0211 nA (zmax=0.000) base=32775 sig=1 peak=14 reason=-
+[ 359.68s] Approach FAULT (reason=3): ADC 采样无效 | fault=控制器故障 | Z=8000 mot=41895
+[ 359.69s] Approach event (reason=3: ADC 采样无效) -> clearing fault & checking...
+[ 359.69s] ADC self-test: passed=True raw=32776 alarm=0x0000
+[ 359.96s] --- Approach (COARSE): batch=5, chunk=20, hold=10ms, sp=0.35 nA, done=0/500 (mot=41895) ---
+[ 359.96s] APPROACH_START: sp=0.350 nA (target_code=32992), limit=4000 pA, PID=(0.0045,0.0038,0.0), dir=+1, batch=5, max_steps=20, hold=10 ms
+[ 359.98s]   [Approach] stage=基线测量 steps=0/20 Z=8000 mot=41895 I=-0.0531 nA (zmax=0.000) base=32777 sig=36 peak=34 reason=-
+[ 361.36s] Approach FAULT (reason=3): ADC 采样无效 | fault=控制器故障 | Z=8000 mot=41895
+[ 361.36s] Approach event (reason=3: ADC 采样无效) -> clearing fault & checking...
+[ 361.36s] ADC self-test: passed=True raw=32747 alarm=0x0000
+[ 361.63s] --- Approach (COARSE): batch=5, chunk=20, hold=10ms, sp=0.35 nA, done=0/500 (mot=41895) ---
+[ 361.63s] APPROACH_START: sp=0.350 nA (target_code=32992), limit=4000 pA, PID=(0.0045,0.0038,0.0), dir=+1, batch=5, max_steps=20, hold=10 ms
+[ 361.65s]   [Approach] stage=基线测量 steps=0/20 Z=8000 mot=41895 I=-0.0187 nA (zmax=0.000) base=32780 sig=3 peak=16 reason=-
+[ 363.04s] Approach FAULT (reason=5): 超过保护电流 | fault=控制器故障 | Z=8000 mot=41895
+[ 363.04s] Approach event (reason=5: 超过保护电流) -> clearing fault & checking...
+[ 363.04s] ADC self-test: passed=True raw=32712 alarm=0x0000
+[ 363.73s] Bias set to +120.0 mV (DAC_BIAS=32375)
+[ 363.88s] MICRO_Z_LOCK (try 1/4) at (32768, 32768) Kp=0.0045 Ki=0.0038 sp=0.75 nA (slow_start=40580)...
+[ 364.08s]   [MicroZ] Z=10100 step=300 I_flt=+0.0054 nA I_rmax=0.008 nA
+[ 364.51s]   [MicroZ] Z=15200 step=300 I_flt=-0.0130 nA I_rmax=0.027 nA
+[ 364.91s]   [MicroZ] Z=20000 step=300 I_flt=+0.0043 nA I_rmax=0.028 nA
+[ 365.34s]   [MicroZ] Z=25100 step=300 I_flt=-0.0126 nA I_rmax=0.039 nA
+[ 365.77s]   [MicroZ] Z=30200 step=300 I_flt=-0.0022 nA I_rmax=0.011 nA
+[ 365.90s]   [MicroZ] Pre-soaking piezo at Z=32000 for 1.8s...
+[ 367.99s]   [MicroZ] Z=35000 step=300 I_flt=+0.0083 nA I_rmax=0.030 nA
+[ 368.42s]   [MicroZ] Z=40100 step=300 I_flt=+0.0131 nA I_rmax=0.066 nA
+[ 373.91s]   [MicroZ] Z=45000 step=20 I_flt=-0.0004 nA I_rmax=0.005 nA
+[ 373.96s]   [MicroZ] Saturation/invalid ADC at Z=45040 -> retracting!
+[ 374.12s] ADC self-test: passed=True raw=32752 alarm=0x0000
+[ 374.28s] Bias set to +120.0 mV (DAC_BIAS=32375)
+[ 374.43s] MICRO_Z_LOCK (try 2/4) at (32768, 32768) Kp=0.0045 Ki=0.0038 sp=0.75 nA (slow_start=41040)...
+[ 374.62s]   [MicroZ] Z=10100 step=300 I_flt=+0.0486 nA I_rmax=0.058 nA
+[ 375.05s]   [MicroZ] Z=15200 step=300 I_flt=+0.0049 nA I_rmax=0.016 nA
+[ 375.46s]   [MicroZ] Z=20000 step=300 I_flt=+0.0250 nA I_rmax=0.031 nA
+[ 375.89s]   [MicroZ] Z=25100 step=300 I_flt=-0.0019 nA I_rmax=0.014 nA
+[ 376.32s]   [MicroZ] Z=30200 step=300 I_flt=+0.0066 nA I_rmax=0.077 nA
+[ 376.44s]   [MicroZ] Pre-soaking piezo at Z=32000 for 1.8s...
+[ 378.53s]   [MicroZ] Z=35000 step=300 I_flt=-0.0055 nA I_rmax=0.070 nA
+[ 378.96s]   [MicroZ] Z=40100 step=300 I_flt=+0.0208 nA I_rmax=0.019 nA
+[ 383.57s]   [MicroZ] Saturation/invalid ADC at Z=44860 -> retracting!
+[ 383.72s] ADC self-test: passed=True raw=32725 alarm=0x0000
+[ 383.88s] Bias set to +120.0 mV (DAC_BIAS=32375)
+[ 384.04s] MICRO_Z_LOCK (try 3/4) at (32768, 32768) Kp=0.0045 Ki=0.0038 sp=0.75 nA (slow_start=40860)...
+[ 384.23s]   [MicroZ] Z=10100 step=300 I_flt=+0.0124 nA I_rmax=0.028 nA
+[ 384.66s]   [MicroZ] Z=15200 step=300 I_flt=+0.0043 nA I_rmax=0.005 nA
+[ 385.06s]   [MicroZ] Z=20000 step=300 I_flt=+0.0093 nA I_rmax=0.042 nA
+[ 385.49s]   [MicroZ] Z=25100 step=300 I_flt=-0.0480 nA I_rmax=0.016 nA
+[ 385.92s]   [MicroZ] Z=30200 step=300 I_flt=+0.0039 nA I_rmax=0.002 nA
+[ 386.05s]   [MicroZ] Pre-soaking piezo at Z=32000 for 1.8s...
+[ 388.14s]   [MicroZ] Z=35000 step=300 I_flt=+0.0138 nA I_rmax=0.005 nA
+[ 388.57s]   [MicroZ] Z=40100 step=300 I_flt=-0.0170 nA I_rmax=0.009 nA
+[ 393.38s]   [MicroZ] Saturation/invalid ADC at Z=44740 -> retracting!
+[ 393.53s] ADC self-test: passed=True raw=32742 alarm=0x0000
+[ 393.70s] Bias set to +120.0 mV (DAC_BIAS=32375)
+[ 393.85s] MICRO_Z_LOCK (try 4/4) at (32768, 32768) Kp=0.0045 Ki=0.0038 sp=0.75 nA (slow_start=40740)...
+[ 394.04s]   [MicroZ] Z=10100 step=300 I_flt=+0.0223 nA I_rmax=0.037 nA
+[ 394.47s]   [MicroZ] Z=15200 step=300 I_flt=-0.0011 nA I_rmax=0.009 nA
+[ 394.87s]   [MicroZ] Z=20000 step=300 I_flt=+0.0343 nA I_rmax=0.064 nA
+[ 395.30s]   [MicroZ] Z=25100 step=300 I_flt=-0.0208 nA I_rmax=0.094 nA
+[ 395.74s]   [MicroZ] Z=30200 step=300 I_flt=+0.0054 nA I_rmax=0.042 nA
+[ 395.86s]   [MicroZ] Pre-soaking piezo at Z=32000 for 1.8s...
+[ 397.95s]   [MicroZ] Z=35000 step=300 I_flt=+0.0039 nA I_rmax=0.116 nA
+[ 398.38s]   [MicroZ] Z=40100 step=300 I_flt=-0.0250 nA I_rmax=0.030 nA
+[ 403.12s]   [MicroZ] Saturation/invalid ADC at Z=44680 -> retracting!
+[ 403.27s] ADC self-test: passed=True raw=32703 alarm=0x0000
+[ 403.27s] Mid-air motor EMI spike (backed=0 & Z sweep clean) -> staying in current mode.
+[ 403.39s] --- Approach (COARSE): batch=5, chunk=20, hold=10ms, sp=0.35 nA, done=0/500 (mot=41895) ---
+[ 403.39s] APPROACH_START: sp=0.350 nA (target_code=32992), limit=4000 pA, PID=(0.0045,0.0038,0.0), dir=+1, batch=5, max_steps=20, hold=10 ms
+[ 403.41s]   [Approach] stage=基线测量 steps=0/20 Z=8000 mot=41895 I=-0.0375 nA (zmax=0.000) base=32776 sig=7 peak=24 reason=-
+[ 404.76s] Approach FAULT (reason=3): ADC 采样无效 | fault=控制器故障 | Z=8000 mot=41895
+[ 404.76s] Approach event (reason=3: ADC 采样无效) -> clearing fault & checking...
+[ 404.76s] ADC self-test: passed=True raw=32768 alarm=0x0000
+[ 405.04s] --- Approach (COARSE): batch=5, chunk=20, hold=10ms, sp=0.35 nA, done=0/500 (mot=41895) ---
+[ 405.04s] APPROACH_START: sp=0.350 nA (target_code=32992), limit=4000 pA, PID=(0.0045,0.0038,0.0), dir=+1, batch=5, max_steps=20, hold=10 ms
+[ 405.05s]   [Approach] stage=基线测量 steps=0/20 Z=8000 mot=41895 I=+0.0008 nA (zmax=0.000) base=32768 sig=3 peak=4 reason=-
+[ 406.43s] Approach FAULT (reason=5): 超过保护电流 | fault=控制器故障 | Z=8000 mot=41895
+[ 406.43s] Approach event (reason=5: 超过保护电流) -> clearing fault & checking...
+[ 406.43s] ADC self-test: passed=True raw=32733 alarm=0x0000
+[ 407.13s] Bias set to +120.0 mV (DAC_BIAS=32375)
+[ 407.28s] MICRO_Z_LOCK (try 1/4) at (32768, 32768) Kp=0.0045 Ki=0.0038 sp=0.75 nA (slow_start=40680)...
+[ 407.47s]   [MicroZ] Z=10100 step=300 I_flt=-0.0140 nA I_rmax=0.056 nA
+[ 407.90s]   [MicroZ] Z=15200 step=300 I_flt=-0.0056 nA I_rmax=0.091 nA
+[ 408.31s]   [MicroZ] Z=20000 step=300 I_flt=-0.0081 nA I_rmax=0.030 nA
+[ 408.74s]   [MicroZ] Z=25100 step=300 I_flt=+0.0000 nA I_rmax=0.027 nA
+[ 409.17s]   [MicroZ] Z=30200 step=300 I_flt=-0.0159 nA I_rmax=0.006 nA
+[ 409.29s]   [MicroZ] Pre-soaking piezo at Z=32000 for 1.8s...
+[ 411.38s]   [MicroZ] Z=35000 step=300 I_flt=+0.0137 nA I_rmax=0.056 nA
+[ 411.81s]   [MicroZ] Z=40100 step=300 I_flt=-0.0052 nA I_rmax=0.064 nA
+[ 417.32s]   [MicroZ] Saturation/invalid ADC at Z=45000 -> retracting!
+[ 417.47s] ADC self-test: passed=True raw=32787 alarm=0x0000
+[ 417.63s] Bias set to +120.0 mV (DAC_BIAS=32375)
+[ 417.78s] MICRO_Z_LOCK (try 2/4) at (32768, 32768) Kp=0.0045 Ki=0.0038 sp=0.75 nA (slow_start=41000)...
+[ 417.98s]   [MicroZ] Z=10100 step=300 I_flt=-0.0034 nA I_rmax=0.070 nA
+[ 418.41s]   [MicroZ] Z=15200 step=300 I_flt=-0.0259 nA I_rmax=0.077 nA
+[ 418.81s]   [MicroZ] Z=20000 step=300 I_flt=+0.0013 nA I_rmax=0.045 nA
+[ 419.24s]   [MicroZ] Z=25100 step=300 I_flt=+0.0222 nA I_rmax=0.038 nA
+[ 419.67s]   [MicroZ] Z=30200 step=300 I_flt=+0.0263 nA I_rmax=0.061 nA
+[ 419.80s]   [MicroZ] Pre-soaking piezo at Z=32000 for 1.8s...
+[ 421.89s]   [MicroZ] Z=35000 step=300 I_flt=-0.0079 nA I_rmax=0.030 nA
+[ 422.32s]   [MicroZ] Z=40100 step=300 I_flt=+0.0037 nA I_rmax=0.136 nA
+[ 427.23s]   [MicroZ] Spike I_flt=+18.364, I_rmax=35.652 nA at Z=44820 -> backing off Z by -150
+[ 427.51s]   [MicroZ] Saturation/invalid ADC at Z=44670 -> retracting!
+[ 427.66s] ADC self-test: passed=True raw=32827 alarm=0x0000
+[ 427.82s] Bias set to +120.0 mV (DAC_BIAS=32375)
+[ 427.97s] MICRO_Z_LOCK (try 3/4) at (32768, 32768) Kp=0.0045 Ki=0.0038 sp=0.75 nA (slow_start=40670)...
+[ 428.17s]   [MicroZ] Z=10100 step=300 I_flt=+0.0019 nA I_rmax=0.016 nA
+[ 428.60s]   [MicroZ] Z=15200 step=300 I_flt=+0.0002 nA I_rmax=0.017 nA
+[ 429.00s]   [MicroZ] Z=20000 step=300 I_flt=+0.0069 nA I_rmax=0.025 nA
+[ 429.43s]   [MicroZ] Z=25100 step=300 I_flt=+0.0350 nA I_rmax=0.059 nA
+[ 429.86s]   [MicroZ] Z=30200 step=300 I_flt=+0.0135 nA I_rmax=0.006 nA
+[ 429.99s]   [MicroZ] Pre-soaking piezo at Z=32000 for 1.8s...
+[ 432.08s]   [MicroZ] Z=35000 step=300 I_flt=+0.0006 nA I_rmax=0.069 nA
+[ 432.51s]   [MicroZ] Z=40100 step=300 I_flt=-0.0017 nA I_rmax=0.036 nA
+[ 437.60s]   [MicroZ] Saturation/invalid ADC at Z=44680 -> retracting!
+[ 437.75s] ADC self-test: passed=True raw=32763 alarm=0x0000
+[ 437.91s] Bias set to +120.0 mV (DAC_BIAS=32375)
+[ 438.06s] MICRO_Z_LOCK (try 4/4) at (32768, 32768) Kp=0.0045 Ki=0.0038 sp=0.75 nA (slow_start=40680)...
+[ 438.26s]   [MicroZ] Z=10100 step=300 I_flt=-0.0130 nA I_rmax=0.005 nA
+[ 438.69s]   [MicroZ] Z=15200 step=300 I_flt=+0.0215 nA I_rmax=0.028 nA
+[ 439.09s]   [MicroZ] Z=20000 step=300 I_flt=+0.0248 nA I_rmax=0.056 nA
+[ 439.52s]   [MicroZ] Z=25100 step=300 I_flt=+0.0279 nA I_rmax=0.073 nA
+[ 439.95s]   [MicroZ] Z=30200 step=300 I_flt=+0.0025 nA I_rmax=0.036 nA
+[ 440.08s]   [MicroZ] Pre-soaking piezo at Z=32000 for 1.8s...
+[ 442.15s]   [MicroZ] Z=35000 step=300 I_flt=-0.0154 nA I_rmax=0.012 nA
+[ 442.58s]   [MicroZ] Z=40100 step=300 I_flt=-0.0288 nA I_rmax=0.056 nA
+[ 447.62s]   [MicroZ] Saturation/invalid ADC at Z=44640 -> retracting!
+[ 447.78s] ADC self-test: passed=True raw=32836 alarm=0x0000
+[ 447.78s] Mid-air motor EMI spike (backed=0 & Z sweep clean) -> staying in current mode.
+[ 447.90s] --- Approach (COARSE): batch=5, chunk=20, hold=10ms, sp=0.35 nA, done=0/500 (mot=41895) ---
+[ 447.90s] APPROACH_START: sp=0.350 nA (target_code=32992), limit=4000 pA, PID=(0.0045,0.0038,0.0), dir=+1, batch=5, max_steps=20, hold=10 ms
+[ 447.91s]   [Approach] stage=基线测量 steps=0/20 Z=8000 mot=41895 I=-0.0296 nA (zmax=0.000) base=32787 sig=3 peak=24 reason=-
+[ 449.27s] Approach FAULT (reason=5): 超过保护电流 | fault=控制器故障 | Z=8000 mot=41895

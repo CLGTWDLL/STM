@@ -1,0 +1,101 @@
+{
+  "versions": {
+    "numpy": "2.5.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  },
+  "003028_duplicate_of_003035": "bdc77be7c5761c04f70983b3e4eaf868828bbf262a3d5c8c337228ff04342e18",
+  "025439": {
+    "source_sha256": "f4b39afc8d1004417775c1677809e34d65614f6818e68f23a3de960d44f10f70",
+    "unit": "pA",
+    "roi_row_col_size_zero_based": [
+      32,
+      37,
+      24
+    ],
+    "full": {
+      "raw_range": [
+        -46.574,
+        47.176
+      ],
+      "detail_range": [
+        -16.34862677962485,
+        16.34862677962485
+      ],
+      "response_reference": 8.65708571118897
+    },
+    "crop": {
+      "raw_range": [
+        -54.074,
+        58.426
+      ],
+      "detail_range": [
+        -19.59435131214932,
+        19.59435131214932
+      ],
+      "response_reference": 11.31743963844928
+    }
+  },
+  "025834": {
+    "source_sha256": "e55b347daf5421873392a018dfbdd58e0bfd88fc0b1b6aa8b4e45956fd0a0b1b",
+    "unit": "nA",
+    "roi_row_col_size_zero_based": [
+      84,
+      67,
+      24
+    ],
+    "full": {
+      "raw_range": [
+        0.062176,
+        9.829726
+      ],
+      "detail_range": [
+        -1.437070069376455,
+        1.437070069376455
+      ],
+      "response_reference": 0.531141627610398
+    },
+    "crop": {
+      "raw_range": [
+        0.6293635,
+        10.546238500000001
+      ],
+      "detail_range": [
+        -1.4959021344861878,
+        1.4959021344861878
+      ],
+      "response_reference": 0.6893392122239452
+    }
+  },
+  "003035": {
+    "source_sha256": "bdc77be7c5761c04f70983b3e4eaf868828bbf262a3d5c8c337228ff04342e18",
+    "unit": "nA",
+    "roi_row_col_size_zero_based": [
+      44,
+      20,
+      56
+    ],
+    "full": {
+      "raw_range": [
+        -0.026314,
+        42.688904750000006
+      ],
+      "detail_range": [
+        -4.265136681276788,
+        4.265136681276788
+      ],
+      "response_reference": 1.4828206248835556
+    },
+    "crop": {
+      "raw_range": [
+        0.71227975,
+        6.962123500000001
+      ],
+      "detail_range": [
+        -0.5237317307116779,
+        0.5237317307116779
+      ],
+      "response_reference": 0.16297372503243956
+    }
+  }
+}

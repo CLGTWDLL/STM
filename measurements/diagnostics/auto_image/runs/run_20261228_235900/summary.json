@@ -1,0 +1,178 @@
+{
+  "run_dir": "E:\\STM\\STM_Soft\\diagnostics\\auto_image\\runs\\run_20261228_235900",
+  "args": {
+    "port": "",
+    "mode": "full",
+    "bias_mv": 200.0,
+    "setpoint_na": 1.0,
+    "limit_pa": 5000,
+    "kp": 0.004,
+    "ki": 0.003,
+    "kd": 0.0,
+    "z_pol": 1,
+    "z_min": 8000,
+    "z_max": 60000,
+    "direction": 1,
+    "batch": 1,
+    "round_steps": 10,
+    "max_steps": 20,
+    "adaptive": false,
+    "try_z_first": true,
+    "coarse_sp_na": 0.35,
+    "hold_ms": 15,
+    "cx": 32768,
+    "cy": 32768,
+    "span": 2048,
+    "nx": 64,
+    "ny": 64,
+    "samples": 2,
+    "zoom_span": 4096,
+    "zoom_n": 64,
+    "settle_s": 3.0,
+    "auto_tune": false,
+    "skip_iv": true,
+    "skip_line": true,
+    "single_scan": false,
+    "no_retract": false
+  },
+  "stages": {
+    "preflight": {
+      "n": 118,
+      "state": 7,
+      "state_name": "故障",
+      "dac": [
+        31744,
+        31744,
+        8000,
+        32440
+      ],
+      "stepper_pos": 26253,
+      "range_idx": 3,
+      "bias_mv": 100.098,
+      "i_raw_med_na": -0.03277,
+      "i_raw_mean_na": -0.03197,
+      "i_raw_std_na": 0.07285,
+      "i_raw_min_na": -0.25464,
+      "i_raw_max_na": 0.14223,
+      "i_flt_med_na": -0.03277,
+      "i_flt_mean_na": -0.03197,
+      "i_flt_std_na": 0.07285,
+      "amp50_raw_na": 0.01218,
+      "z_mean": 8000.0,
+      "z_std": 0.0,
+      "z_min": 8000,
+      "z_max": 8000,
+      "all_valid": false
+    },
+    "retracted_baseline": {
+      "n": 130,
+      "state": 0,
+      "state_name": "空闲",
+      "dac": [
+        31744,
+        31744,
+        8000,
+        32113
+      ],
+      "stepper_pos": 26253,
+      "range_idx": 3,
+      "bias_mv": 199.89,
+      "i_raw_med_na": -0.0312,
+      "i_raw_mean_na": -0.02866,
+      "i_raw_std_na": 0.07101,
+      "i_raw_min_na": -0.17808,
+      "i_raw_max_na": 0.13755,
+      "i_flt_med_na": -0.03567,
+      "i_flt_mean_na": -0.03376,
+      "i_flt_std_na": 0.02071,
+      "amp50_raw_na": 0.00932,
+      "z_mean": 8000.0,
+      "z_std": 0.0,
+      "z_min": 8000,
+      "z_max": 8000,
+      "all_valid": true
+    },
+    "approach": {
+      "locked": true,
+      "total_steps": 0,
+      "rounds": [
+        {
+          "mode": "gentle_z_first",
+          "status": "locked",
+          "z": 45827
+        }
+      ]
+    },
+    "pid_tune": {
+      "selected": [
+        0.004,
+        0.003,
+        0.0
+      ],
+      "trials": [
+        {
+          "kp": 0.004,
+          "ki": 0.003,
+          "kd": 0.0,
+          "stats": {
+            "n": 159,
+            "state": 4,
+            "state_name": "恒流",
+            "dac": [
+              31744,
+              31744,
+              42545,
+              32113
+            ],
+            "stepper_pos": 26253,
+            "range_idx": 3,
+            "bias_mv": 199.89,
+            "i_raw_med_na": 1.01411,
+            "i_raw_mean_na": 1.0216,
+            "i_raw_std_na": 0.1941,
+            "i_raw_min_na": 0.5063,
+            "i_raw_max_na": 2.25786,
+            "i_flt_med_na": 1.01176,
+            "i_flt_mean_na": 1.02836,
+            "i_flt_std_na": 0.17527,
+            "amp50_raw_na": 0.00691,
+            "z_mean": 42817.4,
+            "z_std": 520.11,
+            "z_min": 42320,
+            "z_max": 44656,
+            "all_valid": true
+          }
+        }
+      ]
+    },
+    "scan1_fwd_partial_1": {
+      "x0": 31744,
+      "x1": 33792,
+      "nx": 40,
+      "y0": 31744,
+      "y1": 33792,
+      "ny": 64,
+      "samples": 2,
+      "elapsed_s": 25.279,
+      "z_min": 39547.0,
+      "z_max": 43558.0,
+      "z_mean": 41453.44375,
+      "z_std": 587.8347377173175,
+      "z_plane_std": 367.59615374684387,
+      "z_rowlin_std": 136.99573394585104,
+      "i_min_na": 0.17660850694444002,
+      "i_max_na": 3.40317100694444,
+      "i_med_na": 1.0234835069444401,
+      "i_std_na": 0.16359822726658405,
+      "adj_row_r": -0.0945
+    },
+    "scan1_fwd_err_1": "RuntimeError('Scan aborted at 2560/4096 (40/64 rows) with hardware fault: 控制器故障')",
+    "scan1_fwd_err_2": "RuntimeError('CMD SCAN_START failed: 4 (硬件故障)')",
+    "scan3_wide_err_1": "RuntimeError('CMD SCAN_START failed: 4 (硬件故障)')",
+    "scan3_wide_err_2": "RuntimeError('CMD SCAN_START failed: 4 (硬件故障)')"
+  },
+  "pong": {
+    "version": "H2 v1.9 (pin v2)",
+    "uptime_ms": 8099303
+  }
+}
