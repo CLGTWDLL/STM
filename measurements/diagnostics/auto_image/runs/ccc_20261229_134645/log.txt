@@ -1,0 +1,106 @@
+[   0.11s] Connected COM4: H2 v1.9 (pin v2), uptime=12170158 ms
+[   0.11s] === STAGE 1: PRE-FLIGHT & 5s BASELINE PSD ===
+[   1.31s] Pre-flight: state=空闲 dac=[32768, 32768, 9000, 32276] mot=80421 range=3 I_med=-0.0341 nA 50Hz=2.4 pA
+[   1.31s] CTRL_CFG applied: z_pol=+1, z=[8000, 60000], flags=0x03
+[   1.31s] Bias set to +150.0 mV (DAC_BIAS=32276)
+[   8.24s] Clean 5s baseline @ Z=8000: I_med=-0.0316 nA, raw_std=64.5 pA, flt_std=14.5 pA, 50Hz=7.0 pA
+[   8.25s] === STAGE 2: ADAPTIVE COARSE-TO-FINE APPROACH ===
+[   8.25s] --- TURBO-SAFE APPROACH: hop=+150 steps (delay=2000us) + fast Z-check [8000..56000] ---
+[  13.22s]   [TURBO] done=1500/50000 mot=81921 I_med=-0.0462 nA
+[  18.23s]   [TURBO] done=3000/50000 mot=83421 I_med=-0.0428 nA
+[  23.21s]   [TURBO] done=4500/50000 mot=84921 I_med=-0.0348 nA
+[  28.21s]   [TURBO] done=6000/50000 mot=86421 I_med=-0.0313 nA
+[  33.22s]   [TURBO] done=7500/50000 mot=87921 I_med=-0.0365 nA
+[  38.23s]   [TURBO] done=9000/50000 mot=89421 I_med=-0.0287 nA
+[  43.25s]   [TURBO] done=10500/50000 mot=90921 I_med=-0.0407 nA
+[  48.23s]   [TURBO] done=12000/50000 mot=92421 I_med=-0.0291 nA
+[  53.27s]   [TURBO] done=13500/50000 mot=93921 I_med=-0.0361 nA
+[  58.31s]   [TURBO] done=15000/50000 mot=95421 I_med=-0.0354 nA
+[  63.35s]   [TURBO] done=16500/50000 mot=96921 I_med=-0.0246 nA
+[  68.39s]   [TURBO] done=18000/50000 mot=98421 I_med=-0.0069 nA
+[  73.42s]   [TURBO] done=19500/50000 mot=99921 I_med=-0.0218 nA
+[  78.43s]   [TURBO] done=21000/50000 mot=101421 I_med=-0.0239 nA
+[  83.45s]   [TURBO] done=22500/50000 mot=102921 I_med=-0.0317 nA
+[  88.44s]   [TURBO] done=24000/50000 mot=104421 I_med=-0.0333 nA
+[  92.06s]   [TURBO] Tunneling signal I_flt=+29.063 nA (rmax=32.12) at Z=56000 (mot=105471) -> EXITING TURBO!
+[  93.00s] Bias set to +150.0 mV (DAC_BIAS=32276)
+[  93.16s] MICRO_Z_LOCK (try 1/4) at (32768, 32768) Kp=0.0045 Ki=0.0038 sp=0.80 nA (presoak=51100, 1-code_start=51400)...
+[  93.30s]   [MicroZ] Z=10000 step=400 I_flt=-0.0448 nA I_rmax=0.078 nA
+[  93.63s]   [MicroZ] Z=15200 step=400 I_flt=-0.0350 nA I_rmax=0.133 nA
+[  93.93s]   [MicroZ] Z=20000 step=400 I_flt=-0.0217 nA I_rmax=0.002 nA
+[  94.30s]   [MicroZ] Z=25201 step=400 I_flt=-0.0579 nA I_rmax=0.027 nA
+[  94.60s]   [MicroZ] Z=30001 step=400 I_flt=-0.0688 nA I_rmax=0.114 nA
+[  94.93s]   [MicroZ] Z=35201 step=400 I_flt=-0.0174 nA I_rmax=0.020 nA
+[  94.96s]   [MicroZ] Overshoot I_flt=+24.407, I_rmax=28.256 nA at Z=35601 -> retracting & tightening hint!
+[  95.27s] Bias set to +150.0 mV (DAC_BIAS=32276)
+[  95.42s] MICRO_Z_LOCK (try 2/4) at (32768, 32768) Kp=0.0045 Ki=0.0038 sp=0.80 nA (presoak=34701, 1-code_start=35001)...
+[  95.56s]   [MicroZ] Z=10000 step=400 I_flt=-0.0291 nA I_rmax=0.036 nA
+[  95.89s]   [MicroZ] Z=15200 step=400 I_flt=-0.0505 nA I_rmax=0.033 nA
+[  96.20s]   [MicroZ] Z=20000 step=400 I_flt=-0.0392 nA I_rmax=0.022 nA
+[  96.51s]   [MicroZ] Z=25200 step=400 I_flt=-0.0288 nA I_rmax=0.000 nA
+[  96.82s]   [MicroZ] Z=30000 step=400 I_flt=-0.0264 nA I_rmax=0.042 nA
+[  96.87s]   [MicroZ] Overshoot I_flt=+6.235, I_rmax=8.625 nA at Z=30800 -> retracting & tightening hint!
+[  97.18s] Bias set to +150.0 mV (DAC_BIAS=32276)
+[  97.33s] MICRO_Z_LOCK (try 3/4) at (32768, 32768) Kp=0.0045 Ki=0.0038 sp=0.80 nA (presoak=29900, 1-code_start=30200)...
+[  97.35s]   [MicroZ] Z=8000 step=1 I_flt=+0.0907 nA I_rmax=0.091 nA
+[  97.50s]   [MicroZ] Z=10001 step=400 I_flt=-0.0509 nA I_rmax=0.095 nA
+[  97.83s]   [MicroZ] Z=15201 step=400 I_flt=-0.0390 nA I_rmax=0.117 nA
+[  98.13s]   [MicroZ] Z=20001 step=400 I_flt=-0.0448 nA I_rmax=0.158 nA
+[  98.46s]   [MicroZ] Z=25201 step=400 I_flt=-0.0299 nA I_rmax=0.167 nA
+[  98.64s]   [MicroZ] Overshoot I_flt=+27.017, I_rmax=34.255 nA at Z=28001 -> retracting & tightening hint!
+[  98.95s] Bias set to +150.0 mV (DAC_BIAS=32276)
+[  99.11s] MICRO_Z_LOCK (try 4/4) at (32768, 32768) Kp=0.0045 Ki=0.0038 sp=0.80 nA (presoak=27101, 1-code_start=27401)...
+[  99.25s]   [MicroZ] Z=10000 step=400 I_flt=-0.0279 nA I_rmax=0.002 nA
+[  99.58s]   [MicroZ] Z=15200 step=400 I_flt=-0.0356 nA I_rmax=0.072 nA
+[  99.88s]   [MicroZ] Z=20000 step=400 I_flt=-0.0055 nA I_rmax=0.002 nA
+[ 100.21s]   [MicroZ] Z=25200 step=400 I_flt=-0.0617 nA I_rmax=0.070 nA
+[ 100.31s]   [MicroZ] Overshoot I_flt=+13.722, I_rmax=27.505 nA at Z=26800 -> retracting & tightening hint!
+[ 100.59s] --- Approach (MED-FINE): batch=5, chunk=35, hold=12ms, sp=0.80 nA, done=25050/50000 (mot=105471) ---
+[ 100.59s] APPROACH_START: sp=0.800 nA (target_code=33280), limit=4500 pA, PID=(0.0045,0.0038,0.0), dir=+1, batch=5, max_steps=35, hold=12 ms
+[ 100.60s]   [Approach] stage=基线测量 steps=0/35 Z=8000 mot=105471 I=-0.0085 nA (zmax=0.000) base=32782 sig=15 peak=25 reason=-
+[ 101.31s]   [Approach] stage=已停止 steps=0/35 Z=8000 mot=105471 I=-0.1718 nA (zmax=0.092) base=32781 sig=18 peak=60 reason=超过保护电流
+[ 101.31s] Approach FAULT (reason=5): 超过保护电流 | fault=控制器故障 | Z=8000 mot=105471
+[ 101.31s] Approach event (reason=5: 超过保护电流) -> clearing fault & checking...
+[ 101.31s] ADC self-test: passed=True raw=32788 alarm=0x0000
+[ 102.01s] Bias set to +150.0 mV (DAC_BIAS=32276)
+[ 102.16s] MICRO_Z_LOCK (try 1/4) at (32768, 32768) Kp=0.0045 Ki=0.0038 sp=0.80 nA (presoak=25900, 1-code_start=26200)...
+[ 102.30s]   [MicroZ] Z=10000 step=400 I_flt=-0.0191 nA I_rmax=0.109 nA
+[ 102.65s]   [MicroZ] Z=15201 step=400 I_flt=-0.0332 nA I_rmax=0.006 nA
+[ 102.96s]   [MicroZ] Z=20001 step=400 I_flt=-0.0791 nA I_rmax=0.020 nA
+[ 103.29s]   [MicroZ] Z=25201 step=400 I_flt=-0.0144 nA I_rmax=0.028 nA
+[ 103.31s]   [MicroZ] Pre-soaking piezo at Z=26001 for 4.0s to eliminate creep...
+[ 107.32s]   [MicroZ] Creep hit contact during pre-soak at Z=26001 -> lowering hint by -1200!
+[ 107.48s] ADC self-test: passed=True raw=32731 alarm=0x0000
+[ 107.64s] Bias set to +150.0 mV (DAC_BIAS=32276)
+[ 107.79s] MICRO_Z_LOCK (try 2/4) at (32768, 32768) Kp=0.0045 Ki=0.0038 sp=0.80 nA (presoak=23901, 1-code_start=24201)...
+[ 107.93s]   [MicroZ] Z=10000 step=400 I_flt=-0.0289 nA I_rmax=0.008 nA
+[ 108.26s]   [MicroZ] Z=15200 step=400 I_flt=-0.0267 nA I_rmax=0.012 nA
+[ 108.56s]   [MicroZ] Z=20000 step=400 I_flt=-0.0147 nA I_rmax=0.020 nA
+[ 108.79s]   [MicroZ] Pre-soaking piezo at Z=24000 for 4.0s to eliminate creep...
+[ 112.96s]   [MicroZ] Z=24250 step=1 I_flt=+0.1239 nA I_rmax=0.091 nA
+[ 112.98s]   [MicroZ] Z=24251 step=1 I_flt=+0.2424 nA I_rmax=0.222 nA
+[ 113.01s]   [MicroZ] Z=24252 step=1 I_flt=+0.2162 nA I_rmax=0.425 nA
+[ 113.03s]   [MicroZ] Z=24253 step=1 I_flt=+0.2723 nA I_rmax=0.297 nA
+[ 113.06s]   [MicroZ] Z=24254 step=1 I_flt=+0.3857 nA I_rmax=0.447 nA
+[ 113.08s]   [MicroZ] Z=24255 step=1 I_flt=+0.3022 nA I_rmax=0.413 nA
+[ 113.11s]   [MicroZ] Z=24256 step=1 I_flt=+0.3841 nA I_rmax=0.353 nA
+[ 113.13s]   [MicroZ] Reached I=+0.487 nA at Z=24257 -> engaging 1kHz PID (Kp=0.0045, Ki=0.0038, sp=0.80 nA)!
+[ 113.56s]   [MicroZ] set_pid error (CMD PID_CFG failed: 4 (硬件故障)) -> retracting & clearing fault
+[ 113.56s]   [MicroZ] PID dropped (none) trace=[]
+[ 113.71s] ADC self-test: passed=True raw=32812 alarm=0x0000
+[ 113.88s] Bias set to +150.0 mV (DAC_BIAS=32276)
+[ 114.03s] MICRO_Z_LOCK (try 3/4) at (32768, 32768) Kp=0.0045 Ki=0.0038 sp=0.80 nA (presoak=23357, 1-code_start=23657)...
+[ 114.17s]   [MicroZ] Z=10000 step=400 I_flt=-0.0444 nA I_rmax=0.106 nA
+[ 114.50s]   [MicroZ] Z=15200 step=400 I_flt=-0.0268 nA I_rmax=0.084 nA
+[ 114.55s]   [MicroZ] Reached I=+1.490 nA at Z=16000 -> engaging 1kHz PID (Kp=0.0045, Ki=0.0038, sp=0.80 nA)!
+[ 114.55s] PID enabled: Kp=0.0045, Ki=0.0038, Kd=0.0, sp=0.800 nA, limit=4500 pA
+[ 115.75s]   [MicroZ] PID dropped (故障) trace=[(8000, -0.1, 7), (8000, -0.04, 7), (8000, -0.11, 7), (8000, -0.1, 7), (8000, -0.02, 7), (8000, 0.04, 7), (8000, -0.01, 7), (8000, -0.04, 7), (8000, 0.05, 7), (8000, 0.03, 7)]
+[ 115.91s] ADC self-test: passed=True raw=32888 alarm=0x0000
+[ 116.07s] Bias set to +150.0 mV (DAC_BIAS=32276)
+[ 116.22s] MICRO_Z_LOCK (try 4/4) at (32768, 32768) Kp=0.0045 Ki=0.0038 sp=0.80 nA (presoak=15100, 1-code_start=15400)...
+[ 116.36s]   [MicroZ] Z=10000 step=400 I_flt=-0.0289 nA I_rmax=0.072 nA
+[ 116.67s]   [MicroZ] Pre-soaking piezo at Z=15200 for 4.0s to eliminate creep...
+[ 120.68s]   [MicroZ] Creep settled right into tunneling I=+16.166 nA at Z=15200 -> engaging PID!
+[ 120.68s] ERROR: RuntimeError('CMD PID_CFG failed: 4 (硬件故障)')
+[ 120.68s] Safe retract on close: Z -> 8000
+[ 120.68s] Closed COM4

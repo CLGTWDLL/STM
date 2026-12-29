@@ -1,0 +1,166 @@
+[   0.11s] Connected COM4: H2 v1.9 (pin v2), uptime=3309311 ms
+[   0.11s] === STAGE 1: PRE-FLIGHT & 5s BASELINE PSD ===
+[   1.31s] Pre-flight: state=空闲 dac=[32736, 32736, 10000, 32276] mot=179454 range=3 I_med=-0.0375 nA 50Hz=8.2 pA
+[   1.31s] CTRL_CFG applied: z_pol=+1, z=[8000, 60000], flags=0x03
+[   1.31s] Bias set to +150.0 mV (DAC_BIAS=32276)
+[   8.07s] Clean 5s baseline @ Z=8000: I_med=-0.0385 nA, raw_std=62.1 pA, flt_std=14.1 pA, 50Hz=13.8 pA
+[   8.07s] === STAGE 2: ADAPTIVE COARSE-TO-FINE APPROACH ===
+[   8.07s] --- TURBO-SAFE APPROACH: hop=+80 steps (delay=2000us) + fast Z-check [8000..56000] ---
+[   8.55s]   [TURBO] Contact/saturation at Z=34000 (mot=179534) -> EXITING TURBO!
+[   9.52s] Bias set to +150.0 mV (DAC_BIAS=32276)
+[   9.70s] HW_SOFT_LOCK (try 1/4) at (32768, 32768) soft=(0.000080,0.000008) -> target=(0.000180,0.000025) sp=0.80 nA from Z=22000...
+[   9.70s] PID enabled: Kp=8e-05, Ki=8e-06, Kd=0.0, sp=0.800 nA, limit=4500 pA
+[  10.06s]   [SoftLock] Gliding Z=22269 I=-0.0187 nA (t=0.4s)
+[  11.83s]   [SoftLock] Gliding Z=24907 I=-0.0195 nA (t=2.1s)
+[  13.95s]   [SoftLock] Gliding Z=28004 I=-0.0117 nA (t=4.3s)
+[  15.73s]   [SoftLock] Gliding Z=30420 I=-0.0398 nA (t=6.0s)
+[  16.08s]   [SoftLock] Gliding Z=30886 I=-0.0324 nA (t=6.4s)
+[  16.79s]   [SoftLock] Dropped to 故障 at Z≈31699 I=-0.028 nA
+[  16.94s] ADC self-test: passed=True raw=32768 alarm=0x0000
+[  17.12s] Bias set to +150.0 mV (DAC_BIAS=32276)
+[  17.41s] ADC self-test: passed=True raw=32796 alarm=0x0000
+[  17.41s] HW_SOFT_LOCK (try 2/4) at (32768, 32768) soft=(0.000080,0.000008) -> target=(0.000180,0.000025) sp=0.80 nA from Z=8000...
+[  17.41s] PID enabled: Kp=8e-05, Ki=8e-06, Kd=0.0, sp=0.800 nA, limit=4500 pA
+[  17.76s]   [SoftLock] Gliding Z=8241 I=-0.0289 nA (t=0.4s)
+[  19.54s]   [SoftLock] Gliding Z=10582 I=-0.0351 nA (t=2.1s)
+[  21.66s]   [SoftLock] Gliding Z=13391 I=-0.0355 nA (t=4.3s)
+[  23.44s]   [SoftLock] Gliding Z=15735 I=-0.0281 nA (t=6.0s)
+[  23.79s]   [SoftLock] Gliding Z=16201 I=-0.0414 nA (t=6.4s)
+[  25.56s]   [SoftLock] Gliding Z=18550 I=-0.0359 nA (t=8.2s)
+[  27.69s]   [SoftLock] Gliding Z=21352 I=-0.0253 nA (t=10.3s)
+[  29.46s]   [SoftLock] Gliding Z=23959 I=+0.0344 nA (t=12.0s)
+[  31.59s]   [SoftLock] Gliding Z=26992 I=+0.0184 nA (t=14.2s)
+[  33.71s]   [SoftLock] Gliding Z=29984 I=+0.0211 nA (t=16.3s)
+[  35.49s]   [SoftLock] Gliding Z=32460 I=-0.0386 nA (t=18.1s)
+[  37.61s]   [SoftLock] Gliding Z=35342 I=-0.0375 nA (t=20.2s)
+[  37.97s]   [SoftLock] Dropped to 故障 at Z≈8000 I=-0.031 nA
+[  38.12s] ADC self-test: passed=True raw=32753 alarm=0x0000
+[  38.12s]   [SoftLock] Too close to z_min (thermal drift) -> backing off motor -20 steps
+[  38.12s] MOTOR_MOVE: -20 steps (delay=3000 us)
+[  38.52s] Bias set to +150.0 mV (DAC_BIAS=32276)
+[  38.80s] ADC self-test: passed=True raw=32764 alarm=0x0000
+[  38.80s] HW_SOFT_LOCK (try 3/4) at (32768, 32768) soft=(0.000080,0.000005) -> target=(0.000180,0.000025) sp=0.80 nA from Z=8000...
+[  38.81s] PID enabled: Kp=8e-05, Ki=5e-06, Kd=0.0, sp=0.800 nA, limit=4500 pA
+[  39.16s]   [SoftLock] Gliding Z=8143 I=-0.0265 nA (t=0.4s)
+[  40.93s]   [SoftLock] Gliding Z=9621 I=-0.0402 nA (t=2.1s)
+[  43.06s]   [SoftLock] Gliding Z=11426 I=-0.0320 nA (t=4.3s)
+[  44.83s]   [SoftLock] Gliding Z=12882 I=-0.0316 nA (t=6.0s)
+[  45.18s]   [SoftLock] Gliding Z=13178 I=-0.0359 nA (t=6.4s)
+[  46.96s]   [SoftLock] Gliding Z=14642 I=-0.0289 nA (t=8.1s)
+[  49.08s]   [SoftLock] Gliding Z=16404 I=-0.0242 nA (t=10.3s)
+[  50.85s]   [SoftLock] Gliding Z=17872 I=-0.0324 nA (t=12.0s)
+[  52.98s]   [SoftLock] Gliding Z=19748 I=-0.0003 nA (t=14.2s)
+[  55.11s]   [SoftLock] Gliding Z=21780 I=-0.0148 nA (t=16.3s)
+[  56.88s]   [SoftLock] Gliding Z=23399 I=-0.0179 nA (t=18.1s)
+[  59.01s]   [SoftLock] Gliding Z=25395 I=-0.0156 nA (t=20.2s)
+[  60.88s]   [SoftLock] LOCKED SOLID! Z=26036±7.1 I=+0.967±0.275 nA
+[  60.88s] PID disabled
+[  60.88s] PID enabled: Kp=0.00018, Ki=2.5e-05, Kd=0.0, sp=0.800 nA, limit=4500 pA
+[  61.39s]   [SoftLock] Target gains active: Z=25975±28.6 I=+0.917±0.252 nA
+[  61.39s] === STAGE 3: PIEZO CREEP PRE-SOAK (2s) ===
+[  63.40s]   [Creep] state=恒流 Z=26044±68.6 I=+0.753±0.236 nA
+[  63.62s] === STAGE 4: UNIPOLAR QUANTUM TUNNELING I-V ===
+[  63.96s] ADC self-test: passed=True raw=32086 alarm=0x0000
+[  64.05s] Bias set to +150.0 mV (DAC_BIAS=32276)
+[  64.23s] HW_SOFT_LOCK (try 1/4) at (32768, 32768) soft=(0.000080,0.000008) -> target=(0.000180,0.000025) sp=0.80 nA from Z=13974...
+[  64.24s] PID enabled: Kp=8e-05, Ki=8e-06, Kd=0.0, sp=0.800 nA, limit=4500 pA
+[  64.59s]   [SoftLock] Gliding Z=14238 I=-0.0132 nA (t=0.4s)
+[  66.36s]   [SoftLock] Gliding Z=16975 I=+0.0082 nA (t=2.1s)
+[  68.59s]   [SoftLock] LOCKED SOLID! Z=18501±56.8 I=+0.427±0.060 nA
+[  68.59s] PID disabled
+[  68.59s] PID enabled: Kp=0.00018, Ki=2.5e-05, Kd=0.0, sp=0.800 nA, limit=4500 pA
+[  69.09s]   [SoftLock] Target gains active: Z=18792±111.4 I=+0.422±0.043 nA
+[  69.09s] IV_START: +20.0..+160.0 mV (DAC 32702..32244, step=24, samples=4)
+[  69.22s] IV done: 21 pts, slope=3.93 pA/mV, r=0.9808, I=[+0.039, +0.575] nA
+[  70.18s] === STAGE 5: ZERO-SPAN CONTROL & QUASI-CH ATOMIC SWEEP (IMAGING FIRST!) ===
+[  70.31s] SCAN_START: 32x32 X[32768..32768] Y[32768..32768] samples=1 (state=恒流)
+[  70.44s]   [Scan]  12% (128/1024) Z=19391 I=+0.730 nA
+[  70.66s]   [Scan]  34% (352/1024) Z=19430 I=+0.779 nA
+[  70.89s]   [Scan]  56% (576/1024) Z=19462 I=+0.816 nA
+[  71.11s]   [Scan]  78% (800/1024) Z=19519 I=+0.781 nA
+[  71.33s]   [Scan] 100% (1024/1024) Z=19559 I=+0.758 nA
+[  71.34s] SCAN_DONE in 1.02s | Z=[19377, 19561] std=55.0 | I=[+0.542, +0.944] med=+0.694 std=0.062 nA
+[  72.00s] Control (span=0): I=0.694±0.043 nA, Z_std=0.68
+[  72.01s] --- Quasi-CH qch_span_0064: 64x64 samples=1 (Fwd + Rev) ---
+[  72.13s] SCAN_START: 64x64 X[32736..32800] Y[32736..32800] samples=1 (state=恒流)
+[  72.68s]   [Scan]  10% (448/4096) Z=19508 I=+1.040 nA
+[  73.70s]   [Scan]  31% (1280/4096) Z=19339 I=+0.920 nA
+[  74.72s]   [Scan]  51% (2112/4096) Z=19234 I=+0.802 nA
+[  75.74s]   [Scan]  71% (2944/4096) Z=19247 I=+0.681 nA
+[  76.76s]   [Scan]  92% (3776/4096) Z=19031 I=+1.506 nA
+[  77.17s] SCAN_DONE in 5.04s | Z=[18742, 19648] std=171.1 | I=[+0.570, +1.930] med=+0.880 std=0.221 nA
+[  77.30s] SCAN_START: 64x64 X[32800..32736] Y[32736..32800] samples=1 (state=恒流)
+[  77.83s]   [Scan]  10% (448/4096) Z=18293 I=+1.237 nA
+[  78.86s]   [Scan]  31% (1280/4096) Z=17896 I=+1.067 nA
+[  79.89s]   [Scan]  51% (2112/4096) Z=17443 I=+1.556 nA
+[  80.91s]   [Scan]  71% (2944/4096) Z=16947 I=+1.045 nA
+[  81.93s]   [Scan]  92% (3776/4096) Z=16684 I=+0.785 nA
+[  82.34s] SCAN_DONE in 5.04s | Z=[16679, 18622] std=599.4 | I=[+0.525, +2.370] med=+1.102 std=0.247 nA
+[  83.04s]   [qch_span_0064] I=0.880±0.071 nA | Z_std=0.9 | adj_r(I)=+0.021 | xcorr(I)=0.0704 shift=[4, -9] | xcorr(Z)=0.1109 | hex(I)=False | score=0.282
+[  83.04s] --- Quasi-CH qch_span_0128: 64x64 samples=1 (Fwd + Rev) ---
+[  83.16s] SCAN_START: 64x64 X[32704..32832] Y[32704..32832] samples=1 (state=恒流)
+[  83.79s]   [Scan]  10% (448/4096) Z=16852 I=+0.745 nA
+[  85.00s]   [Scan]  31% (1280/4096) Z=16970 I=+0.627 nA
+[  86.22s]   [Scan]  51% (2112/4096) Z=17042 I=+0.591 nA
+[  87.44s]   [Scan]  71% (2944/4096) Z=16750 I=+0.783 nA
+[  88.66s]   [Scan]  92% (3776/4096) Z=16545 I=+0.505 nA
+[  89.15s] SCAN_DONE in 5.99s | Z=[16518, 17076] std=172.7 | I=[+0.463, +1.594] med=+0.808 std=0.167 nA
+[  89.27s] SCAN_START: 64x64 X[32832..32704] Y[32704..32832] samples=1 (state=恒流)
+[  89.90s]   [Scan]  10% (448/4096) Z=16591 I=+0.654 nA
+[  91.12s]   [Scan]  31% (1280/4096) Z=16461 I=+1.033 nA
+[  92.34s]   [Scan]  51% (2112/4096) Z=16230 I=+1.204 nA
+[  93.56s]   [Scan]  71% (2944/4096) Z=16078 I=+0.855 nA
+[  94.78s]   [Scan]  92% (3776/4096) Z=16062 I=+0.698 nA
+[  95.28s] SCAN_DONE in 6.00s | Z=[16013, 16640] std=212.9 | I=[+0.505, +2.058] med=+0.828 std=0.204 nA
+[  95.98s]   [qch_span_0128] I=0.808±0.081 nA | Z_std=1.2 | adj_r(I)=+0.000 | xcorr(I)=0.0617 shift=[1, 9] | xcorr(Z)=0.1231 | hex(I)=False | score=0.277
+[  95.98s] --- Quasi-CH qch_span_0256: 64x64 samples=1 (Fwd + Rev) ---
+[  96.11s] SCAN_START: 64x64 X[32640..32896] Y[32640..32896] samples=1 (state=恒流)
+[  96.95s]   [Scan]  10% (448/4096) Z=16829 I=+0.465 nA
+[  98.59s]   [Scan]  31% (1280/4096) Z=18121 I=+1.083 nA
+[ 100.21s]   [Scan]  51% (2112/4096) Z=18272 I=+0.585 nA
+[ 101.82s]   [Scan]  71% (2944/4096) Z=18466 I=+0.797 nA
+[ 103.44s]   [Scan]  92% (3776/4096) Z=18448 I=+0.481 nA
+[ 104.13s] SCAN_DONE in 8.02s | Z=[15876, 18489] std=677.6 | I=[+0.080, +3.892] med=+0.708 std=0.328 nA
+[ 104.26s] SCAN_START: 64x64 X[32896..32640] Y[32640..32896] samples=1 (state=恒流)
+[ 105.08s]   [Scan]  10% (448/4096) Z=18588 I=+0.806 nA
+[ 106.70s]   [Scan]  31% (1280/4096) Z=18818 I=+2.304 nA
+[ 108.27s] qch_span_0256 Rev interrupted (Fwd preserved): Scan aborted at 2048/4096 (32/64 rows) with hardware fault: 控制器故障
+[ 108.91s]   [qch_span_0256] I=0.708±0.193 nA | Z_std=2.57 | adj_r(I)=+0.041 | xcorr(I)=None shift=[0, 0] | xcorr(Z)=None | hex(I)=False | score=0.020
+[ 108.91s] --- Quasi-CH qch_span_0512: 64x64 samples=1 (Fwd + Rev) ---
+[ 109.27s] ADC self-test: passed=True raw=32622 alarm=0x0000
+[ 109.35s] Bias set to +150.0 mV (DAC_BIAS=32276)
+[ 109.47s] HW_SOFT_LOCK (try 1/4) at (32512, 32512) soft=(0.000080,0.000008) -> target=(0.000180,0.000025) sp=0.80 nA from Z=8000...
+[ 109.47s] PID enabled: Kp=8e-05, Ki=8e-06, Kd=0.0, sp=0.800 nA, limit=4500 pA
+[ 109.83s]   [SoftLock] Gliding Z=8082 I=+0.2633 nA (t=0.4s)
+[ 111.60s]   [SoftLock] Gliding Z=8784 I=+0.3293 nA (t=2.1s)
+[ 113.73s]   [SoftLock] Gliding Z=9606 I=+0.2598 nA (t=4.3s)
+[ 115.50s]   [SoftLock] Gliding Z=10439 I=+0.2317 nA (t=6.0s)
+[ 115.86s]   [SoftLock] Gliding Z=10606 I=+0.2368 nA (t=6.4s)
+[ 117.63s]   [SoftLock] Gliding Z=11456 I=+0.2407 nA (t=8.2s)
+[ 119.75s]   [SoftLock] Gliding Z=12575 I=+0.2278 nA (t=10.3s)
+[ 121.53s]   [SoftLock] Gliding Z=13492 I=+0.2493 nA (t=12.1s)
+[ 123.65s]   [SoftLock] Gliding Z=14738 I=+0.1598 nA (t=14.2s)
+[ 126.59s]   [SoftLock] LOCKED SOLID! Z=15873±58.7 I=+0.416±0.182 nA
+[ 126.59s] PID disabled
+[ 126.59s] PID enabled: Kp=0.00018, Ki=2.5e-05, Kd=0.0, sp=0.800 nA, limit=4500 pA
+[ 127.10s]   [SoftLock] Target gains active: Z=16241±91.5 I=+0.485±0.126 nA
+[ 127.10s] SCAN_START: 64x64 X[32512..33024] Y[32512..33024] samples=1 (state=恒流)
+[ 128.28s]   [Scan]  10% (448/4096) Z=17110 I=+0.434 nA
+[ 130.67s]   [Scan]  31% (1280/4096) Z=18631 I=+0.601 nA
+[ 133.02s]   [Scan]  51% (2112/4096) Z=19240 I=+0.567 nA
+[ 135.36s]   [Scan]  71% (2944/4096) Z=19473 I=+0.717 nA
+[ 137.69s]   [Scan]  92% (3776/4096) Z=19147 I=+0.812 nA
+[ 138.71s] SCAN_DONE in 11.61s | Z=[16367, 19491] std=890.0 | I=[+0.078, +1.131] med=+0.716 std=0.189 nA
+[ 138.83s] SCAN_START: 64x64 X[33024..32512] Y[32512..33024] samples=1 (state=恒流)
+[ 139.97s]   [Scan]  10% (448/4096) Z=18545 I=+0.959 nA
+[ 142.31s]   [Scan]  31% (1280/4096) Z=18453 I=+0.827 nA
+[ 144.64s]   [Scan]  51% (2112/4096) Z=18207 I=+0.873 nA
+[ 146.97s]   [Scan]  71% (2944/4096) Z=17896 I=+0.813 nA
+[ 149.30s]   [Scan]  92% (3776/4096) Z=18023 I=+0.770 nA
+[ 150.31s] SCAN_DONE in 11.47s | Z=[17849, 18961] std=286.8 | I=[+0.555, +1.294] med=+0.844 std=0.115 nA
+[ 151.02s]   [qch_span_0512] I=0.716±0.052 nA | Z_std=1.04 | adj_r(I)=-0.002 | xcorr(I)=0.0524 shift=[3, 6] | xcorr(Z)=0.0627 | hex(I)=False | score=0.173
+[ 151.03s] === STAGE 6: CONSTANT-CURRENT HOPG STEP SWEEP ===
+[ 151.03s] --- Constant-Current cc_span_0512: 64x64 samples=2 (Fwd + Rev, +180mV, 0.85nA) ---
+[ 151.15s] ERROR: RuntimeError('CMD DAC_SET_ONE failed: 3 (设备忙)')
+[ 151.15s] Safe retract on close: Z -> 8000
+[ 151.15s] Closed COM4

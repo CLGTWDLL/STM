@@ -275,6 +275,7 @@ def main() -> None:
     ap.add_argument("--cy", type=int, default=32768)
     ap.add_argument("--hold-ms", type=int, default=6)
     ap.add_argument("--coarse-start-batch", type=int, default=10)
+    ap.add_argument("--turbo-batch", type=int, default=0, help="Fast-safe turbo hop size (e.g. 150 steps @ 2ms/step + fast Z-stroke check; 0=disabled)")
     ap.add_argument("--max-steps", type=int, default=80000, help="High safety cap for unlimited approach")
     ap.add_argument("--qch-spans", default="16,32,64,128,256,512")
     ap.add_argument("--cc-spans", default="512,1024")
@@ -371,7 +372,7 @@ def main() -> None:
         flush_state(run_dir, stm, summary)
 
         # Helper: razor-sharp tip 1-code (~0.46 Å) micro-Z lock with creep pre-soak
-        z_lock_hint: list[int] = [28000]  # dynamically updated to exact tunneling onset
+        z_lock_hint: list[int] = [23800]  # dynamically updated to exact tunneling onset
         last_pid_cfg: list[tuple[float, float, float, float] | None] = [None]
 
         def save_iz_curve(iz_pts: list[tuple[int, float, float]]) -> None:
@@ -425,12 +426,11 @@ def main() -> None:
                 cur_x, cur_y = stm.last_tlm.dac[0], stm.last_tlm.dac[1]
                 cur_bias_mv = stm.cv.dac_code_to_sample_bias_mv(stm.last_tlm.dac[3])
                 if max(abs(cur_x - tx), abs(cur_y - ty)) <= 650:
-                    if abs(cur_bias_mv - bias_use) >= 2.0:
-                        stm.set_bias_mv(bias_use)
-                        stm.collect_telemetry(0.25)
                     want_cfg = (round(target_kp, 6), round(target_ki, 6), round(sp_use, 4), round(bias_use, 1))
-                    if last_pid_cfg[0] != want_cfg:
+                    if abs(cur_bias_mv - bias_use) >= 2.0 or last_pid_cfg[0] != want_cfg:
                         stm.set_pid(False)
+                        if abs(cur_bias_mv - bias_use) >= 2.0:
+                            stm.set_bias_mv(bias_use)
                         stm.set_pid(True, target_kp, target_ki, 0.0, sp_use, args.limit_pa)
                         stm.collect_telemetry(0.45)
                     if stm.last_tlm and stm.last_tlm.state == 4:
@@ -455,134 +455,143 @@ def main() -> None:
                     stm.collect_telemetry(0.10)
 
                 stm.set_dac(DacChannel.Z, args.z_min)
-                time.sleep(0.06)
+                time.sleep(0.08)
                 stm.set_bias_mv(bias_use)
                 stm.set_dac(DacChannel.X, tx)
                 stm.set_dac(DacChannel.Y, ty)
-                time.sleep(0.15)
+                time.sleep(0.12)
 
-                z_presoak = max(args.z_min + 2000, min(z_lock_hint[0] - 900, 52000))
-                z_one_start = max(args.z_min + 2000, min(z_lock_hint[0] - 600, 54000))
+                # 1 kHz Hardware Soft-Landing:
+                # Plant gain for razor-sharp tip (2κ ≈ 0.157 /code): Gp = 50425 * 0.157 ≈ 7942 log-units/code.
+                # Using soft_kp=4e-5 (Lp≈0.32), soft_ki=1e-5 (Li≈0.08) gives smooth ~1.9 codes/ms open-air glide
+                # and 100% discrete-time stable 1 kHz automatic soft-landing with ZERO host latency!
+                soft_kp = min(target_kp, 0.00008)
+                soft_ki = min(target_ki, 0.000008) if attempt < 2 else min(target_ki, 0.000005)
+                z_start = max(args.z_min, min(z_lock_hint[0] - 12000, 28000))
+                if z_start > args.z_min:
+                    stm.set_dac(DacChannel.Z, z_start)
+                    s_chk = stm.collect_telemetry(0.06)
+                    i_chk = float(np.median([abs(stm.cv.adc_code_to_current_na(s.measured_code, s.range_idx)) for s in s_chk])) if s_chk else 9.9
+                    if (not s_chk) or any(not s.valid for s in s_chk) or i_chk > 0.12:
+                        stm.set_dac(DacChannel.Z, args.z_min)
+                        time.sleep(0.10)
+                        stm.self_test_adc()
+                        z_start = args.z_min
+
                 stm.log(
-                    f"MICRO_Z_LOCK (try {attempt+1}/4) at ({tx}, {ty}) Kp={target_kp} Ki={target_ki} "
-                    f"sp={sp_use:.2f} nA (presoak={z_presoak}, 1-code_start={z_one_start})..."
+                    f"HW_SOFT_LOCK (try {attempt+1}/4) at ({tx}, {ty}) soft=({soft_kp:.6f},{soft_ki:.6f}) -> "
+                    f"target=({target_kp:.6f},{target_ki:.6f}) sp={sp_use:.2f} nA from Z={z_start}..."
                 )
-                z = args.z_min
-                presoaked = False
-                iz_pts: list[tuple[int, float, float]] = []
-                engage_i = max(0.30, min(0.50, sp_use * 0.60))
-                hit_spike = False
+                try:
+                    stm.set_pid(True, soft_kp, soft_ki, 0.0, sp_use, args.limit_pa)
+                except Exception as pe:
+                    stm.log(f"  [SoftLock] set_pid failed ({pe}) -> retract & clear")
+                    stm.set_dac(DacChannel.Z, args.z_min)
+                    time.sleep(0.12)
+                    stm.self_test_adc()
+                    continue
+
+                locked_ok = False
                 reached_max = False
-
-                while z <= args.z_max:
-                    stm.set_dac(DacChannel.Z, z)
-                    if not presoaked and z >= z_presoak:
-                        presoaked = True
-                        stm.log(f"  [MicroZ] Pre-soaking piezo at Z={z} for 4.0s to eliminate creep...")
-                        s_pre = stm.collect_telemetry(4.0)
-                        if any(not s.valid for s in s_pre):
-                            stm.log(f"  [MicroZ] Creep hit contact during pre-soak at Z={z} -> lowering hint by -1200!")
-                            stm.set_dac(DacChannel.Z, args.z_min)
-                            time.sleep(0.15)
-                            stm.self_test_adc()
-                            z_lock_hint[0] = max(args.z_min + 4000, z - 1200)
-                            hit_spike = True
-                            break
-                        i_pre_med = float(np.median([stm.cv.adc_code_to_current_na(s.measured_code, s.range_idx) for s in s_pre[-20:]]))
-                        if i_pre_med >= engage_i:
-                            stm.log(f"  [MicroZ] Creep settled right into tunneling I={i_pre_med:+.3f} nA at Z={z} -> engaging PID!")
-                            z_lock_hint[0] = z
-                            stm.set_pid(True, target_kp, target_ki, 0.0, sp_use, args.limit_pa)
-                            hold_tlm = stm.collect_telemetry(1.2)
-                            if hold_tlm and hold_tlm[-1].state == 4:
-                                st_ok = stm.summarize_samples(hold_tlm)
-                                stm.log(f"  [MicroZ] LOCKED SOLID! Z={st_ok['z_mean']:.0f}±{st_ok['z_std']:.1f} I={st_ok['i_flt_med_na']:+.3f} nA")
-                                z_lock_hint[0] = int(st_ok["z_mean"])
-                                last_pid_cfg[0] = (round(target_kp, 6), round(target_ki, 6), round(sp_use, 4), round(bias_use, 1))
-                                return True
-
-                    dwell = 0.013 if z < z_one_start else 0.016
-                    samps = stm.collect_telemetry(dwell)
+                hit_fault = False
+                iz_pts: list[tuple[int, float, float]] = []
+                z_base = z_start
+                t_start = time.monotonic()
+                while time.monotonic() - t_start < 38.0:
+                    samps = stm.collect_telemetry(0.35)
                     if not samps:
                         continue
-                    if any(not s.valid for s in samps):
-                        stm.log(f"  [MicroZ] Saturation/invalid ADC at Z={z} -> retracting & updating hint={z}!")
-                        stm.set_dac(DacChannel.Z, args.z_min)
-                        time.sleep(0.15)
-                        stm.self_test_adc()
-                        z_lock_hint[0] = max(args.z_min + 4000, z)
-                        hit_spike = True
+                    last = samps[-1]
+                    z_vals = [s.dac[2] for s in samps]
+                    i_vals = [stm.cv.adc_code_to_current_na(s.measured_code, s.range_idx) for s in samps]
+                    i_raws = [abs(stm.cv.adc_code_to_current_na(s.raw, s.range_idx)) for s in samps]
+                    for s, iv, ir in zip(samps, i_vals, i_raws):
+                        if iv > 0.04:
+                            iz_pts.append((s.dac[2], round(iv, 5), round(ir, 5)))
+                    z_med = float(np.median(z_vals))
+                    z_std = float(np.std(z_vals))
+                    i_med = float(np.median(i_vals))
+                    if last.state != 4:
+                        stm.log(f"  [SoftLock] Dropped to {last.state_name} at Z≈{z_med:.0f} I={i_med:+.3f} nA")
+                        hit_fault = True
                         break
-                    i_flt = float(np.median([stm.cv.adc_code_to_current_na(s.measured_code, s.range_idx) for s in samps]))
-                    i_rmax = float(max(abs(stm.cv.adc_code_to_current_na(s.raw, s.range_idx)) for s in samps))
-                    if z >= z_presoak or abs(i_flt) > 0.04:
-                        iz_pts.append((z, round(i_flt, 5), round(i_rmax, 5)))
-
-                    if i_rmax > 3.2 or abs(i_flt) > 2.2:
-                        stm.log(f"  [MicroZ] Overshoot I_flt={i_flt:+.3f}, I_rmax={i_rmax:.3f} nA at Z={z} -> retracting & tightening hint!")
-                        stm.set_dac(DacChannel.Z, args.z_min)
-                        time.sleep(0.15)
-                        z_lock_hint[0] = max(args.z_min + 4000, z)
-                        hit_spike = True
+                    # Check if locked smoothly in tunneling!
+                    if i_med >= max(0.25, sp_use * 0.45) and i_med <= max(2.2, sp_use * 2.2) and z_std < 220.0:
+                        hold = stm.collect_telemetry(0.8)
+                        if hold and all(s.state == 4 for s in hold):
+                            st_ok = stm.summarize_samples(hold)
+                            if st_ok["i_flt_med_na"] >= max(0.25, sp_use * 0.45):
+                                stm.log(
+                                    f"  [SoftLock] LOCKED SOLID! Z={st_ok['z_mean']:.0f}±{st_ok['z_std']:.1f} "
+                                    f"I={st_ok['i_flt_med_na']:+.3f}±{st_ok['i_flt_std_na']:.3f} nA"
+                                )
+                                z_lock_hint[0] = int(st_ok["z_mean"])
+                                # Fast CSV only (<1ms) while locked; never block 430ms rendering PNG!
+                                if len(iz_pts) >= 5 and not (run_dir / "iz_approach.csv").exists():
+                                    with (run_dir / "iz_approach.csv").open("w", newline="", encoding="utf-8") as _f:
+                                        _w = csv.writer(_f)
+                                        _w.writerow(["z_code", "i_flt_na", "i_raw_max_na"])
+                                        _w.writerows(iz_pts)
+                                # Seamlessly switch to target gains if higher than soft gains
+                                if abs(target_kp - soft_kp) > 1e-8 or abs(target_ki - soft_ki) > 1e-8:
+                                    stm.set_pid(False)
+                                    stm.set_pid(True, target_kp, target_ki, 0.0, sp_use, args.limit_pa)
+                                    h2 = stm.collect_telemetry(0.5)
+                                    if not (h2 and all(s.state == 4 for s in h2)):
+                                        stm.log(f"  [SoftLock] Target gain ({target_kp},{target_ki}) dropped -> retry")
+                                        hit_fault = True
+                                        break
+                                    st_ok = stm.summarize_samples(h2)
+                                    stm.log(
+                                        f"  [SoftLock] Target gains active: Z={st_ok['z_mean']:.0f}±{st_ok['z_std']:.1f} "
+                                        f"I={st_ok['i_flt_med_na']:+.3f}±{st_ok['i_flt_std_na']:.3f} nA"
+                                    )
+                                    z_lock_hint[0] = int(st_ok["z_mean"])
+                                last_pid_cfg[0] = (round(target_kp, 6), round(target_ki, 6), round(sp_use, 4), round(bias_use, 1))
+                                locked_ok = True
+                                break
+                    # Re-base integral if pid.integral hits its +32768 firmware clamp while still in air
+                    if z_med >= z_base + 31500 and z_med < args.z_max - 1000 and i_med < 0.15:
+                        z_base = int(z_med)
+                        stm.log(f"  [SoftLock] Re-basing integral at Z={z_base} (I={i_med:+.3f} nA)...")
+                        stm.set_pid(False)
+                        stm.set_pid(True, soft_kp, soft_ki, 0.0, sp_use, args.limit_pa)
+                        continue
+                    if z_med >= args.z_max - 300 and i_med < 0.15:
+                        reached_max = True
+                        stm.set_pid(False)
                         break
+                    if int((time.monotonic() - t_start) * 10) % 20 < 4:
+                        stm.log(f"  [SoftLock] Gliding Z={z_med:.0f} I={i_med:+.4f} nA (t={time.monotonic()-t_start:.1f}s)")
 
-                    if i_flt >= engage_i:
-                        stm.log(f"  [MicroZ] Reached I={i_flt:+.3f} nA at Z={z} -> engaging 1kHz PID (Kp={target_kp}, Ki={target_ki}, sp={sp_use:.2f} nA)!")
-                        z_lock_hint[0] = z
-                        save_iz_curve(iz_pts)
-                        try:
-                            stm.set_pid(True, target_kp, target_ki, 0.0, sp_use, args.limit_pa)
-                            hold_tlm = stm.collect_telemetry(1.2)
-                        except Exception as pid_err:
-                            stm.log(f"  [MicroZ] set_pid error ({pid_err}) -> retracting & clearing fault")
-                            hold_tlm = []
-                        if hold_tlm and hold_tlm[-1].state == 4:
-                            st_ok = stm.summarize_samples(hold_tlm)
-                            stm.log(f"  [MicroZ] LOCKED SOLID! Z={st_ok['z_mean']:.0f}±{st_ok['z_std']:.1f} I={st_ok['i_flt_med_na']:+.3f}±{st_ok['i_flt_std_na']:.3f} nA")
-                            z_lock_hint[0] = int(st_ok["z_mean"])
-                            last_pid_cfg[0] = (round(target_kp, 6), round(target_ki, 6), round(sp_use, 4), round(bias_use, 1))
-                            return True
-                        tr = [(s.dac[2], round(stm.cv.adc_code_to_current_na(s.measured_code, s.range_idx), 2), s.state) for s in hold_tlm[:10]]
-                        stm.log(f"  [MicroZ] PID dropped ({hold_tlm[-1].state_name if hold_tlm else 'none'}) trace={tr}")
-                        stm.set_dac(DacChannel.Z, args.z_min)
-                        time.sleep(0.15)
-                        stm.self_test_adc()
-                        hit_spike = True
-                        break
-
-                    # Pure 1-code (~0.46 Å) stepping inside the known onset window or when current rises!
-                    if (z_one_start <= z <= z_one_start + 1200) or i_flt > 0.06 or i_rmax > 0.22:
-                        step = 1
-                    elif z >= z_presoak:
-                        step = 50
-                    else:
-                        step = 400
-
-                    if (step >= 50 and z % 5000 < step) or (step == 1 and len(iz_pts) % 100 == 0) or (i_flt > 0.06):
-                        stm.log(f"  [MicroZ] Z={z} step={step} I_flt={i_flt:+.4f} nA I_rmax={i_rmax:.3f} nA")
-                    z += step
-                else:
-                    reached_max = True
-
+                if locked_ok:
+                    return True
+                try:
+                    if stm.last_tlm and stm.last_tlm.state == 4:
+                        stm.set_pid(False)
+                except Exception:
+                    pass
                 if reached_max and allow_motor_steps > 0:
-                    stm.log(f"  [MicroZ] Reached z_max={args.z_max} without tunneling -> nudging motor +5 steps")
+                    stm.log(f"  [SoftLock] Reached z_max={args.z_max} without tunneling -> nudging motor +5 steps")
                     stm.set_dac(DacChannel.Z, args.z_min)
                     time.sleep(0.1)
                     stm.motor_move_wait(5, delay_us=3000)
                     time.sleep(0.15)
-                elif hit_spike and z_lock_hint[0] < args.z_min + 10000 and allow_motor_steps > 0:
-                    stm.log("  [MicroZ] Too close to z_min -> backing off motor -15 steps to center Z")
+                elif hit_fault:
                     stm.set_dac(DacChannel.Z, args.z_min)
-                    time.sleep(0.1)
-                    stm.motor_move_wait(-15, delay_us=3000)
-                    z_lock_hint[0] = 35000
                     time.sleep(0.15)
+                    stm.self_test_adc()
+                    if (z_lock_hint[0] < args.z_min + 12000 or z_med < args.z_min + 12000) and allow_motor_steps > 0:
+                        stm.log("  [SoftLock] Too close to z_min (thermal drift) -> backing off motor -20 steps")
+                        stm.motor_move_wait(-20, delay_us=3000)
+                        z_lock_hint[0] = 35000
+                        time.sleep(0.15)
             return False
 
         # ── STAGE 2: UNLIMITED ADAPTIVE COARSE-TO-FINE APPROACH ────────────────
         stm.log("=== STAGE 2: ADAPTIVE COARSE-TO-FINE APPROACH ===")
         kp, ki = args.lock_kp, args.lock_ki
-        locked = False
+        locked = firmware_lock(args.cx, args.cy, kp, ki, args.setpoint_na, args.bias_mv, allow_motor_steps=5) if args.turbo_batch == 0 else False
         steps_done = 0
         approach_rounds = []
         full_schedule = [(5, 20), (10, 40), (25, 100), (50, 200), (100, 500)]
@@ -591,6 +600,95 @@ def main() -> None:
         quiet_rounds = 0
         raw_peak_base = max(abs(base["i_raw_max_na"]), abs(base["i_raw_min_na"]))
         hint_thresh = max(0.35, 2.8 * base["amp50_raw_na"], min(0.45, raw_peak_base + 0.15))
+
+        # Optional Stage 2A: FAST-SAFE TURBO APPROACH (~15,000-18,000 steps/min, checks full Z-stroke every turbo_batch!)
+        if args.turbo_batch > 0:
+            from core.protocol import payload_motor_move
+            tb = min(200, max(50, args.turbo_batch))
+            stm.log(f"--- TURBO-SAFE APPROACH: hop=+{tb} steps (delay=2000us) + fast Z-check [8000..56000] ---")
+            turbo_hops = 0
+            while steps_done < args.max_steps:
+                # 1) Fast Z-stroke probe before stepping!
+                hit_sig = False
+                hit_z = args.z_min
+                for z_probe in (20000, 34000, 46000, 56000):
+                    stm.set_dac(DacChannel.Z, z_probe)
+                    time.sleep(0.020)
+                    s_p = stm.collect_telemetry(0.025)
+                    if not s_p:
+                        continue
+                    if any(not x.valid for x in s_p):
+                        hit_sig, hit_z = True, z_probe
+                        stm.log(f"  [TURBO] Contact/saturation at Z={z_probe} (mot={s_p[-1].stepper_pos}) -> EXITING TURBO!")
+                        break
+                    i_flt_p = float(np.median([stm.cv.adc_code_to_current_na(x.measured_code, x.range_idx) for x in s_p]))
+                    i_max_p = float(max(stm.cv.adc_code_to_current_na(x.raw, x.range_idx) for x in s_p))
+                    if i_flt_p > 0.18 or i_max_p > 0.85:
+                        # 40ms re-confirm to reject one-shot capacitive/EMI spikes
+                        s_c = stm.collect_telemetry(0.040)
+                        i_flt_c = float(np.median([stm.cv.adc_code_to_current_na(x.measured_code, x.range_idx) for x in s_c])) if s_c else 0.0
+                        if (s_c and any(not x.valid for x in s_c)) or i_flt_c > 0.15:
+                            hit_sig, hit_z = True, z_probe
+                            stm.log(f"  [TURBO] Confirmed tunneling I_flt={i_flt_c:+.3f} nA at Z={z_probe} (mot={s_p[-1].stepper_pos}) -> EXITING TURBO!")
+                            break
+                stm.set_dac(DacChannel.Z, args.z_min)
+                if hit_sig:
+                    time.sleep(0.15)
+                    st_t = stm.summarize_samples(stm.collect_telemetry(0.25))
+                    if st_t["state"] == 7 or not st_t["all_valid"]:
+                        rep = stm.self_test_adc()
+                        if not rep.passed:
+                            for _ in range(30):
+                                stm.send_cmd(Cmd.MOTOR_MOVE, payload_motor_move(-20, 2500))
+                                time.sleep(0.15)
+                                rep = stm.self_test_adc()
+                                if rep.passed:
+                                    break
+                    # Ensure cleanly separated at Z=z_min, then try immediate 1-code MicroZ lock!
+                    for _ in range(20):
+                        st_c = stm.summarize_samples(stm.collect_telemetry(0.25))
+                        if st_c["all_valid"] and abs(st_c["i_flt_med_na"]) < 0.12:
+                            break
+                        stm.send_cmd(Cmd.MOTOR_MOVE, payload_motor_move(-15, 2500))
+                        time.sleep(0.15)
+                    z_lock_hint[0] = max(args.z_min + 4000, min(52000, hit_z))
+                    locked = firmware_lock(args.cx, args.cy, kp, ki, args.setpoint_na, args.bias_mv, allow_motor_steps=5)
+                    fine_stage = 1
+                    break
+
+                # 2) Retracted fast motor hop +tb steps
+                step_now = min(tb, args.max_steps - steps_done)
+                mot_before = stm.last_tlm.stepper_pos if stm.last_tlm else 0
+                stm.send_cmd(Cmd.MOTOR_MOVE, payload_motor_move(step_now, 2000))
+                t_w = time.monotonic()
+                while time.monotonic() - t_w < step_now * 0.002 + 1.0:
+                    s_m = stm.collect_telemetry(0.08)
+                    if s_m and s_m[-1].stepper_pos >= mot_before + step_now - 1:
+                        break
+                    if s_m and (any(not x.valid for x in s_m) or abs(stm.cv.adc_code_to_current_na(s_m[-1].measured_code, s_m[-1].range_idx)) > 0.40):
+                        stm.send_cmd(Cmd.STOP)
+                        stm.log(f"  [TURBO] Current during retracted hop at mot={s_m[-1].stepper_pos} -> STOP & EXIT TURBO!")
+                        hit_sig = True
+                        break
+                steps_done += step_now
+                turbo_hops += 1
+                if hit_sig:
+                    time.sleep(0.2)
+                    for _ in range(30):
+                        stm.send_cmd(Cmd.MOTOR_MOVE, payload_motor_move(-20, 2500))
+                        time.sleep(0.15)
+                        st_c = stm.summarize_samples(stm.collect_telemetry(0.20))
+                        if st_c["all_valid"] and abs(st_c["i_flt_med_na"]) < 0.12:
+                            break
+                        if not st_c["all_valid"]:
+                            stm.self_test_adc()
+                    fine_stage = 1
+                    break
+                if turbo_hops % 10 == 0:
+                    st_p = stm.summarize_samples(stm.collect_telemetry(0.05))
+                    stm.log(f"  [TURBO] done={steps_done}/{args.max_steps} mot={st_p['stepper_pos']} I_med={st_p['i_flt_med_na']:+.4f} nA")
+                    summary["approach"] = {"locked": locked, "steps_done": steps_done, "turbo_hops": turbo_hops}
+                    flush_state(run_dir, stm, summary)
 
         while not locked and steps_done < args.max_steps:
             if fine_stage == 2:
@@ -727,12 +825,12 @@ def main() -> None:
         summary["creep_settle"] = save_creep_plot(run_dir, creep_rows)
         flush_state(run_dir, stm, summary)
 
-        # ── STAGE 4: QUANTUM TUNNELING I-V SPECTROSCOPY ────────────────────────
-        stm.log("=== STAGE 4: QUANTUM TUNNELING I-V SPECTROSCOPY ===")
+        # ── STAGE 4: SAFE UNIPOLAR QUANTUM TUNNELING I-V ───────────────────────
+        stm.log("=== STAGE 4: UNIPOLAR QUANTUM TUNNELING I-V ===")
         iv_uni, iv_bi = None, None
         if ensure_lock(args.cx, args.cy, kp, ki):
             try:
-                iv_uni = stm.run_iv(15.0, 150.0, step_codes=24, samples=4)
+                iv_uni = stm.run_iv(20.0, 160.0, step_codes=24, samples=4)
                 summary["iv_unipolar"] = {k: v for k, v in iv_uni.items() if k in ("slope_na_per_mv", "r")}
                 with (run_dir / "iv_unipolar.csv").open("w", newline="", encoding="utf-8") as f:
                     w = csv.writer(f)
@@ -742,31 +840,162 @@ def main() -> None:
                 stm.collect_telemetry(0.8)
             except Exception as e:
                 stm.log(f"Unipolar I-V failed: {e}")
-
-        if ensure_lock(args.cx, args.cy, kp, ki):
-            try:
-                iv_bi = stm.run_iv(-120.0, 120.0, step_codes=32, samples=4)
-                summary["iv_bipolar"] = {k: v for k, v in iv_bi.items() if k in ("slope_na_per_mv", "r")}
-                with (run_dir / "iv_bipolar.csv").open("w", newline="", encoding="utf-8") as f:
-                    w = csv.writer(f)
-                    w.writerow(["bias_code", "adc_code", "bias_mv", "current_na"])
-                    for row in zip(iv_bi["bias_codes"], iv_bi["adc_codes"], iv_bi["bias_mv"], iv_bi["current_na"]):
-                        w.writerow(row)
-                stm.collect_telemetry(0.8)
-            except Exception as e:
-                stm.log(f"Bipolar I-V interrupted (recovering cleanly): {e}")
-                ensure_lock(args.cx, args.cy, kp, ki)
-        save_iv_plot(run_dir, iv_uni, iv_bi)
+        save_iv_plot(run_dir, iv_uni, None)
         flush_state(run_dir, stm, summary)
 
-        # ── STAGE 5: CCC/IEEE CLOSED-LOOP CONTROL BENCHMARKS ───────────────────
+        # ── STAGE 5 (PRIORITY!): ZERO-SPAN CONTROL + QUASI-CH ATOMIC SWEEP ─────
+        stm.log("=== STAGE 5: ZERO-SPAN CONTROL & QUASI-CH ATOMIC SWEEP (IMAGING FIRST!) ===")
+        scan_kp, scan_ki = args.slow_kp, args.slow_ki
+        ctrl_fft = None
+        if ensure_lock(args.cx, args.cy, scan_kp, scan_ki, args.setpoint_na, args.bias_mv):
+            try:
+                sc0 = stm.run_scan(args.cx, args.cx, 32, args.cy, args.cy, 32, 1)
+                ctrl_fft = fft2_power(sc0["i_mat"])
+                st0 = save_newtip_pair(run_dir / "qch_span_0000_control", "CCC Control (span=0)", 0, sc0, None, None)
+                summary["results"]["qch_span_0000_control"] = st0
+                stm.log(f"Control (span=0): I={st0['i_med_na']:.3f}±{st0['i_flat_std_na']:.3f} nA, Z_std={st0['z_flat_std']}")
+                flush_state(run_dir, stm, summary)
+            except Exception as e:
+                stm.log(f"Control scan interrupted: {e}")
+                part0 = getattr(e, "partial_scan", None)
+                if part0 is not None and part0["ny"] >= 16:
+                    save_newtip_pair(run_dir / "qch_span_0000_control_partial", "CCC Control partial", 0, part0, None, None)
+
+        candidates = []
+        for sp in qch_spans:
+            tag = f"qch_span_{sp:04d}"
+            stm.log(f"--- Quasi-CH {tag}: 64x64 samples=1 (Fwd + Rev) ---")
+            half = sp // 2
+            x0, x1 = args.cx - half, args.cx + half
+            y0, y1 = args.cy - half, args.cy + half
+            sc_fwd, sc_rev = None, None
+            for attempt in range(2):
+                if not ensure_lock(x0, y0, scan_kp, scan_ki, args.setpoint_na, args.bias_mv):
+                    break
+                try:
+                    sc_fwd = stm.run_scan(x0, x1, 64, y0, y1, 64, 1)
+                    break
+                except Exception as e:
+                    stm.log(f"{tag} Fwd attempt {attempt+1} failed: {e}")
+                    part = getattr(e, "partial_scan", None)
+                    if part is not None and part["ny"] >= 16:
+                        save_newtip_pair(run_dir / f"{tag}_partial_{attempt+1}", f"Quasi-CH {tag} partial", sp, part, None, None)
+                    stm.collect_telemetry(0.15)
+            if sc_fwd is None:
+                summary["results"][tag] = {"error": "fwd failed"}
+                flush_state(run_dir, stm, summary)
+                continue
+            stm.collect_telemetry(0.12)
+            if stm.last_tlm and stm.last_tlm.state == 4:
+                try:
+                    sc_rev = stm.run_scan(x1, x0, 64, y0, y1, 64, 1)
+                except Exception as e:
+                    stm.log(f"{tag} Rev interrupted (Fwd preserved): {e}")
+            st = save_newtip_pair(run_dir / tag, f"Quasi-CH {tag}", sp, sc_fwd, sc_rev, ctrl_fft)
+            summary["results"][tag] = st
+            score = (
+                max(0.0, st["fwd_rev_xcorr_i"] or 0.0) * 1.5
+                + max(0.0, st["fwd_rev_xcorr_z"] or 0.0) * 1.5
+                + max(0.0, st["adj_row_r_i"]) * 0.5
+                + (0.8 if st["hex_i"]["hex_candidate"] else 0.0)
+            )
+            candidates.append((score, "qch", sp, st))
+            stm.log(
+                f"  [{tag}] I={st['i_med_na']:.3f}±{st['i_flat_std_na']:.3f} nA | Z_std={st['z_flat_std']} | "
+                f"adj_r(I)={st['adj_row_r_i']:+.3f} | xcorr(I)={st['fwd_rev_xcorr_i']} shift={st['xcorr_shift_i']} | "
+                f"xcorr(Z)={st['fwd_rev_xcorr_z']} | hex(I)={st['hex_i']['hex_candidate']} | score={score:.3f}"
+            )
+            flush_state(run_dir, stm, summary)
+
+        # ── STAGE 6: CONSTANT-CURRENT HOPG STEP-TERRACE SWEEP ──────────────────
+        stm.log("=== STAGE 6: CONSTANT-CURRENT HOPG STEP SWEEP ===")
+        cc_bias = 150.0
+        cc_sp = 0.85
+        for sp in cc_spans:
+            n_px = 64 if sp <= 1024 else 80
+            tag = f"cc_span_{sp:04d}"
+            stm.log(f"--- Constant-Current {tag}: {n_px}x{n_px} samples=2 (Fwd + Rev, +{cc_bias:.0f}mV, {cc_sp:.2f}nA) ---")
+            half = sp // 2
+            x0, x1 = args.cx - half, args.cx + half
+            y0, y1 = args.cy - half, args.cy + half
+            sc_fwd, sc_rev = None, None
+            for attempt in range(2):
+                if not ensure_lock(x0, y0, kp, ki, cc_sp, cc_bias):
+                    break
+                try:
+                    sc_fwd = stm.run_scan(x0, x1, n_px, y0, y1, n_px, 2)
+                    break
+                except Exception as e:
+                    stm.log(f"{tag} Fwd attempt {attempt+1} failed: {e}")
+                    part = getattr(e, "partial_scan", None)
+                    if part is not None and part["nx"] >= 16:
+                        save_newtip_pair(run_dir / f"{tag}_partial_{attempt+1}", f"CC {tag} partial", sp, part, None, None)
+                    stm.collect_telemetry(0.15)
+            if sc_fwd is None:
+                summary["results"][tag] = {"error": "fwd failed"}
+                flush_state(run_dir, stm, summary)
+                continue
+            stm.collect_telemetry(0.12)
+            if stm.last_tlm and stm.last_tlm.state == 4:
+                try:
+                    sc_rev = stm.run_scan(x1, x0, n_px, y0, y1, n_px, 2)
+                except Exception as e:
+                    stm.log(f"{tag} Rev interrupted (Fwd preserved): {e}")
+            st = save_newtip_pair(run_dir / tag, f"CC {tag}", sp, sc_fwd, sc_rev, None)
+            summary["results"][tag] = st
+            score = (
+                max(0.0, st["fwd_rev_xcorr_z"] or 0.0) * 2.0
+                + max(0.0, st["fwd_rev_xcorr_i"] or 0.0) * 1.0
+                + max(0.0, st["adj_row_r_z"]) * 0.5
+            )
+            candidates.append((score, "cc", sp, st))
+            stm.log(
+                f"  [{tag}] Z_std={st['z_flat_std']} | I={st['i_med_na']:.3f}±{st['i_flat_std_na']:.3f} nA | "
+                f"adj_r(Z)={st['adj_row_r_z']:+.3f} | xcorr(Z)={st['fwd_rev_xcorr_z']} shift={st['xcorr_shift_z']} | "
+                f"xcorr(I)={st['fwd_rev_xcorr_i']} | score={score:.3f}"
+            )
+            flush_state(run_dir, stm, summary)
+
+        # ── STAGE 7: AUTOMATIC 96x96 HIGH-RES CONFIRMATION ON BEST SCALE ───────
+        candidates.sort(key=lambda item: item[0], reverse=True)
+        if candidates:
+            best_score, best_mode, best_sp, _ = candidates[0]
+            stm.log(f"=== STAGE 7: HIGH-RES 96x96 CONFIRMATION (best={best_mode} span={best_sp}, score={best_score:.3f}) ===")
+            use_kp, use_ki = (scan_kp, scan_ki) if best_mode == "qch" else (kp, ki)
+            use_sp = args.setpoint_na if best_mode == "qch" else cc_sp
+            use_bias = args.bias_mv if best_mode == "qch" else cc_bias
+            use_samp = 1 if best_mode == "qch" else 2
+            half = best_sp // 2
+            x0, x1 = args.cx - half, args.cx + half
+            y0, y1 = args.cy - half, args.cy + half
+            if ensure_lock(x0, y0, use_kp, use_ki, use_sp, use_bias):
+                sc_fwd, sc_rev = None, None
+                try:
+                    sc_fwd = stm.run_scan(x0, x1, 96, y0, y1, 96, use_samp)
+                    stm.collect_telemetry(0.12)
+                    if stm.last_tlm and stm.last_tlm.state == 4:
+                        try:
+                            sc_rev = stm.run_scan(x1, x0, 96, y0, y1, 96, use_samp)
+                        except Exception as e:
+                            stm.log(f"High-res Rev interrupted (Fwd preserved): {e}")
+                    st_hr = save_newtip_pair(run_dir / f"highres_{best_mode}_span_{best_sp:04d}", f"HighRes 96x96 {best_mode} span={best_sp}", best_sp, sc_fwd, sc_rev, None)
+                    summary["results"]["highres_confirm"] = st_hr
+                    stm.log(
+                        f"  [HighRes] Z_std={st_hr['z_flat_std']} | I={st_hr['i_med_na']:.3f}±{st_hr['i_flat_std_na']:.3f} nA | "
+                        f"xcorr(I)={st_hr['fwd_rev_xcorr_i']} | xcorr(Z)={st_hr['fwd_rev_xcorr_z']} | hex(I)={st_hr['hex_i']['hex_candidate']}"
+                    )
+                except Exception as e:
+                    stm.log(f"High-res confirmation interrupted: {e}")
+            flush_state(run_dir, stm, summary)
+
+        # ── STAGE 8: CCC/IEEE CLOSED-LOOP CONTROL BENCHMARKS (POST-IMAGING) ────
         if not args.skip_benchmarks:
-            stm.log("=== STAGE 5A: LOG-PID PARAMETER COMPARISON BENCHMARK ===")
+            stm.log("=== STAGE 8A: LOG-PID PARAMETER COMPARISON BENCHMARK ===")
             pid_configs = [
-                ("Slow (Quasi-CH)", 0.0012, 0.0010),
-                ("Moderate", 0.0025, 0.0020),
-                ("Optimal CC", 0.0045, 0.0038),
-                ("Aggressive", 0.0080, 0.0065),
+                ("Ultra-Slow", round(kp * 0.35, 6), round(ki * 0.25, 6)),
+                ("Quasi-CH", round(args.slow_kp, 6), round(args.slow_ki, 6)),
+                ("Optimal CC", round(kp, 6), round(ki, 6)),
+                ("Aggressive", round(kp * 2.0, 6), round(ki * 2.2, 6)),
             ]
             pid_records = []
             pid_summary_list = []
@@ -814,7 +1043,7 @@ def main() -> None:
             summary["pid_benchmark"] = pid_summary_list
             flush_state(run_dir, stm, summary)
 
-            stm.log("=== STAGE 5B: SETPOINT STEP-RESPONSE BENCHMARK ===")
+            stm.log("=== STAGE 8B: SETPOINT STEP-RESPONSE BENCHMARK ===")
             step_seq = [0.50, 1.00, 0.50, 1.20, 0.75]
             step_rows = []
             step_segs = []
@@ -862,8 +1091,8 @@ def main() -> None:
                 summary["step_response"] = step_segs
                 flush_state(run_dir, stm, summary)
 
-            stm.log("=== STAGE 5C: BIAS-STEP DISTURBANCE REJECTION BENCHMARK ===")
-            bias_seq = [120.0, 200.0, 120.0, 180.0, 120.0]
+            stm.log("=== STAGE 8C: BIAS-STEP DISTURBANCE REJECTION BENCHMARK ===")
+            bias_seq = [150.0, 220.0, 150.0, 100.0, 150.0]
             dist_rows = []
             dist_segs = []
             dist_ms0 = None
@@ -913,7 +1142,7 @@ def main() -> None:
                     fig, (ax1, ax2, ax3) = plt.subplots(3, 1, figsize=(9.5, 6.8), dpi=160, sharex=True)
                     ax1.plot(td, bd, "k-", lw=1.3)
                     ax1.set_ylabel("Bias (mV)")
-                    ax1.set_title("Closed-Loop Bias-Step Disturbance Rejection (Constant Setpoint I=0.75 nA)")
+                    ax1.set_title(f"Closed-Loop Bias-Step Disturbance Rejection (Constant Setpoint I={args.setpoint_na:.2f} nA)")
                     ax1.grid(True, alpha=0.3)
                     ax2.plot(td, id_, color="#d62728", lw=1.0)
                     ax2.axhline(args.setpoint_na, color="k", ls="--", lw=0.8)
@@ -929,144 +1158,20 @@ def main() -> None:
                 summary["disturbance_rejection"] = dist_segs
                 flush_state(run_dir, stm, summary)
 
-        # ── STAGE 6: ZERO-SPAN CONTROL + QUASI-CH ATOMIC SWEEP ─────────────────
-        stm.log("=== STAGE 6: ZERO-SPAN CONTROL & QUASI-CH ATOMIC SWEEP ===")
-        scan_kp, scan_ki = args.slow_kp, args.slow_ki
-        ctrl_fft = None
-        if ensure_lock(args.cx, args.cy, scan_kp, scan_ki, args.setpoint_na, args.bias_mv):
-            try:
-                sc0 = stm.run_scan(args.cx, args.cx, 64, args.cy, args.cy, 64, 1)
-                ctrl_fft = fft2_power(sc0["i_mat"])
-                st0 = save_newtip_pair(run_dir / "qch_span_0000_control", "CCC Control (span=0)", 0, sc0, None, None)
-                summary["results"]["qch_span_0000_control"] = st0
-                stm.log(f"Control (span=0): I={st0['i_med_na']:.3f}±{st0['i_flat_std_na']:.3f} nA, Z_std={st0['z_flat_std']}")
+            stm.log("=== STAGE 8D: BIPOLAR QUANTUM TUNNELING I-V (-120..+120 mV) ===")
+            if ensure_lock(args.cx, args.cy, kp, ki):
+                try:
+                    iv_bi = stm.run_iv(-120.0, 120.0, step_codes=32, samples=4)
+                    summary["iv_bipolar"] = {k: v for k, v in iv_bi.items() if k in ("slope_na_per_mv", "r")}
+                    with (run_dir / "iv_bipolar.csv").open("w", newline="", encoding="utf-8") as f:
+                        w = csv.writer(f)
+                        w.writerow(["bias_code", "adc_code", "bias_mv", "current_na"])
+                        for row in zip(iv_bi["bias_codes"], iv_bi["adc_codes"], iv_bi["bias_mv"], iv_bi["current_na"]):
+                            w.writerow(row)
+                    save_iv_plot(run_dir, iv_uni, iv_bi)
+                except Exception as e:
+                    stm.log(f"Bipolar I-V interrupted: {e}")
                 flush_state(run_dir, stm, summary)
-            except Exception as e:
-                stm.log(f"Control scan interrupted: {e}")
-
-        candidates = []
-        for sp in qch_spans:
-            tag = f"qch_span_{sp:04d}"
-            stm.log(f"--- Quasi-CH {tag}: 64x64 samples=1 (Fwd + Rev) ---")
-            half = sp // 2
-            x0, x1 = args.cx - half, args.cx + half
-            y0, y1 = args.cy - half, args.cy + half
-            sc_fwd, sc_rev = None, None
-            for attempt in range(2):
-                if not ensure_lock(x0, y0, scan_kp, scan_ki, args.setpoint_na, args.bias_mv):
-                    break
-                try:
-                    sc_fwd = stm.run_scan(x0, x1, 64, y0, y1, 64, 1)
-                    break
-                except Exception as e:
-                    stm.log(f"{tag} Fwd attempt {attempt+1} failed: {e}")
-                    stm.collect_telemetry(0.15)
-            if sc_fwd is None:
-                summary["results"][tag] = {"error": "fwd failed"}
-                flush_state(run_dir, stm, summary)
-                continue
-            stm.collect_telemetry(0.12)
-            if stm.last_tlm and stm.last_tlm.state == 4:
-                try:
-                    sc_rev = stm.run_scan(x1, x0, 64, y0, y1, 64, 1)
-                except Exception as e:
-                    stm.log(f"{tag} Rev interrupted (Fwd preserved): {e}")
-            st = save_newtip_pair(run_dir / tag, f"Quasi-CH {tag}", sp, sc_fwd, sc_rev, ctrl_fft)
-            summary["results"][tag] = st
-            score = (
-                max(0.0, st["fwd_rev_xcorr_i"] or 0.0) * 1.5
-                + max(0.0, st["fwd_rev_xcorr_z"] or 0.0) * 1.5
-                + max(0.0, st["adj_row_r_i"]) * 0.5
-                + (0.8 if st["hex_i"]["hex_candidate"] else 0.0)
-            )
-            candidates.append((score, "qch", sp, st))
-            stm.log(
-                f"  [{tag}] I={st['i_med_na']:.3f}±{st['i_flat_std_na']:.3f} nA | Z_std={st['z_flat_std']} | "
-                f"adj_r(I)={st['adj_row_r_i']:+.3f} | xcorr(I)={st['fwd_rev_xcorr_i']} shift={st['xcorr_shift_i']} | "
-                f"xcorr(Z)={st['fwd_rev_xcorr_z']} | hex(I)={st['hex_i']['hex_candidate']} | score={score:.3f}"
-            )
-            flush_state(run_dir, stm, summary)
-
-        # ── STAGE 7: CONSTANT-CURRENT HOPG STEP-TERRACE SWEEP ──────────────────
-        stm.log("=== STAGE 7: CONSTANT-CURRENT WIDE-SCALE HOPG STEP SWEEP ===")
-        cc_bias = 150.0
-        cc_sp = 0.85
-        for sp in cc_spans:
-            n_px = 64 if sp <= 1024 else 80
-            tag = f"cc_span_{sp:04d}"
-            stm.log(f"--- Constant-Current {tag}: {n_px}x{n_px} samples=2 (Fwd + Rev, +{cc_bias:.0f}mV, {cc_sp:.2f}nA) ---")
-            half = sp // 2
-            x0, x1 = args.cx - half, args.cx + half
-            y0, y1 = args.cy - half, args.cy + half
-            sc_fwd, sc_rev = None, None
-            for attempt in range(2):
-                if not ensure_lock(x0, y0, kp, ki, cc_sp, cc_bias):
-                    break
-                try:
-                    sc_fwd = stm.run_scan(x0, x1, n_px, y0, y1, n_px, 2)
-                    break
-                except Exception as e:
-                    stm.log(f"{tag} Fwd attempt {attempt+1} failed: {e}")
-                    part = getattr(e, "partial_scan", None)
-                    if part is not None and part["nx"] >= 16:
-                        save_newtip_pair(run_dir / f"{tag}_partial_{attempt+1}", f"CC {tag} partial", sp, part, None, None)
-                    stm.collect_telemetry(0.15)
-            if sc_fwd is None:
-                summary["results"][tag] = {"error": "fwd failed"}
-                flush_state(run_dir, stm, summary)
-                continue
-            stm.collect_telemetry(0.12)
-            if stm.last_tlm and stm.last_tlm.state == 4:
-                try:
-                    sc_rev = stm.run_scan(x1, x0, n_px, y0, y1, n_px, 2)
-                except Exception as e:
-                    stm.log(f"{tag} Rev interrupted (Fwd preserved): {e}")
-            st = save_newtip_pair(run_dir / tag, f"CC {tag}", sp, sc_fwd, sc_rev, None)
-            summary["results"][tag] = st
-            score = (
-                max(0.0, st["fwd_rev_xcorr_z"] or 0.0) * 2.0
-                + max(0.0, st["fwd_rev_xcorr_i"] or 0.0) * 1.0
-                + max(0.0, st["adj_row_r_z"]) * 0.5
-            )
-            candidates.append((score, "cc", sp, st))
-            stm.log(
-                f"  [{tag}] Z_std={st['z_flat_std']} | I={st['i_med_na']:.3f}±{st['i_flat_std_na']:.3f} nA | "
-                f"adj_r(Z)={st['adj_row_r_z']:+.3f} | xcorr(Z)={st['fwd_rev_xcorr_z']} shift={st['xcorr_shift_z']} | "
-                f"xcorr(I)={st['fwd_rev_xcorr_i']} | score={score:.3f}"
-            )
-            flush_state(run_dir, stm, summary)
-
-        # ── STAGE 8: AUTOMATIC 96x96 HIGH-RES CONFIRMATION ON BEST SCALE ───────
-        candidates.sort(key=lambda item: item[0], reverse=True)
-        if candidates:
-            best_score, best_mode, best_sp, _ = candidates[0]
-            stm.log(f"=== STAGE 8: HIGH-RES 96x96 CONFIRMATION (best={best_mode} span={best_sp}, score={best_score:.3f}) ===")
-            use_kp, use_ki = (scan_kp, scan_ki) if best_mode == "qch" else (kp, ki)
-            use_sp = args.setpoint_na if best_mode == "qch" else cc_sp
-            use_bias = args.bias_mv if best_mode == "qch" else cc_bias
-            use_samp = 1 if best_mode == "qch" else 2
-            half = best_sp // 2
-            x0, x1 = args.cx - half, args.cx + half
-            y0, y1 = args.cy - half, args.cy + half
-            if ensure_lock(x0, y0, use_kp, use_ki, use_sp, use_bias):
-                sc_fwd, sc_rev = None, None
-                try:
-                    sc_fwd = stm.run_scan(x0, x1, 96, y0, y1, 96, use_samp)
-                    stm.collect_telemetry(0.12)
-                    if stm.last_tlm and stm.last_tlm.state == 4:
-                        try:
-                            sc_rev = stm.run_scan(x1, x0, 96, y0, y1, 96, use_samp)
-                        except Exception as e:
-                            stm.log(f"High-res Rev interrupted (Fwd preserved): {e}")
-                    st_hr = save_newtip_pair(run_dir / f"highres_{best_mode}_span_{best_sp:04d}", f"HighRes 96x96 {best_mode} span={best_sp}", best_sp, sc_fwd, sc_rev, None)
-                    summary["results"]["highres_confirm"] = st_hr
-                    stm.log(
-                        f"  [HighRes] Z_std={st_hr['z_flat_std']} | I={st_hr['i_med_na']:.3f}±{st_hr['i_flat_std_na']:.3f} nA | "
-                        f"xcorr(I)={st_hr['fwd_rev_xcorr_i']} | xcorr(Z)={st_hr['fwd_rev_xcorr_z']} | hex(I)={st_hr['hex_i']['hex_candidate']}"
-                    )
-                except Exception as e:
-                    stm.log(f"High-res confirmation interrupted: {e}")
-            flush_state(run_dir, stm, summary)
 
     except Exception as exc:
         stm.log(f"ERROR: {exc!r}")

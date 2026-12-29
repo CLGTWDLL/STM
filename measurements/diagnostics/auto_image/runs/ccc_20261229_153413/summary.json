@@ -1,0 +1,285 @@
+{
+  "run_dir": "E:\\STM\\STM_Soft\\diagnostics\\auto_image\\runs\\ccc_20261229_153413",
+  "args": {
+    "port": "",
+    "bias_mv": 150.0,
+    "setpoint_na": 0.8,
+    "limit_pa": 4500,
+    "coarse_sp_na": 0.35,
+    "lock_kp": 8e-05,
+    "lock_ki": 8e-06,
+    "slow_kp": 8e-05,
+    "slow_ki": 8e-06,
+    "settle_s": 4.0,
+    "z_min": 8000,
+    "z_max": 60000,
+    "cx": 32768,
+    "cy": 32768,
+    "hold_ms": 10,
+    "coarse_start_batch": 5,
+    "turbo_batch": 150,
+    "max_steps": 100000,
+    "qch_spans": "64,128,256,512",
+    "cc_spans": "512,1024",
+    "skip_benchmarks": true
+  },
+  "results": {
+    "qch_span_0064": {
+      "error": "fwd failed"
+    },
+    "qch_span_0128": {
+      "error": "fwd failed"
+    },
+    "qch_span_0256": {
+      "error": "fwd failed"
+    },
+    "qch_span_0512": {
+      "error": "fwd failed"
+    },
+    "cc_span_0512": {
+      "error": "fwd failed"
+    },
+    "cc_span_1024": {
+      "error": "fwd failed"
+    }
+  },
+  "pong": {
+    "version": "H2 v1.9 (pin v2)",
+    "uptime_ms": 2658894
+  },
+  "preflight": {
+    "n": 95,
+    "state": 0,
+    "state_name": "空闲",
+    "dac": [
+      32768,
+      32768,
+      10000,
+      32276
+    ],
+    "stepper_pos": 121944,
+    "range_idx": 3,
+    "bias_mv": 150.146,
+    "i_raw_med_na": -0.0437,
+    "i_raw_mean_na": -0.05055,
+    "i_raw_std_na": 0.05458,
+    "i_raw_min_na": -0.17808,
+    "i_raw_max_na": 0.08286,
+    "i_flt_med_na": -0.06046,
+    "i_flt_mean_na": -0.05873,
+    "i_flt_std_na": 0.01356,
+    "amp50_raw_na": 0.01787,
+    "z_mean": 10000.0,
+    "z_std": 0.0,
+    "z_min": 10000,
+    "z_max": 10000,
+    "all_valid": true
+  },
+  "baseline": {
+    "n": 396,
+    "state": 0,
+    "state_name": "空闲",
+    "dac": [
+      32768,
+      32768,
+      8000,
+      32276
+    ],
+    "stepper_pos": 121944,
+    "range_idx": 3,
+    "bias_mv": 150.146,
+    "i_raw_med_na": -0.03902,
+    "i_raw_mean_na": -0.03733,
+    "i_raw_std_na": 0.05728,
+    "i_raw_min_na": -0.17964,
+    "i_raw_max_na": 0.12661,
+    "i_flt_med_na": -0.03928,
+    "i_flt_mean_na": -0.03915,
+    "i_flt_std_na": 0.01477,
+    "amp50_raw_na": 0.00982,
+    "z_mean": 8000.0,
+    "z_std": 0.0,
+    "z_min": 8000,
+    "z_max": 8000,
+    "all_valid": true
+  },
+  "baseline_psd": {
+    "fs_hz": 76.92,
+    "n_samples": 396,
+    "raw_std_pa": 57.28,
+    "flt_std_pa": 14.77,
+    "amp50_pa": 9.82,
+    "median_asd_pa_sqrthz": 7.63
+  },
+  "approach": {
+    "locked": true,
+    "steps_done": 61050,
+    "rounds": [
+      {
+        "mode": "MED-FINE",
+        "batch": 5,
+        "sp": 0.8,
+        "t_s": 505784.34,
+        "status": "fault",
+        "reason_id": 5,
+        "reason": "超过保护电流",
+        "z": 8000,
+        "stepper_pos": 182974,
+        "max_abs_i": 3.904,
+        "z_sweep_hits": 3,
+        "done_steps": 0,
+        "prog": {
+          "stage": 9,
+          "stage_name": "已停止",
+          "reason": 5,
+          "reason_text": "超过保护电流",
+          "done_steps": 0,
+          "total_steps": 35,
+          "baseline": 32789,
+          "mean": 32790,
+          "span": 53,
+          "sigma": 12,
+          "peak": 53,
+          "target": 512,
+          "groups": 41,
+          "excursions": 0,
+          "core_span": 34
+        }
+      },
+      {
+        "mode": "MED-FINE",
+        "batch": 5,
+        "sp": 0.8,
+        "t_s": 505844.18,
+        "status": "fault",
+        "reason_id": 5,
+        "reason": "超过保护电流",
+        "z": 8000,
+        "stepper_pos": 182974,
+        "max_abs_i": 3.6024,
+        "z_sweep_hits": 2,
+        "done_steps": 0,
+        "prog": {
+          "stage": 9,
+          "stage_name": "已停止",
+          "reason": 5,
+          "reason_text": "超过保护电流",
+          "done_steps": 0,
+          "total_steps": 35,
+          "baseline": 32786,
+          "mean": 32788,
+          "span": 61,
+          "sigma": 10,
+          "peak": 50,
+          "target": 512,
+          "groups": 41,
+          "excursions": 0,
+          "core_span": 30
+        }
+      },
+      {
+        "mode": "MED-FINE",
+        "batch": 5,
+        "sp": 0.8,
+        "t_s": 505914.28,
+        "status": "fault",
+        "reason_id": 5,
+        "reason": "超过保护电流",
+        "z": 8000,
+        "stepper_pos": 182974,
+        "max_abs_i": 2.0157,
+        "z_sweep_hits": 1,
+        "done_steps": 0,
+        "prog": {
+          "stage": 9,
+          "stage_name": "已停止",
+          "reason": 5,
+          "reason_text": "超过保护电流",
+          "done_steps": 0,
+          "total_steps": 35,
+          "baseline": 32781,
+          "mean": 32782,
+          "span": 68,
+          "sigma": 18,
+          "peak": 51,
+          "target": 512,
+          "groups": 41,
+          "excursions": 0,
+          "core_span": 43
+        }
+      },
+      {
+        "mode": "MED-FINE",
+        "batch": 5,
+        "sp": 0.8,
+        "t_s": 505975.13,
+        "status": "fault",
+        "reason_id": 3,
+        "reason": "ADC 采样无效",
+        "z": 8000,
+        "stepper_pos": 182974,
+        "max_abs_i": 0.0797,
+        "z_sweep_hits": 0,
+        "done_steps": 0,
+        "prog": {
+          "stage": 9,
+          "stage_name": "已停止",
+          "reason": 3,
+          "reason_text": "ADC 采样无效",
+          "done_steps": 0,
+          "total_steps": 35,
+          "baseline": 32783,
+          "mean": 32782,
+          "span": 75,
+          "sigma": 13,
+          "peak": 64,
+          "target": 512,
+          "groups": 41,
+          "excursions": 0,
+          "core_span": 40
+        }
+      },
+      {
+        "mode": "MED-FINE",
+        "batch": 5,
+        "sp": 0.8,
+        "t_s": 505978.74,
+        "status": "locked",
+        "z": 19772,
+        "stepper_pos": 182974,
+        "max_abs_i": 0.9891,
+        "z_sweep_hits": 181,
+        "done_steps": 0,
+        "prog": {
+          "stage": 4,
+          "stage_name": "定点确认",
+          "reason": 0,
+          "reason_text": "",
+          "done_steps": 0,
+          "total_steps": 35,
+          "baseline": 32781,
+          "mean": 32780,
+          "span": 58,
+          "sigma": 13,
+          "peak": 41,
+          "target": 512,
+          "groups": 41,
+          "excursions": 0,
+          "core_span": 28
+        }
+      }
+    ]
+  },
+  "creep_settle": {
+    "duration_s": 4.0,
+    "z_start": 19960.0,
+    "z_end": 19848.0,
+    "z_drift_codes_per_s": -31.94,
+    "i_med_na": 0.8852,
+    "i_std_na": 0.1442
+  },
+  "iv_unipolar": {
+    "slope_na_per_mv": 0.006397571023001944,
+    "r": 0.9855854858636108
+  }
+}
