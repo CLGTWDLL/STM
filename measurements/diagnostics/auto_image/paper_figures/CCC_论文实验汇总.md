@@ -43,7 +43,20 @@
 
 ---
 
-## 三、待充完电后可选追加的 2 项冲高分实验（脚本已就绪）
-脚本 [ccc_campaign.py](file:///e:/STM/STM_Soft/diagnostics/auto_image/ccc_campaign.py) 已内置以下两组实验，只要把步进电机从限位回退回行程中段、充好电拔电重新锁进隧道即可一键采齐：
-- **Stage 5B：多档阶跃设定值响应**（`0.50 → 1.00 → 0.50 → 1.20 → 0.75 nA`）→ 提取上升时间、超调量、调节时间；
-- **Stage 5C：偏压突变抗扰实验**（`+120 ↔ +200 mV` 恒流抗扰）→ 提取峰值扰动偏差与恢复时间。
+## 三、2026-12-29 新针尖全套实机突破与控制基准（已全部采集完成）
+
+| 编号 | 图表文件 | 原始数据目录 | 核心定量结论 |
+|---|---|---|---|
+| **Fig. 6（四联总图）** | [fig6_newtip_tunneling_and_control.png](file:///e:/STM/STM_Soft/diagnostics/auto_image/paper_figures/fig6_newtip_tunneling_and_control.png) | `ccc_20261229_134645`, `154841`, `163121` | **新针尖量子隧穿与 1 kHz 离散稳定重整定总览**：(a) 指数 $I(Z)$ 曲线（$2\kappa=0.1575\text{ /code}$）；(b) 单极（$r=0.9954, 76\,\mathrm{M\Omega}$）与**对称双极 I–V（$-120..+120\text{ mV}, r=0.9823, 133\,\mathrm{M\Omega}$）**；(c) 极尖针尖 4 档 Log-PID 误差-稳定性 U 形曲线；(d) `span=1024` 正反扫压电弓形闭环复现（$r=0.693, \text{xcorr}=0.711$）。 |
+| **Fig. 7** | [fig7_newtip_4level_pid_benchmark.png](file:///e:/STM/STM_Soft/diagnostics/auto_image/paper_figures/fig7_newtip_4level_pid_benchmark.png) | `ccc_20261229_163121/pid_sweep.csv` | **基于 $I(Z)$ 辨识的离散环路增益整定验证**：实测新针尖植物增益 $G_p = 50425 \times 0.1575 \approx 7942$；重整定后 4 档对比：`Ultra-Slow (522.9 pA, 100%)` → `Quasi-CH (404.3 pA, 100%)` → **`Optimal CC (299.2 pA, 100%, 稳态均值 0.7985 nA vs 0.800 nA)`** → `Aggressive (462.3 pA, 72%, 触发 4500 pA 硬件保护安全退针)`。 |
+| **Fig. 8** | [fig8_newtip_scanner_bow_audit.png](file:///e:/STM/STM_Soft/diagnostics/auto_image/paper_figures/fig8_newtip_scanner_bow_audit.png) | `ccc_20261229_154841/cc_span_1024` | **压电扫描器弓形跟踪与真实性审计**：正扫/反扫逐行去斜后复现对称抛物线弓形（`30–40 codes`，`adj_row_r = +0.830`，`xcorr = +0.711`），证实 XY 扫描与 Z 闭环真实联动。 |
+| **隔振与弹簧专项报告** | [STM隔振与热漂移分析与弹簧减振方案.md](file:///e:/STM/STM_Soft/diagnostics/auto_image/paper_figures/STM隔振与热漂移分析与弹簧减振方案.md) | `ccc_20261229_160435`（`span=0` vs `span=10`） | **极小窗口振动定量反演与两级弹簧隔振设计**：证实开路电底噪仅 `15.3 pA (50 Hz 3.0 pA)`，但 `span=0/10` 隧穿起伏 `ΔI/I ≈ 5.8–6.2%`（等效机械微振 `0.03–0.07 Å RMS`）+ 热漂移 `32–190 codes/s`，并给出两级拉簧悬挂（$f_1 \approx 1.2\text{ Hz}$ + 涡流磁阻尼）与金属/氟橡胶堆叠方案。 |
+
+### 表 4：极尖新针尖 4 档 1 kHz Log-PID 动态对比实测（`+150 mV`, `sp = 0.800 nA`, `ccc_20261229_163121`）
+
+| 档位 | $K_p$ | $K_i$ | 锁定率 (%) | 稳态电流均值 (nA) | 追踪误差 RMS (pA) | P95 误差 (pA) | Z 抖动 std (codes) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Ultra-Slow | `6.3e-5` | `6.0e-6` | 100.0% | 1.0929 | 522.9 | 1128.0 | 128.3 |
+| Quasi-CH | `9.0e-5` | `1.2e-5` | 100.0% | 0.8424 | 404.3 | 870.8 | 134.0 |
+| **Optimal CC** | **`1.8e-4`** | **`2.5e-5`** | **100.0%** | **0.7985** | **299.2** | **598.0** | **175.1** |
+| Aggressive | `3.6e-4` | `5.5e-5` | 72.1% | 0.3878 | 462.3 | 705.4 | 2630.3 |

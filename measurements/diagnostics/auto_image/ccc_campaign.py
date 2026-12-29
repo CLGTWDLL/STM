@@ -279,12 +279,14 @@ def main() -> None:
     ap.add_argument("--max-steps", type=int, default=80000, help="High safety cap for unlimited approach")
     ap.add_argument("--qch-spans", default="16,32,64,128,256,512")
     ap.add_argument("--cc-spans", default="512,1024")
+    ap.add_argument("--qch-samples", type=int, default=1)
+    ap.add_argument("--cc-samples", type=int, default=2)
     ap.add_argument("--skip-benchmarks", action="store_true")
     args = ap.parse_args()
     args.hold_ms = max(5, min(50, args.hold_ms))
 
-    qch_spans = [int(s.strip()) for s in args.qch_spans.split(",") if s.strip()]
-    cc_spans = [int(s.strip()) for s in args.cc_spans.split(",") if s.strip()]
+    qch_spans = [int(s.strip()) for s in args.qch_spans.split(",") if s.strip() and s.strip().lower() != "none"]
+    cc_spans = [int(s.strip()) for s in args.cc_spans.split(",") if s.strip() and s.strip().lower() != "none"]
 
     run_dir = THIS_DIR / "runs" / datetime.now().strftime("ccc_%Y%m%d_%H%M%S")
     run_dir.mkdir(parents=True, exist_ok=True)
@@ -372,7 +374,7 @@ def main() -> None:
         flush_state(run_dir, stm, summary)
 
         # Helper: razor-sharp tip 1-code (~0.46 Å) micro-Z lock with creep pre-soak
-        z_lock_hint: list[int] = [23800]  # dynamically updated to exact tunneling onset
+        z_lock_hint: list[int] = [42000]  # dynamically updated to exact tunneling onset
         last_pid_cfg: list[tuple[float, float, float, float] | None] = [None]
 
         def save_iz_curve(iz_pts: list[tuple[int, float, float]]) -> None:
@@ -497,7 +499,7 @@ def main() -> None:
                 iz_pts: list[tuple[int, float, float]] = []
                 z_base = z_start
                 t_start = time.monotonic()
-                while time.monotonic() - t_start < 38.0:
+                while time.monotonic() - t_start < 55.0:
                     samps = stm.collect_telemetry(0.35)
                     if not samps:
                         continue
@@ -572,10 +574,10 @@ def main() -> None:
                 except Exception:
                     pass
                 if reached_max and allow_motor_steps > 0:
-                    stm.log(f"  [SoftLock] Reached z_max={args.z_max} without tunneling -> nudging motor +5 steps")
+                    stm.log(f"  [SoftLock] Reached z_max={args.z_max} without tunneling -> nudging motor +15 steps")
                     stm.set_dac(DacChannel.Z, args.z_min)
                     time.sleep(0.1)
-                    stm.motor_move_wait(5, delay_us=3000)
+                    stm.motor_move_wait(15, delay_us=3000)
                     time.sleep(0.15)
                 elif hit_fault:
                     stm.set_dac(DacChannel.Z, args.z_min)
@@ -844,27 +846,30 @@ def main() -> None:
         flush_state(run_dir, stm, summary)
 
         # ── STAGE 5 (PRIORITY!): ZERO-SPAN CONTROL + QUASI-CH ATOMIC SWEEP ─────
-        stm.log("=== STAGE 5: ZERO-SPAN CONTROL & QUASI-CH ATOMIC SWEEP (IMAGING FIRST!) ===")
         scan_kp, scan_ki = args.slow_kp, args.slow_ki
         ctrl_fft = None
-        if ensure_lock(args.cx, args.cy, scan_kp, scan_ki, args.setpoint_na, args.bias_mv):
-            try:
-                sc0 = stm.run_scan(args.cx, args.cx, 32, args.cy, args.cy, 32, 1)
-                ctrl_fft = fft2_power(sc0["i_mat"])
-                st0 = save_newtip_pair(run_dir / "qch_span_0000_control", "CCC Control (span=0)", 0, sc0, None, None)
-                summary["results"]["qch_span_0000_control"] = st0
-                stm.log(f"Control (span=0): I={st0['i_med_na']:.3f}±{st0['i_flat_std_na']:.3f} nA, Z_std={st0['z_flat_std']}")
-                flush_state(run_dir, stm, summary)
-            except Exception as e:
-                stm.log(f"Control scan interrupted: {e}")
-                part0 = getattr(e, "partial_scan", None)
-                if part0 is not None and part0["ny"] >= 16:
-                    save_newtip_pair(run_dir / "qch_span_0000_control_partial", "CCC Control partial", 0, part0, None, None)
+        if qch_spans:
+            stm.log("=== STAGE 5: ZERO-SPAN CONTROL & QUASI-CH ATOMIC SWEEP (IMAGING FIRST!) ===")
+            if ensure_lock(args.cx, args.cy, scan_kp, scan_ki, args.setpoint_na, args.bias_mv):
+                try:
+                    sc0 = stm.run_scan(args.cx, args.cx, 32, args.cy, args.cy, 32, 1)
+                    ctrl_fft = fft2_power(sc0["i_mat"])
+                    st0 = save_newtip_pair(run_dir / "qch_span_0000_control", "CCC Control (span=0)", 0, sc0, None, None)
+                    summary["results"]["qch_span_0000_control"] = st0
+                    stm.log(f"Control (span=0): I={st0['i_med_na']:.3f}±{st0['i_flat_std_na']:.3f} nA, Z_std={st0['z_flat_std']}")
+                    flush_state(run_dir, stm, summary)
+                except Exception as e:
+                    stm.log(f"Control scan interrupted: {e}")
+                    part0 = getattr(e, "partial_scan", None)
+                    if part0 is not None and part0["ny"] >= 16:
+                        save_newtip_pair(run_dir / "qch_span_0000_control_partial", "CCC Control partial", 0, part0, None, None)
 
         candidates = []
         for sp in qch_spans:
+            n_qch = 32 if sp <= 16 else 64
+            q_samp = args.qch_samples
             tag = f"qch_span_{sp:04d}"
-            stm.log(f"--- Quasi-CH {tag}: 64x64 samples=1 (Fwd + Rev) ---")
+            stm.log(f"--- Quasi-CH {tag}: {n_qch}x{n_qch} samples={q_samp} (Fwd + Rev) ---")
             half = sp // 2
             x0, x1 = args.cx - half, args.cx + half
             y0, y1 = args.cy - half, args.cy + half
@@ -873,7 +878,7 @@ def main() -> None:
                 if not ensure_lock(x0, y0, scan_kp, scan_ki, args.setpoint_na, args.bias_mv):
                     break
                 try:
-                    sc_fwd = stm.run_scan(x0, x1, 64, y0, y1, 64, 1)
+                    sc_fwd = stm.run_scan(x0, x1, n_qch, y0, y1, n_qch, q_samp)
                     break
                 except Exception as e:
                     stm.log(f"{tag} Fwd attempt {attempt+1} failed: {e}")
@@ -888,7 +893,7 @@ def main() -> None:
             stm.collect_telemetry(0.12)
             if stm.last_tlm and stm.last_tlm.state == 4:
                 try:
-                    sc_rev = stm.run_scan(x1, x0, 64, y0, y1, 64, 1)
+                    sc_rev = stm.run_scan(x1, x0, n_qch, y0, y1, n_qch, q_samp)
                 except Exception as e:
                     stm.log(f"{tag} Rev interrupted (Fwd preserved): {e}")
             st = save_newtip_pair(run_dir / tag, f"Quasi-CH {tag}", sp, sc_fwd, sc_rev, ctrl_fft)
@@ -913,8 +918,9 @@ def main() -> None:
         cc_sp = 0.85
         for sp in cc_spans:
             n_px = 64 if sp <= 1024 else 80
+            c_samp = args.cc_samples
             tag = f"cc_span_{sp:04d}"
-            stm.log(f"--- Constant-Current {tag}: {n_px}x{n_px} samples=2 (Fwd + Rev, +{cc_bias:.0f}mV, {cc_sp:.2f}nA) ---")
+            stm.log(f"--- Constant-Current {tag}: {n_px}x{n_px} samples={c_samp} (Fwd + Rev, +{cc_bias:.0f}mV, {cc_sp:.2f}nA) ---")
             half = sp // 2
             x0, x1 = args.cx - half, args.cx + half
             y0, y1 = args.cy - half, args.cy + half
@@ -923,7 +929,7 @@ def main() -> None:
                 if not ensure_lock(x0, y0, kp, ki, cc_sp, cc_bias):
                     break
                 try:
-                    sc_fwd = stm.run_scan(x0, x1, n_px, y0, y1, n_px, 2)
+                    sc_fwd = stm.run_scan(x0, x1, n_px, y0, y1, n_px, c_samp)
                     break
                 except Exception as e:
                     stm.log(f"{tag} Fwd attempt {attempt+1} failed: {e}")
@@ -938,7 +944,7 @@ def main() -> None:
             stm.collect_telemetry(0.12)
             if stm.last_tlm and stm.last_tlm.state == 4:
                 try:
-                    sc_rev = stm.run_scan(x1, x0, n_px, y0, y1, n_px, 2)
+                    sc_rev = stm.run_scan(x1, x0, n_px, y0, y1, n_px, c_samp)
                 except Exception as e:
                     stm.log(f"{tag} Rev interrupted (Fwd preserved): {e}")
             st = save_newtip_pair(run_dir / tag, f"CC {tag}", sp, sc_fwd, sc_rev, None)
@@ -1103,7 +1109,9 @@ def main() -> None:
                         if not ensure_lock(args.cx, args.cy, kp, ki, args.setpoint_na, b_mv):
                             break
                     else:
+                        stm.set_pid(False)
                         stm.set_bias_mv(b_mv)
+                        stm.set_pid(True, kp, ki, 0.0, args.setpoint_na, args.limit_pa)
                     seg_tlm = stm.collect_telemetry(3.0)
                     if not seg_tlm:
                         continue

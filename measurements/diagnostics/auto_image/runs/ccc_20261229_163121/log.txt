@@ -1,0 +1,447 @@
+[   0.11s] Connected COM4: H2 v1.9 (pin v2), uptime=6087208 ms
+[   0.11s] === STAGE 1: PRE-FLIGHT & 5s BASELINE PSD ===
+[   1.31s] Pre-flight: state=空闲 dac=[32768, 32768, 8000, 32276] mot=179239 range=3 I_med=-0.0691 nA 50Hz=19.8 pA
+[   1.31s] CTRL_CFG applied: z_pol=+1, z=[8000, 60000], flags=0x03
+[   1.31s] Bias set to +150.0 mV (DAC_BIAS=32276)
+[   8.30s] Clean 5s baseline @ Z=8000: I_med=-0.0805 nA, raw_std=61.3 pA, flt_std=20.4 pA, 50Hz=4.3 pA
+[   8.30s] === STAGE 2: ADAPTIVE COARSE-TO-FINE APPROACH ===
+[   8.60s] Bias set to +150.0 mV (DAC_BIAS=32276)
+[   8.79s] HW_SOFT_LOCK (try 1/4) at (32768, 32768) soft=(0.000080,0.000008) -> target=(0.000180,0.000025) sp=0.80 nA from Z=28000...
+[   8.79s] PID enabled: Kp=8e-05, Ki=8e-06, Kd=0.0, sp=0.800 nA, limit=4500 pA
+[   9.14s]   [SoftLock] Gliding Z=28187 I=-0.0593 nA (t=0.4s)
+[  10.92s]   [SoftLock] Gliding Z=30072 I=-0.0605 nA (t=2.1s)
+[  13.04s]   [SoftLock] Gliding Z=32340 I=-0.0703 nA (t=4.3s)
+[  14.82s]   [SoftLock] Gliding Z=34222 I=-0.0543 nA (t=6.0s)
+[  15.17s]   [SoftLock] Gliding Z=34596 I=-0.0726 nA (t=6.4s)
+[  16.94s]   [SoftLock] Gliding Z=36459 I=-0.0609 nA (t=8.2s)
+[  19.07s]   [SoftLock] Gliding Z=38716 I=-0.0535 nA (t=10.3s)
+[  20.84s]   [SoftLock] Gliding Z=40544 I=-0.0695 nA (t=12.0s)
+[  22.97s]   [SoftLock] Gliding Z=42805 I=-0.0644 nA (t=14.2s)
+[  25.09s]   [SoftLock] Gliding Z=45066 I=-0.0746 nA (t=16.3s)
+[  26.87s]   [SoftLock] Gliding Z=46951 I=-0.0500 nA (t=18.1s)
+[  28.99s]   [SoftLock] Gliding Z=49204 I=-0.0503 nA (t=20.2s)
+[  31.12s]   [SoftLock] Gliding Z=51495 I=-0.0582 nA (t=22.3s)
+[  32.89s]   [SoftLock] Gliding Z=53368 I=-0.0578 nA (t=24.1s)
+[  35.02s]   [SoftLock] Gliding Z=55656 I=-0.0453 nA (t=26.2s)
+[  37.15s]   [SoftLock] Gliding Z=58046 I=-0.0515 nA (t=28.4s)
+[  38.92s] PID disabled
+[  38.92s] PID disabled
+[  38.92s]   [SoftLock] Reached z_max=60000 without tunneling -> nudging motor +15 steps
+[  39.02s] MOTOR_MOVE: +15 steps (delay=3000 us)
+[  39.40s] Bias set to +150.0 mV (DAC_BIAS=32276)
+[  39.59s] HW_SOFT_LOCK (try 2/4) at (32768, 32768) soft=(0.000080,0.000008) -> target=(0.000180,0.000025) sp=0.80 nA from Z=28000...
+[  39.59s] PID enabled: Kp=8e-05, Ki=8e-06, Kd=0.0, sp=0.800 nA, limit=4500 pA
+[  39.94s]   [SoftLock] Gliding Z=28172 I=-0.0546 nA (t=0.4s)
+[  41.72s]   [SoftLock] Gliding Z=29983 I=-0.0613 nA (t=2.1s)
+[  43.84s]   [SoftLock] Gliding Z=32282 I=-0.0664 nA (t=4.3s)
+[  45.61s]   [SoftLock] Gliding Z=34150 I=-0.0671 nA (t=6.0s)
+[  45.97s]   [SoftLock] Gliding Z=34518 I=-0.0554 nA (t=6.4s)
+[  47.74s]   [SoftLock] Gliding Z=36420 I=-0.0691 nA (t=8.2s)
+[  49.87s]   [SoftLock] Gliding Z=38659 I=-0.0617 nA (t=10.3s)
+[  51.64s]   [SoftLock] Gliding Z=40536 I=-0.0691 nA (t=12.1s)
+[  53.77s]   [SoftLock] Gliding Z=42786 I=-0.0710 nA (t=14.2s)
+[  55.89s]   [SoftLock] Gliding Z=45038 I=-0.0570 nA (t=16.3s)
+[  57.66s]   [SoftLock] Gliding Z=46907 I=-0.0718 nA (t=18.1s)
+[  59.79s]   [SoftLock] Gliding Z=49167 I=-0.0601 nA (t=20.2s)
+[  62.37s]   [SoftLock] LOCKED SOLID! Z=50811±53.8 I=+1.378±0.557 nA
+[  62.38s] PID disabled
+[  62.38s] PID enabled: Kp=0.00018, Ki=2.5e-05, Kd=0.0, sp=0.800 nA, limit=4500 pA
+[  62.88s]   [SoftLock] Target gains active: Z=50641±47.2 I=+0.946±0.271 nA
+[  62.88s] === STAGE 3: PIEZO CREEP PRE-SOAK (3s) ===
+[  65.89s]   [Creep] state=恒流 Z=49533±633.8 I=+1.451±0.418 nA
+[  66.22s] === STAGE 4: UNIPOLAR QUANTUM TUNNELING I-V ===
+[  66.35s] IV_START: +20.0..+160.0 mV (DAC 32702..32244, step=24, samples=4)
+[  66.47s] IV done: 21 pts, slope=13.01 pA/mV, r=0.9695, I=[+0.105, +1.934] nA
+[  67.50s] === STAGE 6: CONSTANT-CURRENT HOPG STEP SWEEP ===
+[  67.50s] === STAGE 8A: LOG-PID PARAMETER COMPARISON BENCHMARK ===
+[  67.63s] PID disabled
+[  67.63s] PID enabled: Kp=6.3e-05, Ki=6e-06, Kd=0.0, sp=0.800 nA, limit=4500 pA
+[  73.39s]   [PID Ultra-Slow] Kp=6.3e-05 Ki=6e-06 | locked=100% | I=+1.093 nA (err_rms=522.9 pA, p95=1128.0 pA) | Z=47011±128.3
+[  73.51s] PID disabled
+[  73.51s] PID enabled: Kp=9e-05, Ki=1.2e-05, Kd=0.0, sp=0.800 nA, limit=4500 pA
+[  79.28s]   [PID Quasi-CH] Kp=9e-05 Ki=1.2e-05 | locked=100% | I=+0.842 nA (err_rms=404.3 pA, p95=870.8 pA) | Z=46922±134.0
+[  79.40s] PID disabled
+[  79.40s] PID enabled: Kp=0.00018, Ki=2.5e-05, Kd=0.0, sp=0.800 nA, limit=4500 pA
+[  85.17s]   [PID Optimal CC] Kp=0.00018 Ki=2.5e-05 | locked=100% | I=+0.798 nA (err_rms=299.2 pA, p95=598.0 pA) | Z=47046±175.1
+[  85.30s] PID disabled
+[  85.30s] PID enabled: Kp=0.00036, Ki=5.5e-05, Kd=0.0, sp=0.800 nA, limit=4500 pA
+[  91.06s]   [PID Aggressive] Kp=0.00036 Ki=5.5e-05 | locked=72% | I=+0.388 nA (err_rms=462.3 pA, p95=705.4 pA) | Z=50861±2630.3
+[  91.99s] === STAGE 8B: SETPOINT STEP-RESPONSE BENCHMARK ===
+[  92.35s] ADC self-test: passed=True raw=32789 alarm=0x0000
+[  92.43s] Bias set to +150.0 mV (DAC_BIAS=32276)
+[  92.63s] HW_SOFT_LOCK (try 1/4) at (32768, 32768) soft=(0.000080,0.000008) -> target=(0.000180,0.000025) sp=0.50 nA from Z=28000...
+[  92.63s] PID enabled: Kp=8e-05, Ki=8e-06, Kd=0.0, sp=0.500 nA, limit=4500 pA
+[  92.98s]   [SoftLock] Gliding Z=28150 I=-0.0562 nA (t=0.4s)
+[  94.75s]   [SoftLock] Gliding Z=29682 I=-0.0558 nA (t=2.1s)
+[  96.88s]   [SoftLock] Gliding Z=31502 I=-0.0668 nA (t=4.3s)
+[  98.65s]   [SoftLock] Gliding Z=33070 I=-0.0632 nA (t=6.0s)
+[  99.01s]   [SoftLock] Gliding Z=33352 I=-0.0839 nA (t=6.4s)
+[ 100.78s]   [SoftLock] Gliding Z=34866 I=-0.0617 nA (t=8.2s)
+[ 102.91s]   [SoftLock] Gliding Z=36693 I=-0.0664 nA (t=10.3s)
+[ 104.68s]   [SoftLock] Gliding Z=38210 I=-0.0812 nA (t=12.1s)
+[ 106.81s]   [SoftLock] Gliding Z=40068 I=-0.0660 nA (t=14.2s)
+[ 108.93s]   [SoftLock] Gliding Z=41967 I=-0.0722 nA (t=16.3s)
+[ 110.70s]   [SoftLock] Gliding Z=43482 I=-0.0699 nA (t=18.1s)
+[ 112.83s]   [SoftLock] Gliding Z=45318 I=-0.0668 nA (t=20.2s)
+[ 114.96s]   [SoftLock] Gliding Z=47162 I=-0.0632 nA (t=22.3s)
+[ 116.73s]   [SoftLock] Gliding Z=48740 I=-0.0582 nA (t=24.1s)
+[ 118.86s]   [SoftLock] Gliding Z=50710 I=-0.0617 nA (t=26.2s)
+[ 119.21s]   [SoftLock] Dropped to 故障 at Z≈8000 I=-0.062 nA
+[ 119.36s] ADC self-test: passed=True raw=32817 alarm=0x0000
+[ 119.36s]   [SoftLock] Too close to z_min (thermal drift) -> backing off motor -20 steps
+[ 119.36s] MOTOR_MOVE: -20 steps (delay=3000 us)
+[ 119.76s] Bias set to +150.0 mV (DAC_BIAS=32276)
+[ 119.94s] HW_SOFT_LOCK (try 2/4) at (32768, 32768) soft=(0.000080,0.000008) -> target=(0.000180,0.000025) sp=0.50 nA from Z=23000...
+[ 119.95s] PID enabled: Kp=8e-05, Ki=8e-06, Kd=0.0, sp=0.500 nA, limit=4500 pA
+[ 120.30s]   [SoftLock] Gliding Z=23173 I=-0.0476 nA (t=0.4s)
+[ 122.07s]   [SoftLock] Gliding Z=24856 I=-0.0574 nA (t=2.1s)
+[ 124.20s]   [SoftLock] Gliding Z=26769 I=-0.0757 nA (t=4.3s)
+[ 125.97s]   [SoftLock] Gliding Z=28364 I=-0.0664 nA (t=6.0s)
+[ 126.32s]   [SoftLock] Gliding Z=28677 I=-0.0718 nA (t=6.4s)
+[ 128.10s]   [SoftLock] Gliding Z=30258 I=-0.0621 nA (t=8.2s)
+[ 130.22s]   [SoftLock] Gliding Z=32140 I=-0.0750 nA (t=10.3s)
+[ 132.00s]   [SoftLock] Gliding Z=33725 I=-0.0652 nA (t=12.1s)
+[ 134.12s]   [SoftLock] Gliding Z=35600 I=-0.0632 nA (t=14.2s)
+[ 136.25s]   [SoftLock] Gliding Z=37515 I=-0.0644 nA (t=16.3s)
+[ 138.02s]   [SoftLock] Gliding Z=39089 I=-0.0554 nA (t=18.1s)
+[ 140.15s]   [SoftLock] Gliding Z=40992 I=-0.0668 nA (t=20.2s)
+[ 142.27s]   [SoftLock] Gliding Z=42878 I=-0.0593 nA (t=22.3s)
+[ 144.05s]   [SoftLock] Gliding Z=44449 I=-0.0742 nA (t=24.1s)
+[ 146.17s]   [SoftLock] Gliding Z=46694 I=-0.0460 nA (t=26.2s)
+[ 147.24s]   [SoftLock] Dropped to 故障 at Z≈47309 I=+0.661 nA
+[ 147.39s] ADC self-test: passed=True raw=32839 alarm=0x0000
+[ 147.57s] Bias set to +150.0 mV (DAC_BIAS=32276)
+[ 147.76s] HW_SOFT_LOCK (try 3/4) at (32768, 32768) soft=(0.000080,0.000005) -> target=(0.000180,0.000025) sp=0.50 nA from Z=23000...
+[ 147.76s] PID enabled: Kp=8e-05, Ki=5e-06, Kd=0.0, sp=0.500 nA, limit=4500 pA
+[ 148.11s]   [SoftLock] Gliding Z=23096 I=-0.0601 nA (t=0.4s)
+[ 149.89s]   [SoftLock] Gliding Z=24067 I=-0.0566 nA (t=2.1s)
+[ 152.02s]   [SoftLock] Gliding Z=25235 I=-0.0585 nA (t=4.3s)
+[ 153.79s]   [SoftLock] Gliding Z=26202 I=-0.0480 nA (t=6.0s)
+[ 154.15s]   [SoftLock] Gliding Z=26395 I=-0.0476 nA (t=6.4s)
+[ 155.92s]   [SoftLock] Gliding Z=27370 I=-0.0636 nA (t=8.2s)
+[ 158.05s]   [SoftLock] Gliding Z=28521 I=-0.0636 nA (t=10.3s)
+[ 159.82s]   [SoftLock] Gliding Z=29501 I=-0.0500 nA (t=12.1s)
+[ 161.95s]   [SoftLock] Gliding Z=30644 I=-0.0589 nA (t=14.2s)
+[ 164.07s]   [SoftLock] Gliding Z=31815 I=-0.0628 nA (t=16.3s)
+[ 165.84s]   [SoftLock] Gliding Z=32772 I=-0.0601 nA (t=18.1s)
+[ 167.97s]   [SoftLock] Gliding Z=33955 I=-0.0710 nA (t=20.2s)
+[ 170.10s]   [SoftLock] Gliding Z=35109 I=-0.0511 nA (t=22.3s)
+[ 171.87s]   [SoftLock] Gliding Z=36087 I=-0.0574 nA (t=24.1s)
+[ 174.00s]   [SoftLock] Gliding Z=37278 I=-0.0550 nA (t=26.2s)
+[ 175.77s]   [SoftLock] Gliding Z=38284 I=-0.0718 nA (t=28.0s)
+[ 176.12s]   [SoftLock] Gliding Z=38469 I=-0.0808 nA (t=28.4s)
+[ 177.90s]   [SoftLock] Gliding Z=39506 I=-0.0664 nA (t=30.1s)
+[ 180.02s]   [SoftLock] Gliding Z=40686 I=-0.0632 nA (t=32.3s)
+[ 181.79s]   [SoftLock] Gliding Z=41656 I=-0.0668 nA (t=34.0s)
+[ 182.15s]   [SoftLock] Gliding Z=41844 I=-0.0738 nA (t=34.4s)
+[ 183.92s]   [SoftLock] Gliding Z=42820 I=-0.0730 nA (t=36.2s)
+[ 186.05s]   [SoftLock] Gliding Z=43969 I=-0.0730 nA (t=38.3s)
+[ 187.82s]   [SoftLock] Gliding Z=44962 I=-0.0492 nA (t=40.1s)
+[ 189.95s]   [SoftLock] Gliding Z=46164 I=-0.0664 nA (t=42.2s)
+[ 192.07s]   [SoftLock] Gliding Z=47419 I=-0.0574 nA (t=44.3s)
+[ 194.66s]   [SoftLock] Dropped to 故障 at Z≈8000 I=-0.063 nA
+[ 194.81s] ADC self-test: passed=True raw=32888 alarm=0x0000
+[ 194.81s]   [SoftLock] Too close to z_min (thermal drift) -> backing off motor -20 steps
+[ 194.81s] MOTOR_MOVE: -20 steps (delay=3000 us)
+[ 195.20s] Bias set to +150.0 mV (DAC_BIAS=32276)
+[ 195.39s] HW_SOFT_LOCK (try 4/4) at (32768, 32768) soft=(0.000080,0.000005) -> target=(0.000180,0.000025) sp=0.50 nA from Z=23000...
+[ 195.39s] PID enabled: Kp=8e-05, Ki=5e-06, Kd=0.0, sp=0.500 nA, limit=4500 pA
+[ 195.74s]   [SoftLock] Gliding Z=23095 I=-0.0585 nA (t=0.4s)
+[ 197.52s]   [SoftLock] Gliding Z=24072 I=-0.0597 nA (t=2.1s)
+[ 199.64s]   [SoftLock] Gliding Z=25258 I=-0.0625 nA (t=4.3s)
+[ 201.41s]   [SoftLock] Gliding Z=26220 I=-0.0699 nA (t=6.0s)
+[ 201.77s]   [SoftLock] Gliding Z=26414 I=-0.0812 nA (t=6.4s)
+[ 203.54s]   [SoftLock] Gliding Z=27390 I=-0.0636 nA (t=8.2s)
+[ 205.67s]   [SoftLock] Gliding Z=28552 I=-0.0703 nA (t=10.3s)
+[ 207.44s]   [SoftLock] Gliding Z=29541 I=-0.0597 nA (t=12.1s)
+[ 209.57s]   [SoftLock] Gliding Z=30710 I=-0.0695 nA (t=14.2s)
+[ 211.69s]   [SoftLock] Gliding Z=31884 I=-0.0671 nA (t=16.3s)
+[ 213.47s]   [SoftLock] Gliding Z=32840 I=-0.0535 nA (t=18.1s)
+[ 215.59s]   [SoftLock] Gliding Z=34022 I=-0.0527 nA (t=20.2s)
+[ 217.72s]   [SoftLock] Gliding Z=35180 I=-0.0671 nA (t=22.3s)
+[ 219.49s]   [SoftLock] Gliding Z=36192 I=-0.0660 nA (t=24.1s)
+[ 221.62s]   [SoftLock] Gliding Z=37399 I=-0.0687 nA (t=26.2s)
+[ 223.74s]   [SoftLock] Gliding Z=38564 I=-0.0562 nA (t=28.4s)
+[ 225.52s]   [SoftLock] Gliding Z=39542 I=-0.0652 nA (t=30.1s)
+[ 227.64s]   [SoftLock] Gliding Z=40716 I=-0.0527 nA (t=32.3s)
+[ 229.42s]   [SoftLock] Gliding Z=41692 I=-0.0652 nA (t=34.0s)
+[ 229.77s]   [SoftLock] Gliding Z=41886 I=-0.0636 nA (t=34.4s)
+[ 231.54s]   [SoftLock] Gliding Z=42890 I=-0.0734 nA (t=36.2s)
+[ 233.67s]   [SoftLock] Gliding Z=44080 I=-0.0593 nA (t=38.3s)
+[ 235.44s]   [SoftLock] Gliding Z=45087 I=-0.0601 nA (t=40.1s)
+[ 237.57s]   [SoftLock] Gliding Z=46256 I=-0.0699 nA (t=42.2s)
+[ 239.69s]   [SoftLock] Gliding Z=47441 I=-0.0609 nA (t=44.3s)
+[ 241.47s]   [SoftLock] Gliding Z=48472 I=-0.0582 nA (t=46.1s)
+[ 243.59s]   [SoftLock] Gliding Z=49828 I=-0.0464 nA (t=48.2s)
+[ 245.72s]   [SoftLock] Gliding Z=51256 I=+0.0364 nA (t=50.3s)
+[ 247.24s]   [SoftLock] LOCKED SOLID! Z=51402±50.3 I=+1.263±0.412 nA
+[ 247.24s] PID disabled
+[ 247.24s] PID enabled: Kp=0.00018, Ki=2.5e-05, Kd=0.0, sp=0.500 nA, limit=4500 pA
+[ 247.75s]   [SoftLock] Target gains active: Z=51104±114.7 I=+0.995±0.389 nA
+[ 247.83s] PID disabled
+[ 247.83s] PID enabled: Kp=0.00018, Ki=2.5e-05, Kd=0.0, sp=0.500 nA, limit=4500 pA
+[ 250.85s]   [Step sp=0.50 nA] I_steady=+0.623 nA (std=329.0 pA) | Z=50852±58.4
+[ 250.94s] PID disabled
+[ 250.94s] PID enabled: Kp=0.00018, Ki=2.5e-05, Kd=0.0, sp=1.000 nA, limit=4500 pA
+[ 253.95s]   [Step sp=1.00 nA] I_steady=-0.075 nA (std=58.2 pA) | Z=8000±0.0
+[ 254.39s] ADC self-test: passed=True raw=32823 alarm=0x0000
+[ 254.47s] Bias set to +150.0 mV (DAC_BIAS=32276)
+[ 254.66s] HW_SOFT_LOCK (try 1/4) at (32768, 32768) soft=(0.000080,0.000008) -> target=(0.000180,0.000025) sp=0.50 nA from Z=28000...
+[ 254.66s] PID enabled: Kp=8e-05, Ki=8e-06, Kd=0.0, sp=0.500 nA, limit=4500 pA
+[ 255.01s]   [SoftLock] Gliding Z=28161 I=-0.0789 nA (t=0.4s)
+[ 256.78s]   [SoftLock] Gliding Z=29620 I=-0.0628 nA (t=2.1s)
+[ 258.91s]   [SoftLock] Gliding Z=31499 I=-0.0558 nA (t=4.3s)
+[ 260.68s]   [SoftLock] Gliding Z=33052 I=-0.0679 nA (t=6.0s)
+[ 261.04s]   [SoftLock] Gliding Z=33345 I=-0.0769 nA (t=6.4s)
+[ 262.81s]   [SoftLock] Gliding Z=34906 I=-0.0671 nA (t=8.2s)
+[ 264.94s]   [SoftLock] Gliding Z=36796 I=-0.0605 nA (t=10.3s)
+[ 266.71s]   [SoftLock] Gliding Z=38345 I=-0.0539 nA (t=12.0s)
+[ 268.83s]   [SoftLock] Gliding Z=40199 I=-0.0585 nA (t=14.2s)
+[ 270.96s]   [SoftLock] Gliding Z=42077 I=-0.0648 nA (t=16.3s)
+[ 272.73s]   [SoftLock] Gliding Z=43598 I=-0.0679 nA (t=18.1s)
+[ 274.86s]   [SoftLock] Gliding Z=45467 I=-0.0570 nA (t=20.2s)
+[ 276.99s]   [SoftLock] Gliding Z=47350 I=-0.0531 nA (t=22.3s)
+[ 278.76s]   [SoftLock] Gliding Z=49132 I=-0.0480 nA (t=24.1s)
+[ 280.88s]   [SoftLock] Gliding Z=51325 I=+0.0258 nA (t=26.2s)
+[ 282.76s]   [SoftLock] LOCKED SOLID! Z=52066±15.7 I=+0.412±0.138 nA
+[ 282.76s] PID disabled
+[ 282.76s] PID enabled: Kp=0.00018, Ki=2.5e-05, Kd=0.0, sp=0.500 nA, limit=4500 pA
+[ 283.26s]   [SoftLock] Target gains active: Z=52159±72.2 I=+0.373±0.158 nA
+[ 286.28s]   [Step sp=0.50 nA] I_steady=+0.444 nA (std=185.2 pA) | Z=53534±124.6
+[ 286.37s] PID disabled
+[ 286.37s] PID enabled: Kp=0.00018, Ki=2.5e-05, Kd=0.0, sp=1.200 nA, limit=4500 pA
+[ 289.38s]   [Step sp=1.20 nA] I_steady=-0.075 nA (std=57.7 pA) | Z=8000±0.0
+[ 289.82s] ADC self-test: passed=True raw=32808 alarm=0x0000
+[ 289.90s] Bias set to +150.0 mV (DAC_BIAS=32276)
+[ 290.09s] HW_SOFT_LOCK (try 1/4) at (32768, 32768) soft=(0.000080,0.000008) -> target=(0.000180,0.000025) sp=0.75 nA from Z=28000...
+[ 290.09s] PID enabled: Kp=8e-05, Ki=8e-06, Kd=0.0, sp=0.750 nA, limit=4500 pA
+[ 290.44s]   [SoftLock] Gliding Z=28182 I=-0.0585 nA (t=0.4s)
+[ 292.21s]   [SoftLock] Gliding Z=30099 I=-0.0777 nA (t=2.1s)
+[ 294.34s]   [SoftLock] Gliding Z=32361 I=-0.0562 nA (t=4.3s)
+[ 296.11s]   [SoftLock] Gliding Z=34214 I=-0.0531 nA (t=6.0s)
+[ 296.47s]   [SoftLock] Gliding Z=34592 I=-0.0566 nA (t=6.4s)
+[ 298.24s]   [SoftLock] Gliding Z=36441 I=-0.0543 nA (t=8.2s)
+[ 300.37s]   [SoftLock] Gliding Z=38695 I=-0.0636 nA (t=10.3s)
+[ 302.14s]   [SoftLock] Gliding Z=40548 I=-0.0562 nA (t=12.1s)
+[ 304.28s]   [SoftLock] Gliding Z=42817 I=-0.0562 nA (t=14.2s)
+[ 306.40s]   [SoftLock] Gliding Z=45044 I=-0.0644 nA (t=16.3s)
+[ 308.18s]   [SoftLock] Gliding Z=46919 I=-0.0507 nA (t=18.1s)
+[ 310.30s]   [SoftLock] Gliding Z=49226 I=-0.0472 nA (t=20.2s)
+[ 312.43s]   [SoftLock] Gliding Z=51652 I=-0.0261 nA (t=22.3s)
+[ 314.20s]   [SoftLock] Gliding Z=53510 I=+0.0965 nA (t=24.1s)
+[ 316.33s]   [SoftLock] Gliding Z=55278 I=+0.1418 nA (t=26.2s)
+[ 318.56s]   [SoftLock] LOCKED SOLID! Z=56076±54.2 I=+0.418±0.095 nA
+[ 318.56s] PID disabled
+[ 318.56s] PID enabled: Kp=0.00018, Ki=2.5e-05, Kd=0.0, sp=0.750 nA, limit=4500 pA
+[ 319.06s]   [SoftLock] Target gains active: Z=56338±88.7 I=+0.473±0.219 nA
+[ 322.08s]   [Step sp=0.75 nA] I_steady=-0.076 nA (std=64.0 pA) | Z=8000±0.0
+[ 322.40s] === STAGE 8C: BIAS-STEP DISTURBANCE REJECTION BENCHMARK ===
+[ 322.75s] ADC self-test: passed=True raw=32800 alarm=0x0000
+[ 322.84s] Bias set to +150.0 mV (DAC_BIAS=32276)
+[ 323.02s] HW_SOFT_LOCK (try 1/4) at (32768, 32768) soft=(0.000080,0.000008) -> target=(0.000180,0.000025) sp=0.80 nA from Z=28000...
+[ 323.03s] PID enabled: Kp=8e-05, Ki=8e-06, Kd=0.0, sp=0.800 nA, limit=4500 pA
+[ 323.38s]   [SoftLock] Gliding Z=28174 I=-0.0578 nA (t=0.4s)
+[ 325.15s]   [SoftLock] Gliding Z=30148 I=-0.0621 nA (t=2.1s)
+[ 327.28s]   [SoftLock] Gliding Z=32418 I=-0.0742 nA (t=4.3s)
+[ 329.05s]   [SoftLock] Gliding Z=34284 I=-0.0710 nA (t=6.0s)
+[ 329.40s]   [SoftLock] Gliding Z=34665 I=-0.0597 nA (t=6.4s)
+[ 331.18s]   [SoftLock] Gliding Z=36554 I=-0.0679 nA (t=8.2s)
+[ 333.30s]   [SoftLock] Gliding Z=38795 I=-0.0660 nA (t=10.3s)
+[ 335.08s]   [SoftLock] Gliding Z=40705 I=-0.0656 nA (t=12.1s)
+[ 337.20s]   [SoftLock] Gliding Z=43004 I=-0.0648 nA (t=14.2s)
+[ 339.33s]   [SoftLock] Gliding Z=45302 I=-0.0644 nA (t=16.3s)
+[ 341.10s]   [SoftLock] Gliding Z=47202 I=-0.0574 nA (t=18.1s)
+[ 343.23s]   [SoftLock] Gliding Z=49601 I=-0.0543 nA (t=20.2s)
+[ 345.35s]   [SoftLock] Gliding Z=51996 I=-0.0546 nA (t=22.3s)
+[ 347.13s]   [SoftLock] Gliding Z=54306 I=+0.0563 nA (t=24.1s)
+[ 348.65s]   [SoftLock] LOCKED SOLID! Z=54808±32.1 I=+0.554±0.287 nA
+[ 348.65s] PID disabled
+[ 348.65s] PID enabled: Kp=0.00018, Ki=2.5e-05, Kd=0.0, sp=0.800 nA, limit=4500 pA
+[ 349.15s]   [SoftLock] Target gains active: Z=54964±35.3 I=+0.659±0.230 nA
+[ 349.24s] PID disabled
+[ 349.24s] Bias set to +150.0 mV (DAC_BIAS=32276)
+[ 349.24s] PID enabled: Kp=0.00018, Ki=2.5e-05, Kd=0.0, sp=0.800 nA, limit=4500 pA
+[ 352.25s]   [Disturb V=+150mV] I_steady=+0.910 nA (peak_dev=0.974 nA) | Z=55382±65.7
+[ 352.34s] PID disabled
+[ 352.34s] Bias set to +220.0 mV (DAC_BIAS=32047)
+[ 352.34s] PID enabled: Kp=0.00018, Ki=2.5e-05, Kd=0.0, sp=0.800 nA, limit=4500 pA
+[ 355.36s]   [Disturb V=+220mV] I_steady=-0.053 nA (peak_dev=1.420 nA) | Z=8000±0.0
+[ 355.79s] ADC self-test: passed=True raw=32759 alarm=0x0000
+[ 355.87s] Bias set to +150.0 mV (DAC_BIAS=32276)
+[ 356.06s] HW_SOFT_LOCK (try 1/4) at (32768, 32768) soft=(0.000080,0.000008) -> target=(0.000180,0.000025) sp=0.80 nA from Z=28000...
+[ 356.06s] PID enabled: Kp=8e-05, Ki=8e-06, Kd=0.0, sp=0.800 nA, limit=4500 pA
+[ 356.42s]   [SoftLock] Gliding Z=28235 I=-0.0382 nA (t=0.4s)
+[ 358.19s]   [SoftLock] Gliding Z=30314 I=-0.0515 nA (t=2.1s)
+[ 360.32s]   [SoftLock] Gliding Z=32807 I=-0.0570 nA (t=4.3s)
+[ 362.09s]   [SoftLock] Gliding Z=34898 I=-0.0484 nA (t=6.0s)
+[ 362.44s]   [SoftLock] Gliding Z=35308 I=-0.0429 nA (t=6.4s)
+[ 364.22s]   [SoftLock] Gliding Z=37361 I=-0.0554 nA (t=8.2s)
+[ 366.34s]   [SoftLock] Gliding Z=39810 I=-0.0601 nA (t=10.3s)
+[ 368.11s]   [SoftLock] Gliding Z=41856 I=-0.0550 nA (t=12.1s)
+[ 370.24s]   [SoftLock] Gliding Z=44288 I=-0.0582 nA (t=14.2s)
+[ 372.37s]   [SoftLock] Gliding Z=46696 I=-0.0515 nA (t=16.3s)
+[ 374.14s]   [SoftLock] Gliding Z=48739 I=-0.0382 nA (t=18.1s)
+[ 376.27s]   [SoftLock] Gliding Z=51302 I=-0.0218 nA (t=20.2s)
+[ 377.68s]   [SoftLock] Dropped to 故障 at Z≈52840 I=+0.498 nA
+[ 377.84s] ADC self-test: passed=True raw=32747 alarm=0x0000
+[ 378.02s] Bias set to +150.0 mV (DAC_BIAS=32276)
+[ 378.20s] HW_SOFT_LOCK (try 2/4) at (32768, 32768) soft=(0.000080,0.000008) -> target=(0.000180,0.000025) sp=0.80 nA from Z=28000...
+[ 378.20s] PID enabled: Kp=8e-05, Ki=8e-06, Kd=0.0, sp=0.800 nA, limit=4500 pA
+[ 378.56s]   [SoftLock] Gliding Z=28202 I=-0.0617 nA (t=0.4s)
+[ 380.33s]   [SoftLock] Gliding Z=30111 I=-0.0546 nA (t=2.1s)
+[ 382.46s]   [SoftLock] Gliding Z=32456 I=-0.0668 nA (t=4.3s)
+[ 384.23s]   [SoftLock] Gliding Z=34398 I=-0.0671 nA (t=6.0s)
+[ 384.58s]   [SoftLock] Gliding Z=34782 I=-0.0617 nA (t=6.4s)
+[ 386.36s]   [SoftLock] Gliding Z=36746 I=-0.0601 nA (t=8.2s)
+[ 388.48s]   [SoftLock] Gliding Z=39128 I=-0.0621 nA (t=10.3s)
+[ 390.25s]   [SoftLock] Gliding Z=41052 I=-0.0402 nA (t=12.0s)
+[ 392.38s]   [SoftLock] Gliding Z=43348 I=-0.0507 nA (t=14.2s)
+[ 394.51s]   [SoftLock] Gliding Z=45646 I=-0.0656 nA (t=16.3s)
+[ 396.28s]   [SoftLock] Gliding Z=47532 I=-0.0554 nA (t=18.1s)
+[ 398.41s]   [SoftLock] Gliding Z=49928 I=-0.0410 nA (t=20.2s)
+[ 401.34s]   [SoftLock] Dropped to 故障 at Z≈8000 I=-0.069 nA
+[ 401.50s] ADC self-test: passed=True raw=32778 alarm=0x0000
+[ 401.50s]   [SoftLock] Too close to z_min (thermal drift) -> backing off motor -20 steps
+[ 401.50s] MOTOR_MOVE: -20 steps (delay=3000 us)
+[ 401.89s] Bias set to +150.0 mV (DAC_BIAS=32276)
+[ 402.08s] HW_SOFT_LOCK (try 3/4) at (32768, 32768) soft=(0.000080,0.000005) -> target=(0.000180,0.000025) sp=0.80 nA from Z=23000...
+[ 402.08s] PID enabled: Kp=8e-05, Ki=5e-06, Kd=0.0, sp=0.800 nA, limit=4500 pA
+[ 402.43s]   [SoftLock] Gliding Z=23108 I=-0.0742 nA (t=0.4s)
+[ 404.20s]   [SoftLock] Gliding Z=24273 I=-0.0476 nA (t=2.1s)
+[ 406.33s]   [SoftLock] Gliding Z=25732 I=-0.0566 nA (t=4.3s)
+[ 408.10s]   [SoftLock] Gliding Z=26931 I=-0.0574 nA (t=6.0s)
+[ 408.46s]   [SoftLock] Gliding Z=27166 I=-0.0660 nA (t=6.4s)
+[ 410.23s]   [SoftLock] Gliding Z=28402 I=-0.0664 nA (t=8.2s)
+[ 412.36s]   [SoftLock] Gliding Z=29892 I=-0.0664 nA (t=10.3s)
+[ 414.13s]   [SoftLock] Gliding Z=31098 I=-0.0574 nA (t=12.1s)
+[ 416.26s]   [SoftLock] Gliding Z=32536 I=-0.0589 nA (t=14.2s)
+[ 418.38s]   [SoftLock] Gliding Z=33996 I=-0.0589 nA (t=16.3s)
+[ 420.15s]   [SoftLock] Gliding Z=35188 I=-0.0515 nA (t=18.1s)
+[ 422.28s]   [SoftLock] Gliding Z=36638 I=-0.0566 nA (t=20.2s)
+[ 424.41s]   [SoftLock] Gliding Z=38081 I=-0.0566 nA (t=22.3s)
+[ 426.18s]   [SoftLock] Gliding Z=39276 I=-0.0675 nA (t=24.1s)
+[ 428.31s]   [SoftLock] Gliding Z=40682 I=-0.0664 nA (t=26.2s)
+[ 430.43s]   [SoftLock] Gliding Z=42111 I=-0.0656 nA (t=28.4s)
+[ 432.21s]   [SoftLock] Gliding Z=43278 I=-0.0519 nA (t=30.1s)
+[ 434.33s]   [SoftLock] Gliding Z=44692 I=-0.0597 nA (t=32.3s)
+[ 436.10s]   [SoftLock] Gliding Z=45824 I=-0.0519 nA (t=34.0s)
+[ 436.46s]   [SoftLock] Gliding Z=46072 I=-0.0625 nA (t=34.4s)
+[ 438.23s]   [SoftLock] Gliding Z=47239 I=-0.0566 nA (t=36.2s)
+[ 440.36s]   [SoftLock] Gliding Z=48662 I=-0.0730 nA (t=38.3s)
+[ 442.13s]   [SoftLock] Gliding Z=49854 I=-0.0785 nA (t=40.1s)
+[ 444.26s]   [SoftLock] Gliding Z=51264 I=-0.0453 nA (t=42.2s)
+[ 446.38s]   [SoftLock] Gliding Z=52704 I=-0.0484 nA (t=44.3s)
+[ 448.15s]   [SoftLock] Gliding Z=53996 I=-0.0625 nA (t=46.1s)
+[ 448.86s]   [SoftLock] Re-basing integral at Z=54542 (I=-0.045 nA)...
+[ 448.86s] PID disabled
+[ 448.86s] PID enabled: Kp=8e-05, Ki=5e-06, Kd=0.0, sp=0.800 nA, limit=4500 pA
+[ 450.28s]   [SoftLock] Gliding Z=55574 I=-0.0515 nA (t=48.2s)
+[ 452.51s]   [SoftLock] LOCKED SOLID! Z=56420±20.4 I=+0.629±0.323 nA
+[ 452.51s] PID disabled
+[ 452.51s] PID enabled: Kp=0.00018, Ki=2.5e-05, Kd=0.0, sp=0.800 nA, limit=4500 pA
+[ 453.01s]   [SoftLock] Target gain (0.00018,2.5e-05) dropped -> retry
+[ 453.17s] ADC self-test: passed=True raw=32815 alarm=0x0000
+[ 453.35s] Bias set to +150.0 mV (DAC_BIAS=32276)
+[ 453.53s] HW_SOFT_LOCK (try 4/4) at (32768, 32768) soft=(0.000080,0.000005) -> target=(0.000180,0.000025) sp=0.80 nA from Z=28000...
+[ 453.54s] PID enabled: Kp=8e-05, Ki=5e-06, Kd=0.0, sp=0.800 nA, limit=4500 pA
+[ 453.89s]   [SoftLock] Gliding Z=28118 I=-0.0617 nA (t=0.4s)
+[ 455.66s]   [SoftLock] Gliding Z=29274 I=-0.0710 nA (t=2.1s)
+[ 457.79s]   [SoftLock] Gliding Z=30683 I=-0.0781 nA (t=4.3s)
+[ 459.56s]   [SoftLock] Gliding Z=31868 I=-0.0515 nA (t=6.0s)
+[ 459.91s]   [SoftLock] Gliding Z=32116 I=-0.0613 nA (t=6.4s)
+[ 461.69s]   [SoftLock] Gliding Z=33284 I=-0.0578 nA (t=8.2s)
+[ 463.81s]   [SoftLock] Gliding Z=34694 I=-0.0531 nA (t=10.3s)
+[ 465.59s]   [SoftLock] Gliding Z=35880 I=-0.0668 nA (t=12.0s)
+[ 467.71s]   [SoftLock] Gliding Z=37308 I=-0.0613 nA (t=14.2s)
+[ 469.84s]   [SoftLock] Gliding Z=39042 I=-0.0324 nA (t=16.3s)
+[ 471.61s]   [SoftLock] Gliding Z=40458 I=-0.0347 nA (t=18.1s)
+[ 473.74s]   [SoftLock] Gliding Z=42072 I=-0.0371 nA (t=20.2s)
+[ 475.86s]   [SoftLock] Gliding Z=43590 I=-0.0550 nA (t=22.3s)
+[ 477.64s]   [SoftLock] Gliding Z=44845 I=-0.0543 nA (t=24.1s)
+[ 479.76s]   [SoftLock] Gliding Z=46347 I=-0.0472 nA (t=26.2s)
+[ 481.89s]   [SoftLock] Gliding Z=47854 I=-0.0601 nA (t=28.4s)
+[ 483.66s]   [SoftLock] Gliding Z=49057 I=-0.0554 nA (t=30.1s)
+[ 485.79s]   [SoftLock] Gliding Z=50560 I=-0.0410 nA (t=32.3s)
+[ 487.56s]   [SoftLock] Gliding Z=51788 I=-0.0578 nA (t=34.0s)
+[ 487.91s]   [SoftLock] Gliding Z=52032 I=-0.0585 nA (t=34.4s)
+[ 489.69s]   [SoftLock] Gliding Z=53334 I=-0.0550 nA (t=36.2s)
+[ 491.81s]   [SoftLock] Gliding Z=54898 I=-0.0601 nA (t=38.3s)
+[ 494.40s]   [SoftLock] LOCKED SOLID! Z=56184±15.5 I=+1.031±0.330 nA
+[ 494.40s] PID disabled
+[ 494.40s] PID enabled: Kp=0.00018, Ki=2.5e-05, Kd=0.0, sp=0.800 nA, limit=4500 pA
+[ 494.90s]   [SoftLock] Target gains active: Z=56042±63.8 I=+1.039±0.306 nA
+[ 497.92s]   [Disturb V=+150mV] I_steady=-0.070 nA (peak_dev=2.410 nA) | Z=8000±0.0
+[ 498.35s] ADC self-test: passed=True raw=32819 alarm=0x0000
+[ 498.44s] Bias set to +100.0 mV (DAC_BIAS=32440)
+[ 498.62s] HW_SOFT_LOCK (try 1/4) at (32768, 32768) soft=(0.000080,0.000008) -> target=(0.000180,0.000025) sp=0.80 nA from Z=28000...
+[ 498.62s] PID enabled: Kp=8e-05, Ki=8e-06, Kd=0.0, sp=0.800 nA, limit=4500 pA
+[ 498.98s]   [SoftLock] Gliding Z=28190 I=-0.0617 nA (t=0.4s)
+[ 500.75s]   [SoftLock] Gliding Z=30105 I=-0.0562 nA (t=2.1s)
+[ 502.88s]   [SoftLock] Gliding Z=32398 I=-0.0523 nA (t=4.3s)
+[ 504.65s]   [SoftLock] Gliding Z=34326 I=-0.0566 nA (t=6.0s)
+[ 505.00s]   [SoftLock] Gliding Z=34712 I=-0.0668 nA (t=6.4s)
+[ 506.78s]   [SoftLock] Gliding Z=36541 I=-0.0585 nA (t=8.2s)
+[ 508.90s]   [SoftLock] Gliding Z=38834 I=-0.0687 nA (t=10.3s)
+[ 510.67s]   [SoftLock] Gliding Z=40750 I=-0.0730 nA (t=12.1s)
+[ 512.80s]   [SoftLock] Gliding Z=43070 I=-0.0652 nA (t=14.2s)
+[ 514.93s]   [SoftLock] Gliding Z=45388 I=-0.0562 nA (t=16.3s)
+[ 516.70s]   [SoftLock] Gliding Z=47298 I=-0.0500 nA (t=18.1s)
+[ 518.83s]   [SoftLock] Gliding Z=49570 I=-0.0636 nA (t=20.2s)
+[ 520.95s]   [SoftLock] Gliding Z=51862 I=-0.0683 nA (t=22.3s)
+[ 522.73s]   [SoftLock] Gliding Z=53780 I=-0.0464 nA (t=24.1s)
+[ 524.85s]   [SoftLock] Gliding Z=56128 I=-0.0578 nA (t=26.2s)
+[ 526.98s]   [SoftLock] Gliding Z=59214 I=+0.0141 nA (t=28.4s)
+[ 527.33s] PID disabled
+[ 527.34s] PID disabled
+[ 527.34s]   [SoftLock] Reached z_max=60000 without tunneling -> nudging motor +15 steps
+[ 527.44s] MOTOR_MOVE: +15 steps (delay=3000 us)
+[ 527.82s] Bias set to +100.0 mV (DAC_BIAS=32440)
+[ 528.00s] HW_SOFT_LOCK (try 2/4) at (32768, 32768) soft=(0.000080,0.000008) -> target=(0.000180,0.000025) sp=0.80 nA from Z=28000...
+[ 528.01s] PID enabled: Kp=8e-05, Ki=8e-06, Kd=0.0, sp=0.800 nA, limit=4500 pA
+[ 528.36s]   [SoftLock] Gliding Z=28188 I=-0.0476 nA (t=0.4s)
+[ 530.13s]   [SoftLock] Gliding Z=30085 I=-0.0683 nA (t=2.1s)
+[ 532.26s]   [SoftLock] Gliding Z=32334 I=-0.0738 nA (t=4.3s)
+[ 534.03s]   [SoftLock] Gliding Z=34246 I=-0.0601 nA (t=6.0s)
+[ 534.38s]   [SoftLock] Gliding Z=34632 I=-0.0617 nA (t=6.4s)
+[ 536.16s]   [SoftLock] Gliding Z=36538 I=-0.0656 nA (t=8.2s)
+[ 538.28s]   [SoftLock] Gliding Z=38812 I=-0.0593 nA (t=10.3s)
+[ 540.06s]   [SoftLock] Gliding Z=40726 I=-0.0601 nA (t=12.0s)
+[ 542.18s]   [SoftLock] Gliding Z=43072 I=-0.0562 nA (t=14.2s)
+[ 544.31s]   [SoftLock] Gliding Z=45336 I=-0.0664 nA (t=16.3s)
+[ 546.08s]   [SoftLock] Gliding Z=47264 I=-0.0640 nA (t=18.1s)
+[ 548.21s]   [SoftLock] Gliding Z=49555 I=-0.0605 nA (t=20.2s)
+[ 551.14s]   [SoftLock] LOCKED SOLID! Z=51797±29.7 I=+0.607±0.194 nA
+[ 551.15s] PID disabled
+[ 551.15s] PID enabled: Kp=0.00018, Ki=2.5e-05, Kd=0.0, sp=0.800 nA, limit=4500 pA
+[ 551.65s]   [SoftLock] Target gains active: Z=51859±34.0 I=+0.981±0.363 nA
+[ 554.66s]   [Disturb V=+100mV] I_steady=+0.835 nA (peak_dev=1.460 nA) | Z=51514±100.5
+[ 554.75s] PID disabled
+[ 554.75s] Bias set to +150.0 mV (DAC_BIAS=32276)
+[ 554.75s] PID enabled: Kp=0.00018, Ki=2.5e-05, Kd=0.0, sp=0.800 nA, limit=4500 pA
+[ 557.76s]   [Disturb V=+150mV] I_steady=-0.071 nA (peak_dev=2.918 nA) | Z=8000±0.0
+[ 558.18s] === STAGE 8D: BIPOLAR QUANTUM TUNNELING I-V (-120..+120 mV) ===
+[ 558.53s] ADC self-test: passed=True raw=32778 alarm=0x0000
+[ 558.61s] Bias set to +150.0 mV (DAC_BIAS=32276)
+[ 558.80s] HW_SOFT_LOCK (try 1/4) at (32768, 32768) soft=(0.000080,0.000008) -> target=(0.000180,0.000025) sp=0.80 nA from Z=28000...
+[ 558.80s] PID enabled: Kp=8e-05, Ki=8e-06, Kd=0.0, sp=0.800 nA, limit=4500 pA
+[ 559.16s]   [SoftLock] Gliding Z=28184 I=-0.0523 nA (t=0.4s)
+[ 560.93s]   [SoftLock] Gliding Z=30093 I=-0.0523 nA (t=2.1s)
+[ 563.06s]   [SoftLock] Gliding Z=32408 I=-0.0714 nA (t=4.3s)
+[ 564.83s]   [SoftLock] Gliding Z=34277 I=-0.0632 nA (t=6.0s)
+[ 565.18s]   [SoftLock] Gliding Z=34656 I=-0.0636 nA (t=6.4s)
+[ 566.95s]   [SoftLock] Gliding Z=36572 I=-0.0730 nA (t=8.2s)
+[ 569.08s]   [SoftLock] Gliding Z=38860 I=-0.0554 nA (t=10.3s)
+[ 570.85s]   [SoftLock] Gliding Z=40785 I=-0.0601 nA (t=12.0s)
+[ 572.98s]   [SoftLock] Gliding Z=43074 I=-0.0570 nA (t=14.2s)
+[ 575.11s]   [SoftLock] Gliding Z=45345 I=-0.0738 nA (t=16.3s)
+[ 576.88s]   [SoftLock] Gliding Z=47285 I=-0.0527 nA (t=18.1s)
+[ 579.01s]   [SoftLock] Gliding Z=49576 I=-0.0496 nA (t=20.2s)
+[ 581.13s]   [SoftLock] Gliding Z=51930 I=-0.0578 nA (t=22.3s)
+[ 582.66s]   [SoftLock] LOCKED SOLID! Z=52471±13.1 I=+0.967±0.277 nA
+[ 582.67s] PID disabled
+[ 582.67s] PID enabled: Kp=0.00018, Ki=2.5e-05, Kd=0.0, sp=0.800 nA, limit=4500 pA
+[ 583.17s]   [SoftLock] Target gains active: Z=52324±65.7 I=+1.247±0.363 nA
+[ 583.17s] IV_START: -120.0..+120.0 mV (DAC 33161..32375, step=32, samples=4)
+[ 583.33s] IV done: 26 pts, slope=7.51 pA/mV, r=0.9823, I=[-1.241, +0.728] nA
+[ 583.95s] Safe retract on close: Z -> 8000
+[ 583.95s] Closed COM4
